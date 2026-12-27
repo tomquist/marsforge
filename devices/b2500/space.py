@@ -36,7 +36,17 @@ def measure(stock,image,manifest):
     if any(image[a:b]!=stock[a:b] for a,b in free):
         raise ValueError('undeclared change to padding')
     lengths=[b-a for a,b in free]
-    return dict(stock=manifest['stock_sha256'],patched=manifest['sha256'],name=entry['name'],
+    extra = {}
+    if manifest.get('options', {}).get('reclaim_flash'):
+        from . import reclaim, v5
+        options = manifest['options']
+        layout, _, _ = v5.layout(options)
+        capacity = reclaim.CAPACITY + (reclaim.CLOUD_CAPACITY if options.get('mqtt_discovery') else 0)
+        allocated = sum(size for _, size in layout.values())
+        extra['reclaimed'] = dict(capacity=capacity, allocated=allocated, free=capacity-allocated,
+                                  objects={name: dict(offset=at, size=size)
+                                           for name, (at, size) in layout.items()})
+    return dict(**extra, stock=manifest['stock_sha256'],patched=manifest['sha256'],name=entry['name'],
                 file_bytes=len(image),application_bytes=len(image)-entry['app'],growth=0,
                 original_ff_tail=len(stock)-start,allocated_in_tail=len(stock)-start-sum(lengths),
                 gaps=[dict(offset=hex(a),size=b-a) for a,b in free],

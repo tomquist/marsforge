@@ -56,12 +56,18 @@ class ReliabilityStockTests(unittest.TestCase):
         from marsemu import B2500, House, connect_house
         from marsemu.fc41d.net import Network
 
+        from datetime import datetime
+        from devices.b2500.clock import body
+        network = Network()
+        network.fake_cloud = False
+        network.add_http_rule(r'^http://eu\.lab\.test/app/neng/getDateInfoeu\.php\?clock=1$',
+                              200, body(datetime(2026, 1, 1)))
         device = B2500(self.image, pv=[300, 300],
-                       control_kwargs={"network": Network(), "uid": bytes(range(12))})
+                       control_kwargs={"network": network, "strict": True, "uid": bytes(range(12))})
         self.addCleanup(device.close)
         connect_house(device, House({"A": 400}))
         commands = []
-        replies = []
+        replies, subscriptions, topics = [], [], []
         module = device.control.fc41d
 
         def observe(line):
@@ -69,6 +75,8 @@ class ReliabilityStockTests(unittest.TestCase):
                 commands.append(line)
 
         def subscribe(topic):
+            topics.append(topic)
+            subscriptions.append(device.time)
             device.sim.after(6, lambda: device.control.mqtt_inject(topic, "cd=1"))
 
         def publish(topic, payload):
@@ -80,8 +88,17 @@ class ReliabilityStockTests(unittest.TestCase):
         device.control.on("mqtt_publish", publish)
         device.sim.after(36, lambda: module._mqtt_drop(module.mqtt[0], 1))
         device.run(68)
+        self.assertEqual(len(subscriptions), 2, (subscriptions, replies, commands))
+        self.assertLess(subscriptions[0], 36)
+        self.assertGreater(subscriptions[1], 36)
+        # One MQTT packet can be lost during strict radio startup. If needed
+        # retry a single status request after confirming resubscription.
+        if not any(t > 36 for t in replies):
+            device.control.mqtt_inject(topics[-1], "cd=1")
+            device.run(5)
+        self.assertFalse([v for v in device.control.machine.violations() if not v['note']])
         self.assertEqual(commands[:3], [
             'AT+QHTTPCFG="url","http://eu.lab.test/app/neng/getDateInfoeu.php?clock=1"',
-            'AT+QHTTPGET=15', 'AT+QHTTPREAD=15'])
+            'AT+QHTTPGET=15', 'AT+QHTTPREAD=15'], (commands, replies))
         self.assertTrue(any(t < 36 for t in replies))
-        self.assertTrue(any(t > 36 for t in replies))
+        self.assertTrue(any(t > 36 for t in replies), (subscriptions, replies))

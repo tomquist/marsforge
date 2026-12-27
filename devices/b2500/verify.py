@@ -9,7 +9,7 @@ from .build import build, digest, read_json
 from .monitor import decode
 
 
-def boot(image, options):
+def boot(image, options, strict=False):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
 
@@ -39,7 +39,11 @@ def boot(image, options):
         net.fake_cloud = False
         url = f"http://eu.{domain}/app/neng/getDateInfoeu.php?clock=1"
         net.add_http_rule("^" + re.escape(url) + "$", 200, body(datetime(2026, 1, 1)))
-    device = B2500(image, pv=[300, 300], control_kwargs={"network": net, "uid": bytes(range(12))})
+    strict = strict or 'reclaim_flash' in options
+    setup = {"network": net, "uid": bytes(range(12))}
+    if strict:
+        setup['strict'] = True
+    device = B2500(image, pv=[300, 300], control_kwargs=setup)
     discovery = options.get('mqtt_discovery')
     records = []
     period = options.get('mqtt_publish_interval_s', 10)
@@ -104,16 +108,24 @@ def boot(image, options):
         device.control.on("at", at)
         device.control.on("mqtt_subscribe", subscribe)
         device.control.on("mqtt_publish", publish)
-        device.run(30 + 3 * period if discovery else 38)
-        if discovery and (device.control.machine.fault or device.control.machine.reset_count != 1):
+        duration = 30 + 3 * period if discovery else 38
+        if strict:
+            duration = 35 + 4 * period if discovery else 75
+        device.run(duration)
+        if (strict or discovery) and (device.control.machine.fault or device.control.machine.reset_count != 1):
             errors.append("fault or reset in discovery trial")
+        violations = device.control.machine.violations() if strict else []
+        if any(not item['note'] for item in violations):
+            errors.append("strict chip violation")
         status = device.status()
     finally:
         device.close()
-    extra = {}
+    extra = dict(strict=True, seconds=duration, violations=violations) if strict else {}
     if discovery and subscribed:
         from .discovery import audit
-        reports, extra['discovery'] = audit(records, subscribed[0].split('/')[3], period, options.get('mqtt_controls', False))
+        reports, extra['discovery'] = audit(
+            records, subscribed[0].split('/')[3], period,
+            controls=options.get('mqtt_controls', False), v5='balance_alert_mv' in options)
     missing = (expected | {date_prefix}) - seen
     if missing:
         errors.append(f"missing AT commands {sorted(missing)}")
@@ -143,6 +155,16 @@ def boot(image, options):
                     line for line, _ in reports.values()]
 
 
+def strict_delta(before, after):
+    """Surface extra chip notes even when the emulator classified them as nonfatal."""
+    def key(item):
+        return item['kind'], item['pc'], item['text']
+
+    counts = {key(v): v['count'] for v in before['violations']}
+    return [dict(v, stock_count=counts.get(key(v), 0)) for v in after['violations']
+            if v['count'] > counts.get(key(v), 0)]
+
+
 def compare(stock, candidate, options):
     if build(stock, options)[0] != candidate:
         raise ValueError("candidate differs from recipe build")
@@ -150,10 +172,14 @@ def compare(stock, candidate, options):
     if digest(stock) not in profile.VERSIONS:
         return portable.compare(stock, candidate, catalog.identify(stock), options)
     with ProcessPoolExecutor(max_workers=2) as pool:
-        (before, _), (after, replies) = pool.map(boot, (stock, candidate), ({}, options))
+        strict = 'reclaim_flash' in options
+        (before, _), (after, replies) = pool.map(boot, (stock, candidate), ({}, options), (strict, strict))
     if abs(before["soc"] - after["soc"]) > 1 or abs(before["pv_w"] - after["pv_w"]) > 25:
         raise ValueError("unexpected charge or PV deviation from stock")
-    return {"stock": before, "candidate": after}, replies
+    result = {"stock": before, "candidate": after}
+    if strict:
+        result['additional_notes'] = strict_delta(before, after)
+    return result, replies
 
 
 def main():

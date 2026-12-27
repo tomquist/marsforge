@@ -2,7 +2,7 @@
 from core import bundles
 from core.bundles import digest, read_json, save, unique
 from patches import apply_edits
-from . import discovery, features, profile, sensors, reliability, catalog
+from . import discovery, features, profile, sensors, reliability, catalog, v5
 
 
 def checksum(image, app=profile.APP):
@@ -42,7 +42,7 @@ def detailed(image, version, options):
         if version != 232 or local is not True or not all(options.get(k) for k in (
                 'mqtt_host', 'mqtt_topic_root', 'http_domain', 'private_clock', 'balance_status', 'heatsink_adc')):
             raise ValueError('local_json requires the V232 local MQTT, clock, balance and heatsink recipe')
-    unknown = options.keys() - discovery.KEYS - {'local_json'} - features.KEYS - reliability.KEYS - {'balance_status', 'fix_duplicate_h2', 'mqtt_host', 'mqtt_port', 'http_domain', 'heatsink_adc'}
+    unknown = options.keys() - v5.KEYS - discovery.KEYS - {'local_json'} - features.KEYS - reliability.KEYS - {'balance_status', 'fix_duplicate_h2', 'mqtt_host', 'mqtt_port', 'http_domain', 'heatsink_adc'}
     if unknown:
         raise ValueError(f'unknown options: {sorted(unknown)}')
     changes = list(profile.network(image, options, version))
@@ -59,6 +59,8 @@ def detailed(image, version, options):
     if local:
         from .local_json import clock_start
         changes.extend(clock_start())
+    if v5.KEYS & options.keys():
+        changes.extend(v5.edits(image, options))
     if discovery.KEYS & options.keys():
         if version != 232 or any(options.get(k) is not True for k in ('balance_status', 'heatsink_adc')):
             raise ValueError('discovery requires V232 with balance and heatsink telemetry')

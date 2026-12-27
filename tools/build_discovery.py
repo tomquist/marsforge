@@ -25,14 +25,33 @@ def check_clock():
                 raise ValueError(f'embedded clock {section} differs from assembly')
 
 
-def generate(controls=False):
+def generate(controls=False, v5=False):
     with tempfile.TemporaryDirectory() as work:
         elf = Path(work) / 'discovery.elf'
+        sources = ['discovery.c', 'discovery.ld']
+        linker = 'discovery.ld'
+        extra = []
+        if v5:
+            controls = True
+            sources.extend(['v5balance.c', 'v5balance.ld'])
+            extra = ['-DV5', 'v5balance.c']
+            linker = Path(work)/'v5.ld'
+            linker.write_text((ROOT/'discovery.ld').read_text().replace(' .task 0x', '''
+ INCLUDE v5balance.ld
+ .telemetry 0x080146bc : { *(.telemetry) }
+ .extension 0x0802ee00 : { *(.extension) *(.extra) }
+ .task 0x'''))
+        names = ['config', 'commands', 'table', 'task']
+        if controls:
+            names.extend(['settings', 'render'])
+            extra.extend(['-DCONTROLS', '-Wl,--defsym,controls_build=1'])
+        if v5:
+            names.extend(['v5balance', 'extension', 'telemetry'])
         subprocess.run(['arm-none-eabi-gcc', '-mcpu=cortex-m4', '-mthumb', '-Os',
-                        '-ffreestanding', '-fno-builtin', '-nostdlib', '-T', 'discovery.ld',
-                        *(['-DCONTROLS', '-Wl,--defsym,controls_build=1'] if controls else []), 'discovery.c', '-o', elf], cwd=ROOT, check=True)
+                        '-ffreestanding', '-fno-builtin', '-nostdlib', '-T', linker,
+                        *extra, 'discovery.c', '-o', elf], cwd=ROOT, check=True)
         sections = {}
-        for name in ('config', 'commands', 'table', 'task') + (('settings','render') if controls else ()):
+        for name in names:
             path = elf.with_suffix('.' + name)
             subprocess.run(['arm-none-eabi-objcopy', '-O', 'binary', '-j', '.' + name,
                             elf, path], check=True)
@@ -41,7 +60,7 @@ def generate(controls=False):
                 raise ValueError(f'empty section {name}')
             sections[name] = data.hex()
         return dict(sources={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                             for p in (ROOT / 'discovery.c', ROOT / 'discovery.ld')}, sections=sections)
+                             for p in (ROOT / name for name in sources)}, sections=sections)
 
 
 if __name__ == '__main__':
@@ -49,9 +68,9 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true', help='update the bundled sections for review')
     args = parser.parse_args()
     check_clock()
-    for enabled in (False, True):
-        output = OUTPUT.with_name('controls.json') if enabled else OUTPUT
-        generated = generate(enabled)
+    for name in ('discovery', 'controls', 'v5'):
+        output = OUTPUT.with_name(name + '.json')
+        generated = generate(name != 'discovery', name == 'v5')
         if args.write:
             output.write_text(json.dumps(generated, indent=2) + '\n')
         elif json.loads(output.read_text()) != generated:

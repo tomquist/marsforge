@@ -2,8 +2,20 @@
 
 import math
 
+from . import v5balance
+
 # An empty unit denotes a binary sensor, None denotes a text sensor.
 FIELDS = {
+    "forge_version": ("Marsforge version", None),
+    "grid_import_w": ("Grid import target", "W"),
+    "grid_deadband_w": ("Import deadband", "W"),
+    "grid_ramp_w": ("Import step cap", "W"),
+    "balance_alert_mv": ("Cell spread alert level", "mV"),
+    "balance_host": ("Host balance mode", ""),
+    "balance_threshold_mv": ("Automatic balance threshold", "mV"),
+    "balance_estimate": ("Estimated balance mask", None),
+    "balance_alert": ("Firmware cell spread alert", ""),
+    "estimated_cells": ("Estimated balance cells (1–14)", None),
     "bal": ("Host balance mask", None),
     "balance_bits": ("Set balance bits (1–16)", None),
     "bstat": ("AFE status 3", None),
@@ -29,7 +41,7 @@ FIELDS = {
     "day_pv": ("PV energy today", "Wh"),
     "day_inv": ("Inverter energy today", "Wh"),
 }
-PROBLEMS = {"tc", "tf", "phase_fault"}
+PROBLEMS = {"balance_alert", "tc", "tf", "phase_fault"}
 PACKS = (("", "Host", "a"), ("ext1_", "Extra 1", "b"), ("ext2_", "Extra 2", "c"))
 METER_TYPES = ("None", "CT001", "CT001.5", "CT002", "Shelly Pro 3EM", "P1 Meter", "CT003",
                "Shelly EM Gen3", "Shelly Pro EM50", "EcoTracker", "SMR-P1", "SMR-IR",
@@ -73,6 +85,14 @@ def flag(value):
 
 def runtime(data):
     values = {}
+    if "forge_version" in data:
+        from . import regulation
+        if (data["forge_version"] != 5 or not regulation.KEYS <= data.keys()
+                or not 1 <= data.get("balance_alert_mv", 0) <= 500):
+            raise ValueError("invalid v5 telemetry settings")
+        regulation.parameters(data)
+        for key in ("forge_version", "grid_import_w", "grid_deadband_w", "grid_ramp_w", "balance_alert_mv"):
+            values[key] = data[key]
     for key in ("tc", "tf", "lmf", "sg", "o1", "o2"):
         if key in data:
             values[key] = flag(data[key] & 1)
@@ -120,6 +140,14 @@ def diagnosis(data):
 def cells(data, spread_limit=None):
     """Exclude absent extensions. Never calculate spread across gaps or across packs."""
     values = {}
+    if any(field in data for field in v5balance.FIELDS):
+        host, threshold, mask, alert = (data.get(key, -1) for key in v5balance.FIELDS)
+        if (host not in (0, 1) or not 20 <= threshold <= 5100 or threshold % 20
+                or not 0 <= mask <= 0x3fff or alert not in (0, 1)):
+            raise ValueError("invalid balance forecast")
+        values.update(balance_host=flag(host), balance_threshold_mv=threshold,
+                      balance_estimate=mask, balance_alert=flag(alert))
+        values["estimated_cells"] = ", ".join(str(i + 1) for i in range(14) if mask & (1 << i)) or "None"
     if "bal" in data:
         mask = data["bal"]
         if not 0 <= mask <= 0xFFFF:

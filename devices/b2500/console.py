@@ -1,5 +1,6 @@
 """Interactive offline terminal for the B2500 MCU running in Marsemu."""
 import argparse
+from collections import deque
 import cmd
 import json
 from pathlib import Path
@@ -19,9 +20,32 @@ class Console(cmd.Cmd):
         self.house = house
         self.topic = topic
         self.latest = {}
+        self.telemetry = {}
+        self.history = deque(maxlen=144)
+        self.alerts = deque(maxlen=32)
+        self.flags = {}
+        parts = topic.split('/')
+        self.prefix = f'mf/{parts[3]}/' if len(parts) == 5 else None
         device.control.on('mqtt_publish', self.receive)
 
     def receive(self, topic, payload):
+        if self.prefix and topic.startswith(self.prefix):
+            try:
+                group, values = decode(bytes(payload).decode('ascii'))
+                t = round(self.device.time, 3)
+                self.telemetry[group] = dict(time=t, values=values)
+                if group == 'cells' and all(f'a{i:x}' in values for i in range(14)):
+                    cells = [values[f'a{i:x}'] for i in range(14)]
+                    self.history.append(dict(time=t, low_cell=cells.index(min(cells))+1,
+                                             high_cell=cells.index(max(cells))+1,
+                                             spread_mv=max(cells)-min(cells),
+                                             estimated_mask=values.get('balance_estimate')))
+                for key in ('tc', 'tf', 'lmf', 'balance_alert'):
+                    if key in values and self.flags.get(key) != values[key]:
+                        self.flags[key] = values[key]
+                        self.alerts.append(dict(time=t, field=key, state=values[key]))
+            except ValueError:
+                pass
         if topic == self.topic.replace('/App/', '/device/'):
             try:
                 group, values = decode(bytes(payload).decode('ascii'))
@@ -41,6 +65,17 @@ class Console(cmd.Cmd):
         self.device.control.mqtt_inject(self.topic, QUERIES[group])
         self.device.run(6)
         print(json.dumps(self.latest.get(group, 'No reply'), indent=2))
+
+    def do_status(self, arg):
+        """status — inspect autonomous reports and strict-mode findings without polling."""
+        cpu = self.device.control.machine
+        print(json.dumps(dict(telemetry=self.telemetry, resets=cpu.reset_count - 1,
+                              violations=cpu.violations() if getattr(cpu, 'strict', False) else None),
+                         indent=2))
+
+    def do_history(self, arg):
+        """history — show up to 144 observed cell reports and 32 alarm state changes."""
+        print(json.dumps(dict(cells=list(self.history), events=list(self.alerts)), indent=2))
 
     def do_plant(self, arg):
         """plant — show the simulated battery, grid and balancing registers."""
@@ -86,8 +121,10 @@ def main():
     from marsemu import B2500, House, connect_house
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('image', type=Path)
+    parser.add_argument('--strict', action='store_true', help='enable strict chip checks')
     args = parser.parse_args()
-    battery = B2500(str(args.image), pv=[300, 300])
+    battery = B2500(args.image.read_bytes(), pv=[300, 300],
+                     control_kwargs={'strict': True} if args.strict else {})
     try:
         house = House({'A': 400})
         connect_house(battery, house)

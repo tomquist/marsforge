@@ -37,7 +37,8 @@ def check(ok, reason):
 def read_capture(path):
     raw = path.read_bytes()
     # Discovery payloads include Jinja templates. Reject all other inputs.
-    controls = hashlib.sha256(raw).hexdigest() == CONTROLS_SHA
+    v5 = hashlib.sha256(raw).hexdigest() == "76e04d0b2abceaa7d5b85b990f987702caf16d5e06b0eab63c389d62285b3558"
+    controls = v5 or hashlib.sha256(raw).hexdigest() == CONTROLS_SHA
     check(controls or hashlib.sha256(raw).hexdigest() == SHA256, "unrecognized discovery capture")
     configs, states = {}, {}
     for row in json.loads(raw):
@@ -46,7 +47,7 @@ def read_capture(path):
             configs[topic] = row["payload"]
         elif row["phase"] == "live" and topic.startswith("mf/"):
             states[topic] = row["payload"]
-    check(len(configs) == (35 if controls else 29) and len(states) == 3, "missing retained configs or live reports")
+    check(len(configs) == (52 if v5 else 35 if controls else 29) and len(states) == 3, "missing retained configs or live reports")
     expected = {}
     for payload in configs.values():
         cfg = json.loads(payload)
@@ -164,7 +165,7 @@ async def replay(broker, hass, publisher, states, expected, expiry):
                 for s in sensors()}
     check(observed == expected, f"sensor values or units differ: {observed}")
     report = {"homeassistant": "2024.12.5", "devices": devices, "sensors": observed}
-    if len(expected) == 30:
+    if len(expected) in (30, 47):
         report["commands"] = await check_commands(hass, broker, publisher, states)
         report["synthetic_spread_mv"] = 75
     if expiry:

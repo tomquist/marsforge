@@ -1,0 +1,191 @@
+{
+  "stock": {
+    "sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "at": [
+      "AT+QBLEADVPARAM=150,150",
+      "AT+QHTTPCFG=\"url\",\"http://eu.hamedata.com/app/neng/getDateInfoeu.php?",
+      "AT+QMTCFG=\"keepalive\",0,60",
+      "AT+QMTCFG=\"ssl\",0,1,0",
+      "AT+QMTOPEN=0,\"a40nr6osvmmaw-ats.iot.eu-west-3.amazonaws.com\",8883"
+    ],
+    "topic_root": "marstek_energy",
+    "soc": 50,
+    "pv_w": 532,
+    "pack_v": 46.27,
+    "replies": [
+      "runtime",
+      "cells",
+      "electrical"
+    ],
+    "strict": true,
+    "seconds": 75,
+    "violations": [
+      {
+        "kind": "clock",
+        "text": "DAC: written with its clock off (first DR12CH1)",
+        "note": true,
+        "count": 2,
+        "pc": 134275218,
+        "t": 0.004398
+      },
+      {
+        "kind": "clock",
+        "text": "DAC: read with its clock off (first SOTTR)",
+        "note": true,
+        "count": 1,
+        "pc": 134275266,
+        "t": 0.004398
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287283
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287283
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287283
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287283
+      }
+    ]
+  },
+  "candidate": {
+    "sha256": "a948c61d8cc1777a839ddff3fe9724a00f3f60b350ae457839a893d128073e28",
+    "at": [
+      "AT+QBLEADVPARAM=150,150",
+      "AT+QHTTPCFG=\"url\",\"http://eu.home.arpa/app/neng/getDateInfoeu.php?clock=1\"",
+      "AT+QMTCFG=\"keepalive\",0,60",
+      "AT+QMTCFG=\"ssl\",0,1,0",
+      "AT+QMTOPEN=0,\"mqtt.home.arpa\",8883"
+    ],
+    "topic_root": "marsforge",
+    "soc": 50,
+    "pv_w": 532,
+    "pack_v": 46.326,
+    "replies": [
+      "runtime",
+      "cells",
+      "electrical"
+    ],
+    "strict": true,
+    "seconds": 75,
+    "violations": [
+      {
+        "kind": "clock",
+        "text": "DAC: written with its clock off (first DR12CH1)",
+        "note": true,
+        "count": 2,
+        "pc": 134275218,
+        "t": 0.004398
+      },
+      {
+        "kind": "clock",
+        "text": "DAC: read with its clock off (first SOTTR)",
+        "note": true,
+        "count": 1,
+        "pc": 134275266,
+        "t": 0.004398
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287612
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287612
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287612
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287612
+      },
+      {
+        "kind": "uart",
+        "text": "USART1 lost received bytes that were not read in time, during a flash operation",
+        "note": true,
+        "count": 3,
+        "pc": 134292794,
+        "t": 44.534181
+      }
+    ],
+    "discovery": {
+      "retained_configs": 52,
+      "expiry_seconds": 90,
+      "states_s": {
+        "1": [
+          29.42,
+          40.08,
+          50.02,
+          60.26,
+          69.98
+        ],
+        "13": [
+          30.58,
+          40.7,
+          50.88,
+          60.62,
+          70.6
+        ],
+        "16": [
+          31.26,
+          41.2,
+          51.22,
+          61.38,
+          71.6
+        ]
+      },
+      "polling": false
+    }
+  },
+  "additional_notes": [
+    {
+      "kind": "uart",
+      "text": "USART1 lost received bytes that were not read in time, during a flash operation",
+      "note": true,
+      "count": 3,
+      "pc": 134292794,
+      "t": 44.534181,
+      "stock_count": 0
+    }
+  ]
+}

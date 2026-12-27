@@ -48,16 +48,26 @@ def _ack(command, payload):
     return frame + bytes([reduce(xor, frame)])
 
 
-def _simulate(direction, source, target, *, interrupt=False, pending=True, checkpoint=None, probe=False, instrument=None):
+def _simulate(direction, source, target, *, interrupt=False, pending=True, checkpoint=None, probe=False, instrument=None, strict=False):
     from marsemu import Emulator
     from marsemu.fc41d.net import Network
 
     header, app = package(target)
-    device = Emulator(source, profile="b2500-v3", cpi=8, idle_skip=not probe, uid=bytes(range(12)),
+    device = Emulator(source, profile="b2500-v3", cpi=8, idle_skip=not (probe or strict),
+                      **({"strict": True} if strict else {}), uid=bytes(range(12)),
                       network=Network(http="offline", mqtt="offline", sockets="offline"))
     cpu = device.machine
+
+    def findings():
+        if not strict:
+            return {}
+        violations = cpu.violations()
+        if not cpu.strict or any(not v['note'] for v in violations):
+            raise ValueError(f"{direction}: strict loader failure {violations}")
+        return dict(strict=True, violations=violations)
+
     # In the bootloader only, let Marsemu sleep through repeated timer polls.
-    for offset in LOADERS[build.digest(target[:HEADER])]:
+    for offset in () if strict else LOADERS[build.digest(target[:HEADER])]:
         cpu.set_idle_loop(cpu.flash_base + offset)
     # Model a pending BLE recovery at power-on in a fresh emulator. This is
     # the only fixture write. The MCU handles all subsequent flash operations.
@@ -112,7 +122,7 @@ def _simulate(direction, source, target, *, interrupt=False, pending=True, check
                 partial = cpu.flash_bytes()
                 if partial[APP:len(target)] in (source[APP:len(target)], app):
                     raise ValueError("fixture requires a multi-page patch")
-                return partial, dict(direction="power cut", blocks=end//BLOCK,
+                return partial, dict(**findings(), direction="power cut", blocks=end//BLOCK,
                                      page_count=end//PAGE, flash_sha256=build.digest(partial),
                                      pending=int.from_bytes(partial[RECORD+16:RECORD+20], "little"))
     if interrupt:
@@ -124,7 +134,8 @@ def _simulate(direction, source, target, *, interrupt=False, pending=True, check
     if (entered != [resets + 1] or cpu.reset_count != resets + 1 or actual[:APP] != source[:APP] or
             actual[APP:len(target)] != app or actual[RECORD+16:RECORD+20] != bytes(4)):
         raise ValueError(f"{direction}: reboot or final flash verification failed")
-    return actual, dict(direction=direction, input_sha256=build.digest(source), target_file=build.digest(target),
+    return actual, dict(**findings(),
+                direction=direction, input_sha256=build.digest(source), target_file=build.digest(target),
                 flash_sha256=build.digest(actual), final_ack=replies[0][1].hex(), app_entry=hex(entry),
                 installed_app=build.digest(actual[APP:len(target)]), bytes=len(app),
                 blocks_acknowledged=len(app)//BLOCK, pages_read_back=len(app)//PAGE,
@@ -135,27 +146,29 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bundle", type=Path)
     parser.add_argument("--direction", choices=("install", "restore", "both", "interrupted"), default="both")
+    parser.add_argument('--strict', action='store_true', help='strict chip model without loader idle shortcuts')
     args = parser.parse_args()
     try:
         stock, patched = build.check(args.bundle)
+        args.strict = args.strict or build.read_json(args.bundle/'manifest.json')['options'].get('reclaim_flash', False)
         if build.digest(stock[:HEADER]) not in LOADERS:
             raise ValueError("unsupported bootloader fingerprint")
         results = []
         installed = stock[:APP] + patched[APP:]
         if args.direction == "interrupted":
-            partial, cut = _simulate("install", stock, patched, interrupt=True)
+            partial, cut = _simulate("install", stock, patched, interrupt=True, strict=args.strict)
             results.append(cut)
             print(json.dumps(cut), file=sys.stderr, flush=True)
             # Cold boot from the interrupted image without re-seeding update mode.
-            restored, result = _simulate("recover", partial, stock, pending=False)
+            restored, result = _simulate("recover", partial, stock, pending=False, strict=args.strict)
             if restored[:len(stock)] != stock:
                 raise ValueError("stock recovery failed")
             results.append(result)
         if args.direction in ("install", "both"):
-            installed, result = _simulate("install", stock, patched)
+            installed, result = _simulate("install", stock, patched, strict=args.strict)
             results.append(result)
         if args.direction in ("restore", "both"):
-            restored, result = _simulate("restore", installed, stock)
+            restored, result = _simulate("restore", installed, stock, strict=args.strict)
             if restored[:len(stock)] != stock:
                 raise ValueError("stock file readback mismatch")
             results.append(result)

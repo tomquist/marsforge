@@ -16,8 +16,9 @@ def trial(bundle):
     options = read_json(bundle / 'manifest.json')['options']
     if not options.get('mqtt_controls'):
         raise ValueError('requires the controls recipe')
+    v5 = 'balance_alert_mv' in options
     net = Network(mqtt='offline', http='offline', sockets='offline')
-    device = B2500(image, pv=[300, 300], control_kwargs={'uid': bytes(range(12)), 'network': net})
+    device = B2500(image, pv=[300, 300], control_kwargs={'uid': bytes(range(12)), 'network': net, **({'strict': True} if v5 else {})})
     configs, subs, reports, rounds = {}, [], [], []
     period = options.get('mqtt_publish_interval_s', 10)
 
@@ -32,8 +33,8 @@ def trial(bundle):
         connect_house(device, House({'A': 400}))
         device.control.on('mqtt_subscribe', subs.append)
         device.control.on('mqtt_publish', publish)
-        device.run(35 + 3 * period)
-        if len(subs) != 1 or len(configs) != 35 or not reports:
+        device.run(35 + (4 if v5 else 3) * period)
+        if len(subs) != 1 or len(configs) != (52 if v5 else 35) or not reports:
             raise ValueError('incomplete discovery')
         ident = subs[0].split('/')[3]
         initial = reports[-1][1]
@@ -59,7 +60,9 @@ def trial(bundle):
         machine = device.control.machine
         if machine.fault or machine.reset_count != 1:
             raise ValueError('MCU fault or reset')
-        return dict(sha256=digest(image), topic=subs[0], initial=initial, rounds=rounds,
+        if v5 and any(not v['note'] for v in machine.violations()):
+            raise ValueError('strict chip violation')
+        return dict(strict=bool(v5), sha256=digest(image), topic=subs[0], initial=initial, rounds=rounds,
                     resets=machine.reset_count, fault=machine.fault)
     finally:
         device.close()

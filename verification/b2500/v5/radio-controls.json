@@ -1,0 +1,62 @@
+{
+  "image": "af5de097021f829e46de98ecd20f17921368b4628d9b740c30cc942a421258f9",
+  "violations": [
+    {
+      "kind": "clock",
+      "text": "DAC: written with its clock off (first DR12CH1)",
+      "note": true,
+      "count": 2,
+      "pc": 134275218,
+      "t": 0.004398
+    },
+    {
+      "kind": "clock",
+      "text": "DAC: read with its clock off (first SOTTR)",
+      "note": true,
+      "count": 1,
+      "pc": 134275266,
+      "t": 0.004398
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287283
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287283
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287283
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287283
+    },
+    {
+      "kind": "uart",
+      "text": "USART1 lost received bytes that were not read in time, during a flash operation",
+      "note": true,
+      "count": 4,
+      "pc": 134292794,
+      "t": 44.529855
+    }
+  ],
+  "resets": 0
+}

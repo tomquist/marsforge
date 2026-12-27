@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from devices.b2500.build import check
+from devices.b2500.build import check, read_json
 from devices.b2500.clock import body
 
 
@@ -13,11 +13,15 @@ def run(bundle):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
     _, image = check(bundle)
+    options = read_json(bundle/'manifest.json')['options']
+    v5 = 'balance_alert_mv' in options
+    count = 52 if v5 else 35 if options.get('mqtt_controls') else 29
+    duration = 75 + (4 if v5 else 3) * options.get('mqtt_publish_interval_s', 10)
     net = Network()
     net.fake_cloud = False
     net.add_http_rule(r'^http://eu\.home\.arpa/app/neng/getDateInfoeu\.php\?clock=1$',
                       200, body(datetime(2026, 1, 1)))
-    device = B2500(image, pv=[300, 300], control_kwargs={'network': net, 'uid': bytes(range(12))})
+    device = B2500(image, pv=[300, 300], control_kwargs={'network': net, 'uid': bytes(range(12)), **({'strict': True} if v5 else {})})
     events = []
 
     def record(**data):
@@ -35,18 +39,20 @@ def run(bundle):
         device.control.on('mqtt_subscribe', lambda topic: record(event='sub'))
         device.control.on('mqtt_publish', lambda topic, payload: record(topic=topic, bytes=len(payload)))
         device.sim.after(33, drop)
-        device.run(92)
+        device.run(duration)
         machine = device.control.machine
         if machine.fault or machine.reset_count != 1:
             raise RuntimeError('fault or unexpected reset')
         if [r['event'] for r in events if 'event' in r] != ['sub', 'drop', 'sub']:
             raise RuntimeError('expected one reconnect')
         configs = [r for r in events if r.get('topic', '').startswith('homeassistant/')]
-        if not 0 < sum(r['seconds'] < 33 for r in configs) < 29:
+        if not 0 < sum(r['seconds'] < 33 for r in configs) < count:
             raise RuntimeError('interruption missed initial discovery')
-        if len({r['topic'] for r in configs if r['seconds'] > 33}) != 29:
+        if len({r['topic'] for r in configs if r['seconds'] > 33}) != count:
             raise RuntimeError('incomplete rediscovery')
-        return dict(image=hashlib.sha256(image).hexdigest(), seconds=92, resets=0, fault=None, events=events)
+        if v5 and any(not v['note'] for v in machine.violations()):
+            raise RuntimeError('strict chip violation')
+        return dict(strict=v5, image=hashlib.sha256(image).hexdigest(), seconds=duration, resets=0, fault=None, events=events)
     finally:
         device.close()
 

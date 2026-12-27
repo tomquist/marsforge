@@ -1,4 +1,6 @@
-# B2500 MCU firmware workshop · v4
+# B2500 MCU firmware workshop · v5
+
+See [v5 native features and strict comparisons](v5.md) for the HMA-1 V232.2 build.
 
 Build a custom B2500 MCU image locally, compare it with stock in
 [Marsemu](https://github.com/tomquist/marsemu), then inspect the resulting

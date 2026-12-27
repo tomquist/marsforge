@@ -1,0 +1,424 @@
+{
+  "readback": [
+    [
+      29.42,
+      "0",
+      "3"
+    ],
+    [
+      41.9,
+      "1",
+      "3"
+    ],
+    [
+      47.06,
+      "1",
+      "3"
+    ],
+    [
+      53.56,
+      "1",
+      "3"
+    ],
+    [
+      63.78,
+      "1",
+      "3"
+    ],
+    [
+      74.02,
+      "1",
+      "3"
+    ],
+    [
+      84.06,
+      "1",
+      "3"
+    ],
+    [
+      84.88,
+      "1",
+      "3"
+    ]
+  ],
+  "image": "7c79a5987a72dc7a9ddf4788e6e79e6b8195f05717694606528227f92fd9f8de",
+  "revision": "0e5ccfba1d7cd7e023da01339292d5b6e116c9b4",
+  "strict": true,
+  "seed": 5,
+  "uid": "f8621cea4503c5895d14a866",
+  "scenario": "meter",
+  "subscriptions": [
+    "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl"
+  ],
+  "configs": {
+    "0": "Charge",
+    "1": "Solar 1",
+    "2": "Solar 2",
+    "3": "Output 1",
+    "4": "Output 2",
+    "5": "Pack voltage",
+    "6": "Pack current",
+    "7": "Heatsink 1",
+    "8": "Heatsink 2",
+    "9": "Balance mask",
+    "10": "Monitor flags",
+    "11": "Coolest",
+    "12": "Warmest",
+    "13": "Capacity",
+    "14": "WiFi",
+    "15": "Cell 1",
+    "16": "Cell 2",
+    "17": "Cell 3",
+    "18": "Cell 4",
+    "19": "Cell 5",
+    "20": "Cell 6",
+    "21": "Cell 7",
+    "22": "Cell 8",
+    "23": "Cell 9",
+    "24": "Cell 10",
+    "25": "Cell 11",
+    "26": "Cell 12",
+    "27": "Cell 13",
+    "28": "Cell 14",
+    "29": "Cell spread",
+    "30": "Full battery passthrough",
+    "31": "Charge first",
+    "32": "Adaptive power",
+    "33": "Surplus feed-in",
+    "34": "Discharge depth",
+    "35": "Balance host mode",
+    "36": "Balance threshold",
+    "37": "Estimated balance mask",
+    "38": "Cell spread alert",
+    "39": "Meter connected",
+    "40": "Adaptive target",
+    "41": "Grid reading",
+    "42": "Meter state",
+    "43": "Charge temp alarm",
+    "44": "Discharge temp alarm",
+    "45": "Power limited",
+    "46": "Meter type",
+    "47": "Marsforge version",
+    "48": "Import target",
+    "49": "Import deadband",
+    "50": "Import step cap",
+    "51": "Spread alert level"
+  },
+  "cells": [
+    {
+      "t": 30.58,
+      "fields": [
+        0,
+        131,
+        0,
+        3500,
+        0,
+        0
+      ],
+      "effective": 0,
+      "spread": 0
+    },
+    {
+      "t": 42.5,
+      "fields": [
+        0,
+        131,
+        0,
+        3500,
+        0,
+        0
+      ],
+      "effective": 0,
+      "spread": 0
+    },
+    {
+      "t": 54.2,
+      "fields": [
+        0,
+        131,
+        0,
+        3500,
+        0,
+        0
+      ],
+      "effective": 0,
+      "spread": 0
+    },
+    {
+      "t": 64.12,
+      "fields": [
+        0,
+        67,
+        0,
+        3500,
+        0,
+        0
+      ],
+      "effective": 0,
+      "spread": 0
+    },
+    {
+      "t": 74.68,
+      "fields": [
+        0,
+        67,
+        0,
+        3500,
+        0,
+        0
+      ],
+      "effective": 0,
+      "spread": 0
+    },
+    {
+      "t": 85.16,
+      "fields": [
+        0,
+        131,
+        0,
+        3500,
+        0,
+        0
+      ],
+      "effective": 0,
+      "spread": 0
+    }
+  ],
+  "samples": [
+    {
+      "second": 5,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 0,
+      "pack_v": 46.199,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 10,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 0,
+      "pack_v": 46.199,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 15,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 0,
+      "pack_v": 46.221,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 20,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 4,
+      "pack_v": 46.329,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 25,
+      "grid_w": 133.3,
+      "ac_w": 66.7,
+      "polls": 5,
+      "pack_v": 46.318,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 30,
+      "grid_w": 137.8,
+      "ac_w": 62.2,
+      "polls": 8,
+      "pack_v": 46.325,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 35,
+      "grid_w": -563.4,
+      "ac_w": 763.4,
+      "polls": 13,
+      "pack_v": 46.153,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 40,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 15,
+      "pack_v": 46.353,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 45,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 19,
+      "pack_v": 46.361,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 50,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 23,
+      "pack_v": 46.368,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 55,
+      "grid_w": 118.5,
+      "ac_w": 81.5,
+      "polls": 27,
+      "pack_v": 46.352,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 60,
+      "grid_w": 306.0,
+      "ac_w": 144.0,
+      "polls": 31,
+      "pack_v": 46.34,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 65,
+      "grid_w": -274.4,
+      "ac_w": 724.4,
+      "polls": 36,
+      "pack_v": 46.183,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 70,
+      "grid_w": -117.7,
+      "ac_w": 567.7,
+      "polls": 40,
+      "pack_v": 46.219,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 75,
+      "grid_w": -313.8,
+      "ac_w": 763.8,
+      "polls": 44,
+      "pack_v": 46.163,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 80,
+      "grid_w": 27.7,
+      "ac_w": 222.3,
+      "polls": 49,
+      "pack_v": 46.305,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 85,
+      "grid_w": 29.7,
+      "ac_w": 220.3,
+      "polls": 53,
+      "pack_v": 46.309,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 90,
+      "grid_w": 33.6,
+      "ac_w": 216.4,
+      "polls": 57,
+      "pack_v": 46.313,
+      "mask": 0,
+      "trips": []
+    }
+  ],
+  "balance_writes": [],
+  "resets": 0,
+  "fault": null,
+  "violations": [
+    {
+      "kind": "clock",
+      "text": "DAC: written with its clock off (first DR12CH1)",
+      "note": true,
+      "count": 2,
+      "pc": 134275218,
+      "t": 0.004398
+    },
+    {
+      "kind": "clock",
+      "text": "DAC: read with its clock off (first SOTTR)",
+      "note": true,
+      "count": 1,
+      "pc": 134275266,
+      "t": 0.004398
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287853
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287853
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287853
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287853
+    }
+  ],
+  "comparison": {
+    "scenario": "meter",
+    "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "candidate": "7c79a5987a72dc7a9ddf4788e6e79e6b8195f05717694606528227f92fd9f8de",
+    "revision": "0e5ccfba1d7cd7e023da01339292d5b6e116c9b4",
+    "notes": 6,
+    "strict": true,
+    "samples": 18,
+    "config_count": 52,
+    "max_pack_delta_v": 0.01,
+    "max_ac_delta_w": 34.3,
+    "polls": [
+      58,
+      57
+    ],
+    "final_grid_w": [
+      -0.7,
+      33.6
+    ]
+  }
+}

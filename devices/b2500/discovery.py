@@ -7,8 +7,9 @@ from core.bundles import digest
 from . import balance, local_json, sensors
 
 NATIVE = Path(__file__).with_name('native')
-SECTIONS_SHA = '54ace2e20f013213f1ea227a025807cca8433a5040685dc8b0a22c44cd3c485e'
-CONTROLS_SHA = '6a162f2cf5bc6b851814b3b1df374b95a62cd793fdc49bb4a27ce58664fcd8c0'
+SECTIONS_SHA = '694555f5a2961a20148b4df5a887c88bde548cd5ac2fb9c1348a6f9f7c2d04a3'
+CONTROLS_SHA = '1039ff438b016ff859cadeb31b1263a92def369228d1a717d997faf47beb539e'
+V5_SHA = 'a6a6ff163623caffaa16521c9a95bf6f8db4a82f4a3b11b04041530b09a79d17'
 KEYS = {'mqtt_controls', 'mqtt_discovery', 'mqtt_publish_interval_s'}
 
 
@@ -25,12 +26,12 @@ def local_broker(host):
                for network in ('192.168.0.0/16', '172.16.0.0/12', '10.0.0.0/8'))
 
 
-def sections(controls=False):
-    raw = (NATIVE / ('controls.json' if controls else 'discovery.json')).read_bytes()
-    if digest(raw) != (CONTROLS_SHA if controls else SECTIONS_SHA):
+def sections(controls=False, v5=False):
+    raw = (NATIVE / ('v5.json' if v5 else 'controls.json' if controls else 'discovery.json')).read_bytes()
+    if digest(raw) != (V5_SHA if v5 else CONTROLS_SHA if controls else SECTIONS_SHA):
         raise ValueError('unrecognized discovery build')
     data = json.loads(raw)
-    for name in ('discovery.c', 'discovery.ld'):
+    for name in data['sources']:
         if digest((NATIVE / name).read_bytes()) != data['sources'][name]:
             raise ValueError('discovery source and bundled sections differ')
     return {name: bytes.fromhex(value) for name, value in data['sections'].items()}
@@ -47,7 +48,7 @@ def edits(image, options):
     controls = options.get('mqtt_controls', False)
     if 'mqtt_controls' in options and controls is not True:
         raise ValueError('mqtt_controls requires true')
-    code = sections(controls)
+    code = sections(controls, 'balance_alert_mv' in options)
     if controls:
         # Skip only the now-unused varargs preparation for local=1. The
         # destination, literal pool, sprintf and continuation stay in place.
@@ -130,7 +131,7 @@ def check_control(item, ident, key):
                 raise ValueError('invalid switch polarity')
 
 
-def audit(events, ident, interval, controls=False):
+def audit(events, ident, interval, controls=False, v5=False):
     """Check actual radio publications, including retain flags and timing."""
     import re
     from .monitor import decode
@@ -161,7 +162,18 @@ def audit(events, ident, interval, controls=False):
             group, values = decode(payload)
             frames[row[0]].append(t)
             first.setdefault(group, (payload, values))
-    count = 35 if controls else 29
+    count = 52 if v5 else 35 if controls else 29
+    if v5:
+        for index in range(35, 39):
+            item = configs.get(index, {})
+            if (item.get('stat_t') != f'mf/{ident}/13'
+                    or item.get('val_tpl') != "{{value_json[" + str(index+16) + "]|default('unknown')}}"):
+                raise ValueError('missing or misdirected balancing telemetry')
+        for index, field in enumerate((40,41,42,54,45,46,77,81,85,86,87,88,89), 39):
+            item = configs.get(index, {})
+            if (item.get('stat_t') != f'mf/{ident}/1'
+                    or item.get('val_tpl') != "{{value_json[" + str(field) + "]|default('unknown')}}"):
+                raise ValueError('missing or misdirected regulation telemetry')
     if set(configs) != set(range(count)) or len({c['name'] for c in configs.values()}) != count:
         raise ValueError('missing or duplicate sensor')
     for item in configs.values():
@@ -169,7 +181,12 @@ def audit(events, ident, interval, controls=False):
         if topic not in {f'mf/{ident}/{i}' for i in frames}:
             raise ValueError('discovery has no matching state topic')
     for times in frames.values():
-        if len(times) < 3 or any(not interval-0.1 <= b-a <= interval+5 for a, b in zip(times, times[1:])):
+        # A deferred slot can reclaim up to 450 ms on the next cycle.
+        # Keep the 100 ms acquisition allowance, and reject sustained early
+        # drift even when individual gaps are within the catch-up budget.
+        early = 0.55 if v5 else 0.1
+        if (len(times) < 3 or any(not interval-early <= b-a <= interval+5 for a, b in zip(times, times[1:]))
+                or (v5 and any(t-times[0] < i*interval-early for i, t in enumerate(times)))):
             raise ValueError('missing or mistimed autonomous state')
     return first, dict(retained_configs=len(configs), expiry_seconds=90,
                        states_s={str(k): v for k, v in frames.items()}, polling=False)

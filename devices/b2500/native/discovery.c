@@ -89,6 +89,41 @@ static __attribute__((noinline)) void ATTR(render) control(unsigned k) {
 }
 #endif
 
+#ifdef V5
+extern int v5_cells(char *raw);
+/* New readings occupy a fourth pass of the existing 16-slot cycle. */
+static const struct { uint8_t field; char name[22], unit[3]; } more[] ATTR(telemetry) = {
+    {40,"Meter connected",""}, {41,"Adaptive target","W"}, {42,"Grid reading","W"},
+    {54,"Meter state",""}, {45,"Charge temp alarm",""}, {46,"Discharge temp alarm",""},
+    {77,"Power limited",""}, {81,"Meter type",""},
+    {85,"Marsforge version",""}, {86,"Import target","W"}, {87,"Import deadband","W"},
+    {88,"Import step cap","W"}, {89,"Spread alert level","mV"}
+};
+/* Three immutable halfwords in the recipe, including a zero policy. */
+#define SETTINGS ((volatile const uint16_t *)0x0802f020)
+static const char tail[] ATTR(extra) = ",5,%d,%d,%d,%d]";
+static __attribute__((noinline)) void ATTR(extension) v5_runtime(char *raw) {
+    runtime(raw);
+    unsigned n = length(raw);
+    if (n && n < 975 && raw[n-1] == ']')
+        format(raw+n-1,tail,SETTINGS[0],SETTINGS[1],SETTINGS[2],HALF(0x0802edfe));
+}
+static const char labels[][23] ATTR(extra) = {
+    "Balance host mode", "Balance threshold", "Estimated balance mask", "Cell spread alert"
+};
+static __attribute__((noinline)) void ATTR(extension) extra(unsigned k) {
+    if (k < 35) {
+        control(k);
+        return;
+    }
+    if (k < 39)
+        sensor_config(k,labels[k-35],13,k+16,k==36?"mV":"");
+    else
+        sensor_config(k,more[k-39].name,1,more[k-39].field,more[k-39].unit);
+    format(AT,publish,ID,k,length(RAW),RAW);
+}
+#endif
+
 void ATTR(task) task(void) {
     mqtt_task();
     if (BYTE(0x20007c8e)!=1 || BYTE(0x20007c90)!=4 || BYTE(0x20007c9c) ||
@@ -120,7 +155,11 @@ void ATTR(task) task(void) {
     LAST = age > period + 450 ? now : last + period;
     SLOT = slot + 1;  /* wraps at 256 for periodic rediscovery */
     unsigned n = slot % 16;
+#ifdef V5
+    if (n >= 3 && slot >= 64) return;
+#else
     if (n >= 3 && slot >= 48) return;
+#endif
     /* Use the subscribed ID only for the verified default radio profile. */
     for (unsigned i=0; i<32; ++i) {
         unsigned char c = ID[i];
@@ -130,14 +169,21 @@ void ATTR(task) task(void) {
     if (ID[32] || BYTE(0x2000dd55) != '/') return;
     if (n < 3) {
         unsigned kind = n==0 ? 1 : n==1 ? 13 : 16;
+#ifdef V5
+        if (!n) v5_runtime(RAW);
+        else if (n==1) v5_cells(RAW);
+#else
         if (!n) runtime(RAW);
         else if (n==1) cells(RAW);
+#endif
         else electrical(RAW);
         format(AT,state,ID,kind,length(RAW),RAW);
     } else {
         unsigned k = slot/16*13 + n-3;
         const unsigned fixed = sizeof fields / sizeof fields[0];
-#ifdef CONTROLS
+#ifdef V5
+        if (k >= 30) { extra(k); goto transmit; }
+#elif defined(CONTROLS)
         if (k >= 35) return;
         if (k >= 30) { control(k); goto transmit; }
 #else

@@ -1,0 +1,113 @@
+"""Losslessly pack fixed-width stock text tables in the V232 local MCU build."""
+from core.bundles import digest
+from . import profile
+from .balance import _call
+
+KEYS = {'reclaim_flash'}
+START = 0x2DAF0
+RESTORE = 0x2EB44
+BASE = 0x2EC00
+END = 0x2F0BC
+CAPACITY = END - BASE
+CLOUD_BASE = 0x146BC
+CLOUD_END = 0x14852
+CLOUD_CAPACITY = CLOUD_END - CLOUD_BASE
+# Flash position, characters, trailing equals signs, in RAM destination order.
+TABLES = ((START, 1624, 2), (0x2EA3C, 1664, 0), (0x2E14C, 2284, 1))
+ALPHABET = b'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+# Assembled from native/reclaim.s. Last 64 bytes are the lookup table.
+CODE = bytes.fromhex(
+    '70b5194919a2a0f5805040f2961300f015f83d2400f8014c00f8024cd430d43040f2a013'
+    '00f00af800f5c07040f23b2300f004f83d2400f8014c70bd0c784d788e7844ea052444ea'
+    '06440331042604f03f05555d00f8015ba409013ef7d1013becd1037070470000f0da0208'
+) + ALPHABET
+
+
+def pack(image):
+    """Put four character indices in each little-endian 24-bit word."""
+    output = bytearray()
+    for pos, count, padding in TABLES:
+        if image[pos+count-padding:pos+count+1] != b'=' * padding + b'\0':
+            raise ValueError('unexpected V232 text layout')
+        chars = image[pos:pos+count-padding] + b'A' * padding
+        if any(c not in ALPHABET for c in chars):
+            raise ValueError('unexpected V232 character')
+        for i in range(0, count, 4):
+            word = sum(ALPHABET.index(chars[i+j]) << (6*j) for j in range(4))
+            output.extend(word.to_bytes(3, 'little'))
+    return bytes(output)
+
+
+def edits(image, options, payload=b'', cloud=b''):
+    """Payload is linked internally at BASE. Never supplied by a recipe."""
+    if (digest(image) != profile.STOCK or options.get('reclaim_flash') is not True
+            or options.get('local_json') is not True):
+        raise ValueError('reclaim_flash requires the exact V232 local recipe')
+    if not isinstance(payload, bytes) or len(payload) > CAPACITY:
+        raise ValueError('invalid or oversized reclaimed payload')
+    if not isinstance(cloud, bytes) or len(cloud) > CLOUD_CAPACITY:
+        raise ValueError('invalid or oversized report payload')
+    if cloud and options.get('mqtt_discovery') is not True:
+        raise ValueError('reusing POST code requires local discovery')
+    packed = pack(image)
+    if START + len(packed) > RESTORE or RESTORE + len(CODE) > BASE:
+        raise ValueError('reclaimed sections overlap')
+    # Replace only the three copies, keeping all stock length/config stores.
+    hook = 0x16566
+    old = bytes.fromhex('2f49a0f58050f1f7f6fa2d492e48f1f7f2fa2d492948f1f7eefa')
+    yield hook, old, _call(hook, RESTORE) + b'\x00\xbf' * 11
+    data = packed.ljust(RESTORE - START, b'\xff') + CODE
+    data = data.ljust(BASE - START, b'\xff') + payload
+    yield START, image[START:END], data.ljust(END - START, b'\xff')
+    if options.get('mqtt_discovery') is True:
+        # Discovery already replaces the POST format with "local=1".
+        # This second call site has three embedded jumps inside its
+        # argument stores. Retarget the TBB slots and conditional edges
+        # to their relocated jumps before releasing the entire interval.
+        yield 0x14568, bytes.fromhex('fd6efc'), bytes.fromhex('ab6eaa')
+        yield 0x14698, bytes.fromhex('7ed0'), bytes.fromhex('0dd0')
+        yield 0x146A0, bytes.fromhex('7ad1'), bytes.fromhex('09d1')
+        yield 0x146A8, bytes.fromhex('76da'), bytes.fromhex('05da')
+        # B 14852 (format), 1485e (alternate), 14d94 (6), 14d0e (4).
+        jumps = bytes.fromhex('cde0 d2e0 6ce3 28e3')
+        yield CLOUD_BASE-8, image[CLOUD_BASE-8:CLOUD_END], jumps + cloud.ljust(CLOUD_CAPACITY, b'\xff')
+
+
+def allocate(sections, fixed=None):
+    """Place internal code at linked offsets and fit relocatable data into gaps.
+
+    Return file offsets by name, plus the two payloads for edits(). Allocate
+    fixed sections first and then use deterministic first fit by decreasing
+    size. No relocation of linked instructions is attempted.
+    """
+    if fixed is None:
+        fixed = {}
+    if (not isinstance(sections, dict) or not isinstance(fixed, dict)
+            or not fixed.keys() <= sections.keys()
+            or any(not isinstance(k, str) or not k or type(v) is not bytes or not v
+                   for k, v in sections.items())
+            or any(type(pos) is not int or pos % 4 for pos in fixed.values())):
+        raise ValueError('invalid section map or unaligned offset')
+    holes = [(BASE, END), (CLOUD_BASE, CLOUD_END)]
+    locations = {}
+    names = sorted(sections, key=lambda k: (k not in fixed, -len(sections[k]), k))
+    for name in names:
+        for i, (start, end) in enumerate(holes):
+            pos = fixed.get(name, (start + 3) & ~3)
+            stop = pos + len(sections[name])
+            if start <= pos and stop <= end:
+                holes[i:i+1] = [(start, pos), (stop, end)]
+                locations[name] = pos
+                break
+        else:
+            raise ValueError(f'no aligned space for {name} or overlapping linked section')
+
+    def region(start, end):
+        result = bytearray()
+        for name, pos in sorted(locations.items(), key=lambda pair: pair[1]):
+            if start <= pos < end:
+                result.extend(b'\xff' * (pos - start - len(result)))
+                result.extend(sections[name])
+        return bytes(result)
+
+    return locations, region(BASE, END), region(CLOUD_BASE, CLOUD_END)
