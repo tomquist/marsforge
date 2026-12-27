@@ -83,7 +83,12 @@ polled the affected register during that interval.
 * AFE trips must occur and clear in each trial. Directional charge and
   discharge current during corresponding protection trips, balancing
   during thermal trips and current from disconnected extensions trigger
-  review. The current allowance is 0.1 A. Recorded SP extrema are sample
+  review. The sample-level allowance is 0.1 A. The main pack also gets a
+  [per-tick check](protection.md) with no allowance for current in a
+  blocked direction. `comparison.integrated_before_trip` records current
+  from intervals ending exactly on a trip transition, verified against
+  the starting gate state. Older archived reports retained the strict
+  sample-level findings. Recorded SP extrema are sample
   bounds in the N32's 144 KiB SRAM. This does not measure stack high-water
   marks, heap usage, interrupt latency or real MCU utilization.
 

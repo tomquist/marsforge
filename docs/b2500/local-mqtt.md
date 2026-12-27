@@ -1,6 +1,6 @@
 # Direct local MQTT on HMA-1 V232.2
 
-**CT002 regression.** This recipe and the discovery build failed to deliver power on one simulated device ID where stock passed. See [the paired runs](discovery.md#ct002-and-discovery-together).
+See [CT002 adaptive mode](adaptive.md) for the clock startup fix and paired tests.
 
 For automatic setup and periodic updates see [native MQTT discovery](discovery.md).
 
@@ -36,7 +36,7 @@ EU clock request. All other HTTP requests get 404 on the candidate.
 The stock comparison uses Marsemu's usual simulated services.
 
 The [captured reports](../../verification/b2500/local-json/capture.txt) show
-50% charge, 532 W input, 90 W output and 46.326 V pack voltage.
+50% charge, 532 W input, 86 W output and 46.326 V pack voltage.
 A separate loopback broker test received all three native arrays using
 Marsemu's broker redirection. This bypasses actual radio TLS provisioning.
 The [size report](../../verification/b2500/local-json/space.json) shows 232 B

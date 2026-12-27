@@ -28,6 +28,22 @@ def frame(number, count):
     return b"[" + str(number).encode() + b",%d" * count + b"]"
 
 
+# native/clock.s linked by native/clock.ld. The clock task must not enter
+# step 11 while a shared AT transaction is outstanding. Step 11 prevents
+# the meter task from consuming the reply and releasing that transaction.
+CLOCK_GATE = bytes.fromhex("044a 1388 1bb9 5389 0bb9 f4f7 f3bd 0020 7047 0000 bc7d0020")
+GATE_OFFSET = 0x2F790
+
+
+def clock_start():
+    # V232 local MQTT only. Start the LAN clock request before the CT002
+    # pairing commands contend for the shared AT command path. Keep the
+    # existing state machine, timeout, retry and time validation intact.
+    from .balance import _call
+    yield 0x12AE4, bytes.fromhex("05 21"), bytes.fromhex("03 21")
+    yield 0x12AE8, _call(0x12AE8, 0x24384), _call(0x12AE8, GATE_OFFSET)
+
+
 def edits(image):
     for offset, number in [(0x2F180, 1), (0x2F690, 13)]:
         old = image[offset:].split(b"\0", 1)[0]
@@ -39,7 +55,13 @@ def edits(image):
             fmt = fmt[:before_id] + b"%.0s" + fmt[before_id:]
         if old.count(b"%d") != fmt.count(b"%d") or old.count(b"%s") != fmt.count(b"%.0s") or len(fmt) >= len(old):
             raise ValueError("unexpected report layout")
-        yield offset, old, fmt.ljust(len(old), b"\0")
+        result = bytearray(fmt.ljust(len(old), b"\0"))
+        if number == 13:
+            start = GATE_OFFSET - offset
+            if len(fmt) >= start or start + len(CLOCK_GATE) > len(old):
+                raise ValueError("clock gate overlaps cell format")
+            result[start:start+len(CLOCK_GATE)] = CLOCK_GATE
+        yield offset, old, bytes(result)
 
 
 def as_pairs(line):

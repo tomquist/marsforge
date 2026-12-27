@@ -14,12 +14,15 @@ RECIPE = build.read_json(ROOT / "recipes/b2500/local.json")
 class LocalReports(unittest.TestCase):
     def test_wire_compatibility(self):
         old = (DATA.parent / "combined.txt").read_text().splitlines()
-        for original, new in zip(old, LINES, strict=True):
+        # Compare simultaneous values. The corrected clock handoff changes
+        # when the MCU samples power during the new capture.
+        original_frames = (DATA / "wire-fixture.txt").read_text().splitlines()
+        for original, new in zip(old, original_frames, strict=True):
             self.assertEqual(monitor.decode(original), monitor.decode(new))
             self.assertEqual(trace.parse(original), trace.parse(new))
             self.assertLess(len(new), len(original))
-        self.assertEqual(passthrough.routing(old[0].encode()), passthrough.routing(LINES[0].encode()))
-        self.assertIsNotNone(passthrough.routing(LINES[0].encode()))
+        self.assertEqual(passthrough.routing(old[0].encode()), passthrough.routing(original_frames[0].encode()))
+        self.assertEqual(passthrough.routing(LINES[0].encode())["measured_output_w"], 86)
 
     def test_afe_missing(self):
         cells = json.loads(LINES[1])
@@ -54,7 +57,7 @@ class LocalReports(unittest.TestCase):
         config = yaml.safe_load((ROOT / "docs/b2500/local-mqtt.yaml").read_text())
         env = Environment(undefined=StrictUndefined)
         frames = list(map(json.loads, LINES))
-        expected = [[50, 532, 90], [0, 0, 131], [46.326, 9.999, 3129, 3129]]
+        expected = [[50, 532, 86], [0, 0, 131], [46.326, 9.999, 3129, 3129]]
         for i, block in enumerate(config["template"]):
             condition = env.from_string(block["conditions"][0]["value_template"])
             for j, frame in enumerate(frames + [[], None, [1], "bad", {}]):

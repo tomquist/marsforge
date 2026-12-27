@@ -60,7 +60,8 @@ def edits(image, options):
         result[slot:slot + len(data)] = data
         if start == 0x2F728:
             pos = 0x2F7A8 - offset
-            if slot + len(data) > pos or pos + 2 > len(old):
+            if (start + len(data) > local_json.GATE_OFFSET or pos + 2 > len(old)
+                    or local_json.GATE_OFFSET + len(local_json.CLOCK_GATE) > offset + pos):
                 raise ValueError('discovery interval collision')
             result[pos:pos+2] = ((period * 1000 + 8) // 16).to_bytes(2, 'little')
         yield offset, old, bytes(result)

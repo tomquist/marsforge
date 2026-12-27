@@ -1,0 +1,204 @@
+{
+  "uid": "f8621cea4503c5895d14a866",
+  "seconds": [
+    18,
+    32
+  ],
+  "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291",
+  "traces": [
+    {
+      "build": "stock",
+      "sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "events": [
+        [
+          18.36,
+          "AT+QMTSUB"
+        ],
+        [
+          18.44,
+          "AT+QHTTPCFG sslctxid"
+        ],
+        [
+          18.52,
+          "AT+QISEND"
+        ],
+        [
+          19.66,
+          "AT+QISEND"
+        ],
+        [
+          20.76,
+          "AT+QISEND"
+        ],
+        [
+          21.86,
+          "AT+QISEND"
+        ],
+        [
+          23.0,
+          "AT+QISEND"
+        ],
+        [
+          23.12,
+          "AT+QHTTPCFG url"
+        ],
+        [
+          23.2,
+          "AT+QHTTPGET"
+        ],
+        [
+          23.36,
+          "pair"
+        ],
+        [
+          23.56,
+          "AT+QHTTPREAD"
+        ],
+        [
+          23.72,
+          "AT+QHTTPCFG url"
+        ],
+        [
+          23.8,
+          "AT+QHTTPGET"
+        ],
+        [
+          24.16,
+          "AT+QHTTPREAD"
+        ],
+        [
+          25.98,
+          "AT+QISEND"
+        ],
+        [
+          27.1,
+          "AT+QISEND"
+        ],
+        [
+          28.2,
+          "AT+QISEND"
+        ],
+        [
+          29.32,
+          "AT+QISEND"
+        ],
+        [
+          30.44,
+          "AT+QISEND"
+        ],
+        [
+          31.56,
+          "AT+QISEND"
+        ]
+      ]
+    },
+    {
+      "build": "local 5s",
+      "sha256": "13edddbd91447a2e5bec6b5780981fbf678c4f36939915b697b1175ad663377d",
+      "events": [
+        [
+          18.36,
+          "AT+QMTSUB"
+        ],
+        [
+          18.44,
+          "AT+QHTTPCFG sslctxid"
+        ],
+        [
+          18.52,
+          "AT+QISEND"
+        ],
+        [
+          19.64,
+          "AT+QISEND"
+        ],
+        [
+          20.76,
+          "AT+QISEND"
+        ],
+        [
+          21.88,
+          "AT+QISEND"
+        ],
+        [
+          23.02,
+          "AT+QISEND"
+        ],
+        [
+          23.36,
+          "pair"
+        ]
+      ]
+    },
+    {
+      "build": "local 3s delay only",
+      "sha256": "8729da5181de54d2fc12c736b3569735468cb036d741c46d9e0ed92ef9e44a2f",
+      "events": [
+        [
+          18.36,
+          "AT+QMTSUB"
+        ],
+        [
+          18.44,
+          "AT+QHTTPCFG sslctxid"
+        ],
+        [
+          18.52,
+          "AT+QISEND"
+        ],
+        [
+          19.64,
+          "AT+QISEND"
+        ],
+        [
+          20.76,
+          "AT+QISEND"
+        ],
+        [
+          21.08,
+          "AT+QHTTPCFG url"
+        ],
+        [
+          21.16,
+          "AT+QHTTPGET"
+        ],
+        [
+          21.52,
+          "AT+QHTTPREAD"
+        ],
+        [
+          21.88,
+          "AT+QISEND"
+        ],
+        [
+          23.02,
+          "AT+QISEND"
+        ],
+        [
+          23.36,
+          "pair"
+        ],
+        [
+          24.14,
+          "AT+QISEND"
+        ],
+        [
+          25.26,
+          "AT+QISEND"
+        ],
+        [
+          28.74,
+          "AT+QISEND"
+        ],
+        [
+          29.86,
+          "AT+QISEND"
+        ],
+        [
+          31.0,
+          "AT+QISEND"
+        ]
+      ]
+    }
+  ]
+}

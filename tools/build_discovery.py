@@ -10,6 +10,21 @@ ROOT = Path(__file__).resolve().parents[1] / 'devices/b2500/native'
 OUTPUT = ROOT / 'discovery.json'
 
 
+def check_clock():
+    from devices.b2500.local_json import CLOCK_GATE, clock_start
+    with tempfile.TemporaryDirectory() as work:
+        obj = Path(work)/'clock.o'
+        elf = Path(work)/'clock.elf'
+        subprocess.run(['arm-none-eabi-as', 'clock.s', '-o', obj], cwd=ROOT, check=True)
+        subprocess.run(['arm-none-eabi-ld', '-T', 'clock.ld', obj, '-o', elf], cwd=ROOT, check=True)
+        for section, expected in [('gate', CLOCK_GATE), ('call', list(clock_start())[-1][2])]:
+            path = elf.with_suffix('.' + section)
+            subprocess.run(['arm-none-eabi-objcopy', '-O', 'binary', '-j', '.' + section,
+                            elf, path], check=True)
+            if path.read_bytes() != expected:
+                raise ValueError(f'embedded clock {section} differs from assembly')
+
+
 def generate():
     with tempfile.TemporaryDirectory() as work:
         elf = Path(work) / 'discovery.elf'
@@ -33,6 +48,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='update the bundled sections for review')
     args = parser.parse_args()
+    check_clock()
     generated = generate()
     if args.write:
         OUTPUT.write_text(json.dumps(generated, indent=2) + '\n')

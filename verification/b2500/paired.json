@@ -1,0 +1,7589 @@
+{
+  "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291",
+  "images": {
+    "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "local": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+    "discovery": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb"
+  },
+  "devices": 24,
+  "issues": [],
+  "comparisons": [
+    {
+      "index": 0,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          -1.0,
+          1.0,
+          -1.0
+        ],
+        "polls": [
+          -2,
+          2,
+          -2
+        ],
+        "ac_w": [
+          0.4,
+          -7.5,
+          7.5
+        ]
+      }
+    },
+    {
+      "index": 0,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          2.0,
+          1.0,
+          0.0
+        ],
+        "polls": [
+          -11,
+          0,
+          -1
+        ],
+        "ac_w": [
+          -1.6,
+          -19.3,
+          9.0
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          -1.0
+        ],
+        "polls": [
+          1,
+          -2,
+          -1
+        ],
+        "ac_w": [
+          1.6,
+          -10.2,
+          7.5
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          3.6,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          3.6,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          1,
+          -1
+        ],
+        "ac_w": [
+          -1.6,
+          -6.2,
+          9.4
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -2.0,
+          -2.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          3.6,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -2.0,
+          -2.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          1,
+          -1
+        ],
+        "ac_w": [
+          0.4,
+          -6.2,
+          7.1
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -2.0,
+          -2.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -3.6,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -2.0,
+          -2.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -3.6,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          1,
+          -1
+        ],
+        "ac_w": [
+          0.4,
+          -6.2,
+          7.1
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -2.0,
+          -2.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          1,
+          -1
+        ],
+        "ac_w": [
+          0.4,
+          -6.2,
+          7.1
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -2.0,
+          -2.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -3.6,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -3.6,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -2.0,
+          -2.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -3.6,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          1,
+          -1
+        ],
+        "ac_w": [
+          -1.6,
+          -6.2,
+          9.4
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          1,
+          -1
+        ],
+        "ac_w": [
+          0.4,
+          -6.2,
+          7.1
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          1.6,
+          -2.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          3.6,
+          -19.3,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "build": "local",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "polls": [
+          1,
+          0,
+          0
+        ],
+        "ac_w": [
+          -3.6,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "build": "discovery",
+      "delta": {
+        "elapsed_s": [
+          0.0,
+          -2.0,
+          0.0
+        ],
+        "polls": [
+          -9,
+          -1,
+          -1
+        ],
+        "ac_w": [
+          0.0,
+          -19.3,
+          0.0
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "index": 0,
+      "build": "discovery",
+      "uid": "f8621cea4503c5895d14a866",
+      "radio": {},
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.4,
+          "grid_w": 0.6,
+          "polls": 28,
+          "elapsed_s": 47.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 5,
+          "elapsed_s": 7.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 260.1,
+          "grid_w": -10.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.38,
+      "topic": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1920,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4920,
+            []
+          ],
+          [
+            5920,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7120,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": [],
+        "ov_gate_ticks": [
+          {
+            "ms": 6870,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -0.9536898209075388,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.513364369960841,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -0.9536898209075388,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6880,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.1747899161316884,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.6868102334299806,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.1747899161316884,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6890,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.3094319464601618,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.7922921953975444,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.3094319464601618,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6900,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.3094319464601618,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.8563901405478842,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.3094319464601618,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6910,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.4410729238844,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.8953215687535416,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.4410729238844,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6920,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.4712944952286457,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9189606822538658,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.4896449947631312,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6930,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.4896449947631312,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9333119118274718,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.4896449947631312,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6940,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.4896449947631312,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.942023722259886,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.4896449947631312,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6950,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5075483017077207,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.947311972335505,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5075483017077207,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6960,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5116534484827704,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.950522093774966,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5116534484827704,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6970,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5141453918451842,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.952470833561648,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5141453918451842,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6980,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5141453918451842,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9536539847621524,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5141453918451842,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 6990,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5165766067087039,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9543724782953933,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5165766067087039,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7000,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.517134356695694,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9548089593736582,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.517134356695694,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7010,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.517473186907047,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9550742782640083,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.517473186907047,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7020,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.517473186907047,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9552357258351931,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5178044758851057,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7030,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5178044758851057,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9553341166040588,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5178044758851057,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7040,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.51788085437359,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.955394250280827,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.51788085437359,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7050,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5179275347623247,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9554311576643255,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5179275347623247,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7060,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5179275347623247,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -2.0392759149518676,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5179275347623247,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7070,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5830429397235424,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.992574184095692,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5830429397235424,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7080,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5467894613380624,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9738859424871842,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5467894613380624,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7090,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5322822096624624,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9551869614972288,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5322822096624624,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7100,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5322822096624624,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9364815305831864,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.5322822096624624,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7110,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.503246025914599,
+              "threshold_mv": 0.2
+            },
+            "after": [
+              "OV"
+            ],
+            "fets_after": 3,
+            "current_a": -1.9271214174912796,
+            "sense_after": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.503246025914599,
+              "threshold_mv": 0.2
+            }
+          },
+          {
+            "ms": 7120,
+            "before": [
+              "OV"
+            ],
+            "fets_before": 3,
+            "sense_before": {
+              "sconf1": 110,
+              "direction": 64,
+              "mv": -1.4959799856321065,
+              "threshold_mv": 0.2
+            },
+            "after": [],
+            "fets_after": 3,
+            "current_a": -1.9177624662877362
+          }
+        ]
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 0,
+      "build": "local",
+      "uid": "f8621cea4503c5895d14a866",
+      "radio": {},
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.4,
+          "grid_w": -1.4,
+          "polls": 37,
+          "elapsed_s": 44.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 451.8,
+          "grid_w": -1.8,
+          "polls": 7,
+          "elapsed_s": 7.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 258.6,
+          "grid_w": -8.6,
+          "polls": 3,
+          "elapsed_s": 4.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.38,
+      "topic": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1920,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4920,
+            []
+          ],
+          [
+            5920,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7120,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 0,
+      "build": "stock",
+      "uid": "f8621cea4503c5895d14a866",
+      "radio": {},
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.38,
+      "topic": "marstek_energy/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1920,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4920,
+            []
+          ],
+          [
+            5920,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7120,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 1,
+      "build": "discovery",
+      "uid": "000102030405060708090a0b",
+      "radio": {},
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 1,
+      "build": "local",
+      "uid": "000102030405060708090a0b",
+      "radio": {},
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.0,
+          "grid_w": 1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 449.1,
+          "grid_w": 0.9,
+          "polls": 3,
+          "elapsed_s": 4.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 258.6,
+          "grid_w": -8.6,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 1,
+      "build": "stock",
+      "uid": "000102030405060708090a0b",
+      "radio": {},
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 2,
+      "build": "discovery",
+      "uid": "78a1b9efa14ec350ac79eceb",
+      "radio": {},
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 2,
+      "build": "local",
+      "uid": "78a1b9efa14ec350ac79eceb",
+      "radio": {},
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 2,
+      "build": "stock",
+      "uid": "78a1b9efa14ec350ac79eceb",
+      "radio": {},
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 3,
+      "build": "discovery",
+      "uid": "000000000000000000000000",
+      "radio": {
+        "wifi_mac": "02:8b:e0:c6:ee:f6",
+        "ble_mac": "02:ab:95:e7:ce:30"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.4,
+          "grid_w": 0.6,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 453.1,
+          "grid_w": -3.1,
+          "polls": 6,
+          "elapsed_s": 6.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 260.5,
+          "grid_w": -10.5,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/d82c608ed4d5d72604d95e37bb2be8b8/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 3,
+      "build": "local",
+      "uid": "000000000000000000000000",
+      "radio": {
+        "wifi_mac": "02:8b:e0:c6:ee:f6",
+        "ble_mac": "02:ab:95:e7:ce:30"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/d82c608ed4d5d72604d95e37bb2be8b8/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 3,
+      "build": "stock",
+      "uid": "000000000000000000000000",
+      "radio": {
+        "wifi_mac": "02:8b:e0:c6:ee:f6",
+        "ble_mac": "02:ab:95:e7:ce:30"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/d82c608ed4d5d72604d95e37bb2be8b8/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 4,
+      "build": "discovery",
+      "uid": "ffffffffffffffffffffffff",
+      "radio": {
+        "wifi_mac": "02:4b:93:cd:d2:ad",
+        "ble_mac": "02:9a:54:9d:45:2c"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/67035f9d3fad00cf2bfec4fb44ac1aef/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 4,
+      "build": "local",
+      "uid": "ffffffffffffffffffffffff",
+      "radio": {
+        "wifi_mac": "02:4b:93:cd:d2:ad",
+        "ble_mac": "02:9a:54:9d:45:2c"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.0,
+          "grid_w": 1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 457.3,
+          "grid_w": -7.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/67035f9d3fad00cf2bfec4fb44ac1aef/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 4,
+      "build": "stock",
+      "uid": "ffffffffffffffffffffffff",
+      "radio": {
+        "wifi_mac": "02:4b:93:cd:d2:ad",
+        "ble_mac": "02:9a:54:9d:45:2c"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/67035f9d3fad00cf2bfec4fb44ac1aef/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 5,
+      "build": "discovery",
+      "uid": "ffffffff0001020304050607",
+      "radio": {
+        "wifi_mac": "02:8a:c4:cd:7a:54",
+        "ble_mac": "02:fe:41:86:79:a9"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/99eb132d9456efec28ad66ffef06640e/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 5,
+      "build": "local",
+      "uid": "ffffffff0001020304050607",
+      "radio": {
+        "wifi_mac": "02:8a:c4:cd:7a:54",
+        "ble_mac": "02:fe:41:86:79:a9"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/99eb132d9456efec28ad66ffef06640e/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 5,
+      "build": "stock",
+      "uid": "ffffffff0001020304050607",
+      "radio": {
+        "wifi_mac": "02:8a:c4:cd:7a:54",
+        "ble_mac": "02:fe:41:86:79:a9"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/99eb132d9456efec28ad66ffef06640e/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 6,
+      "build": "discovery",
+      "uid": "606a62044ea6dc3aefcaf461",
+      "radio": {
+        "wifi_mac": "02:d0:d7:1c:c6:40",
+        "ble_mac": "02:cc:46:85:53:fb"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.4,
+          "grid_w": -1.4,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 453.1,
+          "grid_w": -3.1,
+          "polls": 6,
+          "elapsed_s": 6.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 258.2,
+          "grid_w": -8.2,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/f48d2323131de59c3b594d92b00232c4/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 6,
+      "build": "local",
+      "uid": "606a62044ea6dc3aefcaf461",
+      "radio": {
+        "wifi_mac": "02:d0:d7:1c:c6:40",
+        "ble_mac": "02:cc:46:85:53:fb"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.0,
+          "grid_w": 1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 457.3,
+          "grid_w": -7.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/f48d2323131de59c3b594d92b00232c4/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 6,
+      "build": "stock",
+      "uid": "606a62044ea6dc3aefcaf461",
+      "radio": {
+        "wifi_mac": "02:d0:d7:1c:c6:40",
+        "ble_mac": "02:cc:46:85:53:fb"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/f48d2323131de59c3b594d92b00232c4/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 7,
+      "build": "discovery",
+      "uid": "ba485baa5b665aaac09f55fd",
+      "radio": {
+        "wifi_mac": "02:69:51:38:aa:9f",
+        "ble_mac": "02:04:79:96:a9:cf"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/880910e0c3cf8fc21bae60f9553c83c4/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 7,
+      "build": "local",
+      "uid": "ba485baa5b665aaac09f55fd",
+      "radio": {
+        "wifi_mac": "02:69:51:38:aa:9f",
+        "ble_mac": "02:04:79:96:a9:cf"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.0,
+          "grid_w": 1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 457.3,
+          "grid_w": -7.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/880910e0c3cf8fc21bae60f9553c83c4/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 7,
+      "build": "stock",
+      "uid": "ba485baa5b665aaac09f55fd",
+      "radio": {
+        "wifi_mac": "02:69:51:38:aa:9f",
+        "ble_mac": "02:04:79:96:a9:cf"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/880910e0c3cf8fc21bae60f9553c83c4/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 8,
+      "build": "discovery",
+      "uid": "1c68cd5ee7b35b2c8485f0c4",
+      "radio": {
+        "wifi_mac": "02:aa:8a:e4:99:b1",
+        "ble_mac": "02:e0:df:6b:87:c2"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/10a854186a2bf138533768cf2de12e50/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 8,
+      "build": "local",
+      "uid": "1c68cd5ee7b35b2c8485f0c4",
+      "radio": {
+        "wifi_mac": "02:aa:8a:e4:99:b1",
+        "ble_mac": "02:e0:df:6b:87:c2"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/10a854186a2bf138533768cf2de12e50/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 8,
+      "build": "stock",
+      "uid": "1c68cd5ee7b35b2c8485f0c4",
+      "radio": {
+        "wifi_mac": "02:aa:8a:e4:99:b1",
+        "ble_mac": "02:e0:df:6b:87:c2"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/10a854186a2bf138533768cf2de12e50/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 9,
+      "build": "discovery",
+      "uid": "3e99f8a5f8f0572e9e44b59d",
+      "radio": {
+        "wifi_mac": "02:2f:27:80:72:11",
+        "ble_mac": "02:2c:a6:aa:85:42"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/5cf2f87c0b1aff90e2e2c74f86602321/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 9,
+      "build": "local",
+      "uid": "3e99f8a5f8f0572e9e44b59d",
+      "radio": {
+        "wifi_mac": "02:2f:27:80:72:11",
+        "ble_mac": "02:2c:a6:aa:85:42"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/5cf2f87c0b1aff90e2e2c74f86602321/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 9,
+      "build": "stock",
+      "uid": "3e99f8a5f8f0572e9e44b59d",
+      "radio": {
+        "wifi_mac": "02:2f:27:80:72:11",
+        "ble_mac": "02:2c:a6:aa:85:42"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/5cf2f87c0b1aff90e2e2c74f86602321/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 10,
+      "build": "discovery",
+      "uid": "20e315284629e0387f8c355d",
+      "radio": {
+        "wifi_mac": "02:3f:21:96:ee:2d",
+        "ble_mac": "02:cf:16:be:56:b2"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/7deeb4ae7ff3a7aad8a730173f0e1b15/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 10,
+      "build": "local",
+      "uid": "20e315284629e0387f8c355d",
+      "radio": {
+        "wifi_mac": "02:3f:21:96:ee:2d",
+        "ble_mac": "02:cf:16:be:56:b2"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/7deeb4ae7ff3a7aad8a730173f0e1b15/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 10,
+      "build": "stock",
+      "uid": "20e315284629e0387f8c355d",
+      "radio": {
+        "wifi_mac": "02:3f:21:96:ee:2d",
+        "ble_mac": "02:cf:16:be:56:b2"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/7deeb4ae7ff3a7aad8a730173f0e1b15/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 11,
+      "build": "discovery",
+      "uid": "5c6f2c4351ca54c44d2df018",
+      "radio": {
+        "wifi_mac": "02:91:57:66:17:0c",
+        "ble_mac": "02:9b:93:7f:32:62"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/8d707de9cd8661510490ccf66d642974/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 11,
+      "build": "local",
+      "uid": "5c6f2c4351ca54c44d2df018",
+      "radio": {
+        "wifi_mac": "02:91:57:66:17:0c",
+        "ble_mac": "02:9b:93:7f:32:62"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.0,
+          "grid_w": 1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 457.3,
+          "grid_w": -7.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/8d707de9cd8661510490ccf66d642974/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 11,
+      "build": "stock",
+      "uid": "5c6f2c4351ca54c44d2df018",
+      "radio": {
+        "wifi_mac": "02:91:57:66:17:0c",
+        "ble_mac": "02:9b:93:7f:32:62"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/8d707de9cd8661510490ccf66d642974/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 12,
+      "build": "discovery",
+      "uid": "35f1dbacd4568e3ae423e8fd",
+      "radio": {
+        "wifi_mac": "02:77:f7:4e:c2:89",
+        "ble_mac": "02:1e:c3:56:d8:3b"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.4,
+          "grid_w": -1.4,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 453.1,
+          "grid_w": -3.1,
+          "polls": 6,
+          "elapsed_s": 6.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 258.2,
+          "grid_w": -8.2,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/0487316c45a9100c192324cc8fd0382a/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 12,
+      "build": "local",
+      "uid": "35f1dbacd4568e3ae423e8fd",
+      "radio": {
+        "wifi_mac": "02:77:f7:4e:c2:89",
+        "ble_mac": "02:1e:c3:56:d8:3b"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/0487316c45a9100c192324cc8fd0382a/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 12,
+      "build": "stock",
+      "uid": "35f1dbacd4568e3ae423e8fd",
+      "radio": {
+        "wifi_mac": "02:77:f7:4e:c2:89",
+        "ble_mac": "02:1e:c3:56:d8:3b"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/0487316c45a9100c192324cc8fd0382a/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 13,
+      "build": "discovery",
+      "uid": "d5d36ca6751edeae374ae60d",
+      "radio": {
+        "wifi_mac": "02:f0:6a:9a:05:5f",
+        "ble_mac": "02:3a:78:78:1d:cd"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.4,
+          "grid_w": -1.4,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 453.1,
+          "grid_w": -3.1,
+          "polls": 6,
+          "elapsed_s": 6.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 258.2,
+          "grid_w": -8.2,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/5ea2823789f66120ecc03c9b0fa99db2/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 13,
+      "build": "local",
+      "uid": "d5d36ca6751edeae374ae60d",
+      "radio": {
+        "wifi_mac": "02:f0:6a:9a:05:5f",
+        "ble_mac": "02:3a:78:78:1d:cd"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.0,
+          "grid_w": 1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 457.3,
+          "grid_w": -7.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/5ea2823789f66120ecc03c9b0fa99db2/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 13,
+      "build": "stock",
+      "uid": "d5d36ca6751edeae374ae60d",
+      "radio": {
+        "wifi_mac": "02:f0:6a:9a:05:5f",
+        "ble_mac": "02:3a:78:78:1d:cd"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/5ea2823789f66120ecc03c9b0fa99db2/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 14,
+      "build": "discovery",
+      "uid": "2285fa398986753ed7e9451f",
+      "radio": {
+        "wifi_mac": "02:f8:da:f6:76:4d",
+        "ble_mac": "02:cd:c1:ec:e2:3e"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/5afb2aa49f7bad699b3432ef0120599d/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 14,
+      "build": "local",
+      "uid": "2285fa398986753ed7e9451f",
+      "radio": {
+        "wifi_mac": "02:f8:da:f6:76:4d",
+        "ble_mac": "02:cd:c1:ec:e2:3e"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/5afb2aa49f7bad699b3432ef0120599d/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 14,
+      "build": "stock",
+      "uid": "2285fa398986753ed7e9451f",
+      "radio": {
+        "wifi_mac": "02:f8:da:f6:76:4d",
+        "ble_mac": "02:cd:c1:ec:e2:3e"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/5afb2aa49f7bad699b3432ef0120599d/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 15,
+      "build": "discovery",
+      "uid": "a50bc19ba0101e4dc9535825",
+      "radio": {
+        "wifi_mac": "02:60:3f:ee:ec:68",
+        "ble_mac": "02:7d:82:37:7d:ae"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/b296076056f83518305bebbd77d0859e/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 15,
+      "build": "local",
+      "uid": "a50bc19ba0101e4dc9535825",
+      "radio": {
+        "wifi_mac": "02:60:3f:ee:ec:68",
+        "ble_mac": "02:7d:82:37:7d:ae"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.0,
+          "grid_w": 1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 457.3,
+          "grid_w": -7.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/b296076056f83518305bebbd77d0859e/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 15,
+      "build": "stock",
+      "uid": "a50bc19ba0101e4dc9535825",
+      "radio": {
+        "wifi_mac": "02:60:3f:ee:ec:68",
+        "ble_mac": "02:7d:82:37:7d:ae"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/b296076056f83518305bebbd77d0859e/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 16,
+      "build": "discovery",
+      "uid": "e3bf60bc9d54165bedfe44e2",
+      "radio": {
+        "wifi_mac": "02:f1:b4:f8:a5:1e",
+        "ble_mac": "02:c4:19:24:21:f8"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/d3a9afa04881344b9409f0d15196342c/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 16,
+      "build": "local",
+      "uid": "e3bf60bc9d54165bedfe44e2",
+      "radio": {
+        "wifi_mac": "02:f1:b4:f8:a5:1e",
+        "ble_mac": "02:c4:19:24:21:f8"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/d3a9afa04881344b9409f0d15196342c/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 16,
+      "build": "stock",
+      "uid": "e3bf60bc9d54165bedfe44e2",
+      "radio": {
+        "wifi_mac": "02:f1:b4:f8:a5:1e",
+        "ble_mac": "02:c4:19:24:21:f8"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/d3a9afa04881344b9409f0d15196342c/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 17,
+      "build": "discovery",
+      "uid": "34e8c275471578cb0a048895",
+      "radio": {
+        "wifi_mac": "02:f4:16:fc:8c:2a",
+        "ble_mac": "02:c2:b1:09:d8:8d"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/9a44a46a02430e46dc369909853002cf/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 17,
+      "build": "local",
+      "uid": "34e8c275471578cb0a048895",
+      "radio": {
+        "wifi_mac": "02:f4:16:fc:8c:2a",
+        "ble_mac": "02:c2:b1:09:d8:8d"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/9a44a46a02430e46dc369909853002cf/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 17,
+      "build": "stock",
+      "uid": "34e8c275471578cb0a048895",
+      "radio": {
+        "wifi_mac": "02:f4:16:fc:8c:2a",
+        "ble_mac": "02:c2:b1:09:d8:8d"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/9a44a46a02430e46dc369909853002cf/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 18,
+      "build": "discovery",
+      "uid": "21275db87329124b1e41d14f",
+      "radio": {
+        "wifi_mac": "02:dc:9e:bf:10:97",
+        "ble_mac": "02:e3:1d:04:c2:62"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/dd9adcba36556a55ffeac54e16d7f51f/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 18,
+      "build": "local",
+      "uid": "21275db87329124b1e41d14f",
+      "radio": {
+        "wifi_mac": "02:dc:9e:bf:10:97",
+        "ble_mac": "02:e3:1d:04:c2:62"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.0,
+          "grid_w": 1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 457.3,
+          "grid_w": -7.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/dd9adcba36556a55ffeac54e16d7f51f/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 18,
+      "build": "stock",
+      "uid": "21275db87329124b1e41d14f",
+      "radio": {
+        "wifi_mac": "02:dc:9e:bf:10:97",
+        "ble_mac": "02:e3:1d:04:c2:62"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/dd9adcba36556a55ffeac54e16d7f51f/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 19,
+      "build": "discovery",
+      "uid": "656f94b600ddd229cba0d1a1",
+      "radio": {
+        "wifi_mac": "02:8b:65:28:5b:d5",
+        "ble_mac": "02:65:ce:cb:64:71"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/df8d6aab660efd1eec984e46ef28a1a2/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 19,
+      "build": "local",
+      "uid": "656f94b600ddd229cba0d1a1",
+      "radio": {
+        "wifi_mac": "02:8b:65:28:5b:d5",
+        "ble_mac": "02:65:ce:cb:64:71"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/df8d6aab660efd1eec984e46ef28a1a2/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 19,
+      "build": "stock",
+      "uid": "656f94b600ddd229cba0d1a1",
+      "radio": {
+        "wifi_mac": "02:8b:65:28:5b:d5",
+        "ble_mac": "02:65:ce:cb:64:71"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/df8d6aab660efd1eec984e46ef28a1a2/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 20,
+      "build": "discovery",
+      "uid": "1f6503529e8b5b2990ab4153",
+      "radio": {
+        "wifi_mac": "02:50:e6:69:aa:ad",
+        "ble_mac": "02:94:33:51:c7:dc"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.4,
+          "grid_w": 0.6,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 453.1,
+          "grid_w": -3.1,
+          "polls": 6,
+          "elapsed_s": 6.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 260.5,
+          "grid_w": -10.5,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/20a3bb972773edd05bfe03569555934d/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 20,
+      "build": "local",
+      "uid": "1f6503529e8b5b2990ab4153",
+      "radio": {
+        "wifi_mac": "02:50:e6:69:aa:ad",
+        "ble_mac": "02:94:33:51:c7:dc"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/20a3bb972773edd05bfe03569555934d/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 20,
+      "build": "stock",
+      "uid": "1f6503529e8b5b2990ab4153",
+      "radio": {
+        "wifi_mac": "02:50:e6:69:aa:ad",
+        "ble_mac": "02:94:33:51:c7:dc"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/20a3bb972773edd05bfe03569555934d/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 21,
+      "build": "discovery",
+      "uid": "70a9b7d4d237a14392f1bd0c",
+      "radio": {
+        "wifi_mac": "02:d0:af:b6:05:74",
+        "ble_mac": "02:41:2e:6e:a4:be"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.4,
+          "grid_w": -1.4,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 453.1,
+          "grid_w": -3.1,
+          "polls": 6,
+          "elapsed_s": 6.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 258.2,
+          "grid_w": -8.2,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/8fc8dcc5709f4897bfb40440b6567f4d/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 21,
+      "build": "local",
+      "uid": "70a9b7d4d237a14392f1bd0c",
+      "radio": {
+        "wifi_mac": "02:d0:af:b6:05:74",
+        "ble_mac": "02:41:2e:6e:a4:be"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/8fc8dcc5709f4897bfb40440b6567f4d/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 21,
+      "build": "stock",
+      "uid": "70a9b7d4d237a14392f1bd0c",
+      "radio": {
+        "wifi_mac": "02:d0:af:b6:05:74",
+        "ble_mac": "02:41:2e:6e:a4:be"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/8fc8dcc5709f4897bfb40440b6567f4d/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 22,
+      "build": "discovery",
+      "uid": "be71042a7ad4de46fb78ec26",
+      "radio": {
+        "wifi_mac": "02:18:1b:b8:59:2a",
+        "ble_mac": "02:82:d0:4a:a0:89"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/d1a67e2efc41e4e31e88a2217cf61ce9/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 22,
+      "build": "local",
+      "uid": "be71042a7ad4de46fb78ec26",
+      "radio": {
+        "wifi_mac": "02:18:1b:b8:59:2a",
+        "ble_mac": "02:82:d0:4a:a0:89"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 199.0,
+          "grid_w": 1.0,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 457.3,
+          "grid_w": -7.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/d1a67e2efc41e4e31e88a2217cf61ce9/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 22,
+      "build": "stock",
+      "uid": "be71042a7ad4de46fb78ec26",
+      "radio": {
+        "wifi_mac": "02:18:1b:b8:59:2a",
+        "ble_mac": "02:82:d0:4a:a0:89"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/d1a67e2efc41e4e31e88a2217cf61ce9/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 23,
+      "build": "discovery",
+      "uid": "5ce95593642324578a4bcee0",
+      "radio": {
+        "wifi_mac": "02:b7:bf:79:8a:c0",
+        "ble_mac": "02:a4:3e:e7:cd:b6"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 30,
+          "elapsed_s": 45.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 440.0,
+          "grid_w": 10.0,
+          "polls": 4,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 4,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/5a85d5da66c76ffe6f3aae3024aeb875/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 23,
+      "build": "local",
+      "uid": "5ce95593642324578a4bcee0",
+      "radio": {
+        "wifi_mac": "02:b7:bf:79:8a:c0",
+        "ble_mac": "02:a4:3e:e7:cd:b6"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.4,
+          "grid_w": 2.6,
+          "polls": 40,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marsforge/HMA-1/App/5a85d5da66c76ffe6f3aae3024aeb875/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    },
+    {
+      "index": 23,
+      "build": "stock",
+      "uid": "5ce95593642324578a4bcee0",
+      "radio": {
+        "wifi_mac": "02:b7:bf:79:8a:c0",
+        "ble_mac": "02:a4:3e:e7:cd:b6"
+      },
+      "samples": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ],
+      "issues": [],
+      "subscribed_s": 18.76,
+      "topic": "marstek_energy/HMA-1/App/5a85d5da66c76ffe6f3aae3024aeb875/ctrl",
+      "protection": {
+        "ticks": 800,
+        "transitions": [
+          [
+            1940,
+            [
+              "UTC",
+              "UTD"
+            ]
+          ],
+          [
+            4940,
+            []
+          ],
+          [
+            5940,
+            [
+              "OV"
+            ]
+          ],
+          [
+            7140,
+            []
+          ]
+        ],
+        "blocked_ticks": {
+          "charge": 420,
+          "discharge": 300
+        },
+        "peak_forbidden_a": {
+          "charge": 0.0,
+          "discharge": 0.0
+        },
+        "issues": []
+      },
+      "resets": 0,
+      "fault": null,
+      "subscriptions": 1,
+      "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291"
+    }
+  ]
+}

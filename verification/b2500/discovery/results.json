@@ -19,7 +19,7 @@
     ]
   },
   "candidate": {
-    "sha256": "85ec5e8af1566e198d1dbd8a267972186c2975ba9f438b9f7833c7df8d02fa0e",
+    "sha256": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
     "at": [
       "AT+QBLEADVPARAM=150,150",
       "AT+QHTTPCFG=\"url\",\"http://eu.home.arpa/app/neng/getDateInfoeu.php?clock=1\"",
@@ -30,7 +30,7 @@
     "topic_root": "marsforge",
     "soc": 50,
     "pv_w": 532,
-    "pack_v": 46.326,
+    "pack_v": 46.312,
     "replies": [
       "runtime",
       "cells",
@@ -41,20 +41,22 @@
       "expiry_seconds": 90,
       "states_s": {
         "1": [
-          28.62,
-          38.9,
-          49.18,
-          59.46
+          26.88,
+          37.16,
+          47.46,
+          57.74
         ],
         "13": [
-          29.26,
-          39.54,
-          49.82
+          27.54,
+          37.82,
+          48.1,
+          58.38
         ],
         "16": [
-          29.9,
-          40.18,
-          50.48
+          28.18,
+          38.46,
+          48.74,
+          59.02
         ]
       },
       "polling": false

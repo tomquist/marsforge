@@ -23,7 +23,7 @@ from homeassistant.helpers import device_registry
 HOST = "127.0.0.1"
 PORT = 28787
 CAPTURE = Path("verification/b2500/discovery/broker.json")
-SHA256 = "8757e44faebe112fb6947a160c88cb0835bd09ebf923af9f84ffaadd450a1b22"
+SHA256 = "7e9185fdfaef79854b70fab46511bfe272082d814a524e57d4ce9e47f2602b23"
 
 
 def check(ok, reason):

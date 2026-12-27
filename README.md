@@ -12,9 +12,9 @@ The experimental [V232.2 discovery recipe](docs/b2500/discovery.md) sends
 29 sensor definitions and periodic readings from the MCU through MQTT.
 Home Assistant Core recognized one device and all 29 sensors in replay.
 The firmware still needs a local clock responder and a compatible MQTT
-connection. This recipe is restricted to emulation. In [CT002 tests](docs/b2500/discovery.md#ct002-and-discovery-together),
-both local MQTT builds failed to deliver power on one of three simulated
-device IDs where stock succeeded.
+connection. This recipe is restricted to emulation. See the
+[CT002 startup fix and stock comparisons](docs/b2500/adaptive.md) and
+[protection timing analysis](docs/b2500/protection.md).
 
 ## Try it without firmware
 

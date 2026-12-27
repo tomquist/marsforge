@@ -2,6 +2,8 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
+from unittest.mock import patch
 from itertools import zip_longest
 import hashlib
 import json
@@ -28,14 +30,105 @@ EVENTS = {
 PINS = (6, 7, 12, 13, 14, 15)
 
 
-def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None):
+CHARGE_TRIPS = {'OV', 'OTC', 'UTC', 'OCC'}
+DISCHARGE_TRIPS = {'UV', 'OTD', 'UTD', 'OCD1', 'OCD2', 'SC'}
+DIRECTIONS = (('charge', CHARGE_TRIPS, 2, 1), ('discharge', DISCHARGE_TRIPS, 1, -1))
+
+
+@contextmanager
+def observe_ticks(plant):
+    """Observe Marsemu's 10 ms plant integration before and after the AFE cycle."""
+    # _read_refs and _refresh_adc bookend B2500Plant._tick in c6917e9.
+    # An already booted plant has a scheduled bound _tick, so intercept
+    # these instance methods instead of replacing that scheduled callback.
+    before_tick, after_tick = plant._read_refs, plant._refresh_adc
+    rows = []
+    start = plant.m.clock.ms
+
+    def witness(row, phase):
+        # Sh367309._update_fets may force the charge MOSFET on during
+        # discharge. Preserve the AFE's *sampled* direction separately
+        # from the pack current actually integrated in this interval.
+        if row[phase] == ['OV'] and row['fets_' + phase] & 2:
+            afe = plant.afe
+            row['sense_' + phase] = dict(sconf1=afe.regs[0], direction=afe._dir,
+                                          mv=afe._sense_mv, threshold_mv=1000 * afe.state_v)
+
+    def begin():
+        rows.append(dict(ms=round(plant.m.clock.ms - start), before=sorted(plant.afe.trips),
+                         fets_before=plant.afe.fets()))
+        witness(rows[-1], "before")
+        before_tick()
+
+    def end():
+        after_tick()
+        # Sensor overrides refresh the ADC outside _tick too.
+        if rows and 'after' not in rows[-1]:
+            rows[-1].update(after=sorted(plant.afe.trips), fets_after=plant.afe.fets(),
+                            current_a=plant.pack.current_a)
+            witness(rows[-1], "after")
+
+    with patch.object(plant, '_read_refs', begin), patch.object(plant, '_refresh_adc', end):
+        yield rows
+
+
+def reverse_discharge(row, phase):
+    """Require independent evidence of ENMOS and actual reverse power flow."""
+    sense = row.get('sense_' + phase)
+    return bool(sense and row[phase] == ['OV'] and row['fets_' + phase] == 3
+                and sense['sconf1'] & 0x40 and sense['direction'] == 0x40
+                and sense['mv'] < -sense['threshold_mv'] < 0 and row['current_a'] < 0)
+
+
+def gate_issues(row):
+    """Evaluate the exact current used for integration, including release ticks."""
+    if not math.isfinite(row['current_a']):
+        yield 'nonfinite pack current'
+    for name, trips, bit, sign in DIRECTIONS:
+        active = trips.intersection(row['before'])
+        for phase in ('before', 'after'):
+            if trips.intersection(row[phase]) and row['fets_' + phase] & bit:
+                if bit == 2 and reverse_discharge(row, phase):
+                    continue
+                yield f'{name} gate enabled during trip'
+                break
+        if sign * row['current_a'] > 0 and (active or not row['fets_before'] & bit):
+            yield f'forbidden {name} current'
+
+
+def annotate(sample, ticks, period):
+    """Keep only transitions and failures in the streamed sample record."""
+    issues = sorted({problem for row in ticks for problem in gate_issues(row)})
+    first = round(sample['t'] * 1000) - period + 10
+    if len(ticks) != period // 10 or any(r['ms'] != first + i*10 for i, r in enumerate(ticks)):
+        issues.append('missing or mistimed plant ticks')
+    elif ticks[-1]['before'] != ticks[-1]['after']:
+        sample['transition_tick'] = ticks[-1]
+    reverse = [r for r in ticks if 'sense_before' in r or 'sense_after' in r]
+    if reverse:
+        sample['ov_gate_ticks'] = reverse
+    if issues:
+        sample['gate_issues'] = issues
+
+
+def verified_onset(sample, trips, bit):
+    """No grace period. Only a directly observed open-to-blocked edge qualifies."""
+    row = sample.get('transition_tick')
+    return (row and not sample.get('gate_issues') and not trips.intersection(row['before'])
+            and row['fets_before'] & bit and not row['fets_after'] & bit
+            and row['after'] == sample['trips'] and row['fets_after'] == sample['fets']
+            and row['ms'] == round(sample['t'] * 1000)
+            and round(row['current_a'], 2) == sample['i_a'])
+
+
+def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None, uid=bytes(range(12)), trace=None):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
     from marsemu.plant.battery import LfpPack
     device = B2500(image, pv=[300, 300], extension_packs=ext,
                    pack=LfpPack(cells_n=14, capacity_ah=50, soc=soc / 100),
                    control_kwargs=dict(network=Network(http='offline', mqtt='offline', sockets='offline'),
-                                       uid=bytes(range(12))))
+                                       uid=uid))
     control = device.control
     cpu = control.machine
     module = control.fc41d
@@ -91,27 +184,32 @@ def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None):
         control.on('mqtt_publish', publish)
         control.on('at', command)
         device.plant.gpiob.watchers.append(edge)
-        for tick in range(1, seconds * 1000 // period + 1):
-            device.run(period / 1000)
-            s = device.status()
-            mv = s['cells_mv']
-            samples.append(dict(t=s['t'], soc=s['soc'], pack_v=s['pack_v'], ac_w=s['ac_w'],
-                                i_a=s['i_a'], pv_w=round(sum(s['pv_w']), 2),
-                                low_mv=min(mv), high_mv=max(mv), trips=s['afe_trips'],
-                                fets=s['fets'], balance=s['afe']['balance'], sp=cpu.reg('sp'),
-                                ext=s.get('ext', []), cells=mv,
-                                dc_w=s['out_w'], inputs=s['pv_w']))
-            if sink is not None:
-                print(json.dumps(samples.pop(), separators=(',', ':'), allow_nan=False), file=sink)
-            if s['halted'] or s['last_fault'] or s['resets']:
-                break
-            if (tick * period) % 1000 == 0:
-                t = tick * period // 1000
-                second = t % 75
-                if second in timeline:
-                    apply(t, *timeline[second])
-                if t % 10 == 0:
-                    print(digest(image)[:8], t, 'simulated seconds', file=sys.stderr, flush=True)
+        with observe_ticks(device.plant) as rows:
+            for tick in range(1, seconds * 1000 // period + 1):
+                device.run(period / 1000)
+                s = device.status()
+                mv = s['cells_mv']
+                samples.append(dict(t=s['t'], soc=s['soc'], pack_v=s['pack_v'], ac_w=s['ac_w'],
+                                    i_a=s['i_a'], pv_w=round(sum(s['pv_w']), 2),
+                                    low_mv=min(mv), high_mv=max(mv), trips=s['afe_trips'],
+                                    fets=s['fets'], balance=s['afe']['balance'], sp=cpu.reg('sp'),
+                                    ext=s.get('ext', []), cells=mv,
+                                    dc_w=s['out_w'], inputs=s['pv_w']))
+                annotate(samples[-1], rows, period)
+                if trace is not None:
+                    trace.extend(rows)
+                rows.clear()
+                if sink is not None:
+                    print(json.dumps(samples.pop(), separators=(',', ':'), allow_nan=False), file=sink)
+                if s['halted'] or s['last_fault'] or s['resets']:
+                    break
+                if (tick * period) % 1000 == 0:
+                    t = tick * period // 1000
+                    second = t % 75
+                    if second in timeline:
+                        apply(t, *timeline[second])
+                    if t % 10 == 0:
+                        print(digest(image)[:8], t, 'simulated seconds', file=sys.stderr, flush=True)
         end = cpu.flash_bytes()
         pages = [hex(i) for i in range(0, len(end), 2048) if baseline[i:i+2048] != end[i:i+2048]]
         return dict(image=digest(image), samples=samples, edges=edges, subscriptions=times,
@@ -209,6 +307,7 @@ def compare_samples(left, right, seconds, period, ext):
     histories = {name: hashlib.sha256() for name in seen}
     trip_samples = {name: [] for name in seen}
     previous_trip = {name: False for name in seen}
+    onset = {name: [] for name in seen}
     span = {role: dict(low=None, high=None) for role in seen}
     checkpoints = []
 
@@ -246,12 +345,18 @@ def compare_samples(left, right, seconds, period, ext):
                 start = 56 + 5 * i
                 if start < t % 75 <= start + 3 and abs(pack['i_a']) > 0.1:
                     mismatch(role + ' disconnected extension current', t)
-            # Positive pack current denotes charging. Require it to cease
-            # while the front end reports an overvoltage or thermal charge trip.
-            if {'OV', 'OTC', 'UTC', 'OCC'}.intersection(s['trips']) and s['i_a'] > 0.1:
-                mismatch(role + ' charging during AFE trip', t)
-            if {'UV', 'OTD', 'UTD', 'OCD1', 'OCD2', 'SC'}.intersection(s['trips']) and s['i_a'] < -0.1:
-                mismatch(role + ' discharging during AFE trip', t)
+            for issue in s.get('gate_issues', []):
+                mismatch(role + ' ' + issue, t)
+            # Pack integration precedes the AFE cycle in this plant. Preserve
+            # strict checks for uninstrumented, mismatched and sustained flow.
+            for name, trips, bit, sign in DIRECTIONS:
+                if trips.intersection(s['trips']) and sign * s['i_a'] > 0.1:
+                    if edge and verified_onset(s, trips, bit):
+                        if t <= 75:
+                            onset[role].append(s['transition_tick'])
+                    else:
+                        verb = 'charging' if name == 'charge' else 'discharging'
+                        mismatch(f'{role} {verb} during AFE trip', t)
             sp = s['sp']
             r = span[role]
             r['low'] = sp if r['low'] is None else min(r['low'], sp)
@@ -278,7 +383,7 @@ def compare_samples(left, right, seconds, period, ext):
     return dict(pairs=count, peaks={k: round(v, 5) for k, v in peaks.items()},
                 differences=dict(totals), first_s=first, sampled_sp=span,
                 observed_trips={k: sorted(v) for k, v in seen.items()},
-                trip_edges=trip_edges, trip_samples=trip_samples,
+                trip_edges=trip_edges, trip_samples=trip_samples, integrated_before_trip=onset,
                 samples_sha256={k: v.hexdigest() for k, v in histories.items()}, checkpoints=checkpoints)
 
 

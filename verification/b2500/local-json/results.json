@@ -19,7 +19,7 @@
     ]
   },
   "candidate": {
-    "sha256": "13edddbd91447a2e5bec6b5780981fbf678c4f36939915b697b1175ad663377d",
+    "sha256": "4477723af78d617cf762b463904cf27f309ff7b2a6aee55f5d6a6c73f686fce8",
     "at": [
       "AT+QBLEADVPARAM=150,150",
       "AT+QHTTPCFG=\"url\",\"http://eu.home.arpa/app/neng/getDateInfoeu.php?clock=1\"",

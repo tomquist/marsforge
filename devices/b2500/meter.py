@@ -17,14 +17,15 @@ def fixture(source, watts, now):
     return {"emeters": [{"power": watts}, {"power": 0}, {"power": 0}]}
 
 
-def simulate(firmware, topic_root, loads, delay_ms=0, source="local", reserve_w=0, require_discovery=False, uid=None):
+def simulate(firmware, topic_root, loads, delay_ms=0, source="local", reserve_w=0, require_discovery=False, uid=None,
+             radio=None, diagnostics=None, probe=None):
     from marsemu import B2500, House, configure_self_consumption, connect_house
 
     if reserve_w and (source == "local" or not 0 < reserve_w <= 100 or min(loads) - reserve_w < 50):
         raise ValueError("use an adapter and a reserve of 1..100 W leaving at least 50 W per step")
     # By default Marsemu derives the MCU UID from the image hash. Pin it
     # for paired comparisons so a firmware edit does not change devices.
-    battery = B2500(str(firmware), pv=[300, 300], control_kwargs={"uid": uid})
+    battery = B2500(str(firmware), pv=[300, 300], control_kwargs={"uid": uid, "fc41d": radio})
     try:
         house = House({"A": loads[0]})
 
@@ -48,6 +49,8 @@ def simulate(firmware, topic_root, loads, delay_ms=0, source="local", reserve_w=
         battery.run(60, until=lambda: bool(subscriptions))
         if not subscriptions or not subscriptions[0].startswith(f"{topic_root}/HMA-1/App/"):
             raise RuntimeError(f"No subscription under {topic_root}/HMA-1/App/")
+        if diagnostics is not None:
+            diagnostics.update(subscribed_s=round(battery.time, 3), topic=subscriptions[0])
         for load in loads:
             house.loads["A"] = load
             start = battery.time
@@ -83,7 +86,13 @@ def simulate(firmware, topic_root, loads, delay_ms=0, source="local", reserve_w=
             if (configs != {f"homeassistant/sensor/{ident}/{i}/config" for i in range(29)}
                     or states != {f"mf/{ident}/{kind}" for kind in (1, 13, 16)}):
                 raise RuntimeError("incomplete MQTT discovery during CT load steps")
+        if probe:
+            diagnostics['protection'] = probe(battery)
     finally:
+        if diagnostics is not None:
+            cpu = battery.control.machine
+            diagnostics.update(resets=cpu.reset_count - 1, fault=str(cpu.fault) if cpu.fault else None,
+                               subscriptions=len(subscriptions))
         battery.close()
 
 

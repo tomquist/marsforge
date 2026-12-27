@@ -30,7 +30,7 @@ class DiscoveryTests(unittest.TestCase):
         reports, result = discovery.audit(captured(), ID, 10)
         self.assertEqual(result['retained_configs'], 29)
         self.assertEqual(reports['runtime'][1]['pe'], 50)
-        self.assertEqual(reports['cells'][1]['a0'], 3309)
+        self.assertEqual(reports['cells'][1]['a0'], 3308)
         self.assertEqual(reports['electrical'][1]['ntc1'], 3129)
         self.assertEqual(set(reports), {'runtime', 'cells', 'electrical'})
 

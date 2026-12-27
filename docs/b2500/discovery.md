@@ -7,7 +7,7 @@ per-sensor YAML, polling automation or translation service. The earlier
 [local JSON](local-mqtt.md) recipe remains available for request-driven use.
 Do not install its YAML alongside this experiment.
 
-**Emulator only.** [CT002 adaptive mode failed on one tested device ID](#ct002-and-discovery-together). The controller still needs a radio that can connect to
+**Emulator only.** The controller still needs a radio that can connect to
 the LAN broker. Changing the broker hostname does not provision TLS,
 credentials or radio firmware. The loopback tests use Marsemu's broker
 redirection. Real radio quoting, line lengths, authentication, stack margin,
@@ -64,12 +64,13 @@ remains 196,608 bytes long. All offsets are relative to the stock file.
 | 0x2F4E8 | 127 | Relocated heatsink routine and new electrical format |
 | 0x2F568 | 68 | Relocated balance routine after the heatsink data |
 | 0x2F728 | 103 | MQTT commands in the shortened cell format |
+| 0x2F790 | 24 | Clock and meter transaction check |
 | 0x2F7A8 | 2 | Slot interval in the same format |
 | 0x2F940 | 519 | Foreground task in the old HTTP upload form |
 | 0x2FE00 | 37 | LAN broker command in trailing padding |
 | 0x2FE60 | 300 | Sensor descriptors in trailing padding |
 
-These placements reuse 1,011 bytes inside the existing application. The
+These placements reuse 1,035 bytes inside the existing application. The
 additional cost in trailing padding compared with local.json is 105 bytes.
 187 bytes remain across three gaps, with 116 contiguous at the end.
 The slot timer and counter use three bytes reserved by reducing the
@@ -124,7 +125,7 @@ python -m tools.verify_ha_discovery --expiry
 ## Verification
 
 * [Autonomous trial](../../verification/b2500/discovery/results.json)
-  produced three complete sets of readings, a fourth runtime frame and all 29 configurations
+  produced four complete sets of readings and all 29 configurations
   in 60 simulated seconds. [The broker capture](../../verification/b2500/discovery/broker.json)
   includes repeated deliveries. A second client received 29 distinct
   retained topics and no retained state.
@@ -133,47 +134,17 @@ python -m tools.verify_ha_discovery --expiry
   captured data. All 29 became unavailable after publication stopped.
 * In the [disconnect run](../../verification/b2500/discovery/reconnect.json),
   MQTT was interrupted mid-announcement at 33 seconds. The MCU subscribed
-  again at 48.60 seconds and reannounced all 29 sensors by 80.52 seconds
+  again at 48.60 seconds and reannounced all 29 sensors by 80.54 seconds
   without an extra reset.
 * [Simulated BLE installation and stock restoration](../../verification/b2500/discovery/ota.json)
   each acknowledged 1,296 blocks and checked 81 application pages.
-* [The 70-second paired run](../../verification/b2500/discovery/differential.json)
-  needs review. AC power matched across 700 samples and both images showed
-  current at the onset of a protection trip. The candidate issued 28 more
-  MQTT publications and three fewer socket sends.
-
+* [The per-tick comparison](protection.md) confirmed that current at
+  the instant of a protection trip belonged to the preceding interval.
+  AC power matched across 700 paired samples per build. The [earlier
+  report](../../verification/b2500/discovery/differential.json) preserves
+  the original warning for the previous discovery image.
 
 ## CT002 and discovery together
 
-Marsemu derives the emulated MCU ID from the firmware by default. Compare
-the images with the same ID to avoid changing two things at once. The
-[paired results](../../verification/b2500/discovery/meter.json) include
-both the earlier local JSON build and this discovery build.
-
-```sh
-python -m marsforge b2500 build "$B2500_STOCK" recipes/b2500/local.json local/request
-for id in 000102030405060708090a0b 78a1b9efa14ec350ac79eceb f8621cea4503c5895d14a866
-do
-  python -m b2500.meter local/request/patched.bin --topic-root marsforge --uid "$id"
-  python -m b2500.meter local/discovery/patched.bin --topic-root marsforge --uid "$id" --require-discovery
-done
-```
-
-With the first two IDs the discovery build tracked 200, 450 and 250 W
-loads within 11 W at the settled samples, and published all 29 definitions
-and three state topics. The first step took 44 seconds with 28 meter polls
-versus 45 seconds with 39 polls on the request-driven build. Fewer polls
-mean the radio timing still differs. The meter test uses Marsemu's default
-simulated services. The autonomous trial uses only a local clock.
-
-**Open regression.** For ID `f8621cea4503c5895d14a866`, the local JSON
-and discovery recipes both failed at the first step. Output stayed at
-0 W at the 151-second sample despite 119 and 106 polls respectively.
-The discovery build repeated the failure with all 29 configurations
-and three state topics present. Stock settled at 201 W after 45 seconds
-and passed both later steps. The underlying cause is unresolved.
-Reproduce the stock control with the same ID.
-
-```sh
-python -m b2500.meter "$B2500_STOCK" --topic-root marstek_energy --uid f8621cea4503c5895d14a866
-```
+See [adaptive mode](adaptive.md) for the startup correction, the original
+regression and paired load and protection tests against stock.

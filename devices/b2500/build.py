@@ -56,6 +56,9 @@ def detailed(image, version, options):
             raise ValueError('fix_duplicate_h2 must be true')
         changes.append((0x2F16E if version == 232 else 0x2EEC2,
                         b'h1=%d,h2=%d,h2=%d', b'h1=%d,h2=%d,h3=%d'))
+    if local:
+        from .local_json import clock_start
+        changes.extend(clock_start())
     if discovery.KEYS & options.keys():
         if version != 232 or any(options.get(k) is not True for k in ('balance_status', 'heatsink_adc')):
             raise ValueError('discovery requires V232 with balance and heatsink telemetry')
