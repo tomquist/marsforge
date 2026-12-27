@@ -1,0 +1,24 @@
+[
+  {
+    "direction": "power cut",
+    "blocks": 48,
+    "page_count": 3,
+    "flash_sha256": "02cb19f52b6a645be8a46fcb2b103088e6661a12d376dc40332ad8f25cd3a2ee",
+    "pending": 2
+  },
+  {
+    "direction": "recover",
+    "input_sha256": "02cb19f52b6a645be8a46fcb2b103088e6661a12d376dc40332ad8f25cd3a2ee",
+    "target_file": "27dda84e0c9f81610662dc763aa8a7ff419abe3d92bde8647845e6a9f1e0b70f",
+    "flash_sha256": "3d7f76494471508ec41968224eeea63190eff8a3b8db4fa9a669a41b10704c84",
+    "final_ack": "73000752000127",
+    "app_entry": "0x80079ac",
+    "installed_app": "721978cf8db0349e56337065bdb26c48dfef39f4a19d3b1e983e481619b92cab",
+    "bytes": 120832,
+    "blocks_acknowledged": 944,
+    "pages_read_back": 59,
+    "reset": true,
+    "pending_cleared": true,
+    "bootloader_and_header_preserved": true
+  }
+]

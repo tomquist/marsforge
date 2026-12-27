@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "scope": "File integrity and activation guard only",
+  "cases": 1044,
+  "categories": {
+    "truncated application": 96,
+    "appended bytes": 96,
+    "wrong original": 96,
+    "incomplete manifest": 96,
+    "foreign active file": 96,
+    "vector": 96,
+    "payload": 96,
+    "edited field": 96,
+    "loader": 92,
+    "size": 92,
+    "checksum": 92
+  }
+}

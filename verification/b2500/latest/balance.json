@@ -1,0 +1,254 @@
+{
+  "sha256": "433209fc0a4d6e5ac81887f7ae195d0a8d8ea236f48982a46dc54bcf781837d5",
+  "soc": 95,
+  "raised_cell": 4,
+  "lift": 5,
+  "fixture": false,
+  "cpi": 2,
+  "seconds": 30,
+  "samples": [
+    {
+      "second": 5,
+      "balance_mask": 0,
+      "min_mv": 3345,
+      "max_mv": 3600,
+      "current_a": -0.08,
+      "pack_v": 47.084,
+      "mode": "automatic",
+      "effective_mask": 8,
+      "trips": [],
+      "bleed_ma": [
+        0.0,
+        0.0,
+        0.0,
+        5.538,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "second": 10,
+      "balance_mask": 0,
+      "min_mv": 3345,
+      "max_mv": 3600,
+      "current_a": -0.08,
+      "pack_v": 47.084,
+      "mode": "automatic",
+      "effective_mask": 8,
+      "trips": [],
+      "bleed_ma": [
+        0.0,
+        0.0,
+        0.0,
+        5.538,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "second": 15,
+      "balance_mask": 0,
+      "min_mv": 3348,
+      "max_mv": 3604,
+      "current_a": 3.91,
+      "pack_v": 47.13,
+      "mode": "automatic",
+      "effective_mask": 8,
+      "trips": [],
+      "bleed_ma": [
+        0.0,
+        0.0,
+        0.0,
+        5.544,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "second": 20,
+      "balance_mask": 0,
+      "min_mv": 3350,
+      "max_mv": 3610,
+      "current_a": 5.93,
+      "pack_v": 47.163,
+      "mode": "automatic",
+      "effective_mask": 8,
+      "trips": [],
+      "bleed_ma": [
+        0.0,
+        0.0,
+        0.0,
+        5.554,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "second": 25,
+      "balance_mask": 0,
+      "min_mv": 3350,
+      "max_mv": 3614,
+      "current_a": 4.99,
+      "pack_v": 47.161,
+      "mode": "automatic",
+      "effective_mask": 8,
+      "trips": [],
+      "bleed_ma": [
+        0.0,
+        0.0,
+        0.0,
+        5.56,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "second": 30,
+      "balance_mask": 0,
+      "min_mv": 3351,
+      "max_mv": 3619,
+      "current_a": 5.53,
+      "pack_v": 47.176,
+      "mode": "automatic",
+      "effective_mask": 8,
+      "trips": [],
+      "bleed_ma": [
+        0.0,
+        0.0,
+        0.0,
+        5.568,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "reads": [
+    {
+      "register": "0x0",
+      "size": 26,
+      "count": 2
+    },
+    {
+      "register": "0x1",
+      "size": 1,
+      "count": 1
+    },
+    {
+      "register": "0x40",
+      "size": 1,
+      "count": 494
+    },
+    {
+      "register": "0x41",
+      "size": 2,
+      "count": 2
+    },
+    {
+      "register": "0x43",
+      "size": 1,
+      "count": 492
+    },
+    {
+      "register": "0x44",
+      "size": 1,
+      "count": 492
+    },
+    {
+      "register": "0x45",
+      "size": 1,
+      "count": 984
+    },
+    {
+      "register": "0x46",
+      "size": 6,
+      "count": 492
+    },
+    {
+      "register": "0x4e",
+      "size": 28,
+      "count": 493
+    },
+    {
+      "register": "0x6e",
+      "size": 2,
+      "count": 61
+    },
+    {
+      "register": "0x70",
+      "size": 1,
+      "count": 492
+    },
+    {
+      "register": "0x71",
+      "size": 1,
+      "count": 493
+    }
+  ],
+  "balance_writes": [],
+  "replies": [
+    {
+      "t": 23.76,
+      "mask": 0,
+      "reported": "0",
+      "bstat": "131"
+    },
+    {
+      "t": 28.78,
+      "mask": 0,
+      "reported": "0",
+      "bstat": "131"
+    }
+  ],
+  "bad_crc": 0,
+  "fault": null,
+  "reset_count": 1,
+  "resets": 0
+}

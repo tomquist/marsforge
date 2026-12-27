@@ -1,0 +1,490 @@
+{
+  "scope": "Marsemu B2500 plant only, fixed virtual switch schedule, no MCU",
+  "cases": 40,
+  "status": "pass",
+  "passed": 40,
+  "failed": 0,
+  "ticks_per_case": 2000,
+  "results": [
+    {
+      "profile": "b2500-v1",
+      "soc": 0,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v1",
+      "soc": 0,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v1",
+      "soc": 5,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v1",
+      "soc": 5,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v1",
+      "soc": 50,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v1",
+      "soc": 50,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v1",
+      "soc": 95,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v1",
+      "soc": 95,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v1",
+      "soc": 100,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v1",
+      "soc": 100,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 263.84,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 0,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 0,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 5,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 5,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 50,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 50,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 95,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 95,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 100,
+      "extensions": 0,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 100,
+      "extensions": 0,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 0,
+      "extensions": 1,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 0,
+      "extensions": 1,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 5,
+      "extensions": 1,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 5,
+      "extensions": 1,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 50,
+      "extensions": 1,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 50,
+      "extensions": 1,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 95,
+      "extensions": 1,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 95,
+      "extensions": 1,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 100,
+      "extensions": 1,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 100,
+      "extensions": 1,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 0,
+      "extensions": 2,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 0,
+      "extensions": 2,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 5,
+      "extensions": 2,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 5,
+      "extensions": 2,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 50,
+      "extensions": 2,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 50,
+      "extensions": 2,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 95,
+      "extensions": 2,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 95,
+      "extensions": 2,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 100,
+      "extensions": 2,
+      "ntc2": "open",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "UTC",
+        "UTD"
+      ],
+      "errors": []
+    },
+    {
+      "profile": "b2500-v3",
+      "soc": 100,
+      "extensions": 2,
+      "ntc2": "short",
+      "peak_ac_w": 554.61,
+      "trips": [
+        "OTC",
+        "OTD"
+      ],
+      "errors": []
+    }
+  ]
+}

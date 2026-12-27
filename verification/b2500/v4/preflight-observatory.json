@@ -1,0 +1,89 @@
+{
+  "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+  "sha256": "433209fc0a4d6e5ac81887f7ae195d0a8d8ea236f48982a46dc54bcf781837d5",
+  "profile": "HMA-1 V232",
+  "risk": "emulator_only",
+  "option_groups": {
+    "literal": [
+      "ble_advertising_units",
+      "fix_duplicate_h2",
+      "mqtt_keepalive_s"
+    ],
+    "communications": [
+      "http_domain",
+      "http_timeout_s",
+      "mqtt_topic_root",
+      "private_clock"
+    ],
+    "native_code": [
+      "heatsink_adc",
+      "mqtt_host",
+      "mqtt_port"
+    ],
+    "emulator_only": [
+      "balance_status"
+    ]
+  },
+  "image_checks": {
+    "layout": "ble_recovery",
+    "app_offset": "0x7800",
+    "vector_check": true,
+    "loader_sha256": "1dfd738e2960c8061f89ef13cc89dfb665840557ec993f39dd3b52e60eb84868",
+    "checksum_check": true,
+    "changed_bytes": 986,
+    "changed_page_offsets": [
+      "0x7000",
+      "0xa000",
+      "0x12800",
+      "0x18000",
+      "0x18800",
+      "0x1a800",
+      "0x1b000",
+      "0x1b800",
+      "0x29000",
+      "0x2f000",
+      "0x2f800"
+    ]
+  },
+  "programmer_file_review_supported": false,
+  "file_rehearsal": null,
+  "physical_install": "blocked",
+  "unverified": [
+    "hardware_identity_and_geometry",
+    "backup_provenance",
+    "external_configuration",
+    "independent_physical_recovery",
+    "electrical_and_thermal_safety"
+  ],
+  "space": {
+    "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "patched": "433209fc0a4d6e5ac81887f7ae195d0a8d8ea236f48982a46dc54bcf781837d5",
+    "name": "HMA V232-20250811142555",
+    "file_bytes": 196608,
+    "application_bytes": 165888,
+    "growth": 0,
+    "original_ff_tail": 524,
+    "allocated_in_tail": 339,
+    "gaps": [
+      {
+        "offset": "0x2fdf4",
+        "size": 12
+      },
+      {
+        "offset": "0x2fe20",
+        "size": 96
+      },
+      {
+        "offset": "0x2ff66",
+        "size": 26
+      },
+      {
+        "offset": "0x2ffcd",
+        "size": 51
+      }
+    ],
+    "unallocated_tail": 185,
+    "largest_gap": 96,
+    "at_end": 51
+  }
+}

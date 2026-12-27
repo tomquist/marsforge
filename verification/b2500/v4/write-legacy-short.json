@@ -1,0 +1,62 @@
+{
+  "install": {
+    "source": "029a1a17c1e0fccd6b10a2796aba56e02f651108bab9ed2f990c238beb403541",
+    "target": "872d9ecb2f91b9ce75fba095a3602fd90734e6180abd77b76b07ea53d9c18a09",
+    "cases": {
+      "0x3000-erased": {
+        "flash": "6194a6943d6f39955a5723810c496a0038f8b2c2bd96652b63a54753ff958558",
+        "restored_target": true
+      },
+      "0x3000-partial": {
+        "flash": "92f212f72164487ddd75bec0a245baee3e4ebb32ec3675d50ded58a42af4b0c5",
+        "restored_target": true
+      },
+      "0x2000-erased": {
+        "flash": "683da9abc511c958127a305b0240029fbad0ac1730c7ac0ffc30b34ec0d52c6c",
+        "entered": false,
+        "resets": 0,
+        "fault": null,
+        "metadata_match": false,
+        "app_match": true
+      },
+      "0x2000-partial": {
+        "flash": "d0abc615a6ad1dc1367caee02080f190d62cee501a1a1c2b77bfb9d9c729d244",
+        "entered": false,
+        "resets": 0,
+        "fault": null,
+        "metadata_match": false,
+        "app_match": true
+      }
+    }
+  },
+  "restore": {
+    "source": "30d60704629d52cdb5582b71de1a32c504bf6c2892dfb2ca845da659952ac7a6",
+    "target": "029a1a17c1e0fccd6b10a2796aba56e02f651108bab9ed2f990c238beb403541",
+    "cases": {
+      "0x3000-erased": {
+        "flash": "288a5302a76d45e5bcf0db835c147890a12481c309048bc7946455f2c65543da",
+        "restored_target": true
+      },
+      "0x3000-partial": {
+        "flash": "ad6b33613d40feb42e0794dac15dcf2ee98e659da6507bcdbb646623e5f051a9",
+        "restored_target": true
+      },
+      "0x2000-erased": {
+        "flash": "e399b079775854e70e2fff3d7da3bbb9227c20786a7d637f709912cfab64cbe4",
+        "entered": false,
+        "resets": 0,
+        "fault": null,
+        "metadata_match": false,
+        "app_match": true
+      },
+      "0x2000-partial": {
+        "flash": "17559152a5a0bb2348d21cee091c825b588104904faa75b2cadc5e329396c4e5",
+        "entered": false,
+        "resets": 0,
+        "fault": null,
+        "metadata_match": false,
+        "app_match": true
+      }
+    }
+  }
+}

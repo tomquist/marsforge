@@ -1,0 +1,933 @@
+{
+  "029a1a17c1e0fccd6b10a2796aba56e02f651108bab9ed2f990c238beb403541": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V119/B2500V2_All_V119.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V2_All_V119",
+    "size": 92160
+  },
+  "030d683eceaec2ae108667c15498bdc12c8a5d77bd168318ef535c8cb6a7a0ea": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V219.10.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V219.10",
+    "size": 102400
+  },
+  "03fbc0e97beeb81504150f05094b35f2e9eaa7398a65ea16cf7496dd0cf59428": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V214.13.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V214.13",
+    "size": 120832
+  },
+  "04b95ef9a016b5983a5e886720447c02c3ee538406c404cea32e2538d3ed1913": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V215/B2500V23_All_V215.1_AP_test.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V215.1_AP_test",
+    "size": 96256
+  },
+  "05cd2df5daff85dbf4809248dcd2a24ff22af3a30a4c719f2f49be860a416d5c": {
+    "app": 30720,
+    "files": [
+      "HMJ-2/V115/202507161147011df935061.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V115-20250716114701",
+    "size": 161792
+  },
+  "0618866df678f0c2549247d9251bd2733b15e61ccbce2992dc21c06a171f9e6a": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V217.18.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V217.18",
+    "size": 102400
+  },
+  "072e0de1021d786c281c395ffc59de9a95cd89b59f6e2763173e7017b1df22dd": {
+    "app": 30720,
+    "files": [
+      "HMJ-2/V114/20250711181729c1e561353.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V114-20250711181729",
+    "size": 161792
+  },
+  "07748346beb382eb8e1e6b4aa01a42176c817a42a55850d66c747c0bba406b95": {
+    "app": 30720,
+    "files": [
+      "B2500V23_All_V224.1.bin",
+      "HMA-1/V224/B2500V23_All_V224.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V224.1",
+    "size": 151552
+  },
+  "07ac4944271ccada81b5f7a88ea762a9a379426830821dd3e635b6ae0fb9ce0d": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V219.11.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V219.11",
+    "size": 102400
+  },
+  "09a0d60fde6f2b47813f013b43e37b06a4315af6be5e94e8ae5e8d3c1391fbb8": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V255/B2500V23_All_V255.2.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V255.2",
+    "size": 92160
+  },
+  "0a360e68f1b34ef6d7ec2b7727d70d69069898c236e557af97941b5a79ecbc4d": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V221.4.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V221.4",
+    "size": 106496
+  },
+  "0b76e195905c1870b702ab21b7bf4263180a15320b5fded0247185ed7ab58a58": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V200.1.bin",
+      "HMA-1/V200/B2500V23_All_V200.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V200.1",
+    "size": 92160
+  },
+  "0bfa906c80c924b2fc085053cb4912e4c6a23f26995dd06bfe280022349f8c56": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V243/B2500V23_All_V243.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V243.1",
+    "size": 92160
+  },
+  "12219dd24f40525d24d148e5fbe0b47c8e4350709696c095ee58f3c61c750369": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V217.22.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V217.22",
+    "size": 102400
+  },
+  "133fd91cf570112755dac6a8eac2398e48e63a65d892e3374ed6c3fa8a089c26": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V160/B2500V2_All_V160.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V2_All_V160.1",
+    "size": 92160
+  },
+  "1dccbaa753ed19321576a29f6e048a92c132e85ef9c239ffd769f8c26631fe0e": {
+    "app": 30720,
+    "files": [
+      "B2500V23_All_V221.1.bin"
+    ],
+    "layout": "migration",
+    "name": "HMA B2500V23_All_V221.1",
+    "size": 92160
+  },
+  "222e2634c19f4b78f1b5aba05570cfa640c06133ff78e855502879311e06b3b7": {
+    "app": 30720,
+    "files": [
+      "HMA-1/V226/B2500V23_All_V226.5.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V226.5",
+    "size": 143360
+  },
+  "27dda84e0c9f81610662dc763aa8a7ff419abe3d92bde8647845e6a9f1e0b70f": {
+    "app": 30720,
+    "files": [
+      "B2500V23_All_V222.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V222.1",
+    "size": 151552
+  },
+  "281fa1f86c352d550a97e9ebdd3eab3975b78901ab07fd89b668e351b1798a2d": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V142.11.bin",
+      "HMB-1/V142/B2500_All_V142.11.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V142.11",
+    "size": 104448
+  },
+  "2ca14fc27f2c059a6ca7a37b324f075d83b8d2f7e9ceb3b15cacce83b9542d73": {
+    "app": 30720,
+    "files": [
+      "HMJ-1/V110/20250515160355407af3731.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V110-20250515160355",
+    "size": 147456
+  },
+  "2daed8c459d4427a6e9280f15ea7b8dc3dd7e907a85908a6622762ff6bf88c03": {
+    "app": 10240,
+    "files": [
+      "HMJ-1/V100/20241223165647edd255863.bin",
+      "HMJ-2/V100/20241223165647edd255863.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V100-20241223165647",
+    "size": 108544
+  },
+  "33435dbca4e2f178c553b1424667ef25838516a06f30823dec157e229bfb3e15": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V212.18.bin",
+      "HMA-1/V212/B2500V23_All_V212.18.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V212.18",
+    "size": 92160
+  },
+  "345c7050470f21116f0720c814b1638ebcc888099ec24498a2aaac33859718c1": {
+    "app": 30720,
+    "files": [
+      "HMJ-1/V108/20250409115220abdd56407.bin",
+      "HMJ-2/V108/20250409115220abdd56407.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V108-20250409115220",
+    "size": 145408
+  },
+  "3aa64571d64b145d17d85f333a58f6ee423946a8f726141c575185c1f6ec6ec9": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V141.5.bin",
+      "HMB-1/V141/B2500_All_V141.5.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V141.5",
+    "size": 100352
+  },
+  "3e5e8ba45c4c533be907388d264835b9a66c41d70eb2d6126fb09be19a0c3302": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V220.11.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V220.11",
+    "size": 104448
+  },
+  "3e6e14d9aaff5e7e4722b1e53df3e97ac62199fc899a061ef32c19f681517d4b": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V138.3.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V138.3",
+    "size": 96256
+  },
+  "43662ecbc139215d31f0ce44db5312c1f3c234c45fc2771236ceb1a1e30b37d5": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V218.5.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V218.5",
+    "size": 102400
+  },
+  "44eb92f9fc607107f6f9b2da78f53f854a76336944c3ba18fc817e3babc37ce7": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V131.bin",
+      "HMB-1/V131/B2500_All_V131.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V131",
+    "size": 81920
+  },
+  "4c03afdbd3fcae100173842495c08b38640b677f2f3e4838efbd2a4bfe3d44d2": {
+    "app": 30720,
+    "files": [
+      "B2500V23_All_V224.8.bin",
+      "HMA-1/V224/B2500V23_All_V224.8.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V224.8",
+    "size": 163840
+  },
+  "5384dfdbf0d8bd6602a2c50eca033f014c0554eb2be3612059adfa2bc5f3ee2a": {
+    "app": 30720,
+    "files": [
+      "B2500V23_All_V224.5.bin",
+      "HMA-1/V224/B2500V23_All_V224.5.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V224.5",
+    "size": 161792
+  },
+  "53dae70b91380d7482704eb8151959c5426dc48f41150e96a001f3937407dcfd": {
+    "app": 0,
+    "files": [
+      "B2500_All_V123.bin",
+      "HMB-1/V123/B2500_All_V123.bin"
+    ],
+    "layout": "single",
+    "name": "HMB B2500_All_V123",
+    "size": 63488
+  },
+  "595ff7ef2603bac77538f699de604e1ac54eb1f561ff62a90bde23e81bc66555": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V163.bin",
+      "HMA-1/V163/B2500V23_All_V163.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V163",
+    "size": 92160
+  },
+  "5b6d44fb85df5ab13308d786ebc98f2c3bea479ab3be39edb4ce719712230045": {
+    "app": 30720,
+    "files": [
+      "HMA-1/V228/202505151602291289c6183.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA V228-20250515160229",
+    "size": 145408
+  },
+  "613fe4ec4757d6656dd3dc428db15db6bf94f06836ce4d5315b9d9ab099f984f": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V144.1.bin",
+      "HMB-1/V144/B2500_All_V144.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V144.1",
+    "size": 104448
+  },
+  "619874b935b21e1cb09b202cee7e77b99f8302db0eeaeddb6cbb722e49f360cf": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V217.21.bin",
+      "HMA-1/V217/B2500V23_All_V217.21.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V217.21",
+    "size": 102400
+  },
+  "64f3f8a35ee498191e610f148f3750590b72fe046c10c9b65e20fca1fc7a32e3": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V137.bin",
+      "HMB-1/V137/B2500_All_V137.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V137",
+    "size": 96256
+  },
+  "69178e7574e4d420dcef3f4b4c4cce3b808c1ed74fbf56e1b537840d146b7410": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V221.5.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V221.5",
+    "size": 106496
+  },
+  "6cc1c3a9c4390809639266bceec9bb47e4dbf57df219135d5f26e7c09ef6351c": {
+    "app": 30720,
+    "files": [
+      "HMA-1/V229/2025061709365355a487828.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA V229-20250617093653",
+    "size": 147456
+  },
+  "6ebfc113d2a85d07079c243e8ccf60d28de477796ac7cafac2ed6b59a225331a": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V134.bin",
+      "HMB-1/V134/B2500_All_V134.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V134",
+    "size": 81920
+  },
+  "70e1ae9c85c2688a3b7d6b6b4bb2f5c72e7343cf2619b90d6df939b1e55935b6": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V221.2.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V221.2",
+    "size": 106496
+  },
+  "7374c355262242fd057aab02c57392dcaf813f468f731617327de5ced03dc761": {
+    "app": 30720,
+    "files": [
+      "HMJ-1/V110/20250523160631745d66082.bin",
+      "HMJ-2/V110/20250523160631745d66082.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V110-20250523160631",
+    "size": 149504
+  },
+  "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f": {
+    "app": 30720,
+    "files": [
+      "HMA-1/V230/20250805102235318781332.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA V230-20250805102235",
+    "size": 196608
+  },
+  "753c284147642649352f0b434f8a4367657f1933827e2ea34d7ff1bf85672b48": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V221.7.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V221.7",
+    "size": 106496
+  },
+  "75812168e13a2a62f2dee59cff5257af5332efdaefa5c35be1d77313e81a274a": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V210.23.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V210.23",
+    "size": 92160
+  },
+  "75a5930fa12f51ac0af52f995d54159d7417173058f590c565b3978f22428503": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V132.bin",
+      "HMB-1/V132/B2500_All_V132.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V132",
+    "size": 81920
+  },
+  "768769b52730be9386eb937a4def2de04df75158ae617ca69b69f42078bdca06": {
+    "app": 30720,
+    "files": [
+      "B2500V23_All_V224.14.bin",
+      "HMA-1/V224/B2500V23_All_V224.14.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V224.14",
+    "size": 165888
+  },
+  "78f84593c3dcef2661cd28ce279b8e6d9b6acd0e7bdec30bdaa1bbf0df43cb51": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V210.22.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V210.22",
+    "size": 92160
+  },
+  "7ce54fe838aea8e28198e66f60231918aa14befcde3bccadbbc3c106b2fa354c": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V211.10.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V211.10",
+    "size": 92160
+  },
+  "7dbbcaf84a20a4d824d94fed02a3b6730e4427933922d09ddab36c7fd4c3f6f3": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V157/B2500V2_All_V157.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V2_All_V157",
+    "size": 83968
+  },
+  "80488741f137e3a88fcfbc3d9214dc2fa14bf5a3c7465829e227f97b7c5e5ccc": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V140.bin",
+      "HMB-1/V140/B2500_All_V140.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V140",
+    "size": 96256
+  },
+  "836e4fe03a85c5147ae891c12b747f7377e5ed11331bb3f5ca80fe04e3897982": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V253/B2500V23_All_V253.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V253.1",
+    "size": 92160
+  },
+  "865caaf7a42b2695a1642ea569dda2e45184a8e50227b294799609393b64431d": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V210.21.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V210.21",
+    "size": 92160
+  },
+  "87c70eecc540f0993130803f1dce9f453d73f91b9a6823e1b49b88c9fd87dc4c": {
+    "app": 30720,
+    "files": [
+      "HMJ-2/V108/2025042309463735c966268.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V108-20250423094637",
+    "size": 145408
+  },
+  "8b9d0f4d97e54f75fa045a58544509180168f2bbf0c53c704443a4dc939ad21c": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V211.2.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V211.2",
+    "size": 92160
+  },
+  "8c566aed85899a53e95352c63fdc8ce8fa885d35adcf6c531d8c661780fbb06f": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V221.6.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V221.6",
+    "size": 106496
+  },
+  "8de5ae9218dabea316546b09a1d8e7aa77bf60ccea2113af45353c22347b3dfb": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V241/B2500V23_All_V241.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V241.1",
+    "size": 92160
+  },
+  "8e1ab93032e8151d76fb14eb2bcdfc199ba3ded6b2da3a3b4f07696b7111fd5e": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V142.6.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V142.6",
+    "size": 104448
+  },
+  "8e71910c1f62b8cb2a36dbfa468431b20a3bfe17070f64f19ef270745b8c041e": {
+    "app": 30720,
+    "files": [
+      "B2500V23_All_V224.3.bin",
+      "HMA-1/V224/B2500V23_All_V224.3.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V224.3",
+    "size": 159744
+  },
+  "8f6280a02d3787258497e716bac7febdd3342eb8a9934ae8a17b7a70c0811be4": {
+    "app": 30720,
+    "files": [
+      "HMJ-1/V106/202503241452038b23f4065.bin",
+      "HMJ-2/V106/202503241452038b23f4065.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V106-20250324145203",
+    "size": 137216
+  },
+  "9440fff0cb8e5f3ee8cf1bc23b80de6c95d94e71e0e8dc25a9c7db7b6dcb3ab4": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V211.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V211.1",
+    "size": 92160
+  },
+  "947dd5bb8aa58e481526689672e7cd08d0ad5adb771f646df30783cda9e1b8c3": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V136.bin",
+      "HMB-1/V136/B2500_All_V136.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V136",
+    "size": 90112
+  },
+  "97ce64fc8b44a68bc44c6bcfd4afbff789ce2c54e7b95ca6adcc5030df7da96b": {
+    "app": 30720,
+    "files": [
+      "HMJ-1/V112/20250606174922159913669.bin",
+      "HMJ-2/V112/20250606174922159913669.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V112-20250606174922",
+    "size": 155648
+  },
+  "9d859dc2d46a7440060bb4a5efe9d651bc0a7d598fe2344a8b167d28e842fd2d": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V255/B2500V23_All_V255.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V255.1",
+    "size": 92160
+  },
+  "9f31137058fb54bfcffb8560f1ffae92577836e6c719191e35027559f6ed4257": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V200.2.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V200.2",
+    "size": 92160
+  },
+  "a21940390eecd95851348385d95b7b2dbf2211adcaa304004a19ba942b41bffd": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V220.12.bin",
+      "HMA-1/V220/B2500V23_All_V220.12.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V220.12",
+    "size": 106496
+  },
+  "a4922da82137b66cf6b86e8fa5cb92c3e5a83618223e3a2a46ed2237d6926789": {
+    "app": 0,
+    "files": [
+      "B2500_All_V128.bin",
+      "HMB-1/V128/B2500_All_V128.bin"
+    ],
+    "layout": "single",
+    "name": "HMB B2500_All_V128",
+    "size": 67584
+  },
+  "a686022b6872545f3f3c4f1dc889cc295f9298cdf07dde3be757ba73aef2307f": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V218.7.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V218.7",
+    "size": 102400
+  },
+  "a713c02ce703d9f287dd9c298be752a4ba87cfb4a4f14a3a810a2274b2bc424f": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V219.2.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V219.2",
+    "size": 102400
+  },
+  "a7c8f9d9d66577eef79eab6fc5b6b648a0ac7e879d39d188b7571c2318516e3d": {
+    "app": 30720,
+    "files": [
+      "HMJ-2/V116/202508051050536604e3965.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V116-20250805105053",
+    "size": 163840
+  },
+  "aa811b91cbc4fd862efdb8d15b989798e632b52aae83df40db294cfaf1c33e57": {
+    "app": 30720,
+    "files": [
+      "HMJ-1/V226/20250415175951b4d318415.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V226-20250415175951",
+    "size": 143360
+  },
+  "b304d3b1644da0624a7a38790b7458b2f7f3ae6fce9ff1df5b2a87eb5cf38561": {
+    "app": 30720,
+    "files": [
+      "HMJ-2/V118/20250828094716d33f08183.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V118-20250828094716",
+    "size": 163840
+  },
+  "b69e64bc14dc2dbb1bd1c816f3b984719dc83cea7e3cd9bf5872df4261818910": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V133.bin",
+      "HMB-1/V133/B2500_All_V133.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V133",
+    "size": 81920
+  },
+  "b9f6246cb3de4370325b5ecd08578b840744e67ee55a5e8adc989cdff6d26dfc": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V219.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V219.1",
+    "size": 102400
+  },
+  "bb5945d276d1b95f8d95aa95b7b124c1c8ad64318bd0d3053266c4ca345710c4": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V218.8.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V218.8",
+    "size": 100352
+  },
+  "bd9652c51b28eee73d9ec7ac395ee9f61a78b74555f62b2abb0875958d04ded0": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V219.7.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V219.7",
+    "size": 102400
+  },
+  "c082414cc45d92307675e54989f81d4fa952adbe3dee74c2ef8b1454f9736197": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V141.11.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V141.11",
+    "size": 100352
+  },
+  "c0b4b0ffac0fea53d5c839f7ef57a4389284159757152ce674c56839d50329f1": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V219.8.bin",
+      "HMA-1/V219/B2500V23_All_V219.8.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V219.8",
+    "size": 102400
+  },
+  "c654eb9fa0fe9f54fc28ddf461b14ecce07751a89a55c0c8d5b68354e29ca77e": {
+    "app": 30720,
+    "files": [
+      "HMA-1/V228/20250523152959ec0dd8106.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA V228-20250523152959",
+    "size": 147456
+  },
+  "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c": {
+    "app": 30720,
+    "files": [
+      "HMA-1/V232/20250811142555618dc1427.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA V232-20250811142555",
+    "size": 196608
+  },
+  "ca5ef8ea0fcb8aa4e7c7f63bf951b5b624ff4f0d8f9936b16061ad2e8c8e39f6": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V138.bin",
+      "HMB-1/V138/B2500_All_V138.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V138",
+    "size": 96256
+  },
+  "cb42fad9b65b380d9aff621c4f7eb05c4a2833a1707b26bbab4bb5f77cf1e340": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V210.26.bin",
+      "HMA-1/V210/B2500V23_All_V210.26.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V210.26",
+    "size": 92160
+  },
+  "cd965eb3382198d4f16c929f74dc6fd8b81c9507a4a85b6a087f235ae6e8fc40": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V218.6.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V218.6",
+    "size": 102400
+  },
+  "cfee19e50532483f4a163e000820bd14b1067c884ad2d29aab8a75581daef25d": {
+    "app": 10240,
+    "files": [
+      "HMA-1/V251/B2500V23_All_V251.1.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V251.1",
+    "size": 92160
+  },
+  "d1d592e70b28596ff1cebb0bd63c7b96b9e5d8d962861a236833f5adde34548a": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V218.10.bin",
+      "HMA-1/V218/B2500V23_All_V218.10.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V218.10",
+    "size": 102400
+  },
+  "d355dc238f7561fe3ed9f11d5fead2699b4cf795d75afaa22c5b39c9c51167b2": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V221.3.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V221.3",
+    "size": 106496
+  },
+  "d3dba5115f341ff71723ff0c47e5ec3893ec126135b67bb6b228f464bdc7b46a": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V139.bin",
+      "HMB-1/V139/B2500_All_V139.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V139",
+    "size": 96256
+  },
+  "d59ca981a70f34aba884e57acc9df6c93721afd3b64afd41fb9a9944d3271597": {
+    "app": 30720,
+    "files": [
+      "HMJ-2/V113/202506301452135a53a7921.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V113-20250630145213",
+    "size": 155648
+  },
+  "d5d2f9e18a3e8645bbb4d6f4576ce9438d8d6876d4358acbf042398fb2511c11": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V214.2.bin",
+      "HMA-1/V214/B2500V23_All_V214.2.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V214.2",
+    "size": 94208
+  },
+  "d728076f9276f09152b8f10b3ee297934a1c5ee2caac07bb9f5709a09fd85942": {
+    "app": 30720,
+    "files": [
+      "B2500V23_All_V223.1.bin"
+    ],
+    "layout": "migration",
+    "name": "HMA B2500V23_All_V223.1",
+    "size": 92161
+  },
+  "e2b2ef59140271c0ce3735a5930c7a702d6157efe287fa5cd0d5db89bf04f5e8": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V142.255.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V142.255",
+    "size": 96256
+  },
+  "e7a51c7da6cb4559665053b34dccd0aea91cf65b190abe6266b514a9945a7427": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V215.5.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V215.5",
+    "size": 94208
+  },
+  "e97ba997da17d59409f36a4a6427755b26f6053085d7884afa5cc3cc46d710b4": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V216.17.bin",
+      "HMA-1/V216/B2500V23_All_V216.17.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V216.17",
+    "size": 102400
+  },
+  "eeb740834d130663b35413ab361f3ba1e4c2b11b6c7e157fb799a09a3197a820": {
+    "app": 30720,
+    "files": [
+      "HMJ-1/V104/20250220175152ba0211767.bin",
+      "HMJ-2/V104/20250220175152ba0211767.bin"
+    ],
+    "layout": "standard",
+    "name": "HMJ V104-20250220175152",
+    "size": 135168
+  },
+  "f119210d5c6995ff40101aad835bffb7ee76847c0232f2f92c589d859ef90841": {
+    "app": 10240,
+    "files": [
+      "B2500_All_V135.bin",
+      "HMB-1/V135/B2500_All_V135.bin"
+    ],
+    "layout": "standard",
+    "name": "HMB B2500_All_V135",
+    "size": 86016
+  },
+  "f6b2b69c0c20b9485ced8699d26ef45dcba5c5cf32927a2b246431d7db4ece1e": {
+    "app": 0,
+    "files": [
+      "B2500_All_V121.bin",
+      "HMB-1/V121/B2500_All_V121.bin"
+    ],
+    "layout": "single",
+    "name": "HMB B2500_All_V121",
+    "size": 63488
+  },
+  "f8dfd33f0f6bf8210eb8d629fbcb1f138a47bdd6d976583f7288ea8e9ef23aa8": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V215.3.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V215.3",
+    "size": 120832
+  },
+  "fa82781b2169e51a05b832e72c7f2d340c1d1fa4bc90916138205a27c68c219a": {
+    "app": 30720,
+    "files": [
+      "HMA-1/V221/B2500V23_All_V221.1.bin",
+      "HMJ-1/V101/20250218162411dd24e9656.bin",
+      "HMJ-2/V101/20250218162411dd24e9656.bin"
+    ],
+    "layout": "migration",
+    "name": "HMA B2500V23_All_V221.1",
+    "size": 92160
+  },
+  "fab1341c6857389c522152f3fd8e39ee892e0e831c7c96a00a13b0ecf058d4bf": {
+    "app": 10240,
+    "files": [
+      "B2500V23_All_V200.5.bin"
+    ],
+    "layout": "standard",
+    "name": "HMA B2500V23_All_V200.5",
+    "size": 98304
+  },
+  "fde305fc337a9c01507ae4eeba6e88600ca272a819c925c0c13cfffb2866a335": {
+    "app": 0,
+    "files": [
+      "B2500_All_V124.bin",
+      "HMB-1/V124/B2500_All_V124.bin"
+    ],
+    "layout": "single",
+    "name": "HMB B2500_All_V124",
+    "size": 65536
+  }
+}

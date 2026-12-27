@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.bin
+*.hex
+*.elf
+*.zip
+*.pem
+.env
+secrets.yaml
+manifest.json
+lab/
+local/
+fresh-output/

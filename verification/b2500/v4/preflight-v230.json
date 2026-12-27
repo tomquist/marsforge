@@ -1,0 +1,81 @@
+{
+  "stock_sha256": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+  "sha256": "6849194270550afc128caf496a8e881e671bd1a62eeaeaaae1e96fefcc731b58",
+  "profile": "HMA-1 V230",
+  "risk": "native_code",
+  "option_groups": {
+    "literal": [
+      "ble_advertising_units",
+      "mqtt_keepalive_s"
+    ],
+    "communications": [
+      "http_domain",
+      "mqtt_topic_root"
+    ],
+    "native_code": [
+      "mqtt_host",
+      "mqtt_port"
+    ]
+  },
+  "image_checks": {
+    "layout": "ble_recovery",
+    "app_offset": "0x7800",
+    "vector_check": true,
+    "loader_sha256": "0a8bbcb23f659cc7078eec3608c2990a1eee37283a4d1e8ef03558ca98783b35",
+    "checksum_check": true,
+    "changed_bytes": 664,
+    "changed_page_offsets": [
+      "0x7000",
+      "0xa000",
+      "0x18000",
+      "0x18800",
+      "0x1a800",
+      "0x1b000",
+      "0x28800",
+      "0x2f000",
+      "0x2f800"
+    ]
+  },
+  "programmer_file_review_supported": true,
+  "file_rehearsal": {
+    "backups_match": true,
+    "backup_sha256": "0b26f362888c5d1d02d54680448328534f571d329c91fd0cb64473006b0c77a9",
+    "expected_install_sha256": "7079d47d79522e3837c7a6f8e4d486091f956c12cfca4f317b4ed92da7f8dd32",
+    "sparse_files": "provided",
+    "covered_file_boundaries": 2322,
+    "install_readback": null,
+    "restore_readback": null
+  },
+  "physical_install": "blocked",
+  "unverified": [
+    "hardware_identity_and_geometry",
+    "backup_provenance",
+    "external_configuration",
+    "independent_physical_recovery",
+    "electrical_and_thermal_safety"
+  ],
+  "fixture": "Two independent Marsemu power-on snapshots after 5 ms, synthetic UID 00 through 0b. Offline sparse HEX file rehearsal only.",
+  "space": {
+    "stock": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+    "patched": "6849194270550afc128caf496a8e881e671bd1a62eeaeaaae1e96fefcc731b58",
+    "name": "HMA V230-20250805102235",
+    "file_bytes": 196608,
+    "application_bytes": 165888,
+    "growth": 0,
+    "original_ff_tail": 1208,
+    "allocated_in_tail": 32,
+    "gaps": [
+      {
+        "offset": "0x2fb48",
+        "size": 696
+      },
+      {
+        "offset": "0x2fe20",
+        "size": 480
+      }
+    ],
+    "unallocated_tail": 1176,
+    "largest_gap": 696,
+    "at_end": 480
+  }
+}

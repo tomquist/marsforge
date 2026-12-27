@@ -1,0 +1,130 @@
+{
+  "sha256": "dfab8cdfb83d8472a16b2017044816bf4140fc211d31dcd096a4d02f49aaf5c4",
+  "soc": 50,
+  "raised_cell": 4,
+  "lift": 5,
+  "fixture": true,
+  "cpi": 6,
+  "seconds": 32,
+  "samples": [
+    {
+      "second": 5,
+      "balance_mask": 0,
+      "min_mv": 3300,
+      "max_mv": 3305,
+      "current_a": -0.09,
+      "pack_v": 46.204
+    },
+    {
+      "second": 10,
+      "balance_mask": 0,
+      "min_mv": 3300,
+      "max_mv": 3305,
+      "current_a": -0.09,
+      "pack_v": 46.204
+    },
+    {
+      "second": 15,
+      "balance_mask": 0,
+      "min_mv": 3300,
+      "max_mv": 3305,
+      "current_a": -0.09,
+      "pack_v": 46.204
+    },
+    {
+      "second": 20,
+      "balance_mask": 0,
+      "min_mv": 3300,
+      "max_mv": 3305,
+      "current_a": -0.09,
+      "pack_v": 46.204
+    },
+    {
+      "second": 25,
+      "balance_mask": 0,
+      "min_mv": 3300,
+      "max_mv": 3305,
+      "current_a": -0.09,
+      "pack_v": 46.204
+    },
+    {
+      "second": 30,
+      "balance_mask": 0,
+      "min_mv": 3303,
+      "max_mv": 3308,
+      "current_a": 3.91,
+      "pack_v": 46.25
+    },
+    {
+      "second": 32,
+      "balance_mask": 0,
+      "min_mv": 3304,
+      "max_mv": 3309,
+      "current_a": 4.69,
+      "pack_v": 46.261
+    }
+  ],
+  "reads": [
+    {
+      "register": "0x0",
+      "size": 26,
+      "count": 2
+    },
+    {
+      "register": "0x1",
+      "size": 1,
+      "count": 1
+    },
+    {
+      "register": "0x40",
+      "size": 1,
+      "count": 21
+    },
+    {
+      "register": "0x43",
+      "size": 1,
+      "count": 19
+    },
+    {
+      "register": "0x44",
+      "size": 1,
+      "count": 19
+    },
+    {
+      "register": "0x45",
+      "size": 1,
+      "count": 38
+    },
+    {
+      "register": "0x46",
+      "size": 6,
+      "count": 19
+    },
+    {
+      "register": "0x4e",
+      "size": 28,
+      "count": 19
+    },
+    {
+      "register": "0x6e",
+      "size": 2,
+      "count": 4
+    },
+    {
+      "register": "0x70",
+      "size": 1,
+      "count": 19
+    },
+    {
+      "register": "0x71",
+      "size": 1,
+      "count": 19
+    }
+  ],
+  "balance_writes": [],
+  "replies": [],
+  "bad_crc": 0,
+  "fault": null,
+  "resets": 0,
+  "reset_count": 1
+}

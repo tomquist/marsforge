@@ -1,0 +1,23 @@
+{
+  "stock": {
+    "sha256": "613fe4ec4757d6656dd3dc428db15db6bf94f06836ce4d5315b9d9ab099f984f",
+    "model": "b2500-v1",
+    "at": [
+      "AT+QBLEADVPARAM=150,150",
+      "AT+QMTCFG=\"keepalive\",0,60"
+    ],
+    "topic_root": "hame_energy",
+    "subscribed": true
+  },
+  "candidate": {
+    "sha256": "89a994ae586d11ba9ffacabee16f8ab40904e13cdb25a3bbcd2e2db5aedc7520",
+    "model": "b2500-v1",
+    "at": [
+      "AT+QBLEADVPARAM=200,200",
+      "AT+QMTCFG=\"keepalive\",0,45"
+    ],
+    "topic_root": "hame_energy",
+    "subscribed": true
+  },
+  "scope": "communications boot"
+}

@@ -1,0 +1,91 @@
+{
+  "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+  "sha256": "76023b271fc797eff4d0b34906d1ab621fc27390262e1d88ebae856b684f1f4b",
+  "profile": "HMA-1 V232",
+  "risk": "native_code",
+  "option_groups": {
+    "literal": [
+      "ble_advertising_units",
+      "fix_duplicate_h2",
+      "mqtt_keepalive_s"
+    ],
+    "communications": [
+      "http_domain",
+      "http_timeout_s",
+      "mqtt_topic_root",
+      "private_clock"
+    ],
+    "native_code": [
+      "heatsink_adc",
+      "mqtt_host",
+      "mqtt_port"
+    ]
+  },
+  "image_checks": {
+    "layout": "ble_recovery",
+    "app_offset": "0x7800",
+    "vector_check": true,
+    "loader_sha256": "1dfd738e2960c8061f89ef13cc89dfb665840557ec993f39dd3b52e60eb84868",
+    "checksum_check": true,
+    "changed_bytes": 905,
+    "changed_page_offsets": [
+      "0x7000",
+      "0xa000",
+      "0x12800",
+      "0x18000",
+      "0x18800",
+      "0x1a800",
+      "0x1b000",
+      "0x1b800",
+      "0x29000",
+      "0x2f000",
+      "0x2f800"
+    ]
+  },
+  "programmer_file_review_supported": true,
+  "file_rehearsal": {
+    "backups_match": true,
+    "backup_sha256": "6758c32c48151b582a2b0ec8e83c35476e812aa8ec00c28a0a5d90a0e33f6cd0",
+    "expected_install_sha256": "42e51a62ab73033b551cfb6f022cab4bc6f546432bc6c85aff0048b38fc32b4f",
+    "sparse_files": "provided",
+    "covered_file_boundaries": 2838,
+    "install_readback": null,
+    "restore_readback": null
+  },
+  "physical_install": "blocked",
+  "unverified": [
+    "hardware_identity_and_geometry",
+    "backup_provenance",
+    "external_configuration",
+    "independent_physical_recovery",
+    "electrical_and_thermal_safety"
+  ],
+  "fixture": "Two independent Marsemu power-on snapshots after 5 ms, synthetic UID 00 through 0b. Offline sparse HEX file rehearsal only.",
+  "space": {
+    "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "patched": "76023b271fc797eff4d0b34906d1ab621fc27390262e1d88ebae856b684f1f4b",
+    "name": "HMA V232-20250811142555",
+    "file_bytes": 196608,
+    "application_bytes": 165888,
+    "growth": 0,
+    "original_ff_tail": 524,
+    "allocated_in_tail": 262,
+    "gaps": [
+      {
+        "offset": "0x2fdf4",
+        "size": 12
+      },
+      {
+        "offset": "0x2fe20",
+        "size": 96
+      },
+      {
+        "offset": "0x2ff66",
+        "size": 154
+      }
+    ],
+    "unallocated_tail": 262,
+    "largest_gap": 154,
+    "at_end": 154
+  }
+}

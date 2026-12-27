@@ -1,0 +1,9 @@
+{
+  "mqtt_host": "mqtt.test",
+  "mqtt_port": 8883,
+  "mqtt_keepalive_s": 30,
+  "mqtt_topic_root": "plant",
+  "ble_advertising_units": 200,
+  "http_domain": "lab.test",
+  "heatsink_adc": true
+}

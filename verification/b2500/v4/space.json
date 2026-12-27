@@ -1,0 +1,1829 @@
+{
+  "scope": "Unallocated 0xff padding inside the exact stock file. No hardware allocation inferred.",
+  "reports": [
+    {
+      "stock": "029a1a17c1e0fccd6b10a2796aba56e02f651108bab9ed2f990c238beb403541",
+      "patched": "872d9ecb2f91b9ce75fba095a3602fd90734e6180abd77b76b07ea53d9c18a09",
+      "name": "HMA B2500V2_All_V119",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 1432,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16268",
+          "size": 1432
+        }
+      ],
+      "unallocated_tail": 1432,
+      "largest_gap": 1432,
+      "at_end": 1432
+    },
+    {
+      "stock": "030d683eceaec2ae108667c15498bdc12c8a5d77bd168318ef535c8cb6a7a0ea",
+      "patched": "7cec3acaecb6e1b09bbe85d5952bd45ffe7560571f3fb9758c46730c646d6e9e",
+      "name": "HMA B2500V23_All_V219.10",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1908,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1888c",
+          "size": 1908
+        }
+      ],
+      "unallocated_tail": 1908,
+      "largest_gap": 1908,
+      "at_end": 1908
+    },
+    {
+      "stock": "03fbc0e97beeb81504150f05094b35f2e9eaa7398a65ea16cf7496dd0cf59428",
+      "patched": "bb223dacdb60b57cb7de0368ebf4f27805f433fde41f556ae632c2bcfb19e257",
+      "name": "HMA B2500V23_All_V214.13",
+      "file_bytes": 120832,
+      "application_bytes": 110592,
+      "growth": 0,
+      "original_ff_tail": 676,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1d55c",
+          "size": 676
+        }
+      ],
+      "unallocated_tail": 676,
+      "largest_gap": 676,
+      "at_end": 676
+    },
+    {
+      "stock": "04b95ef9a016b5983a5e886720447c02c3ee538406c404cea32e2538d3ed1913",
+      "patched": "04486941af5fbb0f22c749f42c432992c0ff8e9eb0253e6be93b1c98fd41669f",
+      "name": "HMA B2500V23_All_V215.1_AP_test",
+      "file_bytes": 96256,
+      "application_bytes": 86016,
+      "growth": 0,
+      "original_ff_tail": 1760,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x17120",
+          "size": 1760
+        }
+      ],
+      "unallocated_tail": 1760,
+      "largest_gap": 1760,
+      "at_end": 1760
+    },
+    {
+      "stock": "05cd2df5daff85dbf4809248dcd2a24ff22af3a30a4c719f2f49be860a416d5c",
+      "patched": "b6f56aab5bc531ad59d3c443df761e315530701fbb95b2ff1e10075841aa4066",
+      "name": "HMJ V115-20250716114701",
+      "file_bytes": 161792,
+      "application_bytes": 131072,
+      "growth": 0,
+      "original_ff_tail": 312,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x276c8",
+          "size": 312
+        }
+      ],
+      "unallocated_tail": 312,
+      "largest_gap": 312,
+      "at_end": 312
+    },
+    {
+      "stock": "0618866df678f0c2549247d9251bd2733b15e61ccbce2992dc21c06a171f9e6a",
+      "patched": "2c847d31be7f267440523cde0db4001059e5c401b670c89ee9bf94054a8ca50a",
+      "name": "HMA B2500V23_All_V217.18",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1936,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18870",
+          "size": 1936
+        }
+      ],
+      "unallocated_tail": 1936,
+      "largest_gap": 1936,
+      "at_end": 1936
+    },
+    {
+      "stock": "072e0de1021d786c281c395ffc59de9a95cd89b59f6e2763173e7017b1df22dd",
+      "patched": "4aa90b3e8cb0fccf64712cdb5ed01d8aa402e23a0d9697d4b2416905b5982e86",
+      "name": "HMJ V114-20250711181729",
+      "file_bytes": 161792,
+      "application_bytes": 131072,
+      "growth": 0,
+      "original_ff_tail": 308,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x276cc",
+          "size": 308
+        }
+      ],
+      "unallocated_tail": 308,
+      "largest_gap": 308,
+      "at_end": 308
+    },
+    {
+      "stock": "07748346beb382eb8e1e6b4aa01a42176c817a42a55850d66c747c0bba406b95",
+      "patched": "6be6879b6a1e05c71d4c8ea7cdf8d2402e5894d4a39bae70bd07c3b1606cc4a0",
+      "name": "HMA B2500V23_All_V224.1",
+      "file_bytes": 151552,
+      "application_bytes": 120832,
+      "growth": 0,
+      "original_ff_tail": 464,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x24e30",
+          "size": 464
+        }
+      ],
+      "unallocated_tail": 464,
+      "largest_gap": 464,
+      "at_end": 464
+    },
+    {
+      "stock": "07ac4944271ccada81b5f7a88ea762a9a379426830821dd3e635b6ae0fb9ce0d",
+      "patched": "5bd63a0ea5a73a0af583093f9b1ed14218c4f2a178792130eb5b93df0c803233",
+      "name": "HMA B2500V23_All_V219.11",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1932,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18874",
+          "size": 1932
+        }
+      ],
+      "unallocated_tail": 1932,
+      "largest_gap": 1932,
+      "at_end": 1932
+    },
+    {
+      "stock": "09a0d60fde6f2b47813f013b43e37b06a4315af6be5e94e8ae5e8d3c1391fbb8",
+      "patched": "7d1aa18ce73d3d4a4484714ce380754ee53765aecaa0e68cc771bd176a3269a8",
+      "name": "HMA B2500V23_All_V255.2",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 696,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16548",
+          "size": 696
+        }
+      ],
+      "unallocated_tail": 696,
+      "largest_gap": 696,
+      "at_end": 696
+    },
+    {
+      "stock": "0a360e68f1b34ef6d7ec2b7727d70d69069898c236e557af97941b5a79ecbc4d",
+      "patched": "14acd24221bcbe0eb4e31eb828754fe3830f59666f12963fc0a0c26fc98bdc17",
+      "name": "HMA B2500V23_All_V221.4",
+      "file_bytes": 106496,
+      "application_bytes": 96256,
+      "growth": 0,
+      "original_ff_tail": 1984,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x19840",
+          "size": 1984
+        }
+      ],
+      "unallocated_tail": 1984,
+      "largest_gap": 1984,
+      "at_end": 1984
+    },
+    {
+      "stock": "0b76e195905c1870b702ab21b7bf4263180a15320b5fded0247185ed7ab58a58",
+      "patched": "ac119d2a664c41397c0d3b1615b901cf357076991e30c4e939c72d0f7a9299a6",
+      "name": "HMA B2500V23_All_V200.1",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 1212,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16344",
+          "size": 1212
+        }
+      ],
+      "unallocated_tail": 1212,
+      "largest_gap": 1212,
+      "at_end": 1212
+    },
+    {
+      "stock": "0bfa906c80c924b2fc085053cb4912e4c6a23f26995dd06bfe280022349f8c56",
+      "patched": "0a840cfaed1663d4071292a5e48575cda84b2a5fb70b4c5c9e08ef77151715fe",
+      "name": "HMA B2500V23_All_V243.1",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 628,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1658c",
+          "size": 628
+        }
+      ],
+      "unallocated_tail": 628,
+      "largest_gap": 628,
+      "at_end": 628
+    },
+    {
+      "stock": "12219dd24f40525d24d148e5fbe0b47c8e4350709696c095ee58f3c61c750369",
+      "patched": "59444e0dbcd7bc8e3a9c56c296b0337d068a959cdcd688a057eae4316b0b11db",
+      "name": "HMA B2500V23_All_V217.22",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1300,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18aec",
+          "size": 1300
+        }
+      ],
+      "unallocated_tail": 1300,
+      "largest_gap": 1300,
+      "at_end": 1300
+    },
+    {
+      "stock": "133fd91cf570112755dac6a8eac2398e48e63a65d892e3374ed6c3fa8a089c26",
+      "patched": "44e50f92d146e897cb51315b709c835e13e2dfb8fbafe6a543e55865fc5cf2a8",
+      "name": "HMA B2500V2_All_V160.1",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 548,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x165dc",
+          "size": 548
+        }
+      ],
+      "unallocated_tail": 548,
+      "largest_gap": 548,
+      "at_end": 548
+    },
+    {
+      "stock": "222e2634c19f4b78f1b5aba05570cfa640c06133ff78e855502879311e06b3b7",
+      "patched": "885b045025f6ca0bfb580baa439fdd8ff3a11d2c2b2d388858ec3d5b74cc833c",
+      "name": "HMA B2500V23_All_V226.5",
+      "file_bytes": 143360,
+      "application_bytes": 112640,
+      "growth": 0,
+      "original_ff_tail": 1008,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x22c10",
+          "size": 1008
+        }
+      ],
+      "unallocated_tail": 1008,
+      "largest_gap": 1008,
+      "at_end": 1008
+    },
+    {
+      "stock": "27dda84e0c9f81610662dc763aa8a7ff419abe3d92bde8647845e6a9f1e0b70f",
+      "patched": "340b54049114511f59686186cf001bc2cb6aa5224a3427de9e60e8da79c7a7a3",
+      "name": "HMA B2500V23_All_V222.1",
+      "file_bytes": 151552,
+      "application_bytes": 120832,
+      "growth": 0,
+      "original_ff_tail": 484,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x24e1c",
+          "size": 484
+        }
+      ],
+      "unallocated_tail": 484,
+      "largest_gap": 484,
+      "at_end": 484
+    },
+    {
+      "stock": "281fa1f86c352d550a97e9ebdd3eab3975b78901ab07fd89b668e351b1798a2d",
+      "patched": "ab0aae8a28ca1b7c189bc9d3036c29bff9f4addb04301f44a1a50912aa59ac13",
+      "name": "HMB B2500_All_V142.11",
+      "file_bytes": 104448,
+      "application_bytes": 94208,
+      "growth": 0,
+      "original_ff_tail": 336,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x196b0",
+          "size": 336
+        }
+      ],
+      "unallocated_tail": 336,
+      "largest_gap": 336,
+      "at_end": 336
+    },
+    {
+      "stock": "2ca14fc27f2c059a6ca7a37b324f075d83b8d2f7e9ceb3b15cacce83b9542d73",
+      "patched": "699079722f5b09b495b565d6e13ebb42b2aeb3d9e959c5ffc570fe6525c0e82a",
+      "name": "HMJ V110-20250515160355",
+      "file_bytes": 147456,
+      "application_bytes": 116736,
+      "growth": 0,
+      "original_ff_tail": 272,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x23ef0",
+          "size": 272
+        }
+      ],
+      "unallocated_tail": 272,
+      "largest_gap": 272,
+      "at_end": 272
+    },
+    {
+      "stock": "2daed8c459d4427a6e9280f15ea7b8dc3dd7e907a85908a6622762ff6bf88c03",
+      "patched": "8d76d9ab44ecf478af1148bfdef85b6181eddef3cd518398181032035d546077",
+      "name": "HMJ V100-20241223165647",
+      "file_bytes": 108544,
+      "application_bytes": 98304,
+      "growth": 0,
+      "original_ff_tail": 1124,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1a39c",
+          "size": 1124
+        }
+      ],
+      "unallocated_tail": 1124,
+      "largest_gap": 1124,
+      "at_end": 1124
+    },
+    {
+      "stock": "33435dbca4e2f178c553b1424667ef25838516a06f30823dec157e229bfb3e15",
+      "patched": "7998d42c95d79b9e184b4361225554b20930e6c097ccc6d6c08dc4358839b054",
+      "name": "HMA B2500V23_All_V212.18",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 664,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16568",
+          "size": 664
+        }
+      ],
+      "unallocated_tail": 664,
+      "largest_gap": 664,
+      "at_end": 664
+    },
+    {
+      "stock": "345c7050470f21116f0720c814b1638ebcc888099ec24498a2aaac33859718c1",
+      "patched": "7cd69f817de55499929c4d36e9bc8a44d5e2f156c114290a556a637345062382",
+      "name": "HMJ V108-20250409115220",
+      "file_bytes": 145408,
+      "application_bytes": 114688,
+      "growth": 0,
+      "original_ff_tail": 1672,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x23178",
+          "size": 1672
+        }
+      ],
+      "unallocated_tail": 1672,
+      "largest_gap": 1672,
+      "at_end": 1672
+    },
+    {
+      "stock": "3aa64571d64b145d17d85f333a58f6ee423946a8f726141c575185c1f6ec6ec9",
+      "patched": "9f44fd28e7f8dafe4266074d54644f2810575ea2136338a58321544018dc6d86",
+      "name": "HMB B2500_All_V141.5",
+      "file_bytes": 100352,
+      "application_bytes": 90112,
+      "growth": 0,
+      "original_ff_tail": 1696,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18160",
+          "size": 1696
+        }
+      ],
+      "unallocated_tail": 1696,
+      "largest_gap": 1696,
+      "at_end": 1696
+    },
+    {
+      "stock": "3e5e8ba45c4c533be907388d264835b9a66c41d70eb2d6126fb09be19a0c3302",
+      "patched": "121ed4a06e2291b082db381dd8c713b3ba9b97abcd67eeb3a7b31efa4ee3891f",
+      "name": "HMA B2500V23_All_V220.11",
+      "file_bytes": 104448,
+      "application_bytes": 94208,
+      "growth": 0,
+      "original_ff_tail": 160,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x19760",
+          "size": 160
+        }
+      ],
+      "unallocated_tail": 160,
+      "largest_gap": 160,
+      "at_end": 160
+    },
+    {
+      "stock": "3e6e14d9aaff5e7e4722b1e53df3e97ac62199fc899a061ef32c19f681517d4b",
+      "patched": "e52fc780dbe0e3963c50e148003021a59ac964d3699ed75c44f4b16aee4444a2",
+      "name": "HMB B2500_All_V138.3",
+      "file_bytes": 96256,
+      "application_bytes": 86016,
+      "growth": 0,
+      "original_ff_tail": 1612,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x171b4",
+          "size": 1612
+        }
+      ],
+      "unallocated_tail": 1612,
+      "largest_gap": 1612,
+      "at_end": 1612
+    },
+    {
+      "stock": "43662ecbc139215d31f0ce44db5312c1f3c234c45fc2771236ceb1a1e30b37d5",
+      "patched": "db52d0a75c6c6f33ab71eeea302c80fe864e3248085877c1f7ada96fec0faebb",
+      "name": "HMA B2500V23_All_V218.5",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1428,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18a6c",
+          "size": 1428
+        }
+      ],
+      "unallocated_tail": 1428,
+      "largest_gap": 1428,
+      "at_end": 1428
+    },
+    {
+      "stock": "44eb92f9fc607107f6f9b2da78f53f854a76336944c3ba18fc817e3babc37ce7",
+      "patched": "ec9a35ae87e1d94290038e456c2d92b823f4c08f34a4abc14df90083aa1d18ee",
+      "name": "HMB B2500_All_V131",
+      "file_bytes": 81920,
+      "application_bytes": 71680,
+      "growth": 0,
+      "original_ff_tail": 1980,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x13844",
+          "size": 1980
+        }
+      ],
+      "unallocated_tail": 1980,
+      "largest_gap": 1980,
+      "at_end": 1980
+    },
+    {
+      "stock": "4c03afdbd3fcae100173842495c08b38640b677f2f3e4838efbd2a4bfe3d44d2",
+      "patched": "c39ea964e6d9582e7ce17277ffd61ec1ea11983e17cc478785f65d708ed66e93",
+      "name": "HMA B2500V23_All_V224.8",
+      "file_bytes": 163840,
+      "application_bytes": 133120,
+      "growth": 0,
+      "original_ff_tail": 574,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x27dc2",
+          "size": 574
+        }
+      ],
+      "unallocated_tail": 574,
+      "largest_gap": 574,
+      "at_end": 574
+    },
+    {
+      "stock": "5384dfdbf0d8bd6602a2c50eca033f014c0554eb2be3612059adfa2bc5f3ee2a",
+      "patched": "1a9b32c39477a5d3b13d49df451061c948a9b0dd9486fca3160c73a0661aa5d2",
+      "name": "HMA B2500V23_All_V224.5",
+      "file_bytes": 161792,
+      "application_bytes": 131072,
+      "growth": 0,
+      "original_ff_tail": 1942,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x2706a",
+          "size": 1942
+        }
+      ],
+      "unallocated_tail": 1942,
+      "largest_gap": 1942,
+      "at_end": 1942
+    },
+    {
+      "stock": "53dae70b91380d7482704eb8151959c5426dc48f41150e96a001f3937407dcfd",
+      "patched": "9c3fbc79965d2bc7d0f81c9b3a213db9c66cfa2b2017a24e10568d487aefd1c1",
+      "name": "HMB B2500_All_V123",
+      "file_bytes": 63488,
+      "application_bytes": 63488,
+      "growth": 0,
+      "original_ff_tail": 376,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0xf688",
+          "size": 376
+        }
+      ],
+      "unallocated_tail": 376,
+      "largest_gap": 376,
+      "at_end": 376
+    },
+    {
+      "stock": "595ff7ef2603bac77538f699de604e1ac54eb1f561ff62a90bde23e81bc66555",
+      "patched": "051cd7114f5f164cc064179843d443cb631736ff1f88de26a41af259c39ff8ec",
+      "name": "HMA B2500V23_All_V163",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 856,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x164a8",
+          "size": 856
+        }
+      ],
+      "unallocated_tail": 856,
+      "largest_gap": 856,
+      "at_end": 856
+    },
+    {
+      "stock": "5b6d44fb85df5ab13308d786ebc98f2c3bea479ab3be39edb4ce719712230045",
+      "patched": "190050c9cdac7e00fddeca4fba087dfbd94ef195b890420dde14e49e5e150e46",
+      "name": "HMA V228-20250515160229",
+      "file_bytes": 145408,
+      "application_bytes": 114688,
+      "growth": 0,
+      "original_ff_tail": 1316,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x232dc",
+          "size": 1316
+        }
+      ],
+      "unallocated_tail": 1316,
+      "largest_gap": 1316,
+      "at_end": 1316
+    },
+    {
+      "stock": "613fe4ec4757d6656dd3dc428db15db6bf94f06836ce4d5315b9d9ab099f984f",
+      "patched": "89a994ae586d11ba9ffacabee16f8ab40904e13cdb25a3bbcd2e2db5aedc7520",
+      "name": "HMB B2500_All_V144.1",
+      "file_bytes": 104448,
+      "application_bytes": 94208,
+      "growth": 0,
+      "original_ff_tail": 288,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x196e0",
+          "size": 288
+        }
+      ],
+      "unallocated_tail": 288,
+      "largest_gap": 288,
+      "at_end": 288
+    },
+    {
+      "stock": "619874b935b21e1cb09b202cee7e77b99f8302db0eeaeddb6cbb722e49f360cf",
+      "patched": "e7cedd68acceae58bb468730af6df67592a8b2491738c200e586e57b6bef27fe",
+      "name": "HMA B2500V23_All_V217.21",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1304,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18ae8",
+          "size": 1304
+        }
+      ],
+      "unallocated_tail": 1304,
+      "largest_gap": 1304,
+      "at_end": 1304
+    },
+    {
+      "stock": "64f3f8a35ee498191e610f148f3750590b72fe046c10c9b65e20fca1fc7a32e3",
+      "patched": "fc236ee200e610439fc81a04bb05d2217fd6b6302d9bdf94546f9604009ecfe1",
+      "name": "HMB B2500_All_V137",
+      "file_bytes": 96256,
+      "application_bytes": 86016,
+      "growth": 0,
+      "original_ff_tail": 1156,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1737c",
+          "size": 1156
+        }
+      ],
+      "unallocated_tail": 1156,
+      "largest_gap": 1156,
+      "at_end": 1156
+    },
+    {
+      "stock": "69178e7574e4d420dcef3f4b4c4cce3b808c1ed74fbf56e1b537840d146b7410",
+      "patched": "8aba7dca3b03425a0872f3184966e742cb5c10504319a86ce75885a34042ce78",
+      "name": "HMA B2500V23_All_V221.5",
+      "file_bytes": 106496,
+      "application_bytes": 96256,
+      "growth": 0,
+      "original_ff_tail": 1920,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x19880",
+          "size": 1920
+        }
+      ],
+      "unallocated_tail": 1920,
+      "largest_gap": 1920,
+      "at_end": 1920
+    },
+    {
+      "stock": "6cc1c3a9c4390809639266bceec9bb47e4dbf57df219135d5f26e7c09ef6351c",
+      "patched": "20df7b44e27c5d0ed251ffdee85586d5d4d4da7e16154e4b92e6dfc8aa6f3dc4",
+      "name": "HMA V229-20250617093653",
+      "file_bytes": 147456,
+      "application_bytes": 116736,
+      "growth": 0,
+      "original_ff_tail": 656,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x23d70",
+          "size": 656
+        }
+      ],
+      "unallocated_tail": 656,
+      "largest_gap": 656,
+      "at_end": 656
+    },
+    {
+      "stock": "6ebfc113d2a85d07079c243e8ccf60d28de477796ac7cafac2ed6b59a225331a",
+      "patched": "4c0dd9221f37c0625a90f0469050443527e6cd9186a9261ef68824ee5cf2f2b6",
+      "name": "HMB B2500_All_V134",
+      "file_bytes": 81920,
+      "application_bytes": 71680,
+      "growth": 0,
+      "original_ff_tail": 1392,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x13a90",
+          "size": 1392
+        }
+      ],
+      "unallocated_tail": 1392,
+      "largest_gap": 1392,
+      "at_end": 1392
+    },
+    {
+      "stock": "70e1ae9c85c2688a3b7d6b6b4bb2f5c72e7343cf2619b90d6df939b1e55935b6",
+      "patched": "da872409cc028832511a05d0db58669ac1a4357355600ae3cf7820cfe840dab6",
+      "name": "HMA B2500V23_All_V221.2",
+      "file_bytes": 106496,
+      "application_bytes": 96256,
+      "growth": 0,
+      "original_ff_tail": 1984,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x19840",
+          "size": 1984
+        }
+      ],
+      "unallocated_tail": 1984,
+      "largest_gap": 1984,
+      "at_end": 1984
+    },
+    {
+      "stock": "7374c355262242fd057aab02c57392dcaf813f468f731617327de5ced03dc761",
+      "patched": "c446ffc9faf23ba7cad054174ffa0b2bf58e74d1621f06ac3299a6dd6174018e",
+      "name": "HMJ V110-20250523160631",
+      "file_bytes": 149504,
+      "application_bytes": 118784,
+      "growth": 0,
+      "original_ff_tail": 256,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x24700",
+          "size": 256
+        }
+      ],
+      "unallocated_tail": 256,
+      "largest_gap": 256,
+      "at_end": 256
+    },
+    {
+      "stock": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+      "patched": "bee9ef1bcff5b42ca2591e290604f73a12041813875701cadd93757d6f6179c2",
+      "name": "HMA V230-20250805102235",
+      "file_bytes": 196608,
+      "application_bytes": 165888,
+      "growth": 0,
+      "original_ff_tail": 1208,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x2fb48",
+          "size": 1208
+        }
+      ],
+      "unallocated_tail": 1208,
+      "largest_gap": 1208,
+      "at_end": 1208
+    },
+    {
+      "stock": "753c284147642649352f0b434f8a4367657f1933827e2ea34d7ff1bf85672b48",
+      "patched": "5a84a38c91b6e89057878ee84adbf98c3e4dc431e6e2633b3d184a715a28d23a",
+      "name": "HMA B2500V23_All_V221.7",
+      "file_bytes": 106496,
+      "application_bytes": 96256,
+      "growth": 0,
+      "original_ff_tail": 1924,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1987c",
+          "size": 1924
+        }
+      ],
+      "unallocated_tail": 1924,
+      "largest_gap": 1924,
+      "at_end": 1924
+    },
+    {
+      "stock": "75812168e13a2a62f2dee59cff5257af5332efdaefa5c35be1d77313e81a274a",
+      "patched": "c340bcf2c993b403a5d5167b3184bfeb1f061436946a445d62b110863268df3a",
+      "name": "HMA B2500V23_All_V210.23",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 1200,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16350",
+          "size": 1200
+        }
+      ],
+      "unallocated_tail": 1200,
+      "largest_gap": 1200,
+      "at_end": 1200
+    },
+    {
+      "stock": "75a5930fa12f51ac0af52f995d54159d7417173058f590c565b3978f22428503",
+      "patched": "6274478078a3a32cf5c52839c62eac01873c6c8e63947da64c0ca613c919b914",
+      "name": "HMB B2500_All_V132",
+      "file_bytes": 81920,
+      "application_bytes": 71680,
+      "growth": 0,
+      "original_ff_tail": 1564,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x139e4",
+          "size": 1564
+        }
+      ],
+      "unallocated_tail": 1564,
+      "largest_gap": 1564,
+      "at_end": 1564
+    },
+    {
+      "stock": "768769b52730be9386eb937a4def2de04df75158ae617ca69b69f42078bdca06",
+      "patched": "ef64930d6983e73c2f76324742e5073aabbe034c9a9a24b3540073373f41c832",
+      "name": "HMA B2500V23_All_V224.14",
+      "file_bytes": 165888,
+      "application_bytes": 135168,
+      "growth": 0,
+      "original_ff_tail": 1924,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x2807c",
+          "size": 1924
+        }
+      ],
+      "unallocated_tail": 1924,
+      "largest_gap": 1924,
+      "at_end": 1924
+    },
+    {
+      "stock": "78f84593c3dcef2661cd28ce279b8e6d9b6acd0e7bdec30bdaa1bbf0df43cb51",
+      "patched": "73ecf08f429ea36dc9670c0d7c8bc521d613726700a7dba5615658785e85e2d4",
+      "name": "HMA B2500V23_All_V210.22",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 936,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16458",
+          "size": 936
+        }
+      ],
+      "unallocated_tail": 936,
+      "largest_gap": 936,
+      "at_end": 936
+    },
+    {
+      "stock": "7ce54fe838aea8e28198e66f60231918aa14befcde3bccadbbc3c106b2fa354c",
+      "patched": "f3889e44690926234d3adc7e2ac9f01b35185607dddcba82a1d29c4eb06b41a6",
+      "name": "HMA B2500V23_All_V211.10",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 948,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1644c",
+          "size": 948
+        }
+      ],
+      "unallocated_tail": 948,
+      "largest_gap": 948,
+      "at_end": 948
+    },
+    {
+      "stock": "7dbbcaf84a20a4d824d94fed02a3b6730e4427933922d09ddab36c7fd4c3f6f3",
+      "patched": "a9c0b9bdcd58448b892e5409f43810e71c2fe2413a8354863152b1bb1247673c",
+      "name": "HMA B2500V2_All_V157",
+      "file_bytes": 83968,
+      "application_bytes": 73728,
+      "growth": 0,
+      "original_ff_tail": 680,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x14558",
+          "size": 680
+        }
+      ],
+      "unallocated_tail": 680,
+      "largest_gap": 680,
+      "at_end": 680
+    },
+    {
+      "stock": "80488741f137e3a88fcfbc3d9214dc2fa14bf5a3c7465829e227f97b7c5e5ccc",
+      "patched": "9044b730abad404874c2b5a455dba646542c1fd40f2271dc1aa53e6582d8a125",
+      "name": "HMB B2500_All_V140",
+      "file_bytes": 96256,
+      "application_bytes": 86016,
+      "growth": 0,
+      "original_ff_tail": 1624,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x171a8",
+          "size": 1624
+        }
+      ],
+      "unallocated_tail": 1624,
+      "largest_gap": 1624,
+      "at_end": 1624
+    },
+    {
+      "stock": "836e4fe03a85c5147ae891c12b747f7377e5ed11331bb3f5ca80fe04e3897982",
+      "patched": "15fd58d597015d98e59d9eaaac495799f100b51d3517bfd278140b8ca4b9153f",
+      "name": "HMA B2500V23_All_V253.1",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 704,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16540",
+          "size": 704
+        }
+      ],
+      "unallocated_tail": 704,
+      "largest_gap": 704,
+      "at_end": 704
+    },
+    {
+      "stock": "865caaf7a42b2695a1642ea569dda2e45184a8e50227b294799609393b64431d",
+      "patched": "a0d21c94e167b34b687d20b4881a4074e8752228cab12611cf3bd647becb05e8",
+      "name": "HMA B2500V23_All_V210.21",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 964,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1643c",
+          "size": 964
+        }
+      ],
+      "unallocated_tail": 964,
+      "largest_gap": 964,
+      "at_end": 964
+    },
+    {
+      "stock": "87c70eecc540f0993130803f1dce9f453d73f91b9a6823e1b49b88c9fd87dc4c",
+      "patched": "f5719e3cbae4f9919fed72472ae41469e4a6a3dd121bb22dc29f079e5ad69ee0",
+      "name": "HMJ V108-20250423094637",
+      "file_bytes": 145408,
+      "application_bytes": 114688,
+      "growth": 0,
+      "original_ff_tail": 188,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x23744",
+          "size": 188
+        }
+      ],
+      "unallocated_tail": 188,
+      "largest_gap": 188,
+      "at_end": 188
+    },
+    {
+      "stock": "8b9d0f4d97e54f75fa045a58544509180168f2bbf0c53c704443a4dc939ad21c",
+      "patched": "f0dc698dc09fe3c9a2cac39ace284510ac887ec9077740fbda2f80feff0c0c94",
+      "name": "HMA B2500V23_All_V211.2",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 820,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x164cc",
+          "size": 820
+        }
+      ],
+      "unallocated_tail": 820,
+      "largest_gap": 820,
+      "at_end": 820
+    },
+    {
+      "stock": "8c566aed85899a53e95352c63fdc8ce8fa885d35adcf6c531d8c661780fbb06f",
+      "patched": "c581962da179f2a949861765825ea4b663211bd07589b6d4f81750a2a859eea3",
+      "name": "HMA B2500V23_All_V221.6",
+      "file_bytes": 106496,
+      "application_bytes": 96256,
+      "growth": 0,
+      "original_ff_tail": 1916,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x19884",
+          "size": 1916
+        }
+      ],
+      "unallocated_tail": 1916,
+      "largest_gap": 1916,
+      "at_end": 1916
+    },
+    {
+      "stock": "8de5ae9218dabea316546b09a1d8e7aa77bf60ccea2113af45353c22347b3dfb",
+      "patched": "2bec7df37dec638cd7e4cbdf4c9448bbe6f31e3092e3c47fd1c210c83c66789a",
+      "name": "HMA B2500V23_All_V241.1",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 880,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16490",
+          "size": 880
+        }
+      ],
+      "unallocated_tail": 880,
+      "largest_gap": 880,
+      "at_end": 880
+    },
+    {
+      "stock": "8e1ab93032e8151d76fb14eb2bcdfc199ba3ded6b2da3a3b4f07696b7111fd5e",
+      "patched": "92a4005a7be2d28ef7be3cb01efb877021012294178ac43a5c6abbe52a722d71",
+      "name": "HMB B2500_All_V142.6",
+      "file_bytes": 104448,
+      "application_bytes": 94208,
+      "growth": 0,
+      "original_ff_tail": 688,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x19550",
+          "size": 688
+        }
+      ],
+      "unallocated_tail": 688,
+      "largest_gap": 688,
+      "at_end": 688
+    },
+    {
+      "stock": "8e71910c1f62b8cb2a36dbfa468431b20a3bfe17070f64f19ef270745b8c041e",
+      "patched": "8cfdfc964316faab2b95a20b3747d37f2d066ab715df36bf372609be5fa0d4a6",
+      "name": "HMA B2500V23_All_V224.3",
+      "file_bytes": 159744,
+      "application_bytes": 129024,
+      "growth": 0,
+      "original_ff_tail": 42,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x26fd6",
+          "size": 42
+        }
+      ],
+      "unallocated_tail": 42,
+      "largest_gap": 42,
+      "at_end": 42
+    },
+    {
+      "stock": "8f6280a02d3787258497e716bac7febdd3342eb8a9934ae8a17b7a70c0811be4",
+      "patched": "628a05beb10cb25a777f7dcc9b3b894b60b9b41d290817911f7391d73ff9b897",
+      "name": "HMJ V106-20250324145203",
+      "file_bytes": 137216,
+      "application_bytes": 106496,
+      "growth": 0,
+      "original_ff_tail": 332,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x216b4",
+          "size": 332
+        }
+      ],
+      "unallocated_tail": 332,
+      "largest_gap": 332,
+      "at_end": 332
+    },
+    {
+      "stock": "9440fff0cb8e5f3ee8cf1bc23b80de6c95d94e71e0e8dc25a9c7db7b6dcb3ab4",
+      "patched": "06a62c1cda0bcdeb99ebf1e984bb17a4aa10162e70c4c33f34709a0e14778e12",
+      "name": "HMA B2500V23_All_V211.1",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 1092,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x163bc",
+          "size": 1092
+        }
+      ],
+      "unallocated_tail": 1092,
+      "largest_gap": 1092,
+      "at_end": 1092
+    },
+    {
+      "stock": "947dd5bb8aa58e481526689672e7cd08d0ad5adb771f646df30783cda9e1b8c3",
+      "patched": "919437bf963be710d64a94be9b1e2cb4b29e48e63f4d9869fd3e44d46f359bbc",
+      "name": "HMB B2500_All_V136",
+      "file_bytes": 90112,
+      "application_bytes": 79872,
+      "growth": 0,
+      "original_ff_tail": 1072,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x15bd0",
+          "size": 1072
+        }
+      ],
+      "unallocated_tail": 1072,
+      "largest_gap": 1072,
+      "at_end": 1072
+    },
+    {
+      "stock": "97ce64fc8b44a68bc44c6bcfd4afbff789ce2c54e7b95ca6adcc5030df7da96b",
+      "patched": "9a5d6ebe6b465415c76cc3c9ef032116b8963affd42db3691667d610fcd88853",
+      "name": "HMJ V112-20250606174922",
+      "file_bytes": 155648,
+      "application_bytes": 124928,
+      "growth": 0,
+      "original_ff_tail": 1140,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x25b8c",
+          "size": 1140
+        }
+      ],
+      "unallocated_tail": 1140,
+      "largest_gap": 1140,
+      "at_end": 1140
+    },
+    {
+      "stock": "9d859dc2d46a7440060bb4a5efe9d651bc0a7d598fe2344a8b167d28e842fd2d",
+      "patched": "37e0d7e11f6c7fe001f87b02b08a6c560cb4e89eacc7fe482a63af5a898845d4",
+      "name": "HMA B2500V23_All_V255.1",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 892,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16484",
+          "size": 892
+        }
+      ],
+      "unallocated_tail": 892,
+      "largest_gap": 892,
+      "at_end": 892
+    },
+    {
+      "stock": "9f31137058fb54bfcffb8560f1ffae92577836e6c719191e35027559f6ed4257",
+      "patched": "ebb6d7574f2302384c7f987fa8907e8f93619c9e1cd6ceda988d0e625bbbcf4d",
+      "name": "HMA B2500V23_All_V200.2",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 1092,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x163bc",
+          "size": 1092
+        }
+      ],
+      "unallocated_tail": 1092,
+      "largest_gap": 1092,
+      "at_end": 1092
+    },
+    {
+      "stock": "a21940390eecd95851348385d95b7b2dbf2211adcaa304004a19ba942b41bffd",
+      "patched": "62b61c0b10f14ffa88aaada2486e7f782bc09b325d236be8852dbf67279dbf66",
+      "name": "HMA B2500V23_All_V220.12",
+      "file_bytes": 106496,
+      "application_bytes": 96256,
+      "growth": 0,
+      "original_ff_tail": 1980,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x19844",
+          "size": 1980
+        }
+      ],
+      "unallocated_tail": 1980,
+      "largest_gap": 1980,
+      "at_end": 1980
+    },
+    {
+      "stock": "a4922da82137b66cf6b86e8fa5cb92c3e5a83618223e3a2a46ed2237d6926789",
+      "patched": "3a81a63d1aecf24436038e99f70a747056e2be31fbbb1b811071bf9993f972ba",
+      "name": "HMB B2500_All_V128",
+      "file_bytes": 67584,
+      "application_bytes": 67584,
+      "growth": 0,
+      "original_ff_tail": 532,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x105ec",
+          "size": 532
+        }
+      ],
+      "unallocated_tail": 532,
+      "largest_gap": 532,
+      "at_end": 532
+    },
+    {
+      "stock": "a686022b6872545f3f3c4f1dc889cc295f9298cdf07dde3be757ba73aef2307f",
+      "patched": "4f0e11d3bd1d3abaa567ec24691511a52812db665cd3aad45214f8aba3feda9d",
+      "name": "HMA B2500V23_All_V218.7",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1392,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18a90",
+          "size": 1392
+        }
+      ],
+      "unallocated_tail": 1392,
+      "largest_gap": 1392,
+      "at_end": 1392
+    },
+    {
+      "stock": "a713c02ce703d9f287dd9c298be752a4ba87cfb4a4f14a3a810a2274b2bc424f",
+      "patched": "f9b7efd365b26bc29b8b197bcdde1bb91a3becbdd456c77d74ad8b897ad6f0bb",
+      "name": "HMA B2500V23_All_V219.2",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1400,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18a88",
+          "size": 1400
+        }
+      ],
+      "unallocated_tail": 1400,
+      "largest_gap": 1400,
+      "at_end": 1400
+    },
+    {
+      "stock": "a7c8f9d9d66577eef79eab6fc5b6b648a0ac7e879d39d188b7571c2318516e3d",
+      "patched": "fcceacf1d786d5d6ee3614029f45470c0c24650d891640d4c00be2e692adab4e",
+      "name": "HMJ V116-20250805105053",
+      "file_bytes": 163840,
+      "application_bytes": 133120,
+      "growth": 0,
+      "original_ff_tail": 916,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x27c6c",
+          "size": 916
+        }
+      ],
+      "unallocated_tail": 916,
+      "largest_gap": 916,
+      "at_end": 916
+    },
+    {
+      "stock": "aa811b91cbc4fd862efdb8d15b989798e632b52aae83df40db294cfaf1c33e57",
+      "patched": "5d6e74fb703eef3193b402294807dbc6b9b7db5b9e5a1a1b11e7426b047790e2",
+      "name": "HMJ V226-20250415175951",
+      "file_bytes": 143360,
+      "application_bytes": 112640,
+      "growth": 0,
+      "original_ff_tail": 1228,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x22b34",
+          "size": 1228
+        }
+      ],
+      "unallocated_tail": 1228,
+      "largest_gap": 1228,
+      "at_end": 1228
+    },
+    {
+      "stock": "b304d3b1644da0624a7a38790b7458b2f7f3ae6fce9ff1df5b2a87eb5cf38561",
+      "patched": "1ff2a36e26678c93589f71fcec3888f40386642737a8f56618a2b3f65d261728",
+      "name": "HMJ V118-20250828094716",
+      "file_bytes": 163840,
+      "application_bytes": 133120,
+      "growth": 0,
+      "original_ff_tail": 104,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x27f98",
+          "size": 104
+        }
+      ],
+      "unallocated_tail": 104,
+      "largest_gap": 104,
+      "at_end": 104
+    },
+    {
+      "stock": "b69e64bc14dc2dbb1bd1c816f3b984719dc83cea7e3cd9bf5872df4261818910",
+      "patched": "3e8583bf56c1ac8417eb67d55d0f67290363e1e5c14400f5458c10ea70797cef",
+      "name": "HMB B2500_All_V133",
+      "file_bytes": 81920,
+      "application_bytes": 71680,
+      "growth": 0,
+      "original_ff_tail": 1304,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x13ae8",
+          "size": 1304
+        }
+      ],
+      "unallocated_tail": 1304,
+      "largest_gap": 1304,
+      "at_end": 1304
+    },
+    {
+      "stock": "b9f6246cb3de4370325b5ecd08578b840744e67ee55a5e8adc989cdff6d26dfc",
+      "patched": "7e130e52bddc5ae8e6eaabc5407dd785f75b71205cb3b9e9f798eb5299d99fbe",
+      "name": "HMA B2500V23_All_V219.1",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1460,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18a4c",
+          "size": 1460
+        }
+      ],
+      "unallocated_tail": 1460,
+      "largest_gap": 1460,
+      "at_end": 1460
+    },
+    {
+      "stock": "bb5945d276d1b95f8d95aa95b7b124c1c8ad64318bd0d3053266c4ca345710c4",
+      "patched": "a4e21207896387471544c7f7dbf25b68278a5945751b4f66b50f1e79cda257c0",
+      "name": "HMA B2500V23_All_V218.8",
+      "file_bytes": 100352,
+      "application_bytes": 90112,
+      "growth": 0,
+      "original_ff_tail": 164,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1875c",
+          "size": 164
+        }
+      ],
+      "unallocated_tail": 164,
+      "largest_gap": 164,
+      "at_end": 164
+    },
+    {
+      "stock": "bd9652c51b28eee73d9ec7ac395ee9f61a78b74555f62b2abb0875958d04ded0",
+      "patched": "9a0f0da4b7564ab448316597edf41a67329bf946b6f01a8dbc88a1e9ee2dcf15",
+      "name": "HMA B2500V23_All_V219.7",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1952,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18860",
+          "size": 1952
+        }
+      ],
+      "unallocated_tail": 1952,
+      "largest_gap": 1952,
+      "at_end": 1952
+    },
+    {
+      "stock": "c082414cc45d92307675e54989f81d4fa952adbe3dee74c2ef8b1454f9736197",
+      "patched": "e62e1402ec98c6fa8cbe89a8fe627c4955ee2dbee23be6a591027d5f5d2f9fc5",
+      "name": "HMB B2500_All_V141.11",
+      "file_bytes": 100352,
+      "application_bytes": 90112,
+      "growth": 0,
+      "original_ff_tail": 8,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x187f8",
+          "size": 8
+        }
+      ],
+      "unallocated_tail": 8,
+      "largest_gap": 8,
+      "at_end": 8
+    },
+    {
+      "stock": "c0b4b0ffac0fea53d5c839f7ef57a4389284159757152ce674c56839d50329f1",
+      "patched": "3e082aad6d33661abeced02099f5fdc36fac3a3452b535a60339133c5090403c",
+      "name": "HMA B2500V23_All_V219.8",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1964,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18854",
+          "size": 1964
+        }
+      ],
+      "unallocated_tail": 1964,
+      "largest_gap": 1964,
+      "at_end": 1964
+    },
+    {
+      "stock": "c654eb9fa0fe9f54fc28ddf461b14ecce07751a89a55c0c8d5b68354e29ca77e",
+      "patched": "fbe910007f9c8d959439a633cd980614e0fcf1c580778f0cc98026fabdfcffc5",
+      "name": "HMA V228-20250523152959",
+      "file_bytes": 147456,
+      "application_bytes": 116736,
+      "growth": 0,
+      "original_ff_tail": 1656,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x23988",
+          "size": 1656
+        }
+      ],
+      "unallocated_tail": 1656,
+      "largest_gap": 1656,
+      "at_end": 1656
+    },
+    {
+      "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "patched": "bc98c4826f7c1e487da4e61e1a4279c8801af0d6e4806dac5f29ab2fcea60d01",
+      "name": "HMA V232-20250811142555",
+      "file_bytes": 196608,
+      "application_bytes": 165888,
+      "growth": 0,
+      "original_ff_tail": 524,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x2fdf4",
+          "size": 524
+        }
+      ],
+      "unallocated_tail": 524,
+      "largest_gap": 524,
+      "at_end": 524
+    },
+    {
+      "stock": "ca5ef8ea0fcb8aa4e7c7f63bf951b5b624ff4f0d8f9936b16061ad2e8c8e39f6",
+      "patched": "634a9726eb97aa6e4229340258637700eb4efed0111aa2924562a0d657f1f03c",
+      "name": "HMB B2500_All_V138",
+      "file_bytes": 96256,
+      "application_bytes": 86016,
+      "growth": 0,
+      "original_ff_tail": 1620,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x171ac",
+          "size": 1620
+        }
+      ],
+      "unallocated_tail": 1620,
+      "largest_gap": 1620,
+      "at_end": 1620
+    },
+    {
+      "stock": "cb42fad9b65b380d9aff621c4f7eb05c4a2833a1707b26bbab4bb5f77cf1e340",
+      "patched": "7a24fa6555234dc79de70962228ce89d10d52ba2184051f14c89b92db2b80973",
+      "name": "HMA B2500V23_All_V210.26",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 916,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1646c",
+          "size": 916
+        }
+      ],
+      "unallocated_tail": 916,
+      "largest_gap": 916,
+      "at_end": 916
+    },
+    {
+      "stock": "cd965eb3382198d4f16c929f74dc6fd8b81c9507a4a85b6a087f235ae6e8fc40",
+      "patched": "69338ba91867c61e33ba3b51633616304cabe8da966fd7c6ee90d44c603c16fc",
+      "name": "HMA B2500V23_All_V218.6",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1448,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18a58",
+          "size": 1448
+        }
+      ],
+      "unallocated_tail": 1448,
+      "largest_gap": 1448,
+      "at_end": 1448
+    },
+    {
+      "stock": "cfee19e50532483f4a163e000820bd14b1067c884ad2d29aab8a75581daef25d",
+      "patched": "34a2caeaab52699f892391937b338a170a436196217e8f3228f31639790c3ac5",
+      "name": "HMA B2500V23_All_V251.1",
+      "file_bytes": 92160,
+      "application_bytes": 81920,
+      "growth": 0,
+      "original_ff_tail": 824,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x164c8",
+          "size": 824
+        }
+      ],
+      "unallocated_tail": 824,
+      "largest_gap": 824,
+      "at_end": 824
+    },
+    {
+      "stock": "d1d592e70b28596ff1cebb0bd63c7b96b9e5d8d962861a236833f5adde34548a",
+      "patched": "dca103be7f809771f8d595f57e8270d8a088fa7c5f7177aa64f3e0153bfe09f8",
+      "name": "HMA B2500V23_All_V218.10",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1928,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18878",
+          "size": 1928
+        }
+      ],
+      "unallocated_tail": 1928,
+      "largest_gap": 1928,
+      "at_end": 1928
+    },
+    {
+      "stock": "d355dc238f7561fe3ed9f11d5fead2699b4cf795d75afaa22c5b39c9c51167b2",
+      "patched": "4f47e3dda15c6f4cb33fc9ada699f12ea0e5129c342c17d0b6617852842ff8ea",
+      "name": "HMA B2500V23_All_V221.3",
+      "file_bytes": 106496,
+      "application_bytes": 96256,
+      "growth": 0,
+      "original_ff_tail": 1980,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x19844",
+          "size": 1980
+        }
+      ],
+      "unallocated_tail": 1980,
+      "largest_gap": 1980,
+      "at_end": 1980
+    },
+    {
+      "stock": "d3dba5115f341ff71723ff0c47e5ec3893ec126135b67bb6b228f464bdc7b46a",
+      "patched": "8806d2d90ab01036bc044d92dc2956a2ce4d8e1bf4d937acc4c2301eec6a5ffa",
+      "name": "HMB B2500_All_V139",
+      "file_bytes": 96256,
+      "application_bytes": 86016,
+      "growth": 0,
+      "original_ff_tail": 1608,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x171b8",
+          "size": 1608
+        }
+      ],
+      "unallocated_tail": 1608,
+      "largest_gap": 1608,
+      "at_end": 1608
+    },
+    {
+      "stock": "d59ca981a70f34aba884e57acc9df6c93721afd3b64afd41fb9a9944d3271597",
+      "patched": "756f60a2ebf230aab659b3b992fe21fd3f2ef69d1045704b8d1ee3752c37828b",
+      "name": "HMJ V113-20250630145213",
+      "file_bytes": 155648,
+      "application_bytes": 124928,
+      "growth": 0,
+      "original_ff_tail": 864,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x25ca0",
+          "size": 864
+        }
+      ],
+      "unallocated_tail": 864,
+      "largest_gap": 864,
+      "at_end": 864
+    },
+    {
+      "stock": "d5d2f9e18a3e8645bbb4d6f4576ce9438d8d6876d4358acbf042398fb2511c11",
+      "patched": "5916e29f10cc17f935aa26c237604da6be38a536332dcfa287720ddf44ebd7d4",
+      "name": "HMA B2500V23_All_V214.2",
+      "file_bytes": 94208,
+      "application_bytes": 83968,
+      "growth": 0,
+      "original_ff_tail": 720,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16d30",
+          "size": 720
+        }
+      ],
+      "unallocated_tail": 720,
+      "largest_gap": 720,
+      "at_end": 720
+    },
+    {
+      "stock": "e2b2ef59140271c0ce3735a5930c7a702d6157efe287fa5cd0d5db89bf04f5e8",
+      "patched": "07166425bc71e9a025a078c15f9ad91deb34b0eaacb4826379dadedc1945508c",
+      "name": "HMB B2500_All_V142.255",
+      "file_bytes": 96256,
+      "application_bytes": 86016,
+      "growth": 0,
+      "original_ff_tail": 1612,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x171b4",
+          "size": 1612
+        }
+      ],
+      "unallocated_tail": 1612,
+      "largest_gap": 1612,
+      "at_end": 1612
+    },
+    {
+      "stock": "e7a51c7da6cb4559665053b34dccd0aea91cf65b190abe6266b514a9945a7427",
+      "patched": "7e052e459af4abef333fc30aca73437d2f3c1e2dad456066511ed9ddd67249f6",
+      "name": "HMA B2500V23_All_V215.5",
+      "file_bytes": 94208,
+      "application_bytes": 83968,
+      "growth": 0,
+      "original_ff_tail": 228,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x16f1c",
+          "size": 228
+        }
+      ],
+      "unallocated_tail": 228,
+      "largest_gap": 228,
+      "at_end": 228
+    },
+    {
+      "stock": "e97ba997da17d59409f36a4a6427755b26f6053085d7884afa5cc3cc46d710b4",
+      "patched": "3f8a49aa9137e708259d880b43f010594f8635578877cc112a17d18af00c3a3c",
+      "name": "HMA B2500V23_All_V216.17",
+      "file_bytes": 102400,
+      "application_bytes": 92160,
+      "growth": 0,
+      "original_ff_tail": 1528,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x18a08",
+          "size": 1528
+        }
+      ],
+      "unallocated_tail": 1528,
+      "largest_gap": 1528,
+      "at_end": 1528
+    },
+    {
+      "stock": "eeb740834d130663b35413ab361f3ba1e4c2b11b6c7e157fb799a09a3197a820",
+      "patched": "ee47d74d27bff214e8a720fa78befb51d22b320eca6431d3fb78c829830f1c06",
+      "name": "HMJ V104-20250220175152",
+      "file_bytes": 135168,
+      "application_bytes": 104448,
+      "growth": 0,
+      "original_ff_tail": 1240,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x20b28",
+          "size": 1240
+        }
+      ],
+      "unallocated_tail": 1240,
+      "largest_gap": 1240,
+      "at_end": 1240
+    },
+    {
+      "stock": "f119210d5c6995ff40101aad835bffb7ee76847c0232f2f92c589d859ef90841",
+      "patched": "4c6c7e87e4bbbf3c67885e02ce054296d1bfb9f68b2aaeae7f2bf3b96297b4d3",
+      "name": "HMB B2500_All_V135",
+      "file_bytes": 86016,
+      "application_bytes": 75776,
+      "growth": 0,
+      "original_ff_tail": 1924,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1487c",
+          "size": 1924
+        }
+      ],
+      "unallocated_tail": 1924,
+      "largest_gap": 1924,
+      "at_end": 1924
+    },
+    {
+      "stock": "f6b2b69c0c20b9485ced8699d26ef45dcba5c5cf32927a2b246431d7db4ece1e",
+      "patched": "c8333f4e3068df8da5cb075bfee0fad97fb1c66738f1fc9d395f9d003a8d79a3",
+      "name": "HMB B2500_All_V121",
+      "file_bytes": 63488,
+      "application_bytes": 63488,
+      "growth": 0,
+      "original_ff_tail": 1280,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0xf300",
+          "size": 1280
+        }
+      ],
+      "unallocated_tail": 1280,
+      "largest_gap": 1280,
+      "at_end": 1280
+    },
+    {
+      "stock": "f8dfd33f0f6bf8210eb8d629fbcb1f138a47bdd6d976583f7288ea8e9ef23aa8",
+      "patched": "3982a720c4b6ccfff37a3e9b05e6c9d864b408c817036adda380ae70554e79dc",
+      "name": "HMA B2500V23_All_V215.3",
+      "file_bytes": 120832,
+      "application_bytes": 110592,
+      "growth": 0,
+      "original_ff_tail": 660,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x1d56c",
+          "size": 660
+        }
+      ],
+      "unallocated_tail": 660,
+      "largest_gap": 660,
+      "at_end": 660
+    },
+    {
+      "stock": "fab1341c6857389c522152f3fd8e39ee892e0e831c7c96a00a13b0ecf058d4bf",
+      "patched": "70594603475d539c8cf9cd40ca124fea6f598bfabae27d32587039fc42b2edf0",
+      "name": "HMA B2500V23_All_V200.5",
+      "file_bytes": 98304,
+      "application_bytes": 88064,
+      "growth": 0,
+      "original_ff_tail": 812,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0x17cd4",
+          "size": 812
+        }
+      ],
+      "unallocated_tail": 812,
+      "largest_gap": 812,
+      "at_end": 812
+    },
+    {
+      "stock": "fde305fc337a9c01507ae4eeba6e88600ca272a819c925c0c13cfffb2866a335",
+      "patched": "67e3c79b4f7a1de7df4fb7568bddc31998cc24f875f95f04975315b0f85d046b",
+      "name": "HMB B2500_All_V124",
+      "file_bytes": 65536,
+      "application_bytes": 65536,
+      "growth": 0,
+      "original_ff_tail": 836,
+      "allocated_in_tail": 0,
+      "gaps": [
+        {
+          "offset": "0xfcbc",
+          "size": 836
+        }
+      ],
+      "unallocated_tail": 836,
+      "largest_gap": 836,
+      "at_end": 836
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "sha256": "dfab8cdfb83d8472a16b2017044816bf4140fc211d31dcd096a4d02f49aaf5c4",
+  "soc": 95,
+  "raised_cell": 4,
+  "lift": 5,
+  "fixture": true,
+  "cpi": 2,
+  "seconds": 30,
+  "samples": [
+    {
+      "second": 5,
+      "balance_mask": 0,
+      "min_mv": 3345,
+      "max_mv": 3600,
+      "current_a": -0.08,
+      "pack_v": 47.084
+    },
+    {
+      "second": 10,
+      "balance_mask": 0,
+      "min_mv": 3345,
+      "max_mv": 3600,
+      "current_a": -0.08,
+      "pack_v": 47.084
+    },
+    {
+      "second": 15,
+      "balance_mask": 0,
+      "min_mv": 3348,
+      "max_mv": 3603,
+      "current_a": 3.91,
+      "pack_v": 47.129
+    },
+    {
+      "second": 20,
+      "balance_mask": 0,
+      "min_mv": 3350,
+      "max_mv": 3605,
+      "current_a": 5.93,
+      "pack_v": 47.157
+    },
+    {
+      "second": 25,
+      "balance_mask": 264,
+      "min_mv": 3350,
+      "max_mv": 3605,
+      "current_a": 4.99,
+      "pack_v": 47.151
+    },
+    {
+      "second": 30,
+      "balance_mask": 8193,
+      "min_mv": 3351,
+      "max_mv": 3605,
+      "current_a": 5.53,
+      "pack_v": 47.162
+    }
+  ],
+  "reads": [
+    {
+      "register": "0x0",
+      "size": 26,
+      "count": 2
+    },
+    {
+      "register": "0x1",
+      "size": 1,
+      "count": 1
+    },
+    {
+      "register": "0x40",
+      "size": 1,
+      "count": 493
+    },
+    {
+      "register": "0x41",
+      "size": 2,
+      "count": 2
+    },
+    {
+      "register": "0x43",
+      "size": 1,
+      "count": 492
+    },
+    {
+      "register": "0x44",
+      "size": 1,
+      "count": 492
+    },
+    {
+      "register": "0x45",
+      "size": 1,
+      "count": 982
+    },
+    {
+      "register": "0x46",
+      "size": 6,
+      "count": 492
+    },
+    {
+      "register": "0x4e",
+      "size": 28,
+      "count": 492
+    },
+    {
+      "register": "0x6e",
+      "size": 2,
+      "count": 61
+    },
+    {
+      "register": "0x70",
+      "size": 1,
+      "count": 491
+    },
+    {
+      "register": "0x71",
+      "size": 1,
+      "count": 493
+    }
+  ],
+  "balance_writes": [],
+  "replies": [
+    {
+      "t": 23.78,
+      "mask": 264,
+      "reported": "264",
+      "bstat": "131"
+    },
+    {
+      "t": 28.76,
+      "mask": 8193,
+      "reported": "8193",
+      "bstat": "131"
+    }
+  ],
+  "bad_crc": 0,
+  "fault": null,
+  "resets": 0,
+  "reset_count": 1
+}

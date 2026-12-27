@@ -1,0 +1,23 @@
+{
+  "stock": {
+    "sha256": "b304d3b1644da0624a7a38790b7458b2f7f3ae6fce9ff1df5b2a87eb5cf38561",
+    "model": "b2500-v3",
+    "at": [
+      "AT+QBLEADVPARAM=150,150",
+      "AT+QMTCFG=\"keepalive\",0,60"
+    ],
+    "topic_root": "marstek_energy",
+    "subscribed": true
+  },
+  "candidate": {
+    "sha256": "1ff2a36e26678c93589f71fcec3888f40386642737a8f56618a2b3f65d261728",
+    "model": "b2500-v3",
+    "at": [
+      "AT+QBLEADVPARAM=200,200",
+      "AT+QMTCFG=\"keepalive\",0,45"
+    ],
+    "topic_root": "marstek_energy",
+    "subscribed": true
+  },
+  "scope": "communications boot"
+}

@@ -1,0 +1,42 @@
+{
+  "stock": {
+    "sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "at": [
+      "AT+QBLEADVPARAM=150,150",
+      "AT+QHTTPCFG=\"url\",\"http://eu.hamedata.com/app/neng/getDateInfoeu.php?",
+      "AT+QMTCFG=\"keepalive\",0,60",
+      "AT+QMTCFG=\"ssl\",0,1,0",
+      "AT+QMTOPEN=0,\"a40nr6osvmmaw-ats.iot.eu-west-3.amazonaws.com\",8883"
+    ],
+    "topic_root": "marstek_energy",
+    "soc": 50,
+    "pv_w": 532,
+    "pack_v": 46.326,
+    "replies": [
+      "runtime",
+      "cells",
+      "electrical"
+    ]
+  },
+  "candidate": {
+    "sha256": "433209fc0a4d6e5ac81887f7ae195d0a8d8ea236f48982a46dc54bcf781837d5",
+    "at": [
+      "AT+QBLEADVPARAM=200,200",
+      "AT+QHTTPCFG=\"url\",\"http://eu.lab.test/app/neng/getDateInfoeu.php?clock=1\"",
+      "AT+QHTTPGET=15",
+      "AT+QHTTPREAD=15",
+      "AT+QMTCFG=\"keepalive\",0,30",
+      "AT+QMTCFG=\"ssl\",0,1,0",
+      "AT+QMTOPEN=0,\"mqtt.test\",8883"
+    ],
+    "topic_root": "plant",
+    "soc": 50,
+    "pv_w": 532,
+    "pack_v": 46.326,
+    "replies": [
+      "runtime",
+      "cells",
+      "electrical"
+    ]
+  }
+}

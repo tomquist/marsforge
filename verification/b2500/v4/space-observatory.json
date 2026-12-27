@@ -1,0 +1,36 @@
+{
+  "scope": "Unallocated 0xff padding inside the exact stock file. No hardware allocation inferred.",
+  "reports": [
+    {
+      "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "patched": "433209fc0a4d6e5ac81887f7ae195d0a8d8ea236f48982a46dc54bcf781837d5",
+      "name": "HMA V232-20250811142555",
+      "file_bytes": 196608,
+      "application_bytes": 165888,
+      "growth": 0,
+      "original_ff_tail": 524,
+      "allocated_in_tail": 339,
+      "gaps": [
+        {
+          "offset": "0x2fdf4",
+          "size": 12
+        },
+        {
+          "offset": "0x2fe20",
+          "size": 96
+        },
+        {
+          "offset": "0x2ff66",
+          "size": 26
+        },
+        {
+          "offset": "0x2ffcd",
+          "size": 51
+        }
+      ],
+      "unallocated_tail": 185,
+      "largest_gap": 96,
+      "at_end": 51
+    }
+  ]
+}

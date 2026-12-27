@@ -1,0 +1,32 @@
+[
+  {
+    "direction": "install",
+    "input_sha256": "27dda84e0c9f81610662dc763aa8a7ff419abe3d92bde8647845e6a9f1e0b70f",
+    "target_file": "340b54049114511f59686186cf001bc2cb6aa5224a3427de9e60e8da79c7a7a3",
+    "flash_sha256": "7d0259eb5a8c1493aedfed966c04421953e2b72cfcff67a7f4ab10290d2e6a0f",
+    "final_ack": "73000752000127",
+    "app_entry": "0x80079ac",
+    "installed_app": "b6c37e37d818ca75edc3e0de856320e8ed65ffc05cb1810c124ebb7284e3628d",
+    "bytes": 120832,
+    "blocks_acknowledged": 944,
+    "pages_read_back": 59,
+    "reset": true,
+    "pending_cleared": true,
+    "bootloader_and_header_preserved": true
+  },
+  {
+    "direction": "restore",
+    "input_sha256": "7d0259eb5a8c1493aedfed966c04421953e2b72cfcff67a7f4ab10290d2e6a0f",
+    "target_file": "27dda84e0c9f81610662dc763aa8a7ff419abe3d92bde8647845e6a9f1e0b70f",
+    "flash_sha256": "3d7f76494471508ec41968224eeea63190eff8a3b8db4fa9a669a41b10704c84",
+    "final_ack": "73000752000127",
+    "app_entry": "0x80079ac",
+    "installed_app": "721978cf8db0349e56337065bdb26c48dfef39f4a19d3b1e983e481619b92cab",
+    "bytes": 120832,
+    "blocks_acknowledged": 944,
+    "pages_read_back": 59,
+    "reset": true,
+    "pending_cleared": true,
+    "bootloader_and_header_preserved": true
+  }
+]

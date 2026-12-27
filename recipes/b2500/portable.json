@@ -1,0 +1,4 @@
+{
+  "mqtt_keepalive_s": 45,
+  "ble_advertising_units": 200
+}

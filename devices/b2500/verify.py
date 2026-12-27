@@ -1,0 +1,145 @@
+"""Offline stock/candidate comparison with the Marsemu B2500 plant."""
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+import json
+from pathlib import Path
+import re
+
+from .build import build, digest, read_json
+from .monitor import decode
+
+
+def boot(image, options):
+    from marsemu import B2500, House, connect_house
+    from marsemu.fc41d.net import Network
+
+    host = options.get("mqtt_host", "a40nr6osvmmaw-ats.iot.eu-west-3.amazonaws.com")
+    port = options.get("mqtt_port", 8883)
+    interval = options.get("ble_advertising_units", 150)
+    keepalive = options.get("mqtt_keepalive_s", 60)
+    root = options.get("mqtt_topic_root", "marstek_energy")
+    domain = options.get("http_domain", "hamedata.com")
+    expected = {
+        f'AT+QMTOPEN=0,"{host}",{port}',
+        f'AT+QBLEADVPARAM={interval},{interval}',
+        f'AT+QMTCFG="keepalive",0,{keepalive}',
+        'AT+QMTCFG="ssl",0,1,0',
+    }
+    date_prefix = f'AT+QHTTPCFG="url","http://eu.{domain}/app/neng/getDateInfoeu.php?'
+    if options.get('private_clock'):
+        date_prefix += 'clock=1"'
+    if 'http_timeout_s' in options:
+        expected.update(f'AT+QHTTP{verb}={options["http_timeout_s"]}' for verb in ('GET', 'READ'))
+    net = Network(mqtt="offline", http="offline", sockets="offline")
+    device = B2500(image, pv=[300, 300], control_kwargs={"network": net, "uid": bytes(range(12))})
+    seen = set()
+    reports = {}
+    pending = []
+    subscribed = []
+    errors = []
+
+    def at(line):
+        if line in expected:
+            seen.add(line)
+        elif line.startswith("AT+QMTOPEN="):
+            errors.append("unexpected MQTT endpoint")
+        elif line.startswith(date_prefix):
+            seen.add(date_prefix)
+
+    def request(topic, cmd, group):
+        pending.append(group)
+        device.control.mqtt_inject(topic, cmd)
+
+    def subscribe(topic):
+        if subscribed:
+            return
+        if not re.fullmatch(re.escape(root) + r"/HMA-1/App/[a-f0-9]{32}/ctrl", topic):
+            errors.append("unexpected subscription")
+            return
+        subscribed.append(topic)
+        # Allow firmware startup to finish before sending read requests.
+        for delay, cmd, group in [(6, "cd=1", "runtime"), (9, "cd=13", "cells"), (12, "cd=16", "electrical")]:
+            device.sim.after(delay, lambda c=cmd, g=group: request(topic, c, g))
+
+    def publish(topic, payload):
+        if not pending or topic != subscribed[0].replace("/App/", "/device/"):
+            return
+        try:
+            line = bytes(payload).decode("ascii")
+            group, values = decode(line)
+        except ValueError:
+            return
+        if group == pending[0]:
+            pending.pop(0)
+            reports[group] = line, values
+
+    try:
+        connect_house(device, House({"A": 400}))
+        device.control.on("at", at)
+        device.control.on("mqtt_subscribe", subscribe)
+        device.control.on("mqtt_publish", publish)
+        device.run(38)
+        status = device.status()
+    finally:
+        device.close()
+    missing = (expected | {date_prefix}) - seen
+    if missing:
+        errors.append(f"missing AT commands {sorted(missing)}")
+    if len(reports) != 3:
+        errors.append(f"expected runtime, cells and electrical replies, got {list(reports)}")
+    if errors:
+        raise ValueError(f"{digest(image)}: " + ", ".join(errors))
+    runtime = reports["runtime"][1]
+    cells = reports["cells"][1]
+    voltage = reports["electrical"][1]["bv"]
+    if (abs(runtime["pe"] - status["soc"]) > 2 or runtime["pv"] <= 0 or
+            abs(voltage - status["pack_v"]) > 1 or
+            not all(3000 < cells.get(f"a{i:x}", 0) < 3600 for i in range(14))):
+        raise ValueError("telemetry inconsistent with the simulated plant")
+    if options.get('balance_status') and (cells.get('bal') != 0 or 'bstat' not in cells):
+        raise ValueError('missing or unexpected default AFE balance status')
+    if options.get('heatsink_adc'):
+        raw = dict(pair.split('=', 1) for pair in reports['electrical'][0].split(','))
+        from marsemu.plant.b2500 import heatsink_adc
+        if any(raw.get(key) != str(heatsink_adc(25)) for key in ('ntc1', 'ntc2')):
+            raise ValueError("unexpected heatsink ADC counts")
+    return dict(sha256=digest(image), at=sorted(seen), topic_root=root, soc=runtime["pe"],
+                pv_w=runtime["pv"], pack_v=voltage, replies=list(reports)), [
+                    line for line, _ in reports.values()]
+
+
+def compare(stock, candidate, options):
+    if build(stock, options)[0] != candidate:
+        raise ValueError("candidate differs from recipe build")
+    from . import catalog, portable, profile
+    if digest(stock) not in profile.VERSIONS:
+        return portable.compare(stock, candidate, catalog.identify(stock), options)
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        (before, _), (after, replies) = pool.map(boot, (stock, candidate), ({}, options))
+    if abs(before["soc"] - after["soc"]) > 1 or abs(before["pv_w"] - after["pv_w"]) > 25:
+        raise ValueError("unexpected charge or PV deviation from stock")
+    return {"stock": before, "candidate": after}, replies
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stock", type=Path)
+    parser.add_argument("candidate", type=Path)
+    parser.add_argument("--recipe", type=Path, required=True)
+    parser.add_argument("--telemetry", type=Path, help="save the three candidate replies to a new file")
+    args = parser.parse_args()
+    try:
+        options = read_json(args.recipe)
+        stock = args.stock.read_bytes()
+        candidate = args.candidate.read_bytes()
+        report, replies = compare(stock, candidate, options)
+        if args.telemetry and replies:
+            with args.telemetry.open("x", encoding="ascii") as output:
+                output.write("\n".join(replies) + "\n")
+        print(json.dumps(report, indent=2))
+    except (OSError, ValueError, ImportError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

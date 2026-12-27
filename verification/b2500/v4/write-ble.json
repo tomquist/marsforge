@@ -1,0 +1,18 @@
+{
+  "install": {
+    "source": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "target": "76023b271fc797eff4d0b34906d1ab621fc27390262e1d88ebae856b684f1f4b",
+    "cases": {
+      "0xa000-erased": {
+        "flash": "d8137fd660fb765bb19833029ec626a0e995bf31b9bc8c57d21e6e3bf320e2db",
+        "handshake": true,
+        "time": 8.476
+      },
+      "0xa000-partial": {
+        "flash": "9ca49fecb147e75b184cdd7435aa3230c65902755f73e8a916ef793bbae854c1",
+        "handshake": true,
+        "time": 8.476
+      }
+    }
+  }
+}

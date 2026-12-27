@@ -1,0 +1,275 @@
+{
+  "marsemu": "c6917e9c7df6e7b0d642bda9de7eaca9751c7291",
+  "scope": "Marsemu plant only, default AFE EEPROM, 180 W PV, no MCU",
+  "cases": 2,
+  "results": [
+    {
+      "signal": "ntc1",
+      "value": "open",
+      "seconds": 3,
+      "tick_s": 0.01,
+      "events": [
+        {
+          "surrounding": [
+            {
+              "t": 4.97,
+              "before": 3,
+              "after": 3,
+              "amps": 3.68913,
+              "trips": []
+            },
+            {
+              "t": 4.98,
+              "before": 3,
+              "after": 3,
+              "amps": 3.68913,
+              "trips": []
+            },
+            {
+              "t": 4.99,
+              "before": 3,
+              "after": 3,
+              "amps": 3.68913,
+              "trips": []
+            },
+            {
+              "t": 5.0,
+              "before": 3,
+              "after": 0,
+              "amps": 3.68913,
+              "trips": [
+                "UTC",
+                "UTD"
+              ]
+            },
+            {
+              "t": 5.01,
+              "before": 0,
+              "after": 0,
+              "amps": 0.0,
+              "trips": [
+                "UTC",
+                "UTD"
+              ]
+            },
+            {
+              "t": 5.02,
+              "before": 0,
+              "after": 0,
+              "amps": 0.0,
+              "trips": [
+                "UTC",
+                "UTD"
+              ]
+            },
+            {
+              "t": 5.03,
+              "before": 0,
+              "after": 0,
+              "amps": 0.0,
+              "trips": [
+                "UTC",
+                "UTD"
+              ]
+            }
+          ]
+        },
+        {
+          "surrounding": [
+            {
+              "t": 7.97,
+              "before": 0,
+              "after": 0,
+              "amps": 0.0,
+              "trips": [
+                "UTC",
+                "UTD"
+              ]
+            },
+            {
+              "t": 7.98,
+              "before": 0,
+              "after": 0,
+              "amps": 0.0,
+              "trips": [
+                "UTC",
+                "UTD"
+              ]
+            },
+            {
+              "t": 7.99,
+              "before": 0,
+              "after": 0,
+              "amps": 0.0,
+              "trips": [
+                "UTC",
+                "UTD"
+              ]
+            },
+            {
+              "t": 8.0,
+              "before": 0,
+              "after": 3,
+              "amps": 0.0,
+              "trips": []
+            },
+            {
+              "t": 8.01,
+              "before": 3,
+              "after": 3,
+              "amps": 1.65161,
+              "trips": []
+            },
+            {
+              "t": 8.02,
+              "before": 3,
+              "after": 3,
+              "amps": 2.52683,
+              "trips": []
+            },
+            {
+              "t": 8.03,
+              "before": 3,
+              "after": 3,
+              "amps": 3.01119,
+              "trips": []
+            }
+          ]
+        }
+      ],
+      "violations": 0,
+      "errors": []
+    },
+    {
+      "signal": "cell4",
+      "value": 4200,
+      "seconds": 41,
+      "tick_s": 0.01,
+      "events": [
+        {
+          "surrounding": [
+            {
+              "t": 42.97,
+              "before": 3,
+              "after": 3,
+              "amps": 3.68798,
+              "trips": []
+            },
+            {
+              "t": 42.98,
+              "before": 3,
+              "after": 3,
+              "amps": 3.68798,
+              "trips": []
+            },
+            {
+              "t": 42.99,
+              "before": 3,
+              "after": 3,
+              "amps": 3.68798,
+              "trips": []
+            },
+            {
+              "t": 43.0,
+              "before": 3,
+              "after": 1,
+              "amps": 3.68798,
+              "trips": [
+                "OV"
+              ]
+            },
+            {
+              "t": 43.01,
+              "before": 1,
+              "after": 1,
+              "amps": 0.0,
+              "trips": [
+                "OV"
+              ]
+            },
+            {
+              "t": 43.02,
+              "before": 1,
+              "after": 1,
+              "amps": 0.0,
+              "trips": [
+                "OV"
+              ]
+            },
+            {
+              "t": 43.03,
+              "before": 1,
+              "after": 1,
+              "amps": 0.0,
+              "trips": [
+                "OV"
+              ]
+            }
+          ]
+        },
+        {
+          "surrounding": [
+            {
+              "t": 44.17,
+              "before": 1,
+              "after": 1,
+              "amps": 0.0,
+              "trips": [
+                "OV"
+              ]
+            },
+            {
+              "t": 44.18,
+              "before": 1,
+              "after": 1,
+              "amps": 0.0,
+              "trips": [
+                "OV"
+              ]
+            },
+            {
+              "t": 44.19,
+              "before": 1,
+              "after": 1,
+              "amps": 0.0,
+              "trips": [
+                "OV"
+              ]
+            },
+            {
+              "t": 44.2,
+              "before": 1,
+              "after": 3,
+              "amps": 0.0,
+              "trips": []
+            },
+            {
+              "t": 44.21,
+              "before": 3,
+              "after": 3,
+              "amps": 1.6511,
+              "trips": []
+            },
+            {
+              "t": 44.22,
+              "before": 3,
+              "after": 3,
+              "amps": 2.52605,
+              "trips": []
+            },
+            {
+              "t": 44.23,
+              "before": 3,
+              "after": 3,
+              "amps": 3.01026,
+              "trips": []
+            }
+          ]
+        }
+      ],
+      "violations": 0,
+      "errors": []
+    }
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,9 @@
+{
+  "mcu": "433209fc0a4d6e5ac81887f7ae195d0a8d8ea236f48982a46dc54bcf781837d5",
+  "radio_bytes": 563152,
+  "virtual_ip": true,
+  "at_count": 35,
+  "auth": 401,
+  "dashboard": 200,
+  "simulated_seconds": 20.4
+}
