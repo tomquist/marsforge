@@ -2,7 +2,7 @@
 import struct
 
 
-def edits(image, local=False):
+def edits(image, local=False, base=0x2FE80):
     # The 32 existing integer arguments occupy r2, r3 and 30 stack
     # words. Reserve two additional words and preserve 8-byte alignment.
     yield 0x1B3EA, b'\x9f\xb0', b'\xa1\xb0'
@@ -10,7 +10,7 @@ def edits(image, local=False):
     # Replace ldr r1, =format / mov r0, r4 with BL to a small leaf.
     # LR is already saved by the prologue. Original sprintf and strlen
     # remain unchanged. The sensor routine only touches r0 and r1.
-    delta = 0x2FE80 - (0x1B530 + 4)
+    delta = base - (0x1B530 + 4)
     branch = struct.pack('<HH', 0xF000 | (delta >> 12), 0xF800 | ((delta >> 1) & 0x7FF))
     yield 0x1B530, bytes.fromhex('0b49 2046'), branch
     code = bytes.fromhex(
@@ -31,4 +31,4 @@ def edits(image, local=False):
     if local:
         from .local_json import frame
         extra = code + frame(16, 34) + b'\0'
-    yield 0x2FE80, b'\xff' * len(extra), extra
+    yield base, image[base:base+len(extra)] if base == 0x2F4E8 else b'\xff' * len(extra), extra

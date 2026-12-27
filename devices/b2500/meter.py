@@ -17,12 +17,14 @@ def fixture(source, watts, now):
     return {"emeters": [{"power": watts}, {"power": 0}, {"power": 0}]}
 
 
-def simulate(firmware, topic_root, loads, delay_ms=0, source="local", reserve_w=0):
+def simulate(firmware, topic_root, loads, delay_ms=0, source="local", reserve_w=0, require_discovery=False, uid=None):
     from marsemu import B2500, House, configure_self_consumption, connect_house
 
     if reserve_w and (source == "local" or not 0 < reserve_w <= 100 or min(loads) - reserve_w < 50):
         raise ValueError("use an adapter and a reserve of 1..100 W leaving at least 50 W per step")
-    battery = B2500(str(firmware), pv=[300, 300])
+    # By default Marsemu derives the MCU UID from the image hash. Pin it
+    # for paired comparisons so a firmware edit does not change devices.
+    battery = B2500(str(firmware), pv=[300, 300], control_kwargs={"uid": uid})
     try:
         house = House({"A": loads[0]})
 
@@ -34,6 +36,14 @@ def simulate(firmware, topic_root, loads, delay_ms=0, source="local", reserve_w=
         meter = connect_house(battery, house, meter=callback, reply_delay=delay_ms / 1000)
         subscriptions = []
         battery.control.on("mqtt_subscribe", subscriptions.append)
+        configs, states = set(), set()
+        if require_discovery:
+            def observe(topic, payload):
+                if topic.startswith("homeassistant/sensor/"):
+                    configs.add(topic)
+                elif topic.startswith("mf/"):
+                    states.add(topic)
+            battery.control.on("mqtt_publish", observe)
         configure_self_consumption(battery)
         battery.run(60, until=lambda: bool(subscriptions))
         if not subscriptions or not subscriptions[0].startswith(f"{topic_root}/HMA-1/App/"):
@@ -63,9 +73,16 @@ def simulate(firmware, topic_root, loads, delay_ms=0, source="local", reserve_w=
                 "elapsed_s": round(battery.time - start, 1),
                 "settled": settled == 3,
             }
+            if require_discovery:
+                sample.update(config_topics=len(configs), state_topics=len(states))
             yield sample
             if not sample["settled"]:
                 raise RuntimeError("CT did not settle within 150 simulated seconds")
+        if require_discovery:
+            ident = subscriptions[0].split("/")[3]
+            if (configs != {f"homeassistant/sensor/{ident}/{i}/config" for i in range(29)}
+                    or states != {f"mf/{ident}/{kind}" for kind in (1, 13, 16)}):
+                raise RuntimeError("incomplete MQTT discovery during CT load steps")
     finally:
         battery.close()
 
@@ -78,13 +95,19 @@ def main():
     parser.add_argument("--loads", nargs="+", type=int, default=[200, 450, 250])
     parser.add_argument("--delay-ms", type=int, default=0)
     parser.add_argument("--reserve-w", type=int, default=0, help="simulated grid import target")
+    parser.add_argument("--require-discovery", action="store_true",
+                        help="also require all sensor and report topics during the run")
+    parser.add_argument("--uid", type=bytes.fromhex, help="12-byte emulated MCU ID in hex for paired runs")
     args = parser.parse_args()
+    if args.uid is not None and len(args.uid) != 12:
+        parser.error("UID must be exactly 12 bytes")
     if not all(50 <= w <= 700 for w in args.loads):
         parser.error("Use 50..700 W per step")
     if not 0 <= args.delay_ms <= 1000:
         parser.error("Use 0..1000 ms per reply")
     try:
-        for sample in simulate(args.firmware, args.topic_root, args.loads, args.delay_ms, args.source, args.reserve_w):
+        for sample in simulate(args.firmware, args.topic_root, args.loads, args.delay_ms, args.source, args.reserve_w,
+                               args.require_discovery, args.uid):
             print(json.dumps(sample), flush=True)
     except (OSError, RuntimeError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")

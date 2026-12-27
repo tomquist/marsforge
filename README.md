@@ -6,6 +6,16 @@ Build and verify MCU firmware patches for Marstek and Hame energy storage system
 
 **Experimental.** Installation and rollback commands operate on local files or the emulator. Hardware deployment remains unverified. In particular, simulated interruptions during V119 update metadata writes left the controller in the loader for the full 30-second observation window.
 
+## Native Home Assistant discovery
+
+The experimental [V232.2 discovery recipe](docs/b2500/discovery.md) sends
+29 sensor definitions and periodic readings from the MCU through MQTT.
+Home Assistant Core recognized one device and all 29 sensors in replay.
+The firmware still needs a local clock responder and a compatible MQTT
+connection. This recipe is restricted to emulation. In [CT002 tests](docs/b2500/discovery.md#ct002-and-discovery-together),
+both local MQTT builds failed to deliver power on one of three simulated
+device IDs where stock succeeded.
+
 ## Try it without firmware
 
 Run from the repository root with Python 3.11 or newer. These commands use the standard library.

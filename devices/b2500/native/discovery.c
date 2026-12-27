@@ -1,0 +1,92 @@
+/* HMA-1 V232.2 only. Called in foreground, after the stock MQTT task.
+ * No interrupt, GPIO, power-management or battery-control writes. */
+#include <stdint.h>
+#define ATTR(name) __attribute__((section("." #name),used))
+#define BYTE(a) (*(volatile uint8_t *)(a))
+#define HALF(a) (*(volatile uint16_t *)(a))
+#define RAW ((char *)0x2000dfad)
+#define AT ((char *)0x2000e3ad)
+#define ID ((const char *)0x2000d826)
+/* Last nine bytes of the report buffer. Cleared on MQTT setup. */
+#define LAST HALF(0x2000e3a4)
+#define SLOT BYTE(0x2000e3a6)
+
+extern void mqtt_task(void);
+extern int format(char *, const char *, ...);
+extern unsigned length(const char *);
+extern void send_line(const char *);
+extern int runtime(char *), cells(char *), electrical(char *);
+
+struct sensor { uint8_t report, field; char name[14], unit[4]; };
+static const struct sensor fields[] ATTR(table) = {
+    {1,5,"Charge","%"}, {1,3,"Solar 1","W"}, {1,4,"Solar 2","W"},
+    {1,17,"Output 1","W"}, {1,18,"Output 2","W"},
+    {16,24,"Pack voltage","mV"}, {16,25,"Pack current","mA"},
+    {16,33,"Heatsink 1","ADC"}, {16,34,"Heatsink 2","ADC"},
+    {13,49,"Balance mask",""}, {13,50,"Monitor flags",""},
+    {1,43,"Coolest","°C"}, {1,44,"Warmest","°C"},
+    {1,16,"Capacity","Wh"}, {1,83,"WiFi","dBm"},
+};
+static const char config[] ATTR(config) =
+    "{\"name\":\"%s\",\"uniq_id\":\"mf_%s_%d\",\"stat_t\":\"mf/%s/%d\","
+    "\"val_tpl\":\"{{value_json[%d]|default('unknown')}}\",\"unit_of_meas\":\"%s\","
+    "\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_%s\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}";
+static const char publish[] ATTR(commands) =
+    "AT+QMTPUB=0,0,0,1,\"homeassistant/sensor/%s/%d/config\",%d,\"%s\"\r\n";
+static const char state[] ATTR(commands) =
+    "AT+QMTPUB=0,0,0,0,\"mf/%s/%d\",%d,\"%s\"\r\n";
+
+void ATTR(task) task(void) {
+    mqtt_task();
+    if (BYTE(0x20007c8e)!=1 || BYTE(0x20007c90)!=4 || BYTE(0x20007c9c) ||
+        BYTE(0x20007d2d)!=3 || BYTE(0x20007d34)!=2 || BYTE(0x20007d44) ||
+        BYTE(0x20007d03) || BYTE(0x20007da3)==9) return;
+    uint16_t now = HALF(0x20007872);
+    /* Leave the radio to the stock clock and meter tasks at startup.
+     * Also pause before each new round of discovery after slot wrap. */
+    if (!SLOT) {
+        if (!LAST) LAST = now ? now : 1;
+        if ((uint16_t)(now - LAST) < 5000) return;
+    }
+    /* One frame per slot. The builder writes a 10..30 s cycle in 16 slots. */
+    if ((uint16_t)(now - LAST) < HALF(0x0802f7a8)) return;
+    LAST = now;
+    unsigned slot = SLOT++;  /* wraps at 256 for periodic rediscovery */
+    unsigned n = slot % 16;
+    if (n >= 3 && slot >= 48) return;
+    /* Use the subscribed ID only for the verified default radio profile. */
+    for (unsigned i=0; i<32; ++i) {
+        unsigned char c = ID[i];
+        if (c != BYTE(0x2000dd35 + i)) return;
+        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return;
+    }
+    if (ID[32] || BYTE(0x2000dd55) != '/') return;
+    if (n < 3) {
+        unsigned kind = n==0 ? 1 : n==1 ? 13 : 16;
+        if (!n) runtime(RAW);
+        else if (n==1) cells(RAW);
+        else electrical(RAW);
+        format(AT,state,ID,kind,length(RAW),RAW);
+    } else {
+        unsigned k = slot/16*13 + n-3;
+        const unsigned fixed = sizeof fields / sizeof fields[0];
+        if (k >= fixed+14) return;
+        char cell[12];
+        const char *name, *unit;
+        unsigned report, index;
+        if (k < fixed) {
+            const struct sensor *f = &fields[k];
+            report=f->report; index=f->field; name=f->name; unit=f->unit;
+        } else {
+            index=k-fixed+1; report=13; unit="mV"; name=cell;
+            format(cell,"Cell %d",index);
+        }
+        format(RAW,config,name,ID,k,ID,report,index,unit,ID);
+        format(AT,publish,ID,k,length(RAW),RAW);
+    }
+    send_line(AT);
+    BYTE(0x20007c9c)=1;
+    /* A full 500 ms busy window on every announcement starves CT polls.
+     * Start our own window 400 ms in the past, leaving about 100 ms. */
+    HALF(0x20007c9e)=(uint16_t)(now - 400);
+}

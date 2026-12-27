@@ -1,0 +1,3 @@
+# Byte-for-byte checked, including on Windows.
+devices/b2500/native/* text eol=lf
+verification/b2500/discovery/broker.json text eol=lf

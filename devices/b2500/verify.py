@@ -40,6 +40,18 @@ def boot(image, options):
         url = f"http://eu.{domain}/app/neng/getDateInfoeu.php?clock=1"
         net.add_http_rule("^" + re.escape(url) + "$", 200, body(datetime(2026, 1, 1)))
     device = B2500(image, pv=[300, 300], control_kwargs={"network": net, "uid": bytes(range(12))})
+    discovery = options.get('mqtt_discovery')
+    records = []
+    period = options.get('mqtt_publish_interval_s', 10)
+    if discovery:
+        original = net.mqtt_publish
+
+        def observe(session, topic, payload, qos, retain):
+            if topic.startswith(('homeassistant/', 'mf/')):
+                records.append((round(device.time, 3), topic, bytes(payload).decode('utf-8'), bool(retain)))
+            return original(session, topic, payload, qos, retain)
+
+        net.mqtt_publish = observe
     seen = set()
     reports = {}
     pending = []
@@ -67,6 +79,8 @@ def boot(image, options):
             errors.append("unexpected subscription")
             return
         subscribed.append(topic)
+        if discovery:
+            return
         # Allow firmware startup to finish before sending read requests.
         for delay, cmd, group in [(6, "cd=1", "runtime"), (9, "cd=13", "cells"), (12, "cd=16", "electrical")]:
             device.sim.after(delay, lambda c=cmd, g=group: request(topic, c, g))
@@ -90,10 +104,16 @@ def boot(image, options):
         device.control.on("at", at)
         device.control.on("mqtt_subscribe", subscribe)
         device.control.on("mqtt_publish", publish)
-        device.run(38)
+        device.run(30 + 3 * period if discovery else 38)
+        if discovery and (device.control.machine.fault or device.control.machine.reset_count != 1):
+            errors.append("fault or reset in discovery trial")
         status = device.status()
     finally:
         device.close()
+    extra = {}
+    if discovery and subscribed:
+        from .discovery import audit
+        reports, extra['discovery'] = audit(records, subscribed[0].split('/')[3], period)
     missing = (expected | {date_prefix}) - seen
     if missing:
         errors.append(f"missing AT commands {sorted(missing)}")
@@ -119,7 +139,7 @@ def boot(image, options):
         if runtime.get("firmware") != "V232.2" or runtime.get("fktc") not in ("ON", "OFF"):
             raise ValueError("runtime layout mismatch")
     return dict(sha256=digest(image), at=sorted(seen), topic_root=root, soc=runtime["pe"],
-                pv_w=runtime["pv"], pack_v=voltage, replies=list(reports)), [
+                pv_w=runtime["pv"], pack_v=voltage, replies=list(reports), **extra), [
                     line for line, _ in reports.values()]
 
 

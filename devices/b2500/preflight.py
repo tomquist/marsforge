@@ -15,7 +15,7 @@ RISK = {
     'literal': {'fix_duplicate_h2', 'mqtt_keepalive_s', 'ble_advertising_units'},
     'communications': {'http_domain', 'http_timeout_s', 'private_clock', 'mqtt_topic_root'},
     'native_code': {'heatsink_adc', 'mqtt_host', 'mqtt_port'},
-    'emulator_only': {'balance_status', 'local_json'},
+    'emulator_only': {'balance_status', 'local_json', 'mqtt_discovery', 'mqtt_publish_interval_s'},
 }
 
 

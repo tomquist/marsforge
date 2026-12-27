@@ -17,9 +17,9 @@ def _call(source, target):
     return struct.pack("<HH", 0xF000 | (delta >> 12 & 0x7FF), 0xF800 | (delta >> 1 & 0x7FF))
 
 
-def edits(image, local=False):
+def edits(image, local=False, base=0x2FF80):
     """V232 only. Read BALANCEH/L and copy cached BSTATUS3 on cell reports."""
-    hook, base = 0x1B0D2, 0x2FF80
+    hook = 0x1B0D2
     strlen, read16, sprintf = 0x7B34, 0x2ACB4, 0x26B54
     if (image[read16:read16 + 8] != bytes.fromhex("38b5 0546 0c46 0222") or
             image[0x1B0E0:0x1B0E4] != bytes.fromhex("90f60208")):
@@ -42,7 +42,7 @@ def edits(image, local=False):
         + (b",%d,%d]\0" if local else b",bal=%d,bstat=%d\0")
     )
     yield hook, _call(hook, strlen), _call(hook, base)
-    yield base, b"\xff" * len(code), code
+    yield base, image[base:base+len(code)] if base == 0x2F568 else b"\xff" * len(code), code
 
 
 def simulate(path, soc, high, seconds, lift=5, cpi=None, fixture=False):

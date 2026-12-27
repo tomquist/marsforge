@@ -1,5 +1,9 @@
 # Direct local MQTT on HMA-1 V232.2
 
+**CT002 regression.** This recipe and the discovery build failed to deliver power on one simulated device ID where stock passed. See [the paired runs](discovery.md#ct002-and-discovery-together).
+
+For automatic setup and periodic updates see [native MQTT discovery](discovery.md).
+
 This is an opt-in MCU experiment for the exact stock fingerprint in
 [the trial](../../verification/b2500/local-json/results.json). The MCU itself
 formats numeric JSON arrays. Home Assistant can request and interpret

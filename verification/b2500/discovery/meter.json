@@ -1,0 +1,209 @@
+{
+  "sha256": {
+    "local": "13edddbd91447a2e5bec6b5780981fbf678c4f36939915b697b1175ad663377d",
+    "discovery": "85ec5e8af1566e198d1dbd8a267972186c2975ba9f438b9f7833c7df8d02fa0e",
+    "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c"
+  },
+  "uids": {
+    "000102030405060708090a0b": {
+      "local": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.0,
+          "grid_w": 3.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 463.3,
+          "grid_w": -13.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 249.1,
+          "grid_w": 0.9,
+          "polls": 6,
+          "elapsed_s": 7.0,
+          "settled": true
+        }
+      ],
+      "discovery": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 203.3,
+          "grid_w": -3.3,
+          "polls": 28,
+          "elapsed_s": 44.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 449.1,
+          "grid_w": 0.9,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 260.5,
+          "grid_w": -10.5,
+          "polls": 3,
+          "elapsed_s": 4.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ]
+    },
+    "78a1b9efa14ec350ac79eceb": {
+      "local": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 197.0,
+          "grid_w": 3.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 463.3,
+          "grid_w": -13.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 249.1,
+          "grid_w": 0.9,
+          "polls": 6,
+          "elapsed_s": 7.0,
+          "settled": true
+        }
+      ],
+      "discovery": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.4,
+          "grid_w": -1.4,
+          "polls": 28,
+          "elapsed_s": 44.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 451.8,
+          "grid_w": -1.8,
+          "polls": 6,
+          "elapsed_s": 7.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 6,
+          "elapsed_s": 8.0,
+          "settled": true,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ]
+    },
+    "f8621cea4503c5895d14a866": {
+      "local": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 0.0,
+          "grid_w": 200.0,
+          "polls": 119,
+          "elapsed_s": 151.0,
+          "settled": false
+        }
+      ],
+      "discovery": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 0.0,
+          "grid_w": 200.0,
+          "polls": 106,
+          "elapsed_s": 151.0,
+          "settled": false,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "repeat": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 0.0,
+          "grid_w": 200.0,
+          "polls": 106,
+          "elapsed_s": 151.0,
+          "settled": false,
+          "config_topics": 29,
+          "state_topics": 3
+        }
+      ],
+      "stock": [
+        {
+          "load_w": 200,
+          "target_import_w": 0,
+          "ac_w": 201.0,
+          "grid_w": -1.0,
+          "polls": 39,
+          "elapsed_s": 45.0,
+          "settled": true
+        },
+        {
+          "load_w": 450,
+          "target_import_w": 0,
+          "ac_w": 459.3,
+          "grid_w": -9.3,
+          "polls": 5,
+          "elapsed_s": 6.0,
+          "settled": true
+        },
+        {
+          "load_w": 250,
+          "target_import_w": 0,
+          "ac_w": 251.1,
+          "grid_w": -1.1,
+          "polls": 5,
+          "elapsed_s": 5.0,
+          "settled": true
+        }
+      ]
+    }
+  }
+}
