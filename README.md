@@ -44,7 +44,7 @@ The [v4 campaign](docs/b2500/v4.md) compared early boot on 96 distinct applicati
 - [Balancing telemetry](docs/b2500/balance.md), [passthrough](docs/b2500/passthrough.md) and [local diagnostics](docs/b2500/monitor.md)
 - [Differential tests](docs/b2500/differential.md) and [fault injection](docs/b2500/trace.md)
 
-For MQTT and Home Assistant integration, use [hm2mqtt](https://github.com/tomquist/hm2mqtt).
+For standard reports, use [hm2mqtt](https://github.com/tomquist/hm2mqtt). The optional [V232 local MQTT experiment](docs/b2500/local-mqtt.md) lets the MCU emit JSON directly for Home Assistant.
 
 ## Development
 

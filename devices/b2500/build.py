@@ -37,7 +37,12 @@ def build(image, options):
 
 
 def detailed(image, version, options):
-    unknown = options.keys() - features.KEYS - reliability.KEYS - {'balance_status', 'fix_duplicate_h2', 'mqtt_host', 'mqtt_port', 'http_domain', 'heatsink_adc'}
+    local = options.get('local_json', False)
+    if 'local_json' in options:
+        if version != 232 or local is not True or not all(options.get(k) for k in (
+                'mqtt_host', 'mqtt_topic_root', 'http_domain', 'private_clock', 'balance_status', 'heatsink_adc')):
+            raise ValueError('local_json requires the V232 local MQTT, clock, balance and heatsink recipe')
+    unknown = options.keys() - {'local_json'} - features.KEYS - reliability.KEYS - {'balance_status', 'fix_duplicate_h2', 'mqtt_host', 'mqtt_port', 'http_domain', 'heatsink_adc'}
     if unknown:
         raise ValueError(f'unknown options: {sorted(unknown)}')
     changes = list(profile.network(image, options, version))
@@ -54,11 +59,14 @@ def detailed(image, version, options):
     if 'heatsink_adc' in options:
         if version != 232 or options['heatsink_adc'] is not True:
             raise ValueError('heatsink_adc requires true and V232')
-        changes.extend(sensors.edits(image))
+        changes.extend(sensors.edits(image, local))
     if 'balance_status' in options:
         from .balance import edits
         if version != 232 or options['balance_status'] is not True:
             raise ValueError('balance_status requires true and V232')
+        changes.extend(edits(image, local))
+    if local:
+        from .local_json import edits
         changes.extend(edits(image))
     return changes
 

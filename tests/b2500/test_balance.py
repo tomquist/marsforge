@@ -113,8 +113,14 @@ class NativeTests(unittest.TestCase):
             from unicorn import arm_const as a
         except ImportError:
             self.skipTest("optional Marsemu dependency")
+        for local in (False, True):
+            with self.subTest(local=local):
+                self.check_formatter(B2500, a, local)
+
+    def check_formatter(self, B2500, a, local):
         stock = Path(os.environ["B2500_STOCK"]).read_bytes()
-        candidate, _ = build.build(stock, {"balance_status": True})
+        options = build.read_json(Path(__file__).parents[2] / "recipes/b2500/local.json") if local else {"balance_status": True}
+        candidate, _ = build.build(stock, options)
         device = B2500(candidate)
         self.addCleanup(device.close)
         afe = device.plant.afe
@@ -135,8 +141,12 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(cpu.reg_read(a.UC_ARM_REG_SP), sp)
         reply = cpu.mem_read(dst, 1024).split(b"\0")[0].decode("ascii")
         self.assertEqual(len(reply), cpu.reg_read(a.UC_ARM_REG_R0))
-        self.assertEqual(len(reply), 299)
-        self.assertTrue(reply.endswith(",bal=264,bstat=131"))
+        if local:
+            self.assertTrue(reply.startswith("[13,3300,3301,"))
+            self.assertTrue(reply.endswith(",264,131]"))
+        else:
+            self.assertEqual(len(reply), 299)
+            self.assertTrue(reply.endswith(",bal=264,bstat=131"))
         self.assertEqual(monitor.decode(reply)[1]["spread"], 13)
         self.assertEqual(afe.reads, {0x41: 1})
         self.assertEqual(afe.writes, {})

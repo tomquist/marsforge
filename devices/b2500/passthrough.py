@@ -6,6 +6,7 @@ import queue
 import re
 import time
 import threading
+from .local_json import as_pairs
 
 from .monitor import decode
 
@@ -15,7 +16,7 @@ def routing(payload):
     try:
         if len(payload) > 4096:
             return None
-        text = payload.decode('ascii')
+        text = as_pairs(payload.decode('ascii'))
         group, values = decode(text)
         if group != 'runtime':
             return None

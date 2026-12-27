@@ -2,7 +2,7 @@
 import struct
 
 
-def edits(image):
+def edits(image, local=False):
     # The 32 existing integer arguments occupy r2, r3 and 30 stack
     # words. Reserve two additional words and preserve 8-byte alignment.
     yield 0x1B3EA, b'\x9f\xb0', b'\xa1\xb0'
@@ -28,4 +28,7 @@ def edits(image):
     if len(fmt) != 193 or fmt.count(b'%d') != 32:
         raise ValueError('unexpected electrical report')
     extra = code + fmt + b',ntc1=%d,ntc2=%d\0'
+    if local:
+        from .local_json import frame
+        extra = code + frame(16, 34) + b'\0'
     yield 0x2FE80, b'\xff' * len(extra), extra

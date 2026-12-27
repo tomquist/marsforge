@@ -1,0 +1,91 @@
+# Home Assistant package for one V232 local.json experiment.
+# Replace DEVICE_ID in both topic paths with the 32-character ID.
+automation:
+  - alias: Marsforge request B2500 readings
+    id: marsforge_b2500_read
+    mode: single
+    triggers:
+      - trigger: time_pattern
+        minutes: "/1"
+    actions:
+      - repeat:
+          for_each: ["cd=1", "cd=13", "cd=16"]
+          sequence:
+            - action: mqtt.publish
+              data:
+                topic: marsforge/HMA-1/App/DEVICE_ID/ctrl
+                payload: "{{ repeat.item }}"
+                retain: false
+            - delay: "00:00:03"
+
+template:
+  - triggers: &reports
+      - trigger: mqtt
+        topic: marsforge/HMA-1/device/DEVICE_ID/ctrl
+    conditions:
+      - condition: template
+        value_template: >-
+          {% set r = trigger.payload_json | default([]) %}
+          {{ r is sequence and r is not mapping and r | length == 85
+             and r | select('integer') | list | length == 85 and r[0] == 1
+             and 0 <= r[5] <= 100 }}
+    sensor:
+      - name: B2500 charge
+        unique_id: marsforge_b2500_soc
+        device_class: battery
+        unit_of_measurement: "%"
+        state: "{{ trigger.payload_json[5] }}"
+      - name: B2500 solar power
+        unique_id: marsforge_b2500_solar
+        device_class: power
+        unit_of_measurement: W
+        state: "{{ trigger.payload_json[3] + trigger.payload_json[4] }}"
+      - name: B2500 output power
+        unique_id: marsforge_b2500_output
+        device_class: power
+        unit_of_measurement: W
+        state: "{{ trigger.payload_json[17] + trigger.payload_json[18] }}"
+  - triggers: *reports
+    conditions:
+      - condition: template
+        value_template: >-
+          {% set r = trigger.payload_json | default([]) %}
+          {{ r is sequence and r is not mapping and r | length in [49, 51]
+             and r | select('integer') | list | length == r | length and r[0] == 13 }}
+    sensor:
+      - name: B2500 cell voltage spread
+        unique_id: marsforge_b2500_cells
+        state: "{{ trigger.payload_json[1:15] | max - trigger.payload_json[1:15] | min }}"
+        unit_of_measurement: mV
+        attributes:
+          cells_mv: "{{ trigger.payload_json[1:15] }}"
+      - name: B2500 host balance mask
+        unique_id: marsforge_b2500_bal
+        state: "{{ trigger.payload_json[49] if trigger.payload_json | length == 51 else 'unknown' }}"
+      - name: B2500 battery monitor status
+        unique_id: marsforge_b2500_bstat
+        state: "{{ trigger.payload_json[50] if trigger.payload_json | length == 51 else 'unknown' }}"
+  - triggers: *reports
+    conditions:
+      - condition: template
+        value_template: >-
+          {% set r = trigger.payload_json | default([]) %}
+          {{ r is sequence and r is not mapping and r | length == 35
+             and r | select('integer') | list | length == 35 and r[0] == 16 }}
+    sensor:
+      - name: B2500 pack voltage
+        unique_id: marsforge_b2500_voltage
+        device_class: voltage
+        unit_of_measurement: V
+        state: "{{ trigger.payload_json[24] / 1000 }}"
+      - name: B2500 pack current
+        unique_id: marsforge_b2500_current
+        device_class: current
+        unit_of_measurement: A
+        state: "{{ trigger.payload_json[25] / 1000 }}"
+      - name: B2500 heatsink 1 raw
+        unique_id: marsforge_b2500_ntc1
+        state: "{{ trigger.payload_json[33] }}"
+      - name: B2500 heatsink 2 raw
+        unique_id: marsforge_b2500_ntc2
+        state: "{{ trigger.payload_json[34] }}"

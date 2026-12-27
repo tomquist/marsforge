@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import sys
 import time
+from .local_json import as_pairs
 
 # Preserve only numeric telemetry in its original wire units. Report groups
 # use overlapping key names with different meanings, so never merge groups.
@@ -25,6 +26,7 @@ MAX_MS = 7 * 86400 * 1000
 def parse(payload):
     if len(payload) > 8192 or not payload.isascii():
         raise ValueError("invalid payload")
+    payload = as_pairs(payload)
     pairs = [part.partition("=") for part in payload.strip().split(",")]
     keys = {k for k, sep, _ in pairs if sep}
     kinds = [name for name, required in REQUIRED.items() if required <= keys]

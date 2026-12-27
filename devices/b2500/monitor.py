@@ -8,6 +8,7 @@ import re
 import sys
 import threading
 import time
+from .local_json import as_pairs
 
 from . import diagnostics as diag
 
@@ -42,6 +43,7 @@ FIELDS.update(diag.FIELDS)
 
 def decode(line, spread_limit=None):
     """Recognize the packet before interpreting shared keys like a0."""
+    line = as_pairs(line)
     data = {}
     for pair in line.strip().split(","):
         k, sep, v = pair.partition("=")

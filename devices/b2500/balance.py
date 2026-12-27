@@ -6,6 +6,7 @@ import json
 import struct
 import sys
 from pathlib import Path
+from .local_json import as_pairs
 
 
 def _call(source, target):
@@ -16,7 +17,7 @@ def _call(source, target):
     return struct.pack("<HH", 0xF000 | (delta >> 12 & 0x7FF), 0xF800 | (delta >> 1 & 0x7FF))
 
 
-def edits(image):
+def edits(image, local=False):
     """V232 only. Read BALANCEH/L and copy cached BSTATUS3 on cell reports."""
     hook, base = 0x1B0D2, 0x2FF80
     strlen, read16, sprintf = 0x7B34, 0x2ACB4, 0x26B54
@@ -26,15 +27,19 @@ def edits(image):
     # Call in place of strlen. R0 and R4 hold the destination on entry.
     # Preserve 8-byte stack alignment, use saved caller-scratch R3 as a
     # temporary halfword, skip the suffix on a read error or a long report.
+    # For JSON keep the closing bracket until the AFE read succeeds.
+    # R5 holds length - 1 so sprintf overwrites it, then return R5 + 1.
+    save_length = bytes.fromhex("451e" if local else "0546")  # subs r5,r0,#1 or mov r5,r0
+    return_length = bytes.fromhex("681c" if local else "2846")
     code = (
         bytes.fromhex("38b5 0446") + _call(base + 4, strlen)
-        + bytes.fromhex("0546 4108 b629 11d8 4120 6946")  # length >> 1 <= 182
+        + save_length + bytes.fromhex("4108 b629 11d8 4120 6946")  # length >> 1 <= 182
         + _call(base + 20, read16)
         + bytes.fromhex("0028 0bd1 009a 92b2 054b 1b78 05a1 6019")
         + _call(base + 40, sprintf)
         + bytes.fromhex("2046") + _call(base + 46, strlen)
-        + bytes.fromhex("0546 2846 38bd 6c780020")
-        + b",bal=%d,bstat=%d\0"
+        + save_length + return_length + bytes.fromhex("38bd 6c780020")
+        + (b",%d,%d]\0" if local else b",bal=%d,bstat=%d\0")
     )
     yield hook, _call(hook, strlen), _call(hook, base)
     yield base, b"\xff" * len(code), code
@@ -76,8 +81,8 @@ def simulate(path, soc, high, seconds, lift=5, cpi=None, fixture=False):
             writes.append(dict(t=round(device.time, 3), reg=hex(reg), value=value, mask=mask()))
 
     def publish(topic, payload):
-        if payload.startswith(b"a0="):
-            fields = dict(p.split("=", 1) for p in payload.decode("ascii").split(","))
+        if payload.startswith((b"a0=", b"[13,")):
+            fields = dict(p.split("=", 1) for p in as_pairs(payload.decode("ascii")).split(","))
             replies.append(dict(t=round(device.time, 3), mask=mask(), reported=fields.get("bal"), bstat=fields.get("bstat")))
 
     def subscribe(topic):

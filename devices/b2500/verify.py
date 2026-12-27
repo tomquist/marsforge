@@ -31,6 +31,14 @@ def boot(image, options):
     if 'http_timeout_s' in options:
         expected.update(f'AT+QHTTP{verb}={options["http_timeout_s"]}' for verb in ('GET', 'READ'))
     net = Network(mqtt="offline", http="offline", sockets="offline")
+    local = options.get("local_json")
+    if local:
+        # Only the LAN time responder is present. No simulated vendor services.
+        from datetime import datetime
+        from .clock import body
+        net.fake_cloud = False
+        url = f"http://eu.{domain}/app/neng/getDateInfoeu.php?clock=1"
+        net.add_http_rule("^" + re.escape(url) + "$", 200, body(datetime(2026, 1, 1)))
     device = B2500(image, pv=[300, 300], control_kwargs={"network": net, "uid": bytes(range(12))})
     seen = set()
     reports = {}
@@ -39,6 +47,8 @@ def boot(image, options):
     errors = []
 
     def at(line):
+        if local and line.startswith('AT+QHTTPCFG="url","http') and not line.startswith(date_prefix):
+            errors.append("unexpected HTTP destination during local trial")
         if line in expected:
             seen.add(line)
         elif line.startswith("AT+QMTOPEN="):
@@ -66,6 +76,8 @@ def boot(image, options):
             return
         try:
             line = bytes(payload).decode("ascii")
+            if local and not line.startswith("["):
+                return
             group, values = decode(line)
         except ValueError:
             return
@@ -99,10 +111,13 @@ def boot(image, options):
     if options.get('balance_status') and (cells.get('bal') != 0 or 'bstat' not in cells):
         raise ValueError('missing or unexpected default AFE balance status')
     if options.get('heatsink_adc'):
-        raw = dict(pair.split('=', 1) for pair in reports['electrical'][0].split(','))
+        raw = reports['electrical'][1]
         from marsemu.plant.b2500 import heatsink_adc
-        if any(raw.get(key) != str(heatsink_adc(25)) for key in ('ntc1', 'ntc2')):
+        if any(raw.get(key) != heatsink_adc(25) for key in ('ntc1', 'ntc2')):
             raise ValueError("unexpected heatsink ADC counts")
+    if local:
+        if runtime.get("firmware") != "V232.2" or runtime.get("fktc") not in ("ON", "OFF"):
+            raise ValueError("runtime layout mismatch")
     return dict(sha256=digest(image), at=sorted(seen), topic_root=root, soc=runtime["pe"],
                 pv_w=runtime["pv"], pack_v=voltage, replies=list(reports)), [
                     line for line, _ in reports.values()]

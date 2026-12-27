@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 import sys
+from .local_json import as_pairs
 
 from .build import build, check, digest, read_json
 
@@ -50,7 +51,11 @@ def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None):
 
     def publish(topic, payload):
         if '/device/' in topic:
-            d = dict(pair.split(b'=', 1) for pair in payload.split(b',') if b'=' in pair)
+            try:
+                line = as_pairs(bytes(payload).decode("ascii")).encode("ascii")
+            except ValueError:
+                return
+            d = dict(pair.split(b'=', 1) for pair in line.split(b',') if b'=' in pair)
             group = ('runtime' if b'pe' in d else 'cells' if b'a0' in d and b'ad' in d else
                      'electrical' if b'bv' in d and b'bc' in d else None)
             if group:

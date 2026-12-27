@@ -1,6 +1,7 @@
 """Marsemu test for two independent V232 heatsink channels."""
 import argparse
 from pathlib import Path
+from .local_json import as_pairs
 
 
 def simulate(image):
@@ -22,7 +23,7 @@ def simulate(image):
                 device.plant.adc['ADC2', ch] = heatsink_adc(temp)
 
         def receive(topic, raw):
-            if topics and topic == topics[0].replace('/App/', '/device/') and b'bv=' in raw:
+            if topics and topic == topics[0].replace('/App/', '/device/') and (b'bv=' in raw or raw.startswith(b'[16,')):
                 readings.append(bytes(raw).decode('ascii'))
 
         device.plant._refresh_adc = sample
@@ -39,7 +40,7 @@ def simulate(image):
             if not readings:
                 raise ValueError('missing electrical reply')
             print(readings[0], flush=True)
-            data = dict(pair.split('=', 1) for pair in readings[0].split(','))
+            data = dict(pair.split('=', 1) for pair in as_pairs(readings[0]).split(','))
             if [int(data.get(k, -1)) for k in ('ntc1', 'ntc2')] != list(map(heatsink_adc, temperatures)):
                 raise ValueError('heatsink ADC channel mismatch')
             temperatures.reverse()

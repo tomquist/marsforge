@@ -1,0 +1,10 @@
+{
+  "mqtt_host": "mqtt.home.arpa",
+  "mqtt_port": 8883,
+  "mqtt_topic_root": "marsforge",
+  "http_domain": "home.arpa",
+  "private_clock": true,
+  "heatsink_adc": true,
+  "balance_status": true,
+  "local_json": true
+}
