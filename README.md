@@ -8,6 +8,10 @@ Build and verify MCU firmware patches for Marstek and Hame energy storage system
 
 ## Native Home Assistant discovery
 
+The opt-in [V232.2 controls build](docs/b2500/controls.md) adds full-battery
+routing, surplus feed-in, charge priority, adaptive power, discharge depth
+and cell voltage spread in emulation.
+
 The experimental [V232.2 discovery recipe](docs/b2500/discovery.md) sends
 29 sensor definitions and periodic readings from the MCU through MQTT.
 Home Assistant Core recognized one device and all 29 sensors in replay.

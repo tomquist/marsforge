@@ -10,7 +10,7 @@ from devices.b2500.build import check, read_json
 from devices.b2500.clock import body
 
 
-def capture(image, seconds, port):
+def capture(image, seconds, port, count=29):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
     import paho.mqtt.client as mqtt
@@ -35,12 +35,12 @@ def capture(image, seconds, port):
                              retain=bool(msg.retain), time=round(device.time, 4), phase=phase))
             if phase == 'late' and msg.retain:
                 replayed.add(msg.topic)
-                if len(replayed) == 29:
+                if len(replayed) == count:
                     complete.set()
 
         def connected(c, userdata, flags, reason, properties):
             if not reason.is_failure:
-                c.subscribe([('homeassistant/sensor/+/+/config', 0), ('mf/#', 0)])
+                c.subscribe([('homeassistant/+/+/+/config', 0), ('mf/#', 0)])
 
         def subscribed(c, userdata, mid, codes, properties):
             if len(codes) == 2 and not any(code.is_failure for code in codes):
@@ -72,7 +72,7 @@ def capture(image, seconds, port):
             and r['topic'].startswith('homeassistant/')}
     late = {r['topic']: r['payload'] for r in rows if r['phase'] == 'late' and r['retain']}
     states = {r['topic'] for r in rows if r['phase'] == 'live' and r['topic'].startswith('mf/')}
-    if live != late or len(live) != 29 or len(states) != 3:
+    if live != late or len(live) != count or len(states) != 3:
         raise ValueError('inconsistent configurations or missing states')
     return rows
 
@@ -88,7 +88,7 @@ async def run(bundle, port):
     await broker.start()
     try:
         seconds = 30 + 3 * options.get('mqtt_publish_interval_s', 10)
-        rows = await asyncio.to_thread(capture, image, seconds, port)
+        rows = await asyncio.to_thread(capture, image, seconds, port, 35 if options.get('mqtt_controls') else 29)
         print(json.dumps(rows, indent=2))
     finally:
         await broker.shutdown()

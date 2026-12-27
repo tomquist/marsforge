@@ -1,0 +1,821 @@
+[
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+    "payload": "[1,1,1,266,266,50,232,2,0,0,0,1,1,100,800,0,1120,35,35,0,0,0,1,0,0,23,59,800,0,0,0,23,59,80,0,0,0,23,59,80,1,80,338,25,25,0,0,5,50,0,0,2,0,255,4,1,0,1,0,338,0,0,70,0,0,0,23,59,80,0,0,0,23,59,80,1852,1337,0,108,0,0,3,1,-48,0]",
+    "retain": false,
+    "time": 27.04,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+    "payload": "[13,3308,3308,3308,3308,3308,3308,3308,3308,3308,3308,3308,3308,3308,3308,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,131]",
+    "retain": false,
+    "time": 27.7,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+    "payload": "[16,18,18,40507,40507,6583,6583,266,266,1,1,2,2,44007,44007,825,825,36,36,1,80,337,4,436,46312,9711,0,0,0,0,0,0,3,3129,3129]",
+    "retain": false,
+    "time": 28.3,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/0/config",
+    "payload": "{\"name\":\"Charge\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_0\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[5]|default('unknown')}}\",\"unit_of_meas\":\"%\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 29.3,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/1/config",
+    "payload": "{\"name\":\"Solar 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_1\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[3]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 29.58,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/2/config",
+    "payload": "{\"name\":\"Solar 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_2\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[4]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 30.42,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/3/config",
+    "payload": "{\"name\":\"Output 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_3\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[17]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 30.82,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/4/config",
+    "payload": "{\"name\":\"Output 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_4\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[18]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 31.54,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/5/config",
+    "payload": "{\"name\":\"Pack voltage\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_5\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[24]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 32.08,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/6/config",
+    "payload": "{\"name\":\"Pack current\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_6\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[25]|default('unknown')}}\",\"unit_of_meas\":\"mA\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 32.68,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/7/config",
+    "payload": "{\"name\":\"Heatsink 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_7\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[33]|default('unknown')}}\",\"unit_of_meas\":\"ADC\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 33.32,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/8/config",
+    "payload": "{\"name\":\"Heatsink 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_8\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[34]|default('unknown')}}\",\"unit_of_meas\":\"ADC\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 33.96,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/9/config",
+    "payload": "{\"name\":\"Balance mask\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_9\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[49]|default('unknown')}}\",\"unit_of_meas\":\"\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 34.92,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/10/config",
+    "payload": "{\"name\":\"Monitor flags\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_10\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[50]|default('unknown')}}\",\"unit_of_meas\":\"\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 35.2,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/11/config",
+    "payload": "{\"name\":\"Coolest\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_11\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[43]|default('unknown')}}\",\"unit_of_meas\":\"\u00b0C\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 36.04,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/12/config",
+    "payload": "{\"name\":\"Warmest\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_12\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[44]|default('unknown')}}\",\"unit_of_meas\":\"\u00b0C\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 36.44,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+    "payload": "[1,1,1,295,295,50,232,2,0,0,0,1,1,100,800,0,1120,367,367,0,0,0,1,0,0,23,59,800,0,0,0,23,59,80,0,0,0,23,59,80,1,80,-301,25,25,0,0,5,50,0,0,1,0,255,4,1,0,2,1,-301,0,0,734,0,0,0,23,59,80,0,0,0,23,59,80,1845,1333,0,108,0,0,3,1,-48,0]",
+    "retain": false,
+    "time": 37.16,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+    "payload": "[13,3297,3297,3297,3297,3297,3297,3297,3297,3297,3297,3297,3297,3297,3297,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,67]",
+    "retain": false,
+    "time": 37.7,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+    "payload": "[16,18,18,38007,38007,7812,7812,296,296,1,1,2,2,24007,24007,14153,14153,339,339,1,80,-273,4,183,46172,3273,0,0,0,0,0,0,3,3129,3129]",
+    "retain": false,
+    "time": 38.3,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/13/config",
+    "payload": "{\"name\":\"Capacity\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_13\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[16]|default('unknown')}}\",\"unit_of_meas\":\"Wh\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 38.94,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/14/config",
+    "payload": "{\"name\":\"WiFi\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_14\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[83]|default('unknown')}}\",\"unit_of_meas\":\"dBm\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 39.54,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/15/config",
+    "payload": "{\"name\":\"Cell 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_15\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[1]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 40.54,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/16/config",
+    "payload": "{\"name\":\"Cell 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_16\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[2]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 40.82,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/17/config",
+    "payload": "{\"name\":\"Cell 3\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_17\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[3]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 41.68,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/18/config",
+    "payload": "{\"name\":\"Cell 4\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_18\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[4]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 42.08,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/19/config",
+    "payload": "{\"name\":\"Cell 5\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_19\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[5]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 42.8,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/20/config",
+    "payload": "{\"name\":\"Cell 6\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_20\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[6]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 43.32,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/21/config",
+    "payload": "{\"name\":\"Cell 7\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_21\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[7]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 43.92,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/22/config",
+    "payload": "{\"name\":\"Cell 8\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_22\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[8]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 44.56,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/23/config",
+    "payload": "{\"name\":\"Cell 9\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_23\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[9]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 45.2,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/24/config",
+    "payload": "{\"name\":\"Cell 10\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_24\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[10]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 46.18,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/25/config",
+    "payload": "{\"name\":\"Cell 11\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_25\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[11]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 46.44,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+    "payload": "[1,1,1,299,299,50,232,2,0,0,0,1,1,100,800,0,1120,400,400,0,0,0,1,0,0,23,59,800,0,0,0,23,59,80,0,0,0,23,59,80,1,80,-364,25,25,0,0,5,50,0,0,1,0,255,4,1,0,4,3,-364,0,0,800,0,0,0,23,59,80,0,0,0,23,59,80,1845,1332,0,108,0,0,3,1,-48,0]",
+    "retain": false,
+    "time": 47.3,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+    "payload": "[13,3296,3296,3296,3296,3296,3296,3296,3296,3296,3296,3296,3296,3296,3296,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,67]",
+    "retain": false,
+    "time": 47.7,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+    "payload": "[16,18,18,35782,35782,8357,8357,299,299,1,1,2,2,33507,33507,11923,11923,400,400,1,80,-364,4,244,46144,5301,0,0,0,0,0,0,3,3129,3129]",
+    "retain": false,
+    "time": 48.42,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/26/config",
+    "payload": "{\"name\":\"Cell 12\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_26\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[12]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 48.94,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/27/config",
+    "payload": "{\"name\":\"Cell 13\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_27\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[13]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 49.56,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/28/config",
+    "payload": "{\"name\":\"Cell 14\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_28\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[14]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 50.2,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/29/config",
+    "payload": "{\"name\":\"Cell spread\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_29\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[1:15]|max-value_json[1:15]|min|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": false,
+    "time": 50.8,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/30/config",
+    "payload": "{\"name\":\"Full battery passthrough\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_30\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[84]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"pl_on\":\"cd=38,fktc=1\",\"pl_off\":\"cd=38,fktc=0\",\"stat_on\":\"1\",\"stat_off\":\"0\"}",
+    "retain": false,
+    "time": 51.8,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/31/config",
+    "payload": "{\"name\":\"Charge first\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_31\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[8]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"pl_on\":\"cd=17,md=1\",\"pl_off\":\"cd=17,md=0\",\"stat_on\":\"1\",\"stat_off\":\"0\"}",
+    "retain": false,
+    "time": 52.08,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/32/config",
+    "payload": "{\"name\":\"Adaptive power\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_32\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[21]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"pl_on\":\"cd=18,md=1\",\"pl_off\":\"cd=18,md=0\",\"stat_on\":\"1\",\"stat_off\":\"0\"}",
+    "retain": false,
+    "time": 52.92,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/33/config",
+    "payload": "{\"name\":\"Surplus feed-in\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_33\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[82]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"en\":false,\"pl_on\":\"cd=31,touchuan_disa=0\",\"pl_off\":\"cd=31,touchuan_disa=1\",\"stat_on\":\"0\",\"stat_off\":\"1\"}",
+    "retain": false,
+    "time": 53.32,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/number/69fe087914abec3a00d4841bb5a91bca/34/config",
+    "payload": "{\"name\":\"Discharge depth\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_34\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[13]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"cmd_tpl\":\"cd=19,md={{value|int}}\",\"min\":0,\"max\":100,\"mode\":\"box\",\"unit_of_meas\":\"%\"}",
+    "retain": false,
+    "time": 54.04,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+    "payload": "[1,1,1,299,299,50,232,2,0,0,0,1,1,100,800,0,1120,400,400,0,0,0,1,0,0,23,59,800,0,0,0,23,59,80,0,0,0,23,59,80,1,80,-364,25,25,0,0,5,50,0,0,1,0,255,4,1,0,6,5,-364,0,0,800,0,0,0,23,59,80,0,0,0,23,59,80,1845,1332,0,108,0,0,3,1,-48,0]",
+    "retain": false,
+    "time": 57.42,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+    "payload": "[13,3295,3295,3295,3295,3295,3295,3295,3295,3295,3295,3295,3295,3295,3295,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,67]",
+    "retain": false,
+    "time": 57.7,
+    "phase": "live"
+  },
+  {
+    "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+    "payload": "[16,18,18,37232,37232,8043,8043,299,299,1,1,2,2,33507,33507,11923,11923,400,400,1,80,-362,4,242,46130,5241,0,0,0,0,0,0,3,3129,3129]",
+    "retain": false,
+    "time": 58.54,
+    "phase": "live"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/0/config",
+    "payload": "{\"name\":\"Charge\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_0\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[5]|default('unknown')}}\",\"unit_of_meas\":\"%\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/1/config",
+    "payload": "{\"name\":\"Solar 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_1\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[3]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/2/config",
+    "payload": "{\"name\":\"Solar 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_2\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[4]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/3/config",
+    "payload": "{\"name\":\"Output 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_3\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[17]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/4/config",
+    "payload": "{\"name\":\"Output 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_4\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[18]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/5/config",
+    "payload": "{\"name\":\"Pack voltage\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_5\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[24]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/6/config",
+    "payload": "{\"name\":\"Pack current\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_6\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[25]|default('unknown')}}\",\"unit_of_meas\":\"mA\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/7/config",
+    "payload": "{\"name\":\"Heatsink 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_7\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[33]|default('unknown')}}\",\"unit_of_meas\":\"ADC\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/8/config",
+    "payload": "{\"name\":\"Heatsink 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_8\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[34]|default('unknown')}}\",\"unit_of_meas\":\"ADC\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/9/config",
+    "payload": "{\"name\":\"Balance mask\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_9\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[49]|default('unknown')}}\",\"unit_of_meas\":\"\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/10/config",
+    "payload": "{\"name\":\"Monitor flags\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_10\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[50]|default('unknown')}}\",\"unit_of_meas\":\"\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/11/config",
+    "payload": "{\"name\":\"Coolest\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_11\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[43]|default('unknown')}}\",\"unit_of_meas\":\"\u00b0C\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/12/config",
+    "payload": "{\"name\":\"Warmest\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_12\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[44]|default('unknown')}}\",\"unit_of_meas\":\"\u00b0C\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/13/config",
+    "payload": "{\"name\":\"Capacity\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_13\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[16]|default('unknown')}}\",\"unit_of_meas\":\"Wh\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/14/config",
+    "payload": "{\"name\":\"WiFi\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_14\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[83]|default('unknown')}}\",\"unit_of_meas\":\"dBm\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/15/config",
+    "payload": "{\"name\":\"Cell 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_15\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[1]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/16/config",
+    "payload": "{\"name\":\"Cell 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_16\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[2]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/17/config",
+    "payload": "{\"name\":\"Cell 3\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_17\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[3]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/18/config",
+    "payload": "{\"name\":\"Cell 4\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_18\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[4]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/19/config",
+    "payload": "{\"name\":\"Cell 5\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_19\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[5]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/20/config",
+    "payload": "{\"name\":\"Cell 6\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_20\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[6]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/21/config",
+    "payload": "{\"name\":\"Cell 7\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_21\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[7]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/22/config",
+    "payload": "{\"name\":\"Cell 8\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_22\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[8]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/23/config",
+    "payload": "{\"name\":\"Cell 9\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_23\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[9]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/24/config",
+    "payload": "{\"name\":\"Cell 10\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_24\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[10]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/25/config",
+    "payload": "{\"name\":\"Cell 11\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_25\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[11]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/26/config",
+    "payload": "{\"name\":\"Cell 12\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_26\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[12]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/27/config",
+    "payload": "{\"name\":\"Cell 13\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_27\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[13]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/28/config",
+    "payload": "{\"name\":\"Cell 14\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_28\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[14]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/29/config",
+    "payload": "{\"name\":\"Cell spread\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_29\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[1:15]|max-value_json[1:15]|min|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/30/config",
+    "payload": "{\"name\":\"Full battery passthrough\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_30\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[84]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"pl_on\":\"cd=38,fktc=1\",\"pl_off\":\"cd=38,fktc=0\",\"stat_on\":\"1\",\"stat_off\":\"0\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/31/config",
+    "payload": "{\"name\":\"Charge first\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_31\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[8]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"pl_on\":\"cd=17,md=1\",\"pl_off\":\"cd=17,md=0\",\"stat_on\":\"1\",\"stat_off\":\"0\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/32/config",
+    "payload": "{\"name\":\"Adaptive power\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_32\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[21]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"pl_on\":\"cd=18,md=1\",\"pl_off\":\"cd=18,md=0\",\"stat_on\":\"1\",\"stat_off\":\"0\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/33/config",
+    "payload": "{\"name\":\"Surplus feed-in\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_33\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[82]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"en\":false,\"pl_on\":\"cd=31,touchuan_disa=0\",\"pl_off\":\"cd=31,touchuan_disa=1\",\"stat_on\":\"0\",\"stat_off\":\"1\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/number/69fe087914abec3a00d4841bb5a91bca/34/config",
+    "payload": "{\"name\":\"Discharge depth\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_34\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[13]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"cmd_tpl\":\"cd=19,md={{value|int}}\",\"min\":0,\"max\":100,\"mode\":\"box\",\"unit_of_meas\":\"%\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/0/config",
+    "payload": "{\"name\":\"Charge\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_0\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[5]|default('unknown')}}\",\"unit_of_meas\":\"%\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/1/config",
+    "payload": "{\"name\":\"Solar 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_1\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[3]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/2/config",
+    "payload": "{\"name\":\"Solar 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_2\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[4]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/3/config",
+    "payload": "{\"name\":\"Output 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_3\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[17]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/4/config",
+    "payload": "{\"name\":\"Output 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_4\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[18]|default('unknown')}}\",\"unit_of_meas\":\"W\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/5/config",
+    "payload": "{\"name\":\"Pack voltage\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_5\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[24]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/6/config",
+    "payload": "{\"name\":\"Pack current\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_6\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[25]|default('unknown')}}\",\"unit_of_meas\":\"mA\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/7/config",
+    "payload": "{\"name\":\"Heatsink 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_7\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[33]|default('unknown')}}\",\"unit_of_meas\":\"ADC\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/8/config",
+    "payload": "{\"name\":\"Heatsink 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_8\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/16\",\"val_tpl\":\"{{value_json[34]|default('unknown')}}\",\"unit_of_meas\":\"ADC\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/9/config",
+    "payload": "{\"name\":\"Balance mask\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_9\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[49]|default('unknown')}}\",\"unit_of_meas\":\"\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/10/config",
+    "payload": "{\"name\":\"Monitor flags\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_10\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[50]|default('unknown')}}\",\"unit_of_meas\":\"\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/11/config",
+    "payload": "{\"name\":\"Coolest\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_11\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[43]|default('unknown')}}\",\"unit_of_meas\":\"\u00b0C\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/12/config",
+    "payload": "{\"name\":\"Warmest\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_12\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[44]|default('unknown')}}\",\"unit_of_meas\":\"\u00b0C\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/13/config",
+    "payload": "{\"name\":\"Capacity\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_13\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[16]|default('unknown')}}\",\"unit_of_meas\":\"Wh\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/14/config",
+    "payload": "{\"name\":\"WiFi\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_14\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[83]|default('unknown')}}\",\"unit_of_meas\":\"dBm\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/15/config",
+    "payload": "{\"name\":\"Cell 1\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_15\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[1]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/16/config",
+    "payload": "{\"name\":\"Cell 2\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_16\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[2]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/17/config",
+    "payload": "{\"name\":\"Cell 3\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_17\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[3]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/18/config",
+    "payload": "{\"name\":\"Cell 4\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_18\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[4]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/19/config",
+    "payload": "{\"name\":\"Cell 5\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_19\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[5]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/20/config",
+    "payload": "{\"name\":\"Cell 6\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_20\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[6]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/21/config",
+    "payload": "{\"name\":\"Cell 7\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_21\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[7]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/22/config",
+    "payload": "{\"name\":\"Cell 8\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_22\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[8]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/23/config",
+    "payload": "{\"name\":\"Cell 9\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_23\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[9]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/24/config",
+    "payload": "{\"name\":\"Cell 10\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_24\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[10]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/25/config",
+    "payload": "{\"name\":\"Cell 11\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_25\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[11]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/26/config",
+    "payload": "{\"name\":\"Cell 12\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_26\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[12]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/27/config",
+    "payload": "{\"name\":\"Cell 13\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_27\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[13]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/28/config",
+    "payload": "{\"name\":\"Cell 14\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_28\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[14]|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/29/config",
+    "payload": "{\"name\":\"Cell spread\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_29\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/13\",\"val_tpl\":\"{{value_json[1:15]|max-value_json[1:15]|min|default('unknown')}}\",\"unit_of_meas\":\"mV\",\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/30/config",
+    "payload": "{\"name\":\"Full battery passthrough\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_30\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[84]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"pl_on\":\"cd=38,fktc=1\",\"pl_off\":\"cd=38,fktc=0\",\"stat_on\":\"1\",\"stat_off\":\"0\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/31/config",
+    "payload": "{\"name\":\"Charge first\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_31\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[8]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"pl_on\":\"cd=17,md=1\",\"pl_off\":\"cd=17,md=0\",\"stat_on\":\"1\",\"stat_off\":\"0\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/32/config",
+    "payload": "{\"name\":\"Adaptive power\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_32\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[21]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"pl_on\":\"cd=18,md=1\",\"pl_off\":\"cd=18,md=0\",\"stat_on\":\"1\",\"stat_off\":\"0\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/33/config",
+    "payload": "{\"name\":\"Surplus feed-in\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_33\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[82]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"en\":false,\"pl_on\":\"cd=31,touchuan_disa=0\",\"pl_off\":\"cd=31,touchuan_disa=1\",\"stat_on\":\"0\",\"stat_off\":\"1\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  },
+  {
+    "topic": "homeassistant/number/69fe087914abec3a00d4841bb5a91bca/34/config",
+    "payload": "{\"name\":\"Discharge depth\",\"uniq_id\":\"mf_69fe087914abec3a00d4841bb5a91bca_34\",\"stat_t\":\"mf/69fe087914abec3a00d4841bb5a91bca/1\",\"val_tpl\":\"{{value_json[13]}}\",\"dev\":{\"ids\":[\"mf_69fe087914abec3a00d4841bb5a91bca\"]},\"cmd_t\":\"marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl\",\"cmd_tpl\":\"cd=19,md={{value|int}}\",\"min\":0,\"max\":100,\"mode\":\"box\",\"unit_of_meas\":\"%\"}",
+    "retain": true,
+    "time": 60.0,
+    "phase": "late"
+  }
+]

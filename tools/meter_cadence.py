@@ -32,7 +32,7 @@ def run(job):
             return result
 
         def publish(topic, payload):
-            if topic.startswith('homeassistant/sensor/'):
+            if topic.startswith('homeassistant/'):
                 configs.add(topic)
             if topic.startswith('mf/'):
                 states.setdefault(topic.split('/')[-1], []).append(round(device.time * 1000))
@@ -85,6 +85,7 @@ def main():
     parser.add_argument('stock', type=Path)
     parser.add_argument('--previous', type=Path, help='optional discovery image from c44bd9f')
     parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--controls', action='store_true', help='also measure the controls recipe')
     parser.add_argument('--uid', default=ORIGINAL[0])
     parser.add_argument('--delay', nargs='+', type=int, default=[0, 150])
     args = parser.parse_args()
@@ -96,6 +97,8 @@ def main():
     images = {'stock': stock}
     for name in ('local', 'discovery'):
         images[name] = build.build(stock, build.read_json(ROOT/f'recipes/b2500/{name}.json'))[0]
+    if args.controls:
+        images['controls'] = build.build(stock, build.read_json(ROOT/'recipes/b2500/controls.json'))[0]
     if args.previous:
         images['previous'] = args.previous.read_bytes()
         if build.digest(images['previous']) != PREVIOUS:

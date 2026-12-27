@@ -1,0 +1,65 @@
+{
+  "stock": {
+    "sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "at": [
+      "AT+QBLEADVPARAM=150,150",
+      "AT+QHTTPCFG=\"url\",\"http://eu.hamedata.com/app/neng/getDateInfoeu.php?",
+      "AT+QMTCFG=\"keepalive\",0,60",
+      "AT+QMTCFG=\"ssl\",0,1,0",
+      "AT+QMTOPEN=0,\"a40nr6osvmmaw-ats.iot.eu-west-3.amazonaws.com\",8883"
+    ],
+    "topic_root": "marstek_energy",
+    "soc": 50,
+    "pv_w": 532,
+    "pack_v": 46.326,
+    "replies": [
+      "runtime",
+      "cells",
+      "electrical"
+    ]
+  },
+  "candidate": {
+    "sha256": "af5de097021f829e46de98ecd20f17921368b4628d9b740c30cc942a421258f9",
+    "at": [
+      "AT+QBLEADVPARAM=150,150",
+      "AT+QHTTPCFG=\"url\",\"http://eu.home.arpa/app/neng/getDateInfoeu.php?clock=1\"",
+      "AT+QMTCFG=\"keepalive\",0,60",
+      "AT+QMTCFG=\"ssl\",0,1,0",
+      "AT+QMTOPEN=0,\"mqtt.home.arpa\",8883"
+    ],
+    "topic_root": "marsforge",
+    "soc": 50,
+    "pv_w": 532,
+    "pack_v": 46.312,
+    "replies": [
+      "runtime",
+      "cells",
+      "electrical"
+    ],
+    "discovery": {
+      "retained_configs": 35,
+      "expiry_seconds": 90,
+      "states_s": {
+        "1": [
+          27.04,
+          37.16,
+          47.3,
+          57.42
+        ],
+        "13": [
+          27.7,
+          37.7,
+          47.7,
+          57.7
+        ],
+        "16": [
+          28.3,
+          38.3,
+          48.42,
+          58.54
+        ]
+      },
+      "polling": false
+    }
+  }
+}

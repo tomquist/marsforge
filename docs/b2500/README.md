@@ -155,6 +155,7 @@ fields, a no-op build and overlapping edits fail closed.
 | balance_status | V232 emulator only. Read the AFE balance mask in cd=13. |
 | heatsink_adc | V232 only. Set true to add two raw ADC readings to cd=16. |
 | mqtt_discovery | [V232 native discovery](discovery.md) with retained sensor configuration and periodic state. |
+| mqtt_controls | [V232 native HA controls](controls.md) with runtime readback and cell voltage spread. |
 | mqtt_publish_interval_s | Discovery cycle target from 10 to 30 seconds. |
 | local_json | [Local V232 recipe](local-mqtt.md) only. Emit numeric JSON for three MQTT reports. |
 | private_clock | V232 only. Set true to remove the clock query ID and version fields. |

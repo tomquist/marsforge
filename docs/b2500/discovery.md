@@ -1,5 +1,7 @@
 # Native MQTT discovery · HMA-1 V232.2
 
+For writable settings and cell voltage spread see the [controls recipe](controls.md).
+
 The [discovery recipe](../../recipes/b2500/discovery.json) makes the MCU
 announce a B2500 device and 29 read-only sensors. It sends readings on its
 own. A Home Assistant installation with MQTT discovery enabled needs no

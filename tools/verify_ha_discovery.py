@@ -18,12 +18,15 @@ import paho.mqtt.client as mqtt
 import yaml
 from amqtt.broker import Broker
 from homeassistant import bootstrap, config_entries, core, loader
-from homeassistant.helpers import device_registry
+from homeassistant.helpers import device_registry, entity_registry
 
 HOST = "127.0.0.1"
 PORT = 28787
 CAPTURE = Path("verification/b2500/discovery/broker.json")
 SHA256 = "3fa7d6808a88e66c0a56b80de527cecacad68a50cbb1226c8d80617af15525cd"
+
+
+CONTROLS_SHA = "36fbe180088e4c2444a4d88d37f542bb92e87dfea1a368d208efc8d9f138b3df"
 
 
 def check(ok, reason):
@@ -34,18 +37,25 @@ def check(ok, reason):
 def read_capture(path):
     raw = path.read_bytes()
     # Discovery payloads include Jinja templates. Reject all other inputs.
-    check(hashlib.sha256(raw).hexdigest() == SHA256, "unrecognized discovery capture")
+    controls = hashlib.sha256(raw).hexdigest() == CONTROLS_SHA
+    check(controls or hashlib.sha256(raw).hexdigest() == SHA256, "unrecognized discovery capture")
     configs, states = {}, {}
     for row in json.loads(raw):
         topic = row["topic"]
-        if row["phase"] == "late" and row["retain"] and topic.startswith("homeassistant/sensor/"):
+        if row["phase"] == "late" and row["retain"] and topic.startswith("homeassistant/"):
             configs[topic] = row["payload"]
         elif row["phase"] == "live" and topic.startswith("mf/"):
             states[topic] = row["payload"]
-    check(len(configs) == 29 and len(states) == 3, "missing retained configs or live reports")
+    check(len(configs) == (35 if controls else 29) and len(states) == 3, "missing retained configs or live reports")
     expected = {}
     for payload in configs.values():
         cfg = json.loads(payload)
+        if "cmd_t" in cfg:
+            continue
+        if cfg["name"] == "Cell spread":
+            cells = json.loads(states[cfg["stat_t"]])[1:15]
+            expected["B2500 Cell spread"] = (str(max(cells) - min(cells)), "mV")
+            continue
         index = int(re.search(r"value_json\[(\d+)\]", cfg["val_tpl"])[1])
         frame = json.loads(states[cfg["stat_t"]])
         check(cfg["exp_aft"] == 90, "unexpected expiry")
@@ -59,6 +69,64 @@ async def wait_for(predicate, message):
             return
         await asyncio.sleep(0.1)
     raise RuntimeError(message)
+
+
+async def check_commands(hass, broker, publisher, states):
+    topic = next(t for t in states if t.endswith("/1"))
+    runtime = json.loads(states[topic])
+    ident = topic.split("/")[1]
+    command = f"marsforge/HMA-1/App/{ident}/ctrl"
+    # Exercise the range calculation and exclude the two unused cell slots.
+    cells_topic = topic[:-1] + "13"
+    cells = json.loads(states[cells_topic])
+    cells[1:17] = [3300] * 13 + [3375, 0, 0]
+    publisher.publish(cells_topic, json.dumps(cells))
+    await wait_for(lambda: any(s.attributes.get("friendly_name") == "B2500 Cell spread"
+                               and s.state == "75" for s in hass.states.async_all("sensor")),
+                   "incorrect main pack spread")
+    publisher.publish(cells_topic, states[cells_topic])
+    registry = entity_registry.async_get(hass)
+    entities = {}
+    for key in range(30, 35):
+        domain = "number" if key == 34 else "switch"
+        uid = f"mf_{ident}_{key}"
+        entities[key] = registry.async_get_entity_id(domain, "mqtt", uid)
+        check(entities[key], f"missing {uid}")
+    export = entities[33]
+    check(registry.async_get(export).disabled_by == entity_registry.RegistryEntryDisabler.INTEGRATION,
+          "export switch enabled by default")
+    registry.async_update_entity(export, disabled_by=None)
+    await hass.config_entries.async_reload(registry.async_get(export).config_entry_id)
+    await wait_for(lambda: all(hass.states.get(e) for e in entities.values()), "missing controls")
+    received = []
+    publisher.on_message = lambda c, u, msg: received.append(msg.payload.decode())
+    publisher.subscribe(command)
+    await wait_for(lambda: command in broker._subscriptions, "missing command subscription")
+    for value in (1, 0):
+        for key, index in enumerate((84, 8, 21, 82, 13), 30):
+            runtime[index] = (80 if value else 100) if key == 34 else (1-value if key == 33 else value)
+        await wait_for(lambda: bool(broker._subscriptions.get(topic)), "missing runtime subscription")
+        publisher.publish(topic, json.dumps(runtime))
+        await asyncio.sleep(0.5)
+        publisher.publish(topic, json.dumps(runtime))
+        await wait_for(lambda: all(hass.states.is_state(entities[k], "on" if value else "off")
+                                   for k in range(30, 34)) and
+                       hass.states.get(entities[34]).state in (str(runtime[13]), str(float(runtime[13]))),
+                       f"readback mismatch {value} {[hass.states.get(e).state for e in entities.values()]}")
+        for key, entity in entities.items():
+            if key == 34:
+                await hass.services.async_call("number", "set_value",
+                    {"entity_id": entity, "value": 100 if value else 80}, blocking=True)
+            else:
+                await hass.services.async_call("switch", "turn_off" if value else "turn_on",
+                                               {"entity_id": entity}, blocking=True)
+        await wait_for(lambda: len(received) >= (5 if value else 10), "missing MQTT commands")
+        check(hass.states.is_state(entities[30], "on" if value else "off"), "optimistic readback")
+    check(command not in broker._retained_messages, "retained write")
+    check(received == [cmd for v in (0, 1) for cmd in (
+        f"cd=38,fktc={v}", f"cd=17,md={v}", f"cd=18,md={v}",
+        f"cd=31,touchuan_disa={1-v}", f"cd=19,md={100-20*v}")], "unexpected payloads")
+    return received
 
 
 async def replay(broker, hass, publisher, states, expected, expiry):
@@ -84,7 +152,7 @@ async def replay(broker, hass, publisher, states, expected, expiry):
     def sensors():
         return hass.states.async_all("sensor")
 
-    await wait_for(lambda: len(sensors()) == 29 and states.keys() <= broker._subscriptions.keys(),
+    await wait_for(lambda: len(sensors()) == len(expected) and states.keys() <= broker._subscriptions.keys(),
                    "missing sensors or MQTT subscriptions")
     for topic, payload in states.items():
         publisher.publish(topic, payload)
@@ -96,10 +164,13 @@ async def replay(broker, hass, publisher, states, expected, expiry):
                 for s in sensors()}
     check(observed == expected, f"sensor values or units differ: {observed}")
     report = {"homeassistant": "2024.12.5", "devices": devices, "sensors": observed}
+    if len(expected) == 30:
+        report["commands"] = await check_commands(hass, broker, publisher, states)
+        report["synthetic_spread_mv"] = 75
     if expiry:
         await asyncio.sleep(93)
         report["expired"] = sum(s.state == "unavailable" for s in sensors())
-        check(report["expired"] == 29, "one or more stale values still available")
+        check(report["expired"] == len(expected), "one or more stale values still available")
     print(json.dumps(report, indent=2, sort_keys=True))
 
 

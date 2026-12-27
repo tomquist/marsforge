@@ -28,13 +28,66 @@ static const struct sensor fields[] ATTR(table) = {
     {1,16,"Capacity","Wh"}, {1,83,"WiFi","dBm"},
 };
 static const char config[] ATTR(config) =
+#ifdef CONTROLS
+    "{\"name\":\"%s\",\"uniq_id\":\"mf_%s_%d\",\"stat_t\":\"mf/%s/%d\","
+    "\"val_tpl\":\"{{%s|default('unknown')}}\",\"unit_of_meas\":\"%s\","
+#else
     "{\"name\":\"%s\",\"uniq_id\":\"mf_%s_%d\",\"stat_t\":\"mf/%s/%d\","
     "\"val_tpl\":\"{{value_json[%d]|default('unknown')}}\",\"unit_of_meas\":\"%s\","
+#endif
     "\"exp_aft\":90,\"dev\":{\"ids\":[\"mf_%s\"],\"name\":\"B2500\",\"mf\":\"Marstek\"}}";
 static const char publish[] ATTR(commands) =
     "AT+QMTPUB=0,0,0,1,\"homeassistant/sensor/%s/%d/config\",%d,\"%s\"\r\n";
 static const char state[] ATTR(commands) =
     "AT+QMTPUB=0,0,0,0,\"mf/%s/%d\",%d,\"%s\"\r\n";
+
+#ifdef CONTROLS
+/* The original handler consumes these commands from its App subscription.
+ * Only the two routing switches use flash. Keep export opt-in in HA. */
+static const char routing_label[] ATTR(render_data) = "Full battery passthrough";
+static const char charge_label[] ATTR(table) = "Charge first";
+static const char adaptive_label[] ATTR(config_extra) = "Adaptive power";
+static const char surplus_label[] ATTR(config_extra) = "Surplus feed-in";
+static const char depth_label[] ATTR(config_extra) = "Discharge depth";
+static const char number_type[] ATTR(settings) = "number";
+static const char switch_type[] ATTR(settings) = "switch";
+static const char spread[] ATTR(settings) = "value_json[1:15]|max-value_json[1:15]|min";
+static __attribute__((noinline)) void ATTR(render) sensor_config(
+        unsigned k, const char *name, unsigned report, unsigned index, const char *unit) {
+    char field[16];
+    const char *expression = field;
+    /* The main pack occupies positions 1 through 14. */
+    if (k == 29) {
+        name = "Cell spread";
+        expression = spread;
+    } else format(field,"value_json[%d]",index);
+    format(RAW,config,name,ID,k,ID,report,expression,unit,ID);
+}
+static const char control_config[] ATTR(settings) =
+    "{\"name\":\"%s\",\"uniq_id\":\"mf_%s_%d\",\"stat_t\":\"mf/%s/1\","
+    "\"val_tpl\":\"{{value_json[%d]}}\",\"dev\":{\"ids\":[\"mf_%s\"]},"
+    "\"cmd_t\":\"marsforge/HMA-1/App/%s/ctrl\",%s}";
+static const char control_at[] ATTR(table) =
+    "AT+QMTPUB=0,0,0,1,\"homeassistant/%s/%s/%d/config\",%d,\"%s\"\r\n";
+#define TOGGLE(command) "\"pl_on\":\"" command "1\",\"pl_off\":\"" command "0\",\"stat_on\":\"1\",\"stat_off\":\"0\""
+static const char routing[] ATTR(settings) = TOGGLE("cd=38,fktc=");
+static const char charge[] ATTR(table) = TOGGLE("cd=17,md=");
+static const char adaptive[] ATTR(settings) = TOGGLE("cd=18,md=");
+static const char surplus[] ATTR(settings) =
+    "\"en\":false,\"pl_on\":\"cd=31,touchuan_disa=0\",\"pl_off\":\"cd=31,touchuan_disa=1\",\"stat_on\":\"0\",\"stat_off\":\"1\"";
+static const char depth[] ATTR(settings) =
+    "\"cmd_tpl\":\"cd=19,md={{value|int}}\",\"min\":0,\"max\":100,\"mode\":\"box\",\"unit_of_meas\":\"%\"";
+static const struct { unsigned field; const char *name, *options; } controls[] ATTR(settings) = {
+    {84,routing_label,routing}, {8,charge_label,charge},
+    {21,adaptive_label,adaptive}, {82,surplus_label,surplus},
+    {13,depth_label,depth}
+};
+static __attribute__((noinline)) void ATTR(render) control(unsigned k) {
+    unsigned i = k - 30;
+    format(RAW,control_config,controls[i].name,ID,k,ID,controls[i].field,ID,ID,controls[i].options);
+    format(AT,control_at,i==4?number_type:switch_type,ID,k,length(RAW),RAW);
+}
+#endif
 
 void ATTR(task) task(void) {
     mqtt_task();
@@ -84,7 +137,12 @@ void ATTR(task) task(void) {
     } else {
         unsigned k = slot/16*13 + n-3;
         const unsigned fixed = sizeof fields / sizeof fields[0];
+#ifdef CONTROLS
+        if (k >= 35) return;
+        if (k >= 30) { control(k); goto transmit; }
+#else
         if (k >= fixed+14) return;
+#endif
         char cell[12];
         const char *name, *unit;
         unsigned report, index;
@@ -95,9 +153,16 @@ void ATTR(task) task(void) {
             index=k-fixed+1; report=13; unit="mV"; name=cell;
             format(cell,"Cell %d",index);
         }
+#ifdef CONTROLS
+        sensor_config(k,name,report,index,unit);
+#else
         format(RAW,config,name,ID,k,ID,report,index,unit,ID);
+#endif
         format(AT,publish,ID,k,length(RAW),RAW);
     }
+#ifdef CONTROLS
+transmit:
+#endif
     send_line(AT);
     BYTE(0x20007c9c)=1;
     /* A full 500 ms busy window on every announcement starves CT polls.

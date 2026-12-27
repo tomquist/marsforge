@@ -25,14 +25,14 @@ def check_clock():
                 raise ValueError(f'embedded clock {section} differs from assembly')
 
 
-def generate():
+def generate(controls=False):
     with tempfile.TemporaryDirectory() as work:
         elf = Path(work) / 'discovery.elf'
         subprocess.run(['arm-none-eabi-gcc', '-mcpu=cortex-m4', '-mthumb', '-Os',
                         '-ffreestanding', '-fno-builtin', '-nostdlib', '-T', 'discovery.ld',
-                        'discovery.c', '-o', elf], cwd=ROOT, check=True)
+                        *(['-DCONTROLS', '-Wl,--defsym,controls_build=1'] if controls else []), 'discovery.c', '-o', elf], cwd=ROOT, check=True)
         sections = {}
-        for name in ('config', 'commands', 'table', 'task'):
+        for name in ('config', 'commands', 'table', 'task') + (('settings','render') if controls else ()):
             path = elf.with_suffix('.' + name)
             subprocess.run(['arm-none-eabi-objcopy', '-O', 'binary', '-j', '.' + name,
                             elf, path], check=True)
@@ -49,8 +49,10 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true', help='update the bundled sections for review')
     args = parser.parse_args()
     check_clock()
-    generated = generate()
-    if args.write:
-        OUTPUT.write_text(json.dumps(generated, indent=2) + '\n')
-    elif json.loads(OUTPUT.read_text()) != generated:
-        parser.error('generated discovery differs from bundled code')
+    for enabled in (False, True):
+        output = OUTPUT.with_name('controls.json') if enabled else OUTPUT
+        generated = generate(enabled)
+        if args.write:
+            output.write_text(json.dumps(generated, indent=2) + '\n')
+        elif json.loads(output.read_text()) != generated:
+            parser.error('generated discovery differs from bundled code')

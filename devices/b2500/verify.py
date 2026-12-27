@@ -113,7 +113,7 @@ def boot(image, options):
     extra = {}
     if discovery and subscribed:
         from .discovery import audit
-        reports, extra['discovery'] = audit(records, subscribed[0].split('/')[3], period)
+        reports, extra['discovery'] = audit(records, subscribed[0].split('/')[3], period, options.get('mqtt_controls', False))
     missing = (expected | {date_prefix}) - seen
     if missing:
         errors.append(f"missing AT commands {sorted(missing)}")

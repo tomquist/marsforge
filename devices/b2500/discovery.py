@@ -7,8 +7,9 @@ from core.bundles import digest
 from . import balance, local_json, sensors
 
 NATIVE = Path(__file__).with_name('native')
-SECTIONS_SHA = '89d951e89f218556f80c067e3f5fba1c0c6e32e262d4d42ea7b9b21e3d9085ca'
-KEYS = {'mqtt_discovery', 'mqtt_publish_interval_s'}
+SECTIONS_SHA = '54ace2e20f013213f1ea227a025807cca8433a5040685dc8b0a22c44cd3c485e'
+CONTROLS_SHA = '6a162f2cf5bc6b851814b3b1df374b95a62cd793fdc49bb4a27ce58664fcd8c0'
+KEYS = {'mqtt_controls', 'mqtt_discovery', 'mqtt_publish_interval_s'}
 
 
 def local_broker(host):
@@ -24,9 +25,9 @@ def local_broker(host):
                for network in ('192.168.0.0/16', '172.16.0.0/12', '10.0.0.0/8'))
 
 
-def sections():
-    raw = (NATIVE / 'discovery.json').read_bytes()
-    if digest(raw) != SECTIONS_SHA:
+def sections(controls=False):
+    raw = (NATIVE / ('controls.json' if controls else 'discovery.json')).read_bytes()
+    if digest(raw) != (CONTROLS_SHA if controls else SECTIONS_SHA):
         raise ValueError('unrecognized discovery build')
     data = json.loads(raw)
     for name in ('discovery.c', 'discovery.ld'):
@@ -43,7 +44,19 @@ def edits(image, options):
     period = options.get('mqtt_publish_interval_s', 10)
     if type(period) is not int or not 10 <= period <= 30:
         raise ValueError('mqtt_publish_interval_s requires 10..30 seconds')
-    code = sections()
+    controls = options.get('mqtt_controls', False)
+    if 'mqtt_controls' in options and controls is not True:
+        raise ValueError('mqtt_controls requires true')
+    code = sections(controls)
+    if controls:
+        # Skip only the now-unused varargs preparation for local=1. The
+        # destination, literal pool, sprintf and continuation stay in place.
+        if digest(image[0x1486C:0x14C48]) != '858c3b4068fd00ae89121877c8fb84016c9ab5a91bb81564190e0c0cf27c691d':
+            raise ValueError('unexpected POST argument code')
+        if len(code['render']) > 226 or len(code['settings']) > 610:
+            raise ValueError('controls overlap stock code')
+        yield 0x1486C, image[0x1486C:0x14952], bytes.fromhex('e7e1 00bf') + code['render'].ljust(226, b'\0')
+        yield 0x149DC, image[0x149DC:0x14C3E], code['settings'].ljust(610, b'\0')
     # Reserve the last nine bytes of the 1 KiB formatter buffer. The stock
     # MQTT setup clears the full buffer, restarting the schedule on reconnect.
     yield 0x1B56A, bytes.fromhex('4ff48061'), bytes.fromhex('40f2f731')
@@ -82,12 +95,42 @@ def edits(image, options):
         raise ValueError('unexpected cloud form slot')
     yield 0x2F938, old, b'local=1\0' + code['task'].ljust(620, b'\0')
     table = code['table']
-    if len(table) > 448:
+    base = 0x2FE30 if controls else 0x2FE60
+    if base + len(table) > len(image):
         raise ValueError('sensor table too large')
-    yield 0x2FE60, b'\xff' * len(table), table
+    yield base, b'\xff' * len(table), table
 
 
-def audit(events, ident, interval):
+CONTROL_FIELDS = {
+    30: ('fktc', 'cd=38,fktc='),
+    31: ('cs', 'cd=17,md='),
+    32: ('md', 'cd=18,md='),
+    33: ('tc_dis', 'cd=31,touchuan_disa='),
+    34: ('do', 'cd=19,md='),
+}
+
+
+def check_control(item, ident, key):
+    field, prefix = CONTROL_FIELDS[key]
+    index = local_json.RUNTIME.index(field) + 1
+    if (item.get('cmd_t') != f'marsforge/HMA-1/App/{ident}/ctrl'
+            or item.get('stat_t') != f'mf/{ident}/1'
+            or item.get('val_tpl') != '{{value_json[' + str(index) + ']}}'
+            or item.get('ret', False) is not False or item.get('opt', False) is not False):
+        raise ValueError('invalid command or readback')
+    if key == 34:
+        if (item.get('cmd_tpl') != prefix + '{{value|int}}'
+                or (item.get('min'), item.get('max')) != (0, 100)):
+            raise ValueError('invalid discharge depth')
+    else:
+        if key == 33 and item.get('en') is not False:
+            raise ValueError('export must be disabled by default')
+        for action, value in [('on', int(key != 33)), ('off', int(key == 33))]:
+            if item.get('pl_' + action) != prefix + str(value) or item.get('stat_' + action) != str(value):
+                raise ValueError('invalid switch polarity')
+
+
+def audit(events, ident, interval, controls=False):
     """Check actual radio publications, including retain flags and timing."""
     import re
     from .monitor import decode
@@ -97,12 +140,19 @@ def audit(events, ident, interval):
     for t, topic, payload, retained in events:
         if topic.startswith('homeassistant/'):
             item = json.loads(payload)
-            match = re.fullmatch(r'homeassistant/sensor/' + re.escape(ident) + r'/([0-9]+)/config', topic)
-            if not retained or not match or item.get('uniq_id') != f'mf_{ident}_{match[1]}':
+            match = re.fullmatch(r'homeassistant/(sensor|switch|number)/' + re.escape(ident) + r'/([0-9]+)/config', topic)
+            if not retained or not match or item.get('uniq_id') != f'mf_{ident}_{match[2]}':
                 raise ValueError('invalid discovery identity or retention')
-            if item.get('dev', {}).get('ids') != ['mf_' + ident] or item.get('exp_aft') != 90:
-                raise ValueError('device or expiry mismatch')
-            configs[int(match[1])] = item
+            key = int(match[2])
+            if item.get('dev', {}).get('ids') != ['mf_' + ident]:
+                raise ValueError('device mismatch')
+            if controls and key in CONTROL_FIELDS:
+                if match[1] != ('number' if key == 34 else 'switch'):
+                    raise ValueError('incorrect control type')
+                check_control(item, ident, key)
+            elif match[1] != 'sensor' or item.get('exp_aft') != 90 or 'cmd_t' in item:
+                raise ValueError('sensor or expiry mismatch')
+            configs[key] = item
         elif topic.startswith('mf/'):
             row = json.loads(payload)
             if (retained or not isinstance(row, list) or not row or row[0] not in frames
@@ -111,7 +161,8 @@ def audit(events, ident, interval):
             group, values = decode(payload)
             frames[row[0]].append(t)
             first.setdefault(group, (payload, values))
-    if set(configs) != set(range(29)) or len({c['name'] for c in configs.values()}) != 29:
+    count = 35 if controls else 29
+    if set(configs) != set(range(count)) or len({c['name'] for c in configs.values()}) != count:
         raise ValueError('missing or duplicate sensor')
     for item in configs.values():
         topic = item['stat_t']
