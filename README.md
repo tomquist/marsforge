@@ -41,8 +41,10 @@ The [v4 campaign](docs/b2500/v4.md) compared early boot on 96 distinct applicati
 
 - [B2500 guide](docs/b2500/README.md) and [version compatibility](docs/b2500/compatibility.md)
 - [Flash budgets](docs/b2500/space.md), [preflight](docs/b2500/preflight.md) and [OTA recovery](docs/b2500/ota.md)
-- [Balancing telemetry](docs/b2500/balance.md), [passthrough](docs/b2500/passthrough.md) and [Home Assistant](docs/b2500/monitor.md)
+- [Balancing telemetry](docs/b2500/balance.md), [passthrough](docs/b2500/passthrough.md) and [local diagnostics](docs/b2500/monitor.md)
 - [Differential tests](docs/b2500/differential.md) and [fault injection](docs/b2500/trace.md)
+
+For MQTT and Home Assistant integration, use [hm2mqtt](https://github.com/tomquist/hm2mqtt).
 
 ## Development
 

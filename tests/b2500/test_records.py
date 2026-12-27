@@ -82,16 +82,12 @@ class Records(unittest.TestCase):
             self.assertEqual(loaders, set(ota.LOADERS))
 
     def test_combined(self):
-        from devices.b2500.monitor import decode, publications
+        from devices.b2500.monitor import decode
         from devices.b2500.programmer import prepare
         import tempfile
         report = json.loads((DATA / "combined.json").read_text())
         groups = dict(decode(line) for line in (DATA / "combined.txt").read_text().splitlines())
-        announced = set()
-        for name, values in groups.items():
-            list(publications("demo", name, values, announced))
-        self.assertEqual(len(announced), 85)
-        self.assertTrue({"bal", "bstat", "balance_bits"} <= announced)
+        self.assertEqual(groups["cells"]["balance_bits"], "None")
         self.assertEqual(groups["cells"]["bal"], 0)
         self.assertEqual(groups["cells"]["bstat"], 131)
         self.assertEqual(groups["runtime"]["pv"], report["candidate"]["pv_w"])

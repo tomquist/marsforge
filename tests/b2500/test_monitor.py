@@ -4,7 +4,7 @@ import threading
 import time
 import unittest
 
-from devices.b2500.monitor import CELLS, dashboard, decode, publications, server
+from devices.b2500.monitor import CELLS, dashboard, decode, server
 
 
 RUNTIME = "pe=74,w1=201,w2=20,g1=180,g2=12,p1=1,p2=3,a0=70,ws=0,other=secret"
@@ -35,20 +35,6 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(decode("bb=1,bv=52801,bc=-1190"),
                          ("electrical", {"bv": 52.801, "bc": -1.19}))
 
-    def test_discovery(self):
-        announced = set()
-        group, data = decode(RUNTIME)
-        messages = list(publications("east", group, data, announced))
-        self.assertEqual(messages[-1], ("b2500/east/runtime", data, False))
-        for topic, config, retain in messages[:-1]:
-            self.assertTrue(retain)
-            self.assertTrue(topic.startswith("homeassistant/"))
-            self.assertEqual(config["state_topic"], messages[-1][0])
-            self.assertNotIn("command_topic", config)
-        self.assertEqual(list(publications("east", group, data, announced)), messages[-1:])
-        with self.assertRaises(ValueError):
-            list(publications("east/#", group, data, set()))
-
     def test_cold_extensions(self):
         capture = Path(__file__).with_name("cold.txt").read_text().splitlines()
         data = dict(decode(line, 20) for line in capture)
@@ -66,10 +52,6 @@ class MonitorTests(unittest.TestCase):
         html = dashboard({"cells": (time.monotonic(), data["cells"])})
         self.assertIn("+29", html)
         self.assertIn("Host spread limit reached", html)
-        announced = set()
-        for group, values in data.items():
-            list(publications("east", group, values, announced))
-        self.assertEqual(len(announced), sum(map(len, data.values())))
 
     def test_fault_flags(self):
         _, status = decode(RUNTIME + ",tc=1,tf=0,l0=12")
@@ -85,7 +67,6 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(status["ntc1"], 3129)
         self.assertEqual(status["ntc1_c"], 25)
         self.assertEqual(status["ntc2_c"], 80)
-        list(publications("east", "electrical", status, set()))
         _, rails = decode("bv=46000,bc=30,ntc1=0,ntc2=4095")
         self.assertNotIn("ntc1_c", rails)
         self.assertNotIn("ntc2_c", rails)

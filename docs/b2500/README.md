@@ -72,9 +72,7 @@ export B2500_STOCK=/path/to/20250811142555618dc1427.bin
 It uses offline test endpoints and is restricted to emulation. The
 [paired run](../../verification/b2500/combined.json) returned [three MQTT replies](../../verification/b2500/combined.txt)
 with 532 W solar, 46.326 V pack voltage, balance mask 0, AFE status 131
-and both heatsink ADC counts at 3129. The host monitor generated 85
-Home Assistant discovery entries from the [combined snapshot](../../verification/b2500/combined.html).
-This count includes derived measurements and flags.
+and both heatsink ADC counts at 3129. See the [combined snapshot](../../verification/b2500/combined.html).
 
 ```sh
 python -m b2500 trial "$B2500_STOCK" recipes/b2500/observatory.json observatory
@@ -172,11 +170,7 @@ backup, firmware, state directory and capture private.
 
 ## Companion tools
 
-* [Terminal, dashboard and Home Assistant MQTT discovery](monitor.md) run
-  on a computer. The lab capture yields 74 entities and the extended capture
-  yields 78, including calculated measurements. For the live companion
-  use `python -m b2500.live plant DEVICE_ID garage --web 8765` with
-  paho-mqtt 2.x and a local MQTT bridge.
+* [Local diagnostics](monitor.md) display captured reports in a terminal or browser.
 * [Paired boot](verification.md) checks command output and replies against
   the plant. The [meter bridge](meter.md) adapts Shelly and Home Assistant
   readings to CT002. Try a simulated import target or inspect the AFE

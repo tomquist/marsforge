@@ -5,7 +5,6 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 import threading
 import time
@@ -39,8 +38,6 @@ for n in (1, 2):
     })
 CELLS = diag.CELL_KEYS[""]
 FIELDS.update(diag.FIELDS)
-CLASSES = {"%": "battery", "W": "power", "Wh": "energy_storage", "°C": "temperature",
-           "V": "voltage", "mV": "voltage", "A": "current", "dBm": "signal_strength"}
 
 
 def decode(line, spread_limit=None):
@@ -83,34 +80,6 @@ def decode(line, spread_limit=None):
         if values:
             return "diagnosis", values
     raise ValueError("unrecognized or empty report")
-
-
-def publications(device, group, values, announced):
-    """Yield (topic, object, retain) for Home Assistant MQTT discovery."""
-    if not re.fullmatch("[a-z0-9_]{1,48}", device):
-        raise ValueError("invalid device ID")
-    uid = f"b2500_{device}"
-    topic = f"b2500/{device}/{group}"
-    for key in sorted(values.keys() - announced):
-        label, unit = FIELDS[key]
-        kind = "binary_sensor" if unit == "" else "sensor"
-        config = {
-            "device": {"identifiers": [uid], "name": f"B2500 {device}", "model": "HMA-1"},
-            "unique_id": f"{uid}_{key}", "name": label, "state_topic": topic,
-            "value_template": "{{ value_json['" + key + "'] | default(none) }}",
-            "expire_after": expiry(group),
-        }
-        if unit:
-            config.update(unit_of_measurement=unit, state_class="measurement")
-            if unit in CLASSES:
-                config["device_class"] = CLASSES[unit]
-        if key.startswith("day_"):
-            config.update(device_class="energy", state_class="total_increasing")
-        if key in diag.PROBLEMS:
-            config.update(device_class="problem", entity_category="diagnostic")
-        yield f"homeassistant/{kind}/{uid}/{key}/config", config, True
-        announced.add(key)
-    yield topic, values, False
 
 
 def expiry(group):
@@ -187,19 +156,13 @@ def main():
     parser.add_argument("file", type=Path, nargs="?", help="capture (default stdin)")
     parser.add_argument("--web", type=int, metavar="PORT", help="loopback dashboard")
     parser.add_argument("--spread-limit", type=int, metavar="MV", help="alert at this cell spread")
-    ha = parser.add_mutually_exclusive_group()
-    ha.add_argument("--json", action="store_true", help="one decoded JSON object per line")
-    ha.add_argument("--changes", action="store_true", help="show only changed measurements")
-    ha.add_argument("--export", metavar="ID", help="write MQTT publications as JSON lines")
-    ha.add_argument("--publish", metavar="ID", help="send to local broker via mosquitto_pub")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="one decoded JSON object per line")
+    output.add_argument("--changes", action="store_true", help="show only changed measurements")
     args = parser.parse_args()
     if args.spread_limit is not None and args.spread_limit < 1:
         parser.error("spread limit must be positive")
-    device = args.export or args.publish
-    if device is not None and not re.fullmatch("[a-z0-9_]{1,48}", device):
-        parser.error("ID must be 1–48 lowercase letters, digits or underscores")
     reports = {}
-    announced = set()
     if args.web is not None:
         httpd = server(args.web, reports)
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -216,29 +179,17 @@ def main():
         if args.json:
             print(json.dumps({"group": group, "values": values}), flush=True)
             continue
-        if not device:
-            lines = []
-            for key, value in values.items():
-                if args.changes and previous.get(key) == value:
-                    continue
-                label, unit = FIELDS[key]
-                mark = "! " if key in diag.PROBLEMS and value == "ON" else ""
-                lines.append(f"{mark}{label} {value}{unit or ''}")
-            if args.changes:
-                lines.extend(f"{FIELDS[k][0]} unavailable" for k in sorted(previous.keys() - values.keys()))
-            if lines:
-                print(f"[{group}] " + "  ".join(lines), flush=True)
-            continue
-        for topic, payload, retain in publications(device, group, values, announced):
-            if args.export:
-                print(json.dumps(dict(topic=topic, payload=payload, retain=retain)), flush=True)
-            else:
-                cmd = ["mosquitto_pub", "-h", "127.0.0.1", "-q", "1", "-t", topic, "-s"]
-                try:
-                    subprocess.run(cmd + (["-r"] if retain else []), input=json.dumps(payload),
-                                   text=True, timeout=10, check=True)
-                except (OSError, subprocess.SubprocessError) as exc:
-                    parser.error(f"broker publish failed: {exc}")
+        lines = []
+        for key, value in values.items():
+            if args.changes and previous.get(key) == value:
+                continue
+            label, unit = FIELDS[key]
+            mark = "! " if key in diag.PROBLEMS and value == "ON" else ""
+            lines.append(f"{mark}{label} {value}{unit or ''}")
+        if args.changes:
+            lines.extend(f"{FIELDS[k][0]} unavailable" for k in sorted(previous.keys() - values.keys()))
+        if lines:
+            print(f"[{group}] " + "  ".join(lines), flush=True)
     if not reports:
         parser.error("no recognized reports")
     if args.web is not None:

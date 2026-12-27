@@ -4,8 +4,9 @@ import cmd
 import json
 from pathlib import Path
 
-from .live import QUERIES
 from .monitor import decode
+
+QUERIES = {'runtime': 'cd=1', 'cells': 'cd=13', 'electrical': 'cd=16', 'diagnosis': 'cd=28'}
 
 
 class Console(cmd.Cmd):

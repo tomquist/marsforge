@@ -16,7 +16,6 @@ class BalanceTests(unittest.TestCase):
         for key in ("charge_fet", "discharge_fet", "afe_charge"):
             self.assertEqual(data[key], "ON")
         self.assertEqual(data["afe_discharge"], "OFF")
-        list(monitor.publications("lab", group, data, set()))
         for invalid in ("bal=65536", "bal=-1", "bstat=256", "bstat=-1"):
             with self.assertRaises(ValueError):
                 monitor.decode(line + "," + invalid)

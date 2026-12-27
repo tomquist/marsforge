@@ -76,19 +76,13 @@ unconfirmed. Omit the option for clients that depend on the old spelling.
 
 Use a Python 3.12 environment with Marsemu, paho-mqtt 2.1.0 and amqtt
 0.11.3. Set B2500_STOCK to the V232 stock path and B2500_V230 to the V230
-stock path. After a successful V232 extended trial, run
+stock path. Set B2500_ARCHIVE to the local archive and B2500_PASSTHROUGH_IMAGE
+to the V230 lab image for the [routing test](passthrough.md).
 
 ```sh
-B2500_BROKER_IMAGE=experiment/active.bin B2500_MARSEMU=1 python -m unittest discover -v
+B2500_MARSEMU=1 python -m unittest discover -v
 ```
 
-The broker test starts a temporary MQTT server on 127.0.0.1:28731.
-Marsemu redirects the emulated FC41D to that broker. Paho polls the MCU
-for three reports and publishes Home Assistant discovery. A second client
-checks all 78 discovery topics and samples each state group. The test
-also toggles the full-battery flag on and off with readback, and serves
-the private clock response inside Marsemu. This tests MQTT interoperability.
-No external cloud endpoint, physical radio, real TLS handshake or Home
-Assistant instance participates. The reconnect test uses a separate offline
-Marsemu instance. Without these environment variables, firmware-specific
-tests skip automatically.
+The routing test runs against a temporary loopback MQTT broker. The clock
+and reconnect test uses a separate offline Marsemu instance. Firmware-specific
+tests skip when their inputs are unavailable.
