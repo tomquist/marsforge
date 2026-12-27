@@ -2,11 +2,11 @@
   {
     "direction": "install",
     "input_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
-    "target_file": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
-    "flash_sha256": "5347f31c2e9d7e1b5206489a7d67cbf20b73d45aa8e5a15a9eafa41673559056",
+    "target_file": "8ad6bdd9f3466762c4d28188054560c1c0fe3d1a818006ea44a894d16f9818b5",
+    "flash_sha256": "65bb87fe9abc892f99a27933b18e050892fbe3a0c8f0930c2dd450b745729120",
     "final_ack": "73000752000127",
     "app_entry": "0x80079ac",
-    "installed_app": "5b014be2896e757c808fa637628204ac00d02f5dadb4b74131d18b1d25e5e94d",
+    "installed_app": "4cd77dd114ac3e6d49fbdebd5d6fa9bcbee13944eb2c5e6f329c9b8823dcfeb3",
     "bytes": 165888,
     "blocks_acknowledged": 1296,
     "pages_read_back": 81,
@@ -16,7 +16,7 @@
   },
   {
     "direction": "restore",
-    "input_sha256": "5347f31c2e9d7e1b5206489a7d67cbf20b73d45aa8e5a15a9eafa41673559056",
+    "input_sha256": "65bb87fe9abc892f99a27933b18e050892fbe3a0c8f0930c2dd450b745729120",
     "target_file": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
     "flash_sha256": "4d8a837bdece05b420662cf06b0f8ac90b1c45e96dcbe93df26759caa3edc346",
     "final_ack": "73000752000127",

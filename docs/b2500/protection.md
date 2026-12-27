@@ -70,7 +70,7 @@ direction evidence, or another concurrent trip fails the check. The
 [test suite](../../tests/b2500/test_protection.py) exercises these
 cases and reproduces the gate change in the Marsemu front end.
 
-For example, the adaptive discovery run with UID
+For example, the earlier discovery build in commit `c44bd9f` with UID
 `f8621cea4503c5895d14a866` recorded 26 such intervals from 6.870
 through 7.120 s relative to fault injection. SCONF1 was `0x6E`,
 direction was `0x40`, and net current ranged from −2.04 to −1.51 A.
@@ -91,6 +91,6 @@ discharge-blocked intervals each.
 Both firmware comparisons passed. AC output matched stock across 700
 paired samples per build. The largest pack-current differences were
 0.04 A for local JSON and 0.02 A for discovery. The local JSON build
-issued three fewer socket sends than stock. Discovery issued five fewer
-socket sends and 30 additional MQTT publications. These counts describe
+issued three fewer socket sends than stock. Discovery issued three fewer
+socket sends and 29 additional MQTT publications. These counts describe
 the simulated radio commands and cannot establish delivery.

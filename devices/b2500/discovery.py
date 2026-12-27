@@ -7,7 +7,7 @@ from core.bundles import digest
 from . import balance, local_json, sensors
 
 NATIVE = Path(__file__).with_name('native')
-SECTIONS_SHA = 'f4765ad72814104c620ab07e379bea2ee7ac5e7c164b8a4e979fc03477712f98'
+SECTIONS_SHA = '89d951e89f218556f80c067e3f5fba1c0c6e32e262d4d42ea7b9b21e3d9085ca'
 KEYS = {'mqtt_discovery', 'mqtt_publish_interval_s'}
 
 

@@ -37,18 +37,63 @@ Restrict broker permissions to the intended device and subscribers.
   retention. The first array element identifies the report. Refer to
   [the numeric layout](../../devices/b2500/local_json.py).
 * Set `mqtt_publish_interval_s` to an integer from 10 through 30. The
-  default 10-second target measured about 10.3 seconds between reports
+  default 10-second target measured about 10.0–10.2 seconds between reports
   of the same kind. Actual timing depends on radio and foreground load.
   The scheduler uses 16 slots per cycle, three for reports and up to 13
   for announcements. It repeats announcements every 16 cycles and
   restarts the sequence on MQTT setup. A five-second quiet period at
   the start of each announcement round lets stock radio tasks run.
   Each new frame reserves about 100 ms of radio time. The stock
-  command handlers keep their original transmit timing. A late subscriber gets retained
-  definitions and waits for live data. Readings expire after 90 seconds.
+  command handlers keep their original transmit timing. A late subscriber
+  gets retained definitions and waits for live data. Readings expire after 90 seconds.
 * If you retire the experiment, clear the 29 retained configurations for
   that exact device on the test broker. A stock rollback does not clear
   retained messages. Keep the default discovery prefix for this profile.
+
+## Meter priority
+
+The scheduler checks the shared AT command timer and pending command
+length, the receive notification and the CT002 state before sending a
+frame. The meter task gets priority during sends and reads. During the
+900 ms wait between polls, only the first 740 ms are eligible for
+discovery. This leaves room for the transmit guard before the next poll.
+During a missing meter's 2,700 ms reply timeout the scheduler permits
+transmission from 500 through 2,500 ms. A notification from a meter
+still takes priority.
+
+A deferred slot keeps its original deadline if it is at most 450 ms
+late. A longer delay starts a fresh interval to avoid a burst of
+queued messages. These checks also apply to periodic state data. The
+[linked code tests](../../tests/b2500/test_scheduler.py) exercise the
+boundaries and 16-bit timer rollover.
+
+## Polling measurements
+
+The [fixed-window test](../../verification/b2500/discovery/cadence.json)
+counts actual CT002 requests from second 30 up to, but excluding, second
+90 on UID `f8621cea4503c5895d14a866`. The 200 W load changes to 450 W
+at 65 seconds and 250 W at 78 seconds. All runs use the same timeline.
+The 20 ms simulator steps limit the timing resolution.
+
+| Build | Polls, immediate reply | Longest gap | Polls, 150 ms reply | Longest gap |
+|---|---:|---:|---:|---:|
+| Stock | 54 | 1.14 s | 41 | 5.04 s |
+| Local JSON | 53 | 1.14 s | 53 | 1.18 s |
+| Discovery before this change | 39 | 3.38 s | 51 | 2.84 s |
+| Discovery with meter priority | 53 | 1.14 s | 53 | 1.24 s |
+
+Gaps are between consecutive polls inside the window. Counts also depend
+on the phase of the first poll. With immediate replies, all four builds
+had a median gap of 1.12 s. The old scheduler missed entire polls during
+announcements. The new build matched the local JSON count with both
+reply delays. With no meter answering, it announced all 29 sensors by
+52.82 s and sent six readings on each of the three state topics in 90 s.
+
+Run `python -m tools.meter_cadence "$B2500_STOCK"` for the current three
+builds. To include the prior version, append `--previous PATH` with the
+V232 discovery image built from commit `c44bd9f`. The tool checks its hash.
+The [adaptive sweep](adaptive.md) separately measures settling time over
+24 paired MCU IDs.
 
 ## Flash and RAM
 
@@ -66,11 +111,11 @@ remains 196,608 bytes long. All offsets are relative to the stock file.
 | 0x2F728 | 103 | MQTT commands in the shortened cell format |
 | 0x2F790 | 24 | Clock and meter transaction check |
 | 0x2F7A8 | 2 | Slot interval in the same format |
-| 0x2F940 | 519 | Foreground task in the old HTTP upload form |
+| 0x2F940 | 599 | Foreground task in the old HTTP upload form |
 | 0x2FE00 | 37 | LAN broker command in trailing padding |
 | 0x2FE60 | 300 | Sensor descriptors in trailing padding |
 
-These placements reuse 1,035 bytes inside the existing application. The
+These placements reuse 1,115 bytes inside the existing application. The
 additional cost in trailing padding compared with local.json is 105 bytes.
 187 bytes remain across three gaps, with 116 contiguous at the end.
 The slot timer and counter use three bytes reserved by reducing the
@@ -134,7 +179,7 @@ python -m tools.verify_ha_discovery --expiry
   captured data. All 29 became unavailable after publication stopped.
 * In the [disconnect run](../../verification/b2500/discovery/reconnect.json),
   MQTT was interrupted mid-announcement at 33 seconds. The MCU subscribed
-  again at 48.60 seconds and reannounced all 29 sensors by 80.54 seconds
+  again at 48.60 seconds and reannounced all 29 sensors by 80.08 seconds
   without an extra reset.
 * [Simulated BLE installation and stock restoration](../../verification/b2500/discovery/ota.json)
   each acknowledged 1,296 blocks and checked 81 application pages.

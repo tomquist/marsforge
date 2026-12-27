@@ -3,7 +3,7 @@
   "reports": [
     {
       "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
-      "patched": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+      "patched": "8ad6bdd9f3466762c4d28188054560c1c0fe3d1a818006ea44a894d16f9818b5",
       "name": "HMA V232-20250811142555",
       "file_bytes": 196608,
       "application_bytes": 165888,

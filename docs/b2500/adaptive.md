@@ -91,21 +91,29 @@ discovery run published the full set of configurations and state topics.
 |---|---:|---:|---:|---:|
 | Stock | 9.3 W | 45 s | — | 1,176 |
 | Local JSON | 9.3 W | 44–45 s | 1 s | 1,194 |
-| Discovery | 10.5 W | 45–47 s | 2 s | 923 |
+| Discovery | 9.3 W | 45 s | 0 s | 1,198 |
 
-Discovery made 21.5% fewer polls over the measured steps. The test stops
-each step when it settles, so these counts cover slightly different time
-windows. Use the per-step deltas in the report to inspect the timing.
-The difference merits testing on a physical radio under sustained load.
+The discovery scheduler in commit `c44bd9f` made 923 polls and
+took up to two seconds longer than stock to settle. With
+[meter priority](discovery.md#meter-priority), all 72 discovery steps
+matched the stock settling times to one-second resolution. The 200,
+450 and 250 W steps took 45, 6 and 5 seconds respectively. The
+first step includes startup. Across the three steps each discovery
+run had one more or one fewer poll than its stock counterpart.
+
+The unchanged stock and local JSON rows were reused from the same
+Marsemu revision and image hashes. All 24 discovery runs were repeated.
+The [fixed-window test](discovery.md#polling-measurements) independently
+reran all three images and the prior discovery version on one MCU ID.
+It compares poll spacing with immediate and delayed meter replies.
 
 On the original failing ID, final samples for the 200, 450 and 250 W
 steps were 201.0, 459.3 and 251.1 W on stock, 201.4, 451.8 and 258.6 W
-on local JSON, and 199.4, 440.0 and 260.1 W on discovery.
+on local JSON, and 199.4, 453.1 and 251.1 W on discovery.
 
 Across 57,600 post-load intervals, no current flowed in a prohibited
-direction. In one discovery run the model enabled the charge switch
-during overvoltage for 26 intervals while the pack discharged.
-[The monitor evidence](protection.md) explains the direction check.
+direction. [The monitor evidence](protection.md) explains the direction
+check, including reverse flow seen in the prior build.
 Separate simulated installation and stock restoration passed for
 [local JSON](../../verification/b2500/local-json/ota.json) and
 [discovery](../../verification/b2500/discovery/ota.json). Each direction

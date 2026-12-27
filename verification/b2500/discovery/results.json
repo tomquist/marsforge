@@ -19,7 +19,7 @@
     ]
   },
   "candidate": {
-    "sha256": "b2332101126ecad7c2e19498af11d736d9736dfc13cc65328a07e1713fbc1bcb",
+    "sha256": "8ad6bdd9f3466762c4d28188054560c1c0fe3d1a818006ea44a894d16f9818b5",
     "at": [
       "AT+QBLEADVPARAM=150,150",
       "AT+QHTTPCFG=\"url\",\"http://eu.home.arpa/app/neng/getDateInfoeu.php?clock=1\"",
@@ -41,22 +41,22 @@
       "expiry_seconds": 90,
       "states_s": {
         "1": [
-          26.88,
+          27.04,
           37.16,
-          47.46,
-          57.74
+          47.3,
+          57.42
         ],
         "13": [
-          27.54,
-          37.82,
-          48.1,
-          58.38
+          27.7,
+          37.7,
+          47.7,
+          57.7
         ],
         "16": [
-          28.18,
-          38.46,
-          48.74,
-          59.02
+          28.3,
+          38.3,
+          48.42,
+          58.54
         ]
       },
       "polling": false

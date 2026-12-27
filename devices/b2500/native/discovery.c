@@ -44,14 +44,28 @@ void ATTR(task) task(void) {
     uint16_t now = HALF(0x20007872);
     /* Leave the radio to the stock clock and meter tasks at startup.
      * Also pause before each new round of discovery after slot wrap. */
-    if (!SLOT) {
-        if (!LAST) LAST = now ? now : 1;
-        if ((uint16_t)(now - LAST) < 5000) return;
+    unsigned slot = SLOT;
+    uint16_t last = LAST, age = now - last;
+    if (!slot) {
+        if (!last) { LAST = now; return; }
+        if (age < 5000) return;
     }
     /* One frame per slot. The builder writes a 10..30 s cycle in 16 slots. */
-    if ((uint16_t)(now - LAST) < HALF(0x0802f7a8)) return;
-    LAST = now;
-    unsigned slot = SLOT++;  /* wraps at 256 for periodic rediscovery */
+    uint16_t period = HALF(0x0802f7a8);
+    if (age < period) return;
+    /* Yield to the shared AT dispatcher and meter send, receive and read.
+     * CT002 state 8 waits 900 ms. Leave room for the transmit guard. */
+    unsigned ct = BYTE(0x20007d7e);
+    if (HALF(0x20007dbc) || HALF(0x20007dc6) || BYTE(0x20007da3)==13 ||
+        ct==5 || ct==7) return;
+    uint16_t start = HALF(0x20007d92), elapsed = now - start;
+    if (ct==8 && (!start || elapsed > 740)) return;
+    /* A missing meter can leave state 3 waiting for 2700 ms.
+     * Reserve the first 500 ms for replies and avoid the retry edge. */
+    if (ct==3 && (!start || (uint16_t)(elapsed - 500) > 2000)) return;
+    /* Preserve cadence across a short deferral. Discard longer backlogs. */
+    LAST = age > period + 450 ? now : last + period;
+    SLOT = slot + 1;  /* wraps at 256 for periodic rediscovery */
     unsigned n = slot % 16;
     if (n >= 3 && slot >= 48) return;
     /* Use the subscribed ID only for the verified default radio profile. */
@@ -87,6 +101,7 @@ void ATTR(task) task(void) {
     send_line(AT);
     BYTE(0x20007c9c)=1;
     /* A full 500 ms busy window on every announcement starves CT polls.
-     * Start our own window 400 ms in the past, leaving about 100 ms. */
-    HALF(0x20007c9e)=(uint16_t)(now - 400);
+     * Backdate only our own window by 399 or 400 ms. The low bit keeps
+     * the timer nonzero across wrap so it cannot restart for 500 ms. */
+    HALF(0x20007c9e)=(uint16_t)(now - 400) | 1;
 }
