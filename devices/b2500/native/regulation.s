@@ -1,7 +1,16 @@
-/* V232.2. Bounded correction on a private copy of the selected grid reading.
- * Entered by BL inside a function that already saves LR. No SRAM stores.
- * r0 points at the stock configuration. r6 is signed, positive for import.
+/* Bounded correction on a private copy of the selected grid reading.
+ * Both callers already save LR and overwrite r2 after the split-mode load.
+ * V230.7 saves r5 in the prologue. A positive signed reading means import.
  * Three halfwords at the end are set by the recipe builder. */
+.ifdef COMPACT
+config .req r4
+watts .req r1
+tmp .req r5
+.else
+config .req r0
+watts .req r6
+tmp .req r1
+.endif
 .syntax unified
 .cpu cortex-m4
 .thumb
@@ -9,51 +18,51 @@
 .global regulate
 .thumb_func
 regulate:
-    ldrb r1, [r0, #15]           /* adaptive mode */
-    cmp r1, #1
+    ldrb tmp, [config, #15]           /* adaptive mode */
+    cmp tmp, #1
     bne done
-    ldrb r1, [r0, #12]           /* exclude diagnosis and full-pack routing */
-    cmp r1, #4
+    ldrb tmp, [config, #12]           /* exclude diagnosis and full-pack routing */
+    cmp tmp, #4
     bhi done
-    ldrb r1, [r0, #108]          /* exclude split control and multi-unit */
-    cbnz r1, done
-    ldrb r1, [r0, #109]
-    cmp r1, #1
+    ldrb tmp, [config, #108]          /* exclude split control and multi-unit */
+    cbnz tmp, done
+    ldrb tmp, [config, #109]
+    cmp tmp, #1
     bhi done
-    cmp r6, #8192                /* leave extreme readings to stock */
+    cmp watts, #8192                /* leave extreme readings to stock */
     bgt done
-    cmn r6, #8192
+    cmn watts, #8192
     blt done
 .ifdef LIVE
-    push {r0, lr}
-    ldr r1, =0x0801454d
-    blx r1
-    uxth r2, r0
-    lsrs r1, r0, #16
-    pop {r0, lr}
+    push {config, lr}
+    ldr tmp, =0x0801454d
+    blx tmp
+    uxth r2, config
+    lsrs tmp, config, #16
+    pop {config, lr}
 .else
-    adr r1, parameters
-    ldrh r2, [r1]
+    adr tmp, parameters
+    ldrh r2, [tmp]
 .endif
-    sub r6, r6, r2
-    cmp r6, #0                   /* never slow the response to excess output */
+    sub watts, watts, r2
+    cmp watts, #0                   /* never slow the response to excess output */
     ble done
 .ifdef LIVE
-    mov r2, r1
-    adr r1, parameters
+    mov r2, tmp
+    adr tmp, parameters
 .else
-    ldrh r2, [r1, #2]
+    ldrh r2, [tmp, #2]
 .endif
-    cmp r6, r2
+    cmp watts, r2
     it ls
-    movls r6, #0
-    ldrh r2, [r1, #4]
+    movls watts, #0
+    ldrh r2, [tmp, #4]
     cbz r2, done
-    cmp r6, r2
+    cmp watts, r2
     it hi
-    movhi r6, r2
+    movhi watts, r2
 done:
-    ldrb.w r0, [r0, #108]        /* displaced instruction */
+    ldrb.w config, [config, #108]        /* displaced instruction */
     bx lr
 .ltorg
 .balign 4

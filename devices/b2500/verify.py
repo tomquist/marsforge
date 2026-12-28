@@ -10,7 +10,8 @@ from .monitor import decode
 from .discovery import observation_seconds
 
 
-def boot(image, options, strict=False, seconds=None, firmware='V232.2'):
+def boot(image, options, strict=False, seconds=None, firmware='V232.2', *,
+         uid=bytes(range(12)), strict_seed=None):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
 
@@ -41,7 +42,11 @@ def boot(image, options, strict=False, seconds=None, firmware='V232.2'):
         url = f"http://eu.{domain}/app/neng/getDateInfoeu.php?clock=1"
         net.add_http_rule("^" + re.escape(url) + "$", 200, body(datetime(2026, 1, 1)))
     strict = strict or 'reclaim_flash' in options
-    setup = {"network": net, "uid": bytes(range(12))}
+    setup = {"network": net, "uid": uid}
+    if strict_seed is not None:
+        if not strict:
+            raise ValueError('strict_seed requires strict mode')
+        setup['strict_seed'] = strict_seed
     if strict:
         setup['strict'] = True
     device = B2500(image, pv=[300, 300], control_kwargs=setup)
@@ -178,7 +183,7 @@ def compare(stock, candidate, options):
         target = TARGETS[digest(stock)]
         firmware = target.binding.telemetry.firmware if target.native_mqtt else None
         strict = 'reclaim_flash' in options or (options.get('local_json', False) and
-                                                 target.binding.telemetry_only)
+                                                 target.binding.compact)
         seconds = None
         if strict and options.get('mqtt_discovery'):
             seconds = observation_seconds(options)

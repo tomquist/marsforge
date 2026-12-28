@@ -1,0 +1,170 @@
+{
+  "stock": {
+    "sha256": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+    "at": [
+      "AT+QBLEADVPARAM=150,150",
+      "AT+QHTTPCFG=\"url\",\"http://eu.hamedata.com/app/neng/getDateInfoeu.php?",
+      "AT+QMTCFG=\"keepalive\",0,60",
+      "AT+QMTCFG=\"ssl\",0,1,0",
+      "AT+QMTOPEN=0,\"a40nr6osvmmaw-ats.iot.eu-west-3.amazonaws.com\",8883"
+    ],
+    "topic_root": "marstek_energy",
+    "soc": 50,
+    "pv_w": 532,
+    "pack_v": 46.27,
+    "replies": [
+      "runtime",
+      "cells",
+      "electrical"
+    ],
+    "strict": true,
+    "seconds": 65,
+    "violations": [
+      {
+        "kind": "clock",
+        "text": "DAC: written with its clock off (first DR12CH1)",
+        "note": true,
+        "count": 2,
+        "pc": 134274722,
+        "t": 0.004397
+      },
+      {
+        "kind": "clock",
+        "text": "DAC: read with its clock off (first SOTTR)",
+        "note": true,
+        "count": 1,
+        "pc": 134274770,
+        "t": 0.004397
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287156
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287156
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287156
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287156
+      }
+    ]
+  },
+  "candidate": {
+    "sha256": "b34d8fb23339f162b0297bc53266b06e1171eaac9fd60107098bcd4bce3457c6",
+    "at": [
+      "AT+QBLEADVPARAM=150,150",
+      "AT+QHTTPCFG=\"url\",\"http://eu.home.arpa/app/neng/getDateInfoeu.php?clock=1\"",
+      "AT+QMTCFG=\"keepalive\",0,60",
+      "AT+QMTCFG=\"ssl\",0,1,0",
+      "AT+QMTOPEN=0,\"mqtt.home.arpa\",8883"
+    ],
+    "topic_root": "marsforge",
+    "soc": 50,
+    "pv_w": 532,
+    "pack_v": 46.326,
+    "replies": [
+      "runtime",
+      "cells",
+      "electrical"
+    ],
+    "strict": true,
+    "seconds": 65,
+    "violations": [
+      {
+        "kind": "clock",
+        "text": "DAC: written with its clock off (first DR12CH1)",
+        "note": true,
+        "count": 2,
+        "pc": 134274722,
+        "t": 0.004397
+      },
+      {
+        "kind": "clock",
+        "text": "DAC: read with its clock off (first SOTTR)",
+        "note": true,
+        "count": 1,
+        "pc": 134274770,
+        "t": 0.004397
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287156
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287156
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287156
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287156
+      }
+    ],
+    "discovery": {
+      "retained_configs": 35,
+      "expiry_seconds": 90,
+      "states_s": {
+        "1": [
+          29.58,
+          40.88,
+          50.68,
+          61.82
+        ],
+        "13": [
+          30.66,
+          41.38,
+          51.34,
+          62.4
+        ],
+        "16": [
+          30.84,
+          42.0,
+          52.48,
+          63.02
+        ]
+      },
+      "polling": false
+    }
+  },
+  "additional_notes": []
+}

@@ -1,14 +1,12 @@
 # Native MQTT discovery · HMA-1 V230.7 and V232.2
 
-On V232.2, for writable settings and cell voltage spread see the [controls recipe](controls.md).
+For writable settings and cell voltage spread see the [controls recipe](controls.md).
 
 The [discovery recipe](../../recipes/b2500/discovery.json) makes the MCU
 announce a B2500 device and 29 read-only sensors. It sends readings on its
 own. A Home Assistant installation with MQTT discovery enabled needs no
 per-sensor YAML, polling automation or translation service. The earlier
 [local JSON](local-mqtt.md) recipe remains available for request-driven use.
-On V230.7, prefer request-driven reports while the [radio loss](#v2307-verification)
-during automatic discovery remains unresolved.
 
 **Emulator only.** The controller still needs a radio that can connect to
 the LAN broker. Changing the broker hostname does not provision TLS,
@@ -57,21 +55,32 @@ Restrict broker permissions to the intended device and subscribers.
 
 The [V230.7 runs](../../verification/b2500/compact-mqtt/) use strict Marsemu
 `3d018331450172459a3811da10e9a695edf0781b` and the same sensor definitions
-as V232.2. Use the complete `local.json` or `discovery.json` recipe.
-Standalone sensor patches, writable discovery and adaptive controls are
-unavailable on this profile. The image stays at 196,608 bytes. The sample
-discovery build leaves 799 bytes in three gaps in the original trailing
-padding, including 116 bytes at the end.
+as V232.2. Use the complete `local.json`, `discovery.json`, `controls.json`,
+`adaptive.json` or `adaptive-tuned.json` recipe. Live grid commands and
+standalone sensor patches require V232.2.
 
-**Known regression.** The [stock comparison](../../verification/b2500/compact-mqtt/discovery.json)
-recorded three unread USART1 bytes during a flash operation at 33.52 seconds
-on the discovery build and zero on stock. The separate sensor fixture
-recorded four. The scheduler defers extra traffic near energy counter saves,
-but cannot guarantee a clear receive window. The [unguarded build](../../verification/b2500/compact-mqtt/unguarded.json)
-lost four bytes in the boot comparison. Extending the initial delay from five
-to ten seconds caused [12 lost bytes in the fixture](../../verification/b2500/compact-mqtt/long-delay-fixture.json),
-so the five-second delay remains. The [request-based build](../../verification/b2500/compact-mqtt/local.json)
-had no additional strict notes in its 75-second comparison.
+### Radio and flash timing
+
+The original sensor build could start a flash erase during a USART1 reply.
+A guard on new publications could not protect a reply already in flight.
+Extending the startup delay to ten seconds [lost 12 bytes in a sensor
+test](../../verification/b2500/compact-mqtt/long-delay-fixture.json).
+The current code keeps the five-second delay.
+
+V230.7 discovery builds now check the stock transmitter at the two
+energy-counter save sites. If the busy flag is 1 and the nonzero timestamp
+is 399–500 ms old, the MCU leaves that save pending. The next foreground
+pass checks again. Otherwise it calls the stock save function. This adds
+56 bytes and leaves interrupts, protection logic and the Wi-Fi firmware alone.
+
+In a paired 75-second run the [previous build](../../verification/b2500/compact-mqtt/erase-before.json)
+lost three bytes at 33.524 s. The [updated build](../../verification/b2500/compact-mqtt/erase-after.json)
+lost none. Both runs erased the same 33 pages in order. Only two timestamps
+changed, from 33.52 s to 33.56 s. The [sensor fixture](../../verification/b2500/compact-mqtt/fixture-fixed.json)
+also went from four lost bytes to zero. The [stock comparison](../../verification/b2500/compact-mqtt/discovery-fixed.json)
+shows no additional strict notes. Other flash operations and different radio timings can still overlap.
+
+### Original integration captures
 
 The [broker](../../verification/b2500/compact-mqtt/broker.json) received four
 reports of each type in 65 seconds, with intervals of 9.80 to 11.30 seconds.
@@ -89,6 +98,7 @@ registers. This checks register reporting, not physical bleed current.
 ```sh
 python -m marsforge b2500 trial "$B2500_V230" recipes/b2500/local.json lab-reports
 python -m marsforge b2500 trial "$B2500_V230" recipes/b2500/discovery.json lab-sensors
+python -m tools.strict_radio "$B2500_V230" --recipe recipes/b2500/discovery.json
 python -m tools.telemetry_trial lab-sensors
 python -m tools.discovery_reconnect lab-sensors --strict
 python -m tools.discovery_broker lab-sensors --strict

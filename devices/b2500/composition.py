@@ -28,7 +28,8 @@ RETRY = bytes.fromhex('''
 ''')
 
 
-def layout(options):
+def layout(options, target=LOCAL):
+    slots = reclaim.layout(target)
     parts, fixed = {}, {}
     if 'live_grid' in options and (options['live_grid'] is not True or
                                    options.get('balance_detail') is not True):
@@ -38,12 +39,12 @@ def layout(options):
     if 'balance_alert_mv' in options:
         if options.get('mqtt_controls') is not True:
             raise ValueError('balance telemetry requires native controls discovery')
-        code = discovery.sections(True, True, options.get('balance_detail'), options.get('live_grid'))
+        code = discovery.sections(True, True, options.get('balance_detail'), options.get('live_grid'), target=target)
         parts.update(balance=balance_forecast.configure(code['balance_forecast'], options),
                      extension=code['extension'], telemetry=code['telemetry'],
                      settings=pack('<HHH', *regulation.parameters(options)))
-        fixed.update(balance=reclaim.BASE, extension=0x2EE00, telemetry=reclaim.CLOUD_BASE,
-                     settings=0x2F020)
+        fixed.update(balance=slots.base, extension=slots.base + 0x200, telemetry=slots.cloud_base,
+                     settings=slots.base + 0x420)
     if STARTUP & options.keys():
         if 'balance_alert_mv' not in options:
             raise ValueError('startup options require adaptive discovery')
@@ -60,11 +61,11 @@ def layout(options):
         watts = options.get('default_schedule_w', 100)
         if type(watts) is not int or not 50 <= watts <= 255:
             raise ValueError('default_schedule_w must be an integer in 50..255')
-    policy = regulation.payload(options)
+    policy = regulation.payload(options, target)
     if policy:
         parts['regulation'] = policy
-        fixed['regulation'] = regulation.BASE
-    locations, payload, cloud = reclaim.allocate(parts, fixed)
+        fixed['regulation'] = slots.base + 0x430
+    locations, payload, cloud = reclaim.allocate(parts, fixed, target=target)
     layout = {name: (hex(addr), len(parts[name])) for name, addr in locations.items()}
     if options.get('live_grid'):
         for name, (start, end) in reclaim.POST.items():
@@ -74,10 +75,10 @@ def layout(options):
     return layout, payload, cloud
 
 
-def edits(image, options):
+def edits(image, options, target=LOCAL):
     if options.get('reclaim_flash') is not True:
         raise ValueError('native settings require reclaim_flash')
-    _, payload, cloud = layout(options)
+    _, payload, cloud = layout(options, target)
     if 'default_schedule_w' in options:
         # MOV.W r1, #800 in the first factory schedule initializer.
         yield 0x1645E, bytes.fromhex('4ff44871'), bytes((0x4F, 0xF0, options['default_schedule_w'], 1))

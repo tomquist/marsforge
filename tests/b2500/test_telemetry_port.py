@@ -1,4 +1,4 @@
-"""Cross-check HMA-1 telemetry bindings and the sensor-only workshop."""
+"""Cross-check HMA-1 telemetry bindings and the native workshop."""
 from io import BytesIO
 from itertools import count
 import os
@@ -21,7 +21,7 @@ class TelemetryPort(unittest.TestCase):
         for name in ('config', 'commands', 'table'):
             self.assertEqual(sections[name], reference[name])
         self.assertNotEqual(sections['task'], reference['task'])
-        for key in ('controls', 'extended', 'detail', 'live'):
+        for key in ('detail', 'live'):
             with self.assertRaises(ValueError):
                 discovery.sections(target=BASIC, **{key: True})
 
@@ -30,17 +30,19 @@ class TelemetryPort(unittest.TestCase):
         image = Path(os.environ['B2500_V230']).read_bytes()
         html = workshop.page(image)
         self.assertNotIn(b'value=live-control', html)
-        self.assertNotIn(b'name=grid_import_w', html)
+        self.assertIn(b'name=grid_import_w', html)
         for name, sha in PORTS.items():
-            self.assertIn(f'value={name}>'.encode(), html)
+            preset = 'adaptive' if name == 'adaptive-tuned' else name
+            self.assertIn(f'value={preset}>'.encode(), html)
             options = build.read_json(RECIPES/f'{name}.json')
-            fields = {k: options[k] for k in ('mqtt_host', 'mqtt_port', 'mqtt_publish_interval_s') if k in options}
+            fields = {k: options[k] for k in ('mqtt_host', 'mqtt_port', 'mqtt_publish_interval_s',
+                      'balance_alert_mv', 'grid_import_w', 'grid_deadband_w', 'grid_ramp_w') if k in options}
             candidate, manifest = build.build(image, options)
             self.assertEqual(build.digest(candidate), sha)
-            for extra in ('mqtt_controls', 'quiet_discovery', 'live_grid', 'reclaim_flash', 'balance_detail'):
+            for extra in ('quiet_discovery', 'live_grid', 'accounting_retry', 'balance_detail'):
                 with self.assertRaises(ValueError):
                     build.build(image, dict(options, **{extra: True}))
-            form = urlencode(dict(fields, preset=name))
+            form = urlencode(dict(fields, preset=preset))
             with ZipFile(BytesIO(workshop.bundle(image, form))) as bundle:
                 self.assertEqual(bundle.read('patched.bin'), candidate)
             with tempfile.TemporaryDirectory() as tmp:
@@ -55,10 +57,13 @@ def record(name):
     return build.read_json(DATA.parent/'compact-mqtt'/f'{name}.json')
 
 
-class PortEvidence(unittest.TestCase):
+class OriginalTelemetryEvidence(unittest.TestCase):
+    # The original captures demonstrate the pre-fix UART regression.
+    ORIGINAL = '0bf2556c5b9af64a4128c1213f12ebcf2a77e5350e3d30dee9d2da977db5b124'
+
     def test_strict_boot(self):
         from devices.b2500.verify import strict_delta
-        for name, sha in PORTS.items():
+        for name, sha in [('local', PORTS['local']), ('discovery', self.ORIGINAL)]:
             row = record(name)
             a, b = row['stock'], row['candidate']
             self.assertEqual((a['sha256'], b['sha256']), (BASIC.sha256, sha))
@@ -77,7 +82,7 @@ class PortEvidence(unittest.TestCase):
 
     def test_distinct_inputs(self):
         data = record('fixture')
-        self.assertEqual(data['image'], PORTS['discovery'])
+        self.assertEqual(data['image'], self.ORIGINAL)
         self.assertTrue(data['strict'])
         self.assertEqual([v['count'] for v in data['violations'] if v['kind'] == 'uart'], [4])
         self.assertEqual(data['reported_masks'][:2], [264, 8193])
@@ -89,7 +94,7 @@ class PortEvidence(unittest.TestCase):
         self.assertFalse(data['bad_crc'] or data['resets'])
 
     def test_reconnect(self):
-        data = record('reconnect')
+        data = record('reconnect-fixed')
         self.assertTrue(data['strict'])
         self.assertEqual(data['image'], PORTS['discovery'])
         events = data['events']
@@ -117,3 +122,93 @@ class PortEvidence(unittest.TestCase):
         ha = record('ha')
         self.assertEqual(ha['devices'], [['B2500', 'Marstek']])
         self.assertEqual((len(ha['sensors']), ha['expired']), (29, 29))
+
+
+class CompactRadioEvidence(unittest.TestCase):
+    def test_radio_retry_preserves_erases(self):
+        before, after = record('erase-before'), record('erase-after')
+        self.assertEqual(before['image'], OriginalTelemetryEvidence.ORIGINAL)
+        self.assertEqual(after['image'], PORTS['discovery'])
+        for run, lost in [(before, 3), (after, 0)]:
+            self.assertEqual(run['resets'], 0)
+            self.assertTrue(all(v['note'] for v in run['violations']))
+            self.assertEqual(sum(v['count'] for v in run['violations'] if v['kind'] == 'uart'), lost)
+            self.assertEqual(len(run['erases']), 33)
+        delays = []
+        for (t1, *a), (t2, *b) in zip(before['erases'], after['erases']):
+            self.assertEqual(a, b)
+            if t1 != t2:
+                delays.append(round(1000 * (t2 - t1)))
+        self.assertEqual(delays, [40, 40])
+
+    def test_sensor_fixture(self):
+        data = record('fixture-fixed')
+        self.assertEqual(data['image'], PORTS['discovery'])
+        self.assertTrue(data['strict'])
+        self.assertEqual(data['reported_masks'][:2], [264, 8193])
+        self.assertFalse(data['balance_writes'] or data['bad_crc'] or data['resets'])
+        self.assertGreaterEqual(len(data['reported_adc']), 2)
+        for adc in data['reported_adc']:
+            self.assertEqual(adc, [3286, 2394])
+        self.assertTrue(all(v['note'] and v['kind'] != 'uart' for v in data['violations']))
+
+    def test_strict_boot(self):
+        from devices.b2500.verify import strict_delta
+        for name, count in [('discovery', 29), ('controls', 35), ('adaptive', 52),
+                            ('adaptive-tuned', 52)]:
+            with self.subTest(recipe=name):
+                row = record('discovery-fixed' if name == 'discovery' else name)
+                stock, candidate = row['stock'], row['candidate']
+                self.assertEqual((stock['sha256'], candidate['sha256']), (BASIC.sha256, PORTS[name]))
+                self.assertTrue(stock['strict'] and candidate['strict'])
+                self.assertEqual(stock['seconds'], candidate['seconds'])
+                self.assertLessEqual(abs(stock['pv_w'] - candidate['pv_w']), 25)
+                self.assertLessEqual(abs(stock['soc'] - candidate['soc']), 1)
+                self.assertEqual(row['additional_notes'], strict_delta(stock, candidate))
+                self.assertEqual(row['additional_notes'], [])
+                self.assertEqual(candidate['discovery']['retained_configs'], count)
+                self.assertFalse(candidate['discovery']['polling'])
+                self.assertEqual(set(candidate['replies']), {'runtime', 'cells', 'electrical'})
+
+
+class CompactControlEvidence(unittest.TestCase):
+    def test_round_trip(self):
+        stock = record('stock-writes')
+        self.assertEqual(stock['sha256'], BASIC.sha256)
+        self.assertEqual(stock['initial'], dict(fktc=0, cs=0, md=0, tc_dis=1, do=100))
+        self.assertEqual(len(stock['rounds']), 2)
+        self.assertEqual(stock['rounds'][0]['readback'][1], dict(fktc=1, cs=1, md=1, tc_dis=0, do=80))
+        self.assertEqual(stock['rounds'][1]['readback'][1], stock['initial'])
+        for name in ('controls', 'adaptive'):
+            data = record(name + '-write')
+            self.assertTrue(data['strict'] and stock['strict'])
+            self.assertEqual(data['sha256'], PORTS[name])
+            self.assertEqual(data['initial'], stock['initial'])
+            self.assertEqual((data['fault'], data['resets']), (None, 1))
+            self.assertEqual(len(data['rounds']), 2)
+            for original, actual in zip(stock['rounds'], data['rounds']):
+                self.assertEqual(original['commands'], actual['commands'])
+                self.assertEqual(original['readback'][1], actual['readback'][1])
+            retries = [r for step in data['rounds'] for r in step['retries']]
+            self.assertEqual([r['command'] for r in retries], ['cd=18,md=0'] if name == 'controls' else [])
+            for retry in retries:
+                self.assertEqual(retry['before'][1], dict(stock['initial'], md=1))
+            self.assertTrue(all(v['note'] and v['kind'] != 'uart' for v in data['violations']))
+
+    def test_tuned_grid(self):
+        from tools.regulation_trial import validate
+        from devices.b2500.verify import strict_delta
+        normal, legacy = record('tuned-numeric'), record('tuned-grid')
+        self.assertTrue(normal['numeric_setup'])
+        for run in (normal, legacy):
+            self.assertEqual(run['stock'], record('regulation')['stock'])
+            self.assertEqual(run['candidate']['image'], PORTS['adaptive-tuned'])
+            self.assertEqual(run['settings'], dict(grid_import_w=30, grid_deadband_w=5, grid_ramp_w=150))
+        validate(normal)
+        self.assertEqual(normal['candidate']['polls'][-1], normal['stock']['polls'][-1])
+        self.assertFalse(strict_delta(normal['stock'], normal['candidate']))
+        # Preserve the incompatible setup client's missed plateau as a negative control.
+        with self.assertRaisesRegex(ValueError, 'failed to settle at 78'):
+            validate(legacy)
+        self.assertEqual([(v['kind'], v['count']) for v in strict_delta(legacy['stock'], legacy['candidate'])],
+                         [('uart', 2)])

@@ -51,9 +51,11 @@ def supported_options(entry, target):
         return catalog.PORTABLE
     if not target.native_mqtt:
         return SHARED
-    if target.binding.telemetry_only:
+    if target.binding.compact:
         return SHARED | {'local_json', 'heatsink_adc', 'balance_status', 'private_clock',
-                         'mqtt_discovery', 'mqtt_publish_interval_s'}
+                         'mqtt_discovery', 'mqtt_publish_interval_s', 'mqtt_controls',
+                         'balance_alert_mv', 'grid_import_w', 'grid_deadband_w',
+                         'grid_ramp_w', 'reclaim_flash'}
     return SHARED | LOCAL_OPTIONS
 
 
@@ -83,7 +85,7 @@ def detailed(image, target, options):
         raise ValueError(f'unsupported options for {target.name}: {sorted(unknown)}')
     mapping = target.communications
     local = options.get('local_json', False)
-    if not local and options.keys() - SHARED and target.binding.telemetry_only:
+    if not local and options.keys() - SHARED and target.binding.compact:
         raise ValueError('this profile requires the complete local telemetry recipe')
     if 'local_json' in options:
         if local is not True or not all(options.get(k) for k in (
@@ -102,11 +104,15 @@ def detailed(image, target, options):
         from .local_json import clock_start
         changes.extend(clock_start(target.binding.telemetry))
     if composition.KEYS & options.keys():
-        changes.extend(composition.edits(image, options))
+        if target.binding.compact and 'balance_alert_mv' not in options:
+            raise ValueError('compact grid settings require the adaptive recipe')
+        changes.extend(composition.edits(image, options, target=target))
     if discovery.KEYS & options.keys():
         if any(options.get(k) is not True for k in ('balance_status', 'heatsink_adc')):
             raise ValueError('discovery requires balance and heatsink telemetry')
         changes.extend(discovery.edits(image, options, target=target))
+        from . import radio
+        changes.extend(radio.edits(image, options, target))
         return changes
     if 'heatsink_adc' in options:
         if options['heatsink_adc'] is not True:

@@ -1,9 +1,10 @@
-"""Exercise the V232 read-only balancing estimator, including the linked Thumb code."""
+"""Exercise the HMA-1 read-only balancing estimator, including the linked Thumb code."""
 import json
 import struct
 import unittest
 
-from devices.b2500 import discovery, local_json, monitor, balance_forecast
+from devices.b2500 import discovery, local_json, monitor, balance_forecast, reclaim
+from devices.b2500.profile.targets import BASIC, LOCAL
 
 
 def frame(main, mask=0):
@@ -48,27 +49,33 @@ class BalanceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 monitor.decode(json.dumps(base + bad))
 
-    def native(self, row, cfg=0x6e, trips=0, failed=0, level=50, detail=False):
+    def native(self, row, cfg=0x6e, trips=0, failed=0, level=50, detail=False, target=LOCAL):
         try:
             import unicorn as uc
             from unicorn import arm_const as a
         except ImportError:
             self.skipTest('requires Unicorn')
         cpu = uc.Uc(uc.UC_ARCH_ARM, uc.UC_MODE_THUMB | uc.UC_MODE_MCLASS)
-        buf, sp, end = 0x2000dfad, 0x20001000, 0x0802fff0
+        layout = target.binding.telemetry
+        entry = 0x08000000 + reclaim.layout(target).base
+        sp, end = 0x20001000, 0x0802fff0
+        if target is LOCAL:
+            buf, cache, pack, cells = 0x2000dfad, 0x200089c0, 0x2000abef, 0x0801af78
+        else:
+            buf, cache, pack, cells = 0x2000dfa1, 0x200089b4, 0x2000abe3, 0x0801ad2c
         cpu.mem_map(0x08000000, 0x30000)
         cpu.mem_map(0x20000000, 0x10000)
-        blob = discovery.sections(extended=True, detail=detail)['balance_forecast']
-        cpu.mem_write(0x0802ec00, balance_forecast.configure(blob, {'balance_alert_mv': level}))
-        cpu.mem_write(0x200089c0, bytes([cfg]) + bytes(7) + bytes([175]))
-        cpu.mem_write(0x2000abf0, bytes([failed]))
-        cpu.mem_write(0x2000abef + 0x4e, bytes([trips]))
+        blob = discovery.sections(extended=True, detail=detail, target=target)['balance_forecast']
+        cpu.mem_write(entry, balance_forecast.configure(blob, {'balance_alert_mv': level}))
+        cpu.mem_write(cache, bytes([cfg]) + bytes(7) + bytes([175]))
+        cpu.mem_write(pack + 1, bytes([failed]))
+        cpu.mem_write(pack + 0x4e, bytes([trips]))
         cpu.mem_write(buf, json.dumps(row, separators=(',', ':')).encode() + b'\0')
         cpu.reg_write(a.UC_ARM_REG_SP, sp)
         cpu.reg_write(a.UC_ARM_REG_LR, end | 1)
         cpu.reg_write(a.UC_ARM_REG_R0, buf)
         # Preload the formatter result. Only the three expected functions exist.
-        cells, length, fmt = 0x0801af78, 0x08007b34, 0x08026b54
+        length, fmt = 0x08007b34, 0x08000000 + layout.sprintf
         for address in (cells, length, fmt):
             cpu.mem_write(address, b'\x70\x47')
 
@@ -85,7 +92,7 @@ class BalanceTests(unittest.TestCase):
         writes = []
         cpu.hook_add(uc.UC_HOOK_CODE, intercept)
         cpu.hook_add(uc.UC_HOOK_MEM_WRITE, lambda m, typ, address, size, value, ctx: writes.append(address))
-        cpu.emu_start(0x0802ec01, end, count=10000)
+        cpu.emu_start(entry | 1, end, count=10000)
         self.assertEqual(cpu.reg_read(a.UC_ARM_REG_PC), end)
         self.assertEqual(cpu.reg_read(a.UC_ARM_REG_SP), sp)
         self.assertTrue(all(sp - 128 <= pos < sp for pos in writes))
@@ -104,6 +111,15 @@ class BalanceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 monitor.decode(json.dumps(bad))
         self.assertEqual(self.native(base, detail=True, failed=128), base)
+
+    def test_compact_estimator(self):
+        base = frame([3500]*13 + [3550], 0xc108)
+        self.assertEqual(self.native(base, target=BASIC), base + [0, 3500, 8192, 1])
+        self.assertEqual(self.native(base, target=BASIC, level=51), base + [0, 3500, 8192, 0])
+        self.assertEqual(self.native(base, target=BASIC, cfg=0x7e), base + [1, 3500, 264, 1])
+        for bit in (1, 2, 4, 8):
+            self.assertEqual(self.native(base, target=BASIC, trips=bit), base + [0, 3500, 0, 1])
+        self.assertEqual(self.native(base, target=BASIC, failed=128), base)
 
     def test_native_boundaries(self):
         base = frame([3500]*13 + [3550], 0xc108)

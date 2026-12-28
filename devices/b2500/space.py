@@ -40,7 +40,8 @@ def measure(stock,image,manifest):
     if manifest.get('options', {}).get('reclaim_flash'):
         from . import reclaim, composition
         options = manifest['options']
-        layout, _, _ = composition.layout(options)
+        from .profile.targets import TARGETS
+        layout, _, _ = composition.layout(options, TARGETS[manifest['stock_sha256']])
         capacity = reclaim.CAPACITY + (reclaim.CLOUD_CAPACITY if options.get('mqtt_discovery') else 0)
         if options.get('live_grid'):
             capacity += sum(end - start for start, end in reclaim.POST.values())

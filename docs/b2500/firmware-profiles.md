@@ -6,7 +6,7 @@ in memory. It does not write an image or contact a device.
 
 | Stock image | Recipes | Native discovery |
 | --- | --- | --- |
-| HMA-1 V230.7 | `keepalive.json`, `portable.json`, `lab.json`, `local.json`, `discovery.json` | 29 sensors |
+| HMA-1 V230.7 | `keepalive.json`, `portable.json`, `lab.json`, `local.json`, `discovery.json`, `controls.json`, `adaptive.json`, `adaptive-tuned.json` | Up to 47 sensors and 5 controls |
 | HMA-1 V232.2 | All 16 bundled recipes | Yes |
 | 94 other known applications | `keepalive.json` and `portable.json` | No |
 | Three migration utilities | None | No |
@@ -32,7 +32,9 @@ nothing about physical installation or electrical safety.
    carry the stock SHA-256 and source hashes. The builder checks the
    selected object's digest, target and inputs before applying it.
    Clock, balance and temperature hooks use the selected telemetry layout.
-   Control and adaptive hooks remain specific to V232.2.
+   Each target has its own control formatter and adaptive hook. V230.7
+   and V232.2 use different registers at the grid correction site.
+   Live grid changes and detailed cell diagnostics require V232.2.
 5. The builder checks original bytes, lengths, overlap and application
    boundaries. The [preflight](preflight.md) and page exporter use a
    separate explicit permission in the target registry. A new profile
@@ -68,7 +70,7 @@ The [build baseline](../../verification/b2500/profiles/builds.json) comes
 from commit `2abb39c`. Each recipe digest covers a sorted JSON map from
 stock SHA-256 to the image and manifest hashes. There are 207 successful
 bundled builds and two additional builds using the lab recipe with
-`fix_duplicate_h2`. The two [V230.7 telemetry builds](../../verification/b2500/compact-mqtt/)
+`fix_duplicate_h2`. The five [V230.7 native builds](../../verification/b2500/compact-mqtt/)
 are checked separately against their own hashes.
 
 The [strict communications runs](../../verification/b2500/profiles/communications.json)

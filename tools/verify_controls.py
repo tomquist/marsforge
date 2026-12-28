@@ -9,7 +9,7 @@ from devices.b2500.discovery import CONTROL_FIELDS, GRID_NUMBERS, check_control
 from devices.b2500.local_json import unpack
 
 
-def trial(bundle, trace=False, retry_grid=False):
+def trial(bundle, trace=False, retry_grid=False, strict=False, retry_unconfirmed=False):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
 
@@ -17,12 +17,12 @@ def trial(bundle, trace=False, retry_grid=False):
     options = read_json(bundle / 'manifest.json')['options']
     if not options.get('mqtt_controls'):
         raise ValueError('requires the controls recipe')
-    extended = 'balance_alert_mv' in options
+    strict = strict or 'balance_alert_mv' in options
     fields = {k: field for k, (field, _) in CONTROL_FIELDS.items()}
     if options.get('live_grid'):
         fields.update({56: 'grid_import_w', 57: 'grid_deadband_w'})
     net = Network(mqtt='offline', http='offline', sockets='offline')
-    device = B2500(image, pv=[300, 300], control_kwargs={'uid': bytes(range(12)), 'network': net, **({'strict': True} if extended else {})})
+    device = B2500(image, pv=[300, 300], control_kwargs={'uid': bytes(range(12)), 'network': net, **({'strict': True} if strict else {})})
     configs, subs, reports, rounds = {}, [], [], []
     period = options.get('mqtt_publish_interval_s', 10)
 
@@ -68,12 +68,13 @@ def trial(bundle, trace=False, retry_grid=False):
             count = len(reports)
             device.run(period + 5)
             retries = []
-            if retry_grid and options.get('live_grid') and len(reports) > count and reports[-1][1] != target:
-                # Replay only unconfirmed idempotent grid setters. Preserve the
+            if ((retry_unconfirmed or (retry_grid and options.get('live_grid')))
+                    and len(reports) > count and reports[-1][1] != target):
+                # Replay only unconfirmed idempotent setters. Preserve the
                 # first mismatch in the evidence and require a new report.
                 for key, command in zip(fields, commands):
                     field = fields[key]
-                    if key in GRID_NUMBERS and reports[-1][1][field] != target[field]:
+                    if (retry_unconfirmed or key in GRID_NUMBERS) and reports[-1][1][field] != target[field]:
                         retries.append(dict(command=command, before=reports[-1]))
                         device.control.mqtt_inject(configs[key]['cmd_t'], command)
                         device.run(1)
@@ -85,11 +86,12 @@ def trial(bundle, trace=False, retry_grid=False):
             rounds.append(dict(commands=commands, readback=reports[-1], retries=retries))
         if machine.fault or machine.reset_count != 1:
             raise ValueError('MCU fault or reset')
-        if extended and any(not v['note'] for v in machine.violations()):
+        if strict and (not machine.strict or any(not v['note'] for v in machine.violations())):
             raise ValueError('strict chip violation')
-        return dict(strict=bool(extended), sha256=digest(image), topic=subs[0], initial=initial, rounds=rounds,
+        return dict(strict=strict, sha256=digest(image), topic=subs[0], initial=initial, rounds=rounds,
                     resets=machine.reset_count, fault=machine.fault,
-                    **(dict(dispatch=dispatch, words=words, violations=machine.violations()) if trace else {}))
+                    **(dict(violations=machine.violations()) if strict or trace else {}),
+                    **(dict(dispatch=dispatch, words=words) if trace else {}))
     finally:
         device.close()
 
@@ -100,5 +102,8 @@ if __name__ == '__main__':
     parser.add_argument('--trace', action='store_true', help='record live command dispatch and session RAM')
     parser.add_argument('--retry-grid', action='store_true',
                         help='retry each unconfirmed grid setter once after a fresh readback')
+    parser.add_argument('--strict', action='store_true')
+    parser.add_argument('--retry-unconfirmed', action='store_true',
+                        help='repeat only mismatched setters once after fresh readback in simulation')
     args = parser.parse_args()
-    print(json.dumps(trial(args.bundle, args.trace, args.retry_grid), indent=2))
+    print(json.dumps(trial(args.bundle, args.trace, args.retry_grid, args.strict, args.retry_unconfirmed), indent=2))

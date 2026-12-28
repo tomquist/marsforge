@@ -1,4 +1,4 @@
-"""V232.2 read-only balance forecast and configurable cell spread notification."""
+"""HMA-1 read-only balance forecast and configurable cell spread notification."""
 FIELDS = ('balance_host', 'balance_threshold_mv', 'balance_estimate', 'balance_alert')
 DETAIL = ('balance_thermal', 'cell_low_mv', 'cell_high_mv', 'balance_count')
 
@@ -65,11 +65,11 @@ def thermal_trial(image, seed=5):
 
 def thermal_issues(stock, candidate, alert_mv, detail=False):
     """Match strict-mode evidence and check the simulated over-temperature interlock."""
-    from .profile import STOCK
+    from .profile.targets import TARGETS
 
     errors = []
-    if not stock['revision'] or stock['image'] != STOCK or candidate['image'] == STOCK:
-        errors.append('expected matching V232 stock and a distinct adaptive candidate')
+    if not stock['revision'] or stock['image'] not in TARGETS or candidate['image'] in TARGETS:
+        errors.append('expected matching HMA-1 stock and a distinct adaptive candidate')
     for key in ('revision', 'seed', 'ntc1_c', 'seconds'):
         if stock[key] != candidate[key]:
             errors.append(f'unpaired {key}')

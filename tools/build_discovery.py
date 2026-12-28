@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from devices.b2500 import reclaim
+from devices.b2500.discovery import POST_ARGUMENTS, table_slot, variant
 from devices.b2500.profile.targets import LOCAL, TARGETS
 
 ROOT = Path(__file__).resolve().parents[1] / 'devices/b2500/native'
@@ -30,7 +32,7 @@ def check_clock(layout):
                 raise ValueError(f'embedded clock {section} differs from assembly')
 
 
-def check_placement(elf, layout, controls):
+def check_placement(elf, target, controls, extended):
     """Compare the ELF addresses with the slots used by the patch builder."""
     listing = subprocess.check_output(['arm-none-eabi-objdump', '-h', elf], text=True)
     sections = {}
@@ -38,8 +40,16 @@ def check_placement(elf, layout, controls):
         fields = line.split()
         if len(fields) >= 4 and fields[0].isdigit():
             sections[fields[1]] = int(fields[3], 16)
+    layout = target.binding.telemetry
     expected = {'.config': layout.runtime_format + 0x104, '.commands': layout.cells_format + 0x98,
-                '.task': layout.upload_format + 8, '.table': 0x2FE30 if controls else 0x2FE60}
+                '.task': layout.upload_format + 8, '.table': table_slot(target, controls)[0]}
+    if controls:
+        start, _ = POST_ARGUMENTS[target.sha256]
+        expected.update({'.render': start + 4, '.settings': start + 0x170})
+    if extended:
+        slots = reclaim.layout(target)
+        expected.update({'.balance_forecast': slots.base, '.extension': slots.base + 0x200,
+                         '.telemetry': slots.cloud_base})
     for section, offset in expected.items():
         if sections.get(section) != 0x08000000 + offset:
             raise ValueError(f'{layout.firmware} {section} linked outside mapped slot')
@@ -48,7 +58,7 @@ def check_placement(elf, layout, controls):
 def generate(controls=False, extended=False, detail=False, live=False, *, target=LOCAL):
     if not target.native_mqtt:
         raise ValueError('no reviewed native MQTT binding')
-    if (controls or extended or detail or live) and 'controls' not in target.binding.hashes:
+    if variant(controls, extended, detail, live) not in target.binding.hashes:
         raise ValueError('unsupported discovery variant')
     with tempfile.TemporaryDirectory() as work:
         elf = Path(work) / 'discovery.elf'
@@ -83,7 +93,7 @@ def generate(controls=False, extended=False, detail=False, live=False, *, target
         subprocess.run(['arm-none-eabi-gcc', '-mcpu=cortex-m4', '-mthumb', '-Os',
                         '-ffreestanding', '-fno-builtin', '-nostdlib', '-T', linker,
                         *defines, *extra, 'discovery.c', '-o', elf], cwd=ROOT, check=True)
-        check_placement(elf, target.binding.telemetry, controls)
+        check_placement(elf, target, controls, extended)
         sections = {}
         for name in names:
             path = elf.with_suffix('.' + name)

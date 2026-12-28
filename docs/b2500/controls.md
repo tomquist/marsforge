@@ -1,9 +1,10 @@
-# Home Assistant controls for HMA-1 V232.2
+# Home Assistant controls for HMA-1 V230.7 and V232.2
 
 The [controls recipe](../../recipes/b2500/controls.json) adds five settings
 and a cell spread sensor to [native discovery](discovery.md). It targets
-the exact V232.2 MCU image in the simulator. The original sensor recipe
-still builds the same binary. Neither recipe replaces the radio firmware.
+the exact V230.7 and V232.2 MCU images in the simulator. The radio
+firmware stays unchanged. On V230.7 the MCU defers energy counter saves
+during a [radio reply window](discovery.md#v2307-verification).
 
 | Entity | Effect | Readback | Storage |
 | --- | --- | --- | --- |
@@ -47,7 +48,38 @@ Sensors use indices 0–29, switches 30–33 and the number 34. When returning
 to sensor-only discovery clear just 29–34. Firmware rollback alone leaves
 broker records and persistent settings intact.
 
-## Reproduce the emulator checks
+## V230.7 emulator checks
+
+Use the original V230.7 image and a fresh output directory for each build.
+The stock comparison requests key-value reports. The MCU patches publish
+their own JSON readbacks. Compare the five reported settings after each
+round, including the inverted `tc_dis` value.
+
+```sh
+python -m tools.stock_controls "$B2500_V230"
+python -m marsforge b2500 trial "$B2500_V230" recipes/b2500/controls.json lab-controls
+python -m tools.verify_controls lab-controls --strict --trace
+python -m tools.verify_controls lab-controls --strict --trace --retry-unconfirmed
+python -m marsforge b2500 trial "$B2500_V230" recipes/b2500/adaptive.json lab-adaptive
+python -m tools.verify_controls lab-adaptive --strict --trace
+```
+
+In strict Marsemu [stock](../../verification/b2500/compact-mqtt/stock-writes.json)
+and the [adaptive build](../../verification/b2500/compact-mqtt/adaptive-write.json)
+confirmed all five changes and restores on the first attempt. The
+[controls-only build](../../verification/b2500/compact-mqtt/controls-write.json)
+still reported `md=1` at 101.92 s after requesting `md=0`. One repeat
+confirmed `md=0` at 113.66 s. None of these trials logged a UART loss.
+The stock and controls-only command rounds start at 65 and 85 seconds.
+The adaptive build waits ten seconds longer for its extra announcements.
+
+The test client defaults to a single attempt. The optional
+`--retry-unconfirmed` waits for a new report and repeats only mismatched
+settings once. The MCU and Home Assistant do not retry automatically.
+A missed readback is not proof that a command was lost. Avoid repeatedly
+writing flash-backed settings.
+
+## V232.2 emulator checks
 
 Use the [discovery environment](discovery.md) and a fresh output directory.
 

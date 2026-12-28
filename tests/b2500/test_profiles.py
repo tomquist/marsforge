@@ -16,7 +16,10 @@ DATA = ROOT / 'verification/b2500/profiles'
 
 PORTS = {
     'local': '26ba0d7adb23c8ec90312d83e94f895b6461eb4e07c27aef63a730cf7841ee25',
-    'discovery': '0bf2556c5b9af64a4128c1213f12ebcf2a77e5350e3d30dee9d2da977db5b124',
+    'discovery': 'b7c1235784d69e0624256c03d5afa0a89ee0b14cd3a86ec4cf1bfda6cf936e8c',
+    'controls': 'b34d8fb23339f162b0297bc53266b06e1171eaac9fd60107098bcd4bce3457c6',
+    'adaptive-tuned': 'e830e5115335183cb0b9f5de8ae945dc918b935ce329856669fc4eb8f21181aa',
+    'adaptive': '3129629101d108924d9c3736a03c38135a9a85fbe8a702d64e6ec4e672f4b0f1',
 }
 
 
@@ -93,7 +96,7 @@ class Profiles(unittest.TestCase):
                     continue
                 if name != 'all-shared':
                     self.assertIn(name+'.json', info['recipes'])
-                if sha == BASIC.sha256 and name in ('local', 'discovery'):
+                if sha == BASIC.sha256 and name in PORTS:
                     # New ports are pinned separately from the original build matrix.
                     self.assertEqual(build.digest(candidate), PORTS[name])
                     continue

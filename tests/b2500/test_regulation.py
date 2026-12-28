@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from devices.b2500 import regulation as reg
+from devices.b2500.profile.targets import LOCAL
 
 
 class RegulationTests(unittest.TestCase):
@@ -18,7 +19,9 @@ class RegulationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reg.payload(bad)
         self.assertEqual(reg.payload({}), b'')
-        self.assertEqual(list(reg.edits(b'', {k: 0 for k in reg.KEYS})), [])
+        self.assertEqual(reg.payload({k: 0 for k in reg.KEYS}), b'')
+        with self.assertRaises(ValueError):
+            list(reg.edits(b'', dict(grid_import_w=30)))
         self.assertEqual(len(reg.payload(dict(grid_import_w=100, grid_deadband_w=15, grid_ramp_w=800))), 84)
 
     @unittest.skipUnless(shutil.which('arm-none-eabi-as') and shutil.which('arm-none-eabi-objcopy'),
@@ -44,7 +47,7 @@ class RegulationTests(unittest.TestCase):
         vm.mem_map(flash, 0x30000)
         vm.mem_map(0x20008000, 0x1000)
         settings = dict(grid_import_w=30, grid_deadband_w=10, grid_ramp_w=200)
-        (hook, old, call), = reg.edits(b'', settings)
+        hook, old, call = reg.hook(LOCAL)
         self.assertEqual(old, bytes.fromhex('90 f8 6c 00'))
         vm.mem_write(flash + hook, call)
         vm.mem_write(flash + reg.BASE, reg.payload(settings))

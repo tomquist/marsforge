@@ -29,3 +29,9 @@
 #define METER_START HALF(0x20007d86)
 #define TX_START HALF(0x20007c92)
 #define SUBSCRIBED_ID ((volatile const uint8_t *)0x2000dd29)
+
+/* Balance forecast and immutable recipe settings. */
+#define CACHE ((volatile const uint8_t *)0x200089b4)
+#define PACK  ((volatile const uint8_t *)0x2000abe3)
+#define ALERT (*(volatile const uint16_t *)0x0802eb52)
+#define SETTINGS ((volatile const uint16_t *)0x0802ed74)

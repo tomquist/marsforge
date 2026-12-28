@@ -1,0 +1,108 @@
+{
+  "strict": true,
+  "sha256": "3129629101d108924d9c3736a03c38135a9a85fbe8a702d64e6ec4e672f4b0f1",
+  "topic": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+  "initial": {
+    "fktc": 0,
+    "cs": 0,
+    "md": 0,
+    "tc_dis": 1,
+    "do": 100
+  },
+  "rounds": [
+    {
+      "commands": [
+        "cd=38,fktc=1",
+        "cd=17,md=1",
+        "cd=18,md=1",
+        "cd=31,touchuan_disa=0",
+        "cd=19,md=80"
+      ],
+      "readback": [
+        85.32,
+        {
+          "fktc": 1,
+          "cs": 1,
+          "md": 1,
+          "tc_dis": 0,
+          "do": 80
+        }
+      ],
+      "retries": []
+    },
+    {
+      "commands": [
+        "cd=38,fktc=0",
+        "cd=17,md=0",
+        "cd=18,md=0",
+        "cd=31,touchuan_disa=1",
+        "cd=19,md=100"
+      ],
+      "readback": [
+        110.42,
+        {
+          "fktc": 0,
+          "cs": 0,
+          "md": 0,
+          "tc_dis": 1,
+          "do": 100
+        }
+      ],
+      "retries": []
+    }
+  ],
+  "resets": 1,
+  "fault": null,
+  "dispatch": [],
+  "words": [],
+  "violations": [
+    {
+      "kind": "clock",
+      "text": "DAC: written with its clock off (first DR12CH1)",
+      "note": true,
+      "count": 2,
+      "pc": 134274722,
+      "t": 0.004397
+    },
+    {
+      "kind": "clock",
+      "text": "DAC: read with its clock off (first SOTTR)",
+      "note": true,
+      "count": 1,
+      "pc": 134274770,
+      "t": 0.004397
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287485
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287485
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287485
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287485
+    }
+  ]
+}

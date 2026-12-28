@@ -4,7 +4,7 @@ import ipaddress
 import json
 
 from core.bundles import digest
-from .profile.targets import LOCAL
+from .profile.targets import BASIC, LOCAL
 from . import balance, local_json, sensors
 
 NATIVE = Path(__file__).with_name('native')
@@ -51,7 +51,24 @@ def local_broker(host):
                for network in ('192.168.0.0/16', '172.16.0.0/12', '10.0.0.0/8'))
 
 
-def sections(controls=False, extended=False, detail=False, live=False, *, target=LOCAL):
+# First argument store through the end of the POST formatter call.
+POST_ARGUMENTS = {
+    BASIC.sha256: (0x14620, '200d9b83274012712742997382e98255d70e00b70ae2f51090626fe428ddb93c'),
+    LOCAL.sha256: (0x1486C, '858c3b4068fd00ae89121877c8fb84016c9ab5a91bb81564190e0c0cf27c691d'),
+}
+
+
+def table_slot(target, controls):
+    if not controls:
+        return 0x2FE60, 0x30000
+    # Compact control builds keep display strings alongside the sensor
+    # table. The local MQTT command begins at the next slot boundary.
+    if target is BASIC:
+        return 0x2FC00, target.communications.mqtt_command
+    return 0x2FE30, 0x30000
+
+
+def variant(controls=False, extended=False, detail=False, live=False):
     if live:
         name = 'live_control'
     elif detail:
@@ -62,6 +79,11 @@ def sections(controls=False, extended=False, detail=False, live=False, *, target
         name = 'controls'
     else:
         name = 'discovery'
+    return name
+
+
+def sections(controls=False, extended=False, detail=False, live=False, *, target=LOCAL):
+    name = variant(controls, extended, detail, live)
     if not target.native_mqtt:
         raise ValueError('no reviewed native MQTT binding')
     binding = target.binding
@@ -97,12 +119,14 @@ def edits(image, options, *, target=LOCAL):
     if controls:
         # Skip only the now-unused varargs preparation for local=1. The
         # destination, literal pool, sprintf and continuation stay in place.
-        if digest(image[0x1486C:0x14C48]) != '858c3b4068fd00ae89121877c8fb84016c9ab5a91bb81564190e0c0cf27c691d':
+        start, expected = POST_ARGUMENTS[target.sha256]
+        if digest(image[start:start+0x3DC]) != expected:
             raise ValueError('unexpected POST argument code')
         if len(code['render']) > 226 or len(code['settings']) > 610:
             raise ValueError('controls overlap stock code')
-        yield 0x1486C, image[0x1486C:0x14952], bytes.fromhex('e7e1 00bf') + code['render'].ljust(226, b'\0')
-        yield 0x149DC, image[0x149DC:0x14C3E], code['settings'].ljust(610, b'\0')
+        settings = start + 0x170
+        yield start, image[start:start+230], bytes.fromhex('e7e1 00bf') + code['render'].ljust(226, b'\0')
+        yield settings, image[settings:settings+610], code['settings'].ljust(610, b'\0')
     # Reserve the last nine bytes of the 1 KiB formatter buffer. The stock
     # MQTT setup clears the full buffer, restarting the schedule on reconnect.
     yield layout.buffer_limit, bytes.fromhex('4ff48061'), bytes.fromhex('40f2f731')
@@ -148,8 +172,8 @@ def edits(image, options, *, target=LOCAL):
         raise ValueError('unexpected cloud form slot')
     yield layout.upload_format, old, b'local=1\0' + code['task'].ljust(620, b'\0')
     table = code['table']
-    base = 0x2FE30 if controls else 0x2FE60
-    if base + len(table) > len(image):
+    base, limit = table_slot(target, controls)
+    if base + len(table) > limit:
         raise ValueError('sensor table too large')
     yield base, b'\xff' * len(table), table
 

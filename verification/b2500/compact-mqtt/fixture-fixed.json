@@ -1,0 +1,89 @@
+{
+  "image": "b7c1235784d69e0624256c03d5afa0a89ee0b14cd3a86ec4cf1bfda6cf936e8c",
+  "revision": "3d018331450172459a3811da10e9a695edf0781b",
+  "strict": true,
+  "fixture_masks": [
+    264,
+    8193
+  ],
+  "reported_masks": [
+    264,
+    8193,
+    8193
+  ],
+  "balance_writes": [],
+  "heatsink_c": [
+    20,
+    45
+  ],
+  "expected_adc": [
+    3286,
+    2394
+  ],
+  "reported_adc": [
+    [
+      3286,
+      2394
+    ],
+    [
+      3286,
+      2394
+    ],
+    [
+      3286,
+      2394
+    ]
+  ],
+  "violations": [
+    {
+      "kind": "clock",
+      "text": "DAC: written with its clock off (first DR12CH1)",
+      "note": true,
+      "count": 2,
+      "pc": 134274722,
+      "t": 0.004397
+    },
+    {
+      "kind": "clock",
+      "text": "DAC: read with its clock off (first SOTTR)",
+      "note": true,
+      "count": 1,
+      "pc": 134274770,
+      "t": 0.004397
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287156
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287156
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287156
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287156
+    }
+  ],
+  "resets": 0,
+  "bad_crc": 0
+}

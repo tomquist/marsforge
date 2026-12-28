@@ -1,9 +1,12 @@
-"""Experimental single-controller V232.2 adaptive import policy."""
+"""Experimental single-controller HMA-1 adaptive import policy."""
 from struct import pack
 
+from core.bundles import digest
 from .balance import _call
+from .profile.targets import BASIC, LOCAL, TARGETS
+from .reclaim import layout
 
-BASE = 0x2F030
+BASE = layout(LOCAL).base + 0x430
 SITE = 0xBD9A
 KEYS = {'grid_import_w', 'grid_deadband_w', 'grid_ramp_w'}
 # Reassemble native/regulation.s using GNU as for arm-none-eabi.
@@ -15,6 +18,14 @@ TEMPLATE = bytes.fromhex("""
  88 bf 16 46 90 f8 6c 00 70 47 00 bf 00 00 00 00
  00 00 00 bf
 """)
+
+
+# --defsym COMPACT=1. The V230.7 selector joins in r1 with config in r4.
+COMPACT_TEMPLATE = bytes.fromhex('''
+e57b012d1ed1257b042d1bd894f86c50c5b994f86d50012d14d8b1f5005f11dc
+11f5005f0edb09a52a88a1eb0201002908dd6a88914298bf0021aa8812b19142
+88bf114694f86c40704700bf00000000000000bf
+''')
 
 
 # Same assembly with --defsym LIVE=1, calling the shared session reader.
@@ -38,13 +49,30 @@ def parameters(options):
     return tuple(values)
 
 
-def payload(options):
+def payload(options, target=LOCAL):
     settings = parameters(options)
     live = options.get('live_grid')
-    code = LIVE_TEMPLATE if live else TEMPLATE
+    if target is BASIC:
+        if live:
+            raise ValueError('live settings require V232.2')
+        code = COMPACT_TEMPLATE
+    elif target is LOCAL:
+        code = LIVE_TEMPLATE if live else TEMPLATE
+    else:
+        raise ValueError('no reviewed grid selector')
     return code[:-8] + pack('<HHH', *settings) + code[-2:] if live or any(settings) else b''
 
 
+def hook(target):
+    """The selected phase and aggregate paths join at this split-mode load."""
+    if target is BASIC:
+        return 0x2A598, bytes.fromhex('94 f8 6c 40'), _call(0x2A598, layout(target).base + 0x430)
+    if target is LOCAL:
+        return SITE, bytes.fromhex('90 f8 6c 00'), _call(SITE, BASE)
+    raise ValueError('no reviewed grid selector')
+
+
 def edits(image, options):
-    if payload(options):
-        yield SITE, bytes.fromhex('90 f8 6c 00'), _call(SITE, BASE)
+    target = TARGETS.get(digest(image))
+    if payload(options, target):
+        yield hook(target)

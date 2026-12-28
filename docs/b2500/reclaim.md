@@ -1,20 +1,27 @@
-# Reusing flash on HMA-1 V232.2
+# Reusing flash on HMA-1 V230.7 and V232.2
 
-The controls build leaves 19 bytes at the end of the image. Enabling
+The V232.2 controls build leaves 19 bytes at the end of the image. Enabling
 `reclaim_flash` in the local discovery build makes another **1,618 bytes**
 available in two places inside the existing application. The image still
 occupies 196,608 bytes. The bootloader, runtime storage and radio stay in place.
 This is an experimental emulator profile.
 
-| File offsets, end excluded | Capacity | Purpose |
-| --- | ---: | --- |
-| `0x2ec00..0x2f0bc` | 1,212 B | Packed stock strings leave room for linked MCU code and data |
-| `0x146bc..0x14852` | 406 B | Local discovery removes redundant POST argument setup |
+File offsets exclude the end of each region.
 
-The first region also works with the request-driven local JSON profile.
+| V230.7 | V232.2 | Capacity | Purpose |
+| --- | --- | ---: | --- |
+| `0x2e954..0x2ee10` | `0x2ec00..0x2f0bc` | 1,212 B | Packed stock strings leave room for linked MCU code and data |
+| `0x14470..0x14606` | `0x146bc..0x14852` | 406 B | Local discovery removes redundant POST argument setup |
+
+On V232.2, the first region also works with the request-driven local JSON profile.
 The second requires discovery because that recipe sets the POST body to
 the constant `local=1`. No space in either region should be inferred for
 another firmware version.
+
+The V230.7 adaptive build uses 1,280 of those bytes. The remaining
+338 bytes are split across several gaps. It also leaves 560 unused bytes
+of stock tail padding, including a contiguous 475 bytes at the end.
+Use `python -m b2500.space --bundle lab-adaptive` to check a local build.
 
 ## Keeping the provisioning data intact
 
@@ -28,9 +35,10 @@ bytes. One alignment byte, 172 bytes of [Thumb code and lookup
 table](../../devices/b2500/native/reclaim.s) and 16 bytes of alignment
 bring the space used to 4,368 of the original 5,580 bytes.
 
-The replacement at `0x16566` runs in place of three string copies. It
-writes directly to the same three destinations in the same order, then
-resumes at `0x16580` for the stock initialization and length stores.
+The replacement runs in place of three string copies. It writes directly
+to the same three destinations in the same order, then resumes stock
+initialization and length stores. V230.7 calls the unpacker at `0x1631a`
+and resumes at `0x16334`. V232.2 calls at `0x16566` and resumes at `0x16580`.
 It uses 16 bytes of stack during expansion. The extra instructions can
 shift startup timing. The credentials and provisioning behavior remain
 sensitive. Packing is reversible. Keep both input and output images
@@ -72,7 +80,11 @@ without printing their contents. The instruction checks complement the
 full-device strict runs. They cannot establish real stack headroom, TLS
 connectivity, or behavior under every interrupt schedule.
 
-## Strict comparison with the controls recipe
+For V230.7, set `B2500_V230` to the stock image and run
+`python -m unittest tests.b2500.test_compact_power`. This checks the
+reconstructed RAM against stock and verifies all relocated jump destinations.
+
+## Strict comparison with the V232.2 controls recipe
 
 [This run](../../verification/b2500/v5/reclaim-controls.json) enabled only
 `reclaim_flash` on top of `recipes/b2500/controls.json`, leaving both
@@ -89,7 +101,7 @@ This stock comparison includes the effects of local MQTT and controls.
 
 ## Local grid controls
 
-The [live profile](live-control.md) also retires the vendor telemetry upload
+The V232.2 [live profile](live-control.md) also retires the vendor telemetry upload
 call at file offset `0x13dec`. This frees two more regions for code and data,
 `[0x1454c, 0x146b4)` (360 bytes) and `[0x14c48, 0x14eb0)` (616 bytes).
 The task still handles disconnection, the idle state and timer reset. Keep the

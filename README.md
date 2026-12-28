@@ -9,8 +9,9 @@ Build and verify MCU firmware patches for Marstek and Hame energy storage system
 ## Native MQTT and Home Assistant
 
 HMA-1 V230.7 and V232.2 can publish measurements and announce 29 Home Assistant
-sensors directly from the MCU. V230.7 discovery has [a known radio issue](docs/b2500/discovery.md#v2307-verification)
-in emulation. V232.2 also supports writable controls. Use the
+sensors directly from the MCU. Both support five writable settings and
+adaptive power with a build-time grid import target. See the [V230.7 radio
+tests](docs/b2500/discovery.md#v2307-verification) and use the
 [profile guide](docs/b2500/native-profiles.md) to choose a recipe.
 
 | Goal | Recipe | Guide |

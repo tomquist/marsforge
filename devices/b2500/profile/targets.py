@@ -50,7 +50,7 @@ class NativeBinding:
     name: str
     hashes: Mapping[str, str]
     telemetry: Telemetry
-    telemetry_only: bool = True
+    compact: bool = True
 
 
 @dataclass(frozen=True)
@@ -80,7 +80,11 @@ BASIC = Target(
         subscriptions=(0x18970, 0x189B0), echoes=(0x1AC44, 0x1AC88),
         publications=(0x1B57C, 0x1B5C0), parsers=(0x28CD8, 0x28D98, 0x28DBC),
         dual_subscription=0x2F390),
-    binding=NativeBinding('compact_mqtt', MappingProxyType({'discovery': '189cd832ac447fe7c1e81b315a5afcaee296534f925373dcfb4a849751faecab'}),
+    binding=NativeBinding('compact_mqtt', MappingProxyType({
+        'discovery': 'a9c8fef95bf09451567f6e800f692d2935f097438a61e1e49337dadfcaa3bac7',
+        'controls': '6559e03828367e91e7c0824c8aab963a35eaf74a86be64b19e3ee3242cb41f5a',
+        'adaptive': '1aadb65fea804ee0ebb05e59291942a89dc9d198176f92000e2fef701f9a1e16',
+    }),
         Telemetry(firmware='V230.7', runtime_format=0x2EED4, electrical_format=0x2F23C,
                   cells_format=0x2F3E4, upload_format=0x2F68C, cell_hook=0x1AE86,
                   electrical_entry=0x1B19C, buffer_limit=0x1B31E, mqtt_call=0xEBBA,
@@ -109,7 +113,7 @@ LOCAL = Target(
                   electrical_entry=0x1B3E8, buffer_limit=0x1B56A, mqtt_call=0xEDBA,
                   mqtt_task=0x1ACA4, sprintf=0x26B54, afe_read=0x2ACB4, adc_buffer=0x20007E98,
                   clock_call=0x12AE8, timer=0x24384, at_timer=0x20007DBC,
-                  accounting=0x20007BCE), telemetry_only=False),
+                  accounting=0x20007BCE), compact=False),
     page_export=True)
 
 TARGETS = MappingProxyType({t.sha256: t for t in (BASIC, LOCAL)})

@@ -16,6 +16,7 @@ from .catalog import identify
 PRESETS = {
     'local': 'Local JSON reports',
     'discovery': 'Home Assistant sensor discovery',
+    'controls': 'Home Assistant controls',
     'live-control': 'Live grid controls',
     'cell-diagnostics': 'Cell diagnostics',
     'quiet-start': 'Quiet startup',
@@ -80,6 +81,14 @@ Keep the archive private. It contains firmware and provisioning data.</p>
 {period}
 </section>
 <button>Download {label} simulation bundle ↓</button></form></details>"""
+    policy = note = ''
+    if 'balance_alert_mv' in options:
+        policy = """<label>Cell spread alert (mV)<input name=balance_alert_mv type=number min=1 max=500 value=50 required></label>
+<label>Grid import target (W)<input name=grid_import_w type=number min=0 max=100 value=30 required></label>
+<label>Import deadband (W)<input name=grid_deadband_w type=number min=0 max=15 value=0 required></label>
+<label>Positive error cap (0 or 50–800 W)<input name=grid_ramp_w type=number min=0 max=800 value=0 required></label>"""
+        note = """<p>Set all three grid values to zero to keep stock regulation. The spread alert
+does not change balancing or protection thresholds.</p>"""
     controls = 7 if options.get('live_grid') else 5
     count = entity_count(options) - controls
     schedule = '' if 'default_schedule_w' not in options else """
@@ -100,13 +109,9 @@ Keep the archive private. It contains firmware and provisioning data.</p>
 <label>LAN broker<input name=mqtt_host value=mqtt.home.arpa required></label>
 <label>MQTT port<input name=mqtt_port type=number min=1 max=65535 value=8883 required></label>
 <label>Reporting interval (s)<input name=mqtt_publish_interval_s type=number min=10 max=30 value=10 required></label>
-<label>Cell spread alert (mV)<input name=balance_alert_mv type=number min=1 max=500 value=50 required></label>
-<label>Grid import target (W)<input name=grid_import_w type=number min=0 max=100 value=30 required></label>
-<label>Import deadband (W)<input name=grid_deadband_w type=number min=0 max=15 value=0 required></label>
-<label>Positive error cap (0 or 50–800 W)<input name=grid_ramp_w type=number min=0 max=800 value=0 required></label>
+{policy}
 </section>
-<p>Zero grid settings request no correction until a live override. The spread alert
-does not change balancing or protection thresholds.</p>
+{note}
 <button>Download {label} simulation bundle ↓</button></form></details>"""
 
 
@@ -115,14 +120,14 @@ def page(stock):
     target = TARGETS.get(digest(stock))
     name = target.name if target else entry['name']
     native = target and target.native_mqtt
-    full = native and not target.binding.telemetry_only
+    full = native and not target.binding.compact
     extra = '' if not full else """
 <label>Clock timeout (10–59 s)<input name=http_timeout_s type=number min=10 max=59 placeholder=60></label>
 <label><input name=private_clock type=checkbox> Remove clock query identifiers</label>
 <label><input name=heatsink_adc type=checkbox> Include both heatsink ADC readings</label>
 <label><input name=balance_status type=checkbox> Read balance mask (emulator only)</label>"""
     presets = ''.join(preset_form(key, label) for key, label in PRESETS.items()
-                      if full or (native and key in ('local', 'discovery')))
+                      if full or (native and key in ('local', 'discovery', 'controls', 'adaptive')))
     if presets:
         presets += '<h2>Individual patches</h2>'
     advanced = """<label>MQTT host<input name=mqtt_host maxlength=63 placeholder="Stock broker"></label>

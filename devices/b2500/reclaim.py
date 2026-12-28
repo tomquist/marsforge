@@ -1,6 +1,8 @@
-"""Losslessly pack fixed-width stock text tables in the V232 local MCU build."""
+"""Losslessly pack fixed-width stock text tables in HMA-1 local MCU builds."""
+from dataclasses import dataclass
+
 from core.bundles import digest
-from . import profile
+from .profile.targets import BASIC, LOCAL, TARGETS
 from .balance import _call
 
 KEYS = {'reclaim_flash'}
@@ -23,6 +25,39 @@ CODE = bytes.fromhex(
 ) + ALPHABET
 
 
+@dataclass(frozen=True)
+class Layout:
+    start: int
+    restore: int
+    base: int
+    cloud_base: int
+    hook: int
+    copies: bytes
+
+    @property
+    def end(self):
+        return self.base + CAPACITY
+
+    @property
+    def cloud_end(self):
+        return self.cloud_base + CLOUD_CAPACITY
+
+    @property
+    def code(self):
+        # Position-independent apart from the source address before the alphabet.
+        return CODE[:-68] + (0x08000000 + self.start).to_bytes(4, 'little') + ALPHABET
+
+
+def layout(target):
+    if target is LOCAL:
+        return Layout(START, RESTORE, BASE, CLOUD_BASE, 0x16566,
+                      bytes.fromhex('2f49a0f58050f1f7f6fa2d492e48f1f7f2fa2d492948f1f7eefa'))
+    if target is BASIC:
+        return Layout(0x2D844, 0x2E898, 0x2E954, 0x14470, 0x1631A,
+                      bytes.fromhex('2f49a0f58050f1f71cfc2d492e48f1f718fc2d492948f1f714fc'))
+    raise ValueError('no reviewed stock text layout')
+
+
 # Two non-overlapping sections of the dedicated HTTP upload routine.
 # Leave literal pools, the LAN clock, TLS initialization and other users alone.
 POST = {'policy': (0x1454C, 0x146B4), 'policy_ui': (0x14C48, 0x14EB0)}
@@ -39,15 +74,18 @@ def retire_post(image, code):
     yield 0x18ECE, _call(0x18ECE, 0x7B8E), _call(0x18ECE, 0x14590)
 
 
-def pack(image):
+def pack(image, target=LOCAL):
     """Put four character indices in each little-endian 24-bit word."""
     output = bytearray()
+    # The string table has identical internal dimensions on both images.
+    offset = layout(target).start - START
     for pos, count, padding in TABLES:
+        pos += offset
         if image[pos+count-padding:pos+count+1] != b'=' * padding + b'\0':
-            raise ValueError('unexpected V232 text layout')
+            raise ValueError('unexpected stock text layout')
         chars = image[pos:pos+count-padding] + b'A' * padding
         if any(c not in ALPHABET for c in chars):
-            raise ValueError('unexpected V232 character')
+            raise ValueError('unexpected stock character')
         for i in range(0, count, 4):
             word = sum(ALPHABET.index(chars[i+j]) << (6*j) for j in range(4))
             output.extend(word.to_bytes(3, 'little'))
@@ -56,41 +94,46 @@ def pack(image):
 
 def edits(image, options, payload=b'', cloud=b''):
     """Payload is linked internally at BASE. Never supplied by a recipe."""
-    if (digest(image) != profile.STOCK or options.get('reclaim_flash') is not True
+    target = TARGETS.get(digest(image))
+    region = layout(target)
+    if (options.get('reclaim_flash') is not True
             or options.get('local_json') is not True):
-        raise ValueError('reclaim_flash requires the exact V232 local recipe')
+        raise ValueError('reclaim_flash requires the exact HMA-1 local recipe')
     if not isinstance(payload, bytes) or len(payload) > CAPACITY:
         raise ValueError('invalid or oversized reclaimed payload')
     if not isinstance(cloud, bytes) or len(cloud) > CLOUD_CAPACITY:
         raise ValueError('invalid or oversized report payload')
     if cloud and options.get('mqtt_discovery') is not True:
         raise ValueError('reusing POST code requires local discovery')
-    packed = pack(image)
-    if START + len(packed) > RESTORE or RESTORE + len(CODE) > BASE:
+    packed = pack(image, target)
+    if region.start + len(packed) > region.restore or region.restore + len(region.code) > region.base:
         raise ValueError('reclaimed sections overlap')
     # Replace only the three copies, keeping all stock length/config stores.
-    hook = 0x16566
-    old = bytes.fromhex('2f49a0f58050f1f7f6fa2d492e48f1f7f2fa2d492948f1f7eefa')
-    yield hook, old, _call(hook, RESTORE) + b'\x00\xbf' * 11
-    data = packed.ljust(RESTORE - START, b'\xff') + CODE
-    data = data.ljust(BASE - START, b'\xff') + payload
-    yield START, image[START:END], data.ljust(END - START, b'\xff')
+    yield region.hook, region.copies, _call(region.hook, region.restore) + b'\x00\xbf' * 11
+    data = packed.ljust(region.restore - region.start, b'\xff') + region.code
+    data = data.ljust(region.base - region.start, b'\xff') + payload
+    yield region.start, image[region.start:region.end], data.ljust(region.end - region.start, b'\xff')
     if options.get('mqtt_discovery') is True:
         # Discovery already replaces the POST format with "local=1".
         # This second call site has three embedded jumps inside its
         # argument stores. Retarget the TBB slots and conditional edges
         # to their relocated jumps before releasing the entire interval.
+        # Both reviewed POST routines have identical relative branch offsets.
+        if target is BASIC and options.get('live_grid'):
+            raise ValueError('live settings require V232.2')
+        offset = region.cloud_base - CLOUD_BASE
         if not options.get('live_grid'):
-            yield 0x14568, bytes.fromhex('fd6efc'), bytes.fromhex('ab6eaa')
-            yield 0x14698, bytes.fromhex('7ed0'), bytes.fromhex('0dd0')
-            yield 0x146A0, bytes.fromhex('7ad1'), bytes.fromhex('09d1')
-            yield 0x146A8, bytes.fromhex('76da'), bytes.fromhex('05da')
+            yield 0x14568 + offset, bytes.fromhex('fd6efc'), bytes.fromhex('ab6eaa')
+            yield 0x14698 + offset, bytes.fromhex('7ed0'), bytes.fromhex('0dd0')
+            yield 0x146A0 + offset, bytes.fromhex('7ad1'), bytes.fromhex('09d1')
+            yield 0x146A8 + offset, bytes.fromhex('76da'), bytes.fromhex('05da')
         # B 14852 (format), 1485e (alternate), 14d94 (6), 14d0e (4).
         jumps = bytes.fromhex('cde0 d2e0 6ce3 28e3')
-        yield CLOUD_BASE-8, image[CLOUD_BASE-8:CLOUD_END], jumps + cloud.ljust(CLOUD_CAPACITY, b'\xff')
+        yield (region.cloud_base - 8, image[region.cloud_base - 8:region.cloud_end],
+               jumps + cloud.ljust(CLOUD_CAPACITY, b'\xff'))
 
 
-def allocate(sections, fixed=None):
+def allocate(sections, fixed=None, target=LOCAL):
     """Place internal code at linked offsets and fit relocatable data into gaps.
 
     Return file offsets by name, plus the two payloads for edits(). Allocate
@@ -105,7 +148,8 @@ def allocate(sections, fixed=None):
                    for k, v in sections.items())
             or any(type(pos) is not int or pos % 4 for pos in fixed.values())):
         raise ValueError('invalid section map or unaligned offset')
-    holes = [(BASE, END), (CLOUD_BASE, CLOUD_END)]
+    area = layout(target)
+    holes = [(area.base, area.end), (area.cloud_base, area.cloud_end)]
     locations = {}
     names = sorted(sections, key=lambda k: (k not in fixed, -len(sections[k]), k))
     for name in names:
@@ -127,4 +171,4 @@ def allocate(sections, fixed=None):
                 result.extend(sections[name])
         return bytes(result)
 
-    return locations, region(BASE, END), region(CLOUD_BASE, CLOUD_END)
+    return locations, region(area.base, area.end), region(area.cloud_base, area.cloud_end)
