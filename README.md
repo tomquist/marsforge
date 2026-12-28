@@ -6,6 +6,13 @@ Build and verify MCU firmware patches for Marstek and Hame energy storage system
 
 **Experimental.** Installation and rollback commands operate on local files or the emulator. Hardware deployment remains unverified. In particular, simulated interruptions during V119 update metadata writes left the controller in the loader for the full 30-second observation window.
 
+## Native web dashboard
+
+[Build a read-only dashboard](docs/b2500/web.md) for B2500 V230.7 or V232.2.
+The MCU serves the page and live measurements through an unmodified FC41D.
+This experimental standalone build needs a trusted LAN and replaces periodic
+vendor HTTP reporting.
+
 ## FC41D Bluetooth updates
 
 [Stream an OTA image over BLE](docs/fc41d/README.md) through B2500 V230.7 or V232.2. The on-demand profile restores normal BLE automatically after a transfer or timeout. It disables periodic vendor HTTP reporting. Dedicated maintenance builds and an isolated UART bench relay are also available.

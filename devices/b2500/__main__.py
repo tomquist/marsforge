@@ -9,6 +9,11 @@ def main(argv=None, *, prog=None):
     parser = argparse.ArgumentParser(prog=prog, description='B2500 firmware workshop')
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('inspect').add_argument('stock', type=Path)
+    commands.add_parser('web-key', help='create a private dashboard token').add_argument('path', type=Path)
+    web = commands.add_parser('web', help='build a standalone read-only HTTP dashboard')
+    web.add_argument('stock', type=Path)
+    web.add_argument('image', type=Path)
+    web.add_argument('--key', required=True, type=Path)
     for name in ('plan', 'build', 'trial'):
         cmd = commands.add_parser(name)
         cmd.add_argument('stock', type=Path)
@@ -19,7 +24,20 @@ def main(argv=None, *, prog=None):
         commands.add_parser(name).add_argument('directory', type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == 'inspect':
+        if args.command == 'web-key':
+            import os
+            import secrets
+            with os.fdopen(os.open(args.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'w') as f:
+                f.write(secrets.token_hex(16) + '\n')
+        elif args.command == 'web':
+            import os
+            from .web import build as build_web
+            token = bytes.fromhex(args.key.read_text().strip())
+            image, manifest = build_web(args.stock.read_bytes(), token)
+            with os.fdopen(os.open(args.image, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as f:
+                f.write(image)
+            print(json.dumps(manifest, indent=2))
+        elif args.command == 'inspect':
             print(json.dumps(inspect(args.stock.read_bytes()), indent=2))
         elif args.command in ('plan', 'build', 'trial'):
             stock = args.stock.read_bytes()

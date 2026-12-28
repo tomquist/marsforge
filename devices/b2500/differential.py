@@ -36,7 +36,7 @@ DIRECTIONS = (('charge', CHARGE_TRIPS, 2, 1), ('discharge', DISCHARGE_TRIPS, 1, 
 
 
 @contextmanager
-def observe_ticks(plant):
+def observe_ticks(plant, after=None):
     """Observe Marsemu's 10 ms plant integration before and after the AFE cycle."""
     # _read_refs and _refresh_adc bookend B2500Plant._tick in c6917e9.
     # An already booted plant has a scheduled bound _tick, so intercept
@@ -67,6 +67,8 @@ def observe_ticks(plant):
             rows[-1].update(after=sorted(plant.afe.trips), fets_after=plant.afe.fets(),
                             current_a=plant.pack.current_a)
             witness(rows[-1], "after")
+            if after is not None:
+                after(rows[-1])
 
     with patch.object(plant, '_read_refs', begin), patch.object(plant, '_refresh_adc', end):
         yield rows
@@ -121,7 +123,7 @@ def verified_onset(sample, trips, bit):
             and round(row['current_a'], 2) == sample['i_a'])
 
 
-def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None, uid=bytes(range(12)), trace=None, *, strict=False):
+def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None, uid=bytes(range(12)), trace=None, *, strict=False, aligned=None):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
     from marsemu.plant.battery import LfpPack
@@ -184,7 +186,7 @@ def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None, uid=bytes(
         control.on('mqtt_publish', publish)
         control.on('at', command)
         device.plant.gpiob.watchers.append(edge)
-        with observe_ticks(device.plant) as rows:
+        with observe_ticks(device.plant, aligned.bind(device) if aligned else None) as rows:
             for tick in range(1, seconds * 1000 // period + 1):
                 device.run(period / 1000)
                 s = device.status()
@@ -210,6 +212,8 @@ def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None, uid=bytes(
                         apply(t, *timeline[second])
                     if t % 10 == 0:
                         print(digest(image)[:8], t, 'simulated seconds', file=sys.stderr, flush=True)
+            if aligned and not s["halted"]:
+                aligned.finish(seconds)
         end = cpu.flash_bytes()
         pages = [hex(i) for i in range(0, len(end), 2048) if baseline[i:i+2048] != end[i:i+2048]]
         return dict(image=digest(image), samples=samples, edges=edges, subscriptions=times,

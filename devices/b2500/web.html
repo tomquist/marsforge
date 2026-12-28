@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Marsforge · B2500</title>
+<link rel=icon href=data:,>
+<style>
+body{background:#0b141a;color:#a6bbc5;font:14px system-ui;margin:5vh auto;padding:0 4vw;max-width:780px}
+header,div,section{display:flex;align-items:center;justify-content:space-between;gap:12px}
+strong,b{color:white;font-size:19px}
+i{font-style:normal;color:#fdba74}
+.live,em{color:#61e5bc}
+article{background:#162630;padding:4%;border-radius:18px;margin-top:16px}
+section article{flex:1}
+em{display:block;font:600 clamp(28px,6vw,48px) system-ui;letter-spacing:-.04em;margin:4px 0}
+#m{background-size:100% 9px}
+form{margin-top:20px}
+input,button{padding:10px;border:0;border-radius:8px}
+button{background:#61e5bc}
+small{font-size:clamp(11px,3.2vw,14px)}
+main{display:grid;grid-template-columns:repeat(7,1fr);gap:20px 2%;margin-top:24px;text-align:center;font:clamp(12px,3vw,16px) monospace}
+span{display:block;color:white;padding:8px 0;background:linear-gradient(to right,#61e5bc var(--w,0%),#344b58 0) bottom/100% 4px no-repeat}
+footer{margin-top:22px;text-align:center}
+</style>
+<header><strong>Marsforge / B2500</strong><i id=s role=status></i></header>
+<form id=t hidden><input id=w type=password placeholder="Access token" required> <button>Unlock</button></form>
+<article><div>Battery charge<b id=v></b></div><em id=b>—</em><span id=m></span></article>
+<section>
+<article>Solar input<em id=p>—</em><div id=a></div></article>
+<article>Output<em id=o>—</em><div id=d></div></article>
+</section>
+<article><div><b>Cells · mV</b><i id=r></i></div><main id=g></main></article>
+<footer id=f>Updates every 10 s</footer>
+<script>
+let timer,key=location.hash.slice(1)
+history.replaceState(null,'','/')
+t.onsubmit=e=>{e.preventDefault();key=w.value.trim();w.value='';poll()}
+async function poll(){
+ clearTimeout(timer)
+ s.className=''
+ t.hidden=/^[a-f0-9]{32}$/.test(key)
+ if(!t.hidden)return s.textContent='Locked'
+ timer=setTimeout(poll,10000)
+ s.textContent='Syncing'
+ try{
+  let res=await fetch('/live',{headers:{Authorization:'Bearer '+key},cache:'no-store',signal:AbortSignal.timeout(8000)})
+  if(res.status==401){key='';return poll()}
+  let [q,u,j,x,y,h,k,...c]=await res.json()
+  if(!res.ok||c.length!=14||![q,u,j,x,y,h,k,...c].every(Number.isFinite))throw 0
+  b.textContent=q+'%';m.style.setProperty('--w',q+'%')
+  v.textContent=(u/1000).toFixed(2)+' V · '+(j/1000).toFixed(2)+' A'
+  function pair(t,z,l,n){
+   t.textContent=l+n+' W'
+   z.innerHTML='<small>1: '+l+' W</small><small>2: '+n+' W</small>'
+  }
+  pair(p,a,x,y);pair(o,d,h,k)
+  let low=Math.min(...c),diff=Math.max(...c)-low
+  r.textContent=diff+' mV spread'
+  g.innerHTML=c.map((n,k)=>'<label>C'+(k+1)+'<span style="--w:'+((n-low+1)*100/(diff+1))+'%">'+n+'</span></label>').join('')
+  f.textContent='Updated '+new Date().toLocaleTimeString()+' · 10 s refresh'
+  s.className='live';s.textContent='● Live'
+ }catch{
+  s.textContent='Offline'
+ }
+}
+poll()
+</script>
