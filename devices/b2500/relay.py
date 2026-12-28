@@ -1,4 +1,4 @@
-"""Version-locked, standalone MCU maintenance builds for BLE radio replacement."""
+"""Version-locked, dedicated and on-demand MCU builds for BLE radio replacement."""
 from dataclasses import dataclass
 from pathlib import Path
 from struct import pack
@@ -9,6 +9,7 @@ from core.bundles import digest
 from devices.fc41d.native import chain
 from .balance import _call
 from .build import apply
+from . import reclaim
 from .profile.targets import BASIC, LOCAL
 
 DEFAULT_RADIO = '202409090159'
@@ -41,34 +42,79 @@ BINDINGS = {
 }
 
 
-def compile_relay(layout, size, root, radio):
+@dataclass(frozen=True)
+class Hooks:
+    task: int
+    calls: tuple[int, int]
+    receive: int
+    state: int
+    post: int
+    post_call: int
+    system_init: int
+
+
+HOOKS = {
+    BASIC.sha256: Hooks(0xe824, (0x29550, 0x298fe), 0xe6ac, 0x20007c84, 0x14300, 0x13bb4, 0x221fd),
+    LOCAL.sha256: Hooks(0xea14, (0x29958, 0x29d06), 0xe89c, 0x20007c90, 0x1454c, 0x13dec, 0x225f1),
+}
+
+
+def trigger(key):
+    if not isinstance(key, bytes) or len(key) != 16:
+        raise ValueError('activation file must contain 16 random bytes')
+    return b'MF!:' + key.hex().upper().encode()
+
+
+def compile_relay(layout, size, root, radio, hooks=None, key=None, extra=None):
     # Leave an inert BX LR at the retired cloud entry. All addresses below
     # are file offsets except the linker VMA and absolute Thumb pointers.
     entry = FLASH + layout.cloud + 4
+    defines = ''
+    flags = []
+    ram = layout.scratch
+    if hooks:
+        entry = FLASH + hooks.post
+        ram = 0x20012000  # above both initial stack pointers in 144 KiB SRAM
+        flags = [f'-Wl,--section-start=.extra={FLASH+extra:#x}']
+        defines = f"""#define ON_DEMAND
+#define SYSTEM_INIT {FLASH+hooks.system_init}u
+#define STOCK_BYTE {FLASH+hooks.receive+1}u
+#define STOCK_TASK {FLASH+hooks.task+1}u
+#define STOCK_IRQ {FLASH+layout.irq+1}u
+#define RADIO_RAM {hooks.state}u
+#define TRIGGER "{trigger(key).decode()}"
+"""
     tool = 'arm-none-eabi-'
     with TemporaryDirectory() as tmp:
         path = Path(tmp)
         (path / 'plan.h').write_text(
-            f'#define RADIO_VERSION "{RADIOS[radio]}"\n'
-            f'#define RAM {layout.scratch}u\n#define TOTAL {size}u\n'
+            defines + f'#define RADIO_VERSION "{RADIOS[radio]}"\n'
+            f'#define RAM {ram}u\n#define TOTAL {size}u\n'
             f'#define SAVE {FLASH + layout.save + 1}u\n'
             '#define ROOT {' + ','.join(map(str, root)) + '}\n')
         source = Path(__file__).resolve().with_suffix('.c')
         run([tool+'gcc', '-Os', '-mcpu=cortex-m4', '-mthumb', '-ffreestanding', '-fno-builtin',
              '-nostdlib', '-Wall', '-Werror', '-I.', f'-Wl,-Ttext={entry:#x},-e,task',
-             str(source), '-o', 'relay.elf'], cwd=tmp, check=True)
+             *flags, str(source), '-o', 'relay.elf'], cwd=tmp, check=True)
         run([tool+'objcopy', '-O', 'binary', '-j', '.text', '-j', '.rodata', 'relay.elf', 'relay.bin'],
             cwd=tmp, check=True)
         listing = check_output([tool+'nm', '--defined-only', 'relay.elf'], cwd=tmp, text=True)
         symbols = {name: int(addr, 16)-FLASH for addr, kind, name in
                    (line.split() for line in listing.splitlines()) if kind == 'T'}
-        code = bytes.fromhex('704700bf') + (path / 'relay.bin').read_bytes()
+        code = (path / 'relay.bin').read_bytes()
+        if hooks:
+            run([tool+'objcopy', '-O', 'binary', '-j', '.extra', 'relay.elf', 'extra.bin'],
+                cwd=tmp, check=True)
+            if hooks.post + len(code) > layout.end:
+                raise ValueError(f'POST slot overflow: {len(code)}')
+            return code, symbols, (path / 'extra.bin').read_bytes()
+        code = bytes.fromhex('704700bf') + code
     if layout.cloud + len(code) > layout.end:
         raise ValueError('relay exceeds cloud task slot')
-    return code, symbols
+    return code, symbols, b''
 
 
-def build(stock, image, *, radio=DEFAULT_RADIO):
+def build(stock, image, *, radio=DEFAULT_RADIO, activation=None):
     if radio not in RADIOS:
         raise ValueError('unsupported starting FC41D firmware')
     key = digest(stock)
@@ -76,18 +122,31 @@ def build(stock, image, *, radio=DEFAULT_RADIO):
         raise ValueError('requires exact V230.7 or V232.2 stock MCU')
     layout = BINDINGS[key]
     root, _ = chain(image)
-    code, symbols = compile_relay(layout, len(image), root, radio)
+    hooks = HOOKS[key] if activation is not None else None
+    region = reclaim.layout(BASIC if key == BASIC.sha256 else LOCAL)
+    code, symbols, payload = compile_relay(layout, len(image), root, radio, hooks, activation, region.base)
     site = layout.version_query
-    base = layout.cloud
-    # Both versions enter the same power-up substate. Return through its
-    # original "still pending" epilogue, leaving normal radio tasks inactive.
+    base = hooks.post if hooks else layout.cloud
     changes = [
-        (site, bytes.fromhex('4ff4fa711aa0'), _call(site, symbols['task']) + bytes.fromhex('2ae0')),
         (USART1_VECTOR, pack('<I', FLASH + layout.irq + 1), pack('<I', FLASH + symbols['irq'] + 1)),
         (base, stock[base:base+len(code)], code),
     ]
+    if hooks:
+        # Keep the clock and original radio startup. Only retire HTTP report uploads.
+        changes.append((hooks.post_call, _call(hooks.post_call, base), bytes.fromhex('00bf00bf')))
+        changes.extend(reclaim.edits(stock, dict(local_json=True, reclaim_flash=True), payload))
+        changes.append((0x79ac, bytes.fromhex('06488047'), _call(0x79ac, symbols['startup'])))
+        rx = layout.irq + 0x1e
+        changes.append((rx, _call(rx, hooks.receive), _call(rx, symbols['observe'])))
+        for at in hooks.calls:
+            changes.append((at, _call(at, hooks.task), _call(at, symbols['dispatch'])))
+    else:
+        # Dedicated mode stays in the radio power-up substate.
+        changes.append((site, bytes.fromhex('4ff4fa711aa0'),
+                        _call(site, symbols['task']) + bytes.fromhex('2ae0')))
     for at in layout.accounting:
         changes.append((at, _call(at, layout.save) + b'\0\x20', _call(at, symbols['account']) + b'\0\xbf'))
     result = apply(stock, changes)
     return result, dict(starting_radio=radio, stock_sha256=key, sha256=digest(result), ota_sha256=digest(image),
-                        root=root.hex(), code_bytes=len(code), slot_bytes=layout.end-base)
+                        root=root.hex(), code_bytes=len(code)+len(payload),
+                        on_demand=bool(hooks), slot_bytes=layout.end-base+(reclaim.CAPACITY if hooks else 0))

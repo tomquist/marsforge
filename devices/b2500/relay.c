@@ -1,4 +1,4 @@
-// Temporary FC41D service firmware. The original foreground scheduler owns task().
+// Pinned FC41D service firmware. The original foreground scheduler owns task().
 #include <stdint.h>
 #include "plan.h"
 
@@ -21,7 +21,53 @@ struct state {
 _Static_assert(sizeof(struct state)<=2044, "radio scratch overflow");
 static const uint8_t root[32] = ROOT;
 
+#ifdef ON_DEMAND
+#define EXTRA __attribute__((section(".extra"),noinline))
+#define POWER ((volatile uint32_t *)0x40011000) // PC15
+#define RADIO_STATE (*(volatile uint8_t *)RADIO_RAM)
+#define BOOT_STATE (*(volatile uint8_t *)(RADIO_RAM-1))
+#define CALL(addr) ((void (*)(void))(addr))()
+enum { NORMAL, REQUESTED, OFF, RUN, DRAIN };
+struct service {
+    volatile uint8_t mode, matched;
+    volatile uint16_t at;
+};
+#define G (*(struct service *)(RAM+2044))
+
+// Clear retained RAM on every MCU reset, then tail-call the original SystemInit.
+void startup(void) {
+    G.mode=NORMAL;
+    G.matched=0;
+    S.magic=0;
+    CALL(SYSTEM_INIT);
+}
+
+// Preserve the stock receive path, including every unmatched byte.
+// The trigger is printable ASCII and contains no stock frame start byte.
+void observe(unsigned byte) {
+    ((void (*)(unsigned))STOCK_BYTE)(byte);
+    unsigned n=G.matched;
+    if (n && (uint16_t)(NOW-G.at)>2000) n=0;
+    if (RADIO_STATE==3 && G.mode==NORMAL && byte==TRIGGER[n]) {
+        G.at=NOW;
+        if (++n==sizeof(TRIGGER)-1) {
+            G.mode=REQUESTED;
+            n=0;
+        }
+    } else n=0;
+    G.matched=n;
+}
+#else
+#define EXTRA
+#endif
+
 void irq(void) {
+#ifdef ON_DEMAND
+    if (G.mode<=REQUESTED) {
+        CALL(STOCK_IRQ);
+        return;
+    }
+#endif
     unsigned status = UART[0];
     if (status & 63) {
         uint8_t c = UART[1];
@@ -96,7 +142,7 @@ static const uint32_t k[64]={
 0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
 0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2};
 #define R(x,n) ((x>>n)|(x<<(32-n)))
-static int valid(unsigned size) {
+static EXTRA int valid(unsigned size) {
     uint32_t h[8]={0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
                    0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
     uint8_t *p=S.frame;
@@ -177,6 +223,12 @@ void task(void) {
         submit(PROMPT,q);
     } else if (phase==PROMPT) {
         if (ends(">\r\n")) transmit(WRITE,S.frame+12,n);
+#ifdef ON_DEMAND
+    } else if (phase==DONE && ends("OK\r\n+QFOTASTA:reboot\r\n")) {
+        // Both replies may arrive between foreground passes. The module
+        // has accepted submission. Keep the drain delay before cycling power.
+        S.phase=COMPLETE;
+#endif
     } else if (ends("OK\r\n")) {
         if (phase==VERSION && !ends("+QVERSION:" RADIO_VERSION "\r\nOK\r\n"))
             S.phase=FAILED;
@@ -203,3 +255,41 @@ unsigned account(unsigned pending) {
     ((void (*)(void))SAVE)();
     return 0;
 }
+
+
+#ifdef ON_DEMAND
+// Replace only the foreground radio task during the maintenance window.
+// Cycle the module alone. Leave the MCU scheduler and protection loops live.
+void dispatch(void) {
+    unsigned mode=G.mode;
+    unsigned age=(uint16_t)(NOW-G.at);
+    if (mode==NORMAL) {
+        CALL(STOCK_TASK);
+    } else if (mode==REQUESTED) {
+        if (age<150) return;
+        UART[3]&=~128u;
+        POWER[5]=1u<<15;
+        S.magic=0;
+        G.at=NOW;
+        G.mode=OFF;
+    } else if (mode==OFF) {
+        if (age<5000) return;
+        POWER[4]=1u<<15;
+        G.mode=RUN;
+        task();
+    } else if (mode==RUN) {
+        task();
+        if (S.phase>=COMPLETE) {
+            G.at=NOW;
+            G.mode=DRAIN;
+        }
+    } else if (age>=10000) {
+        UART[3]&=~128u;
+        POWER[5]=1u<<15;
+        S.magic=0;
+        BOOT_STATE=0;
+        RADIO_STATE=0;
+        G.mode=NORMAL;
+    }
+}
+#endif

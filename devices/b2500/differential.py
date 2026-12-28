@@ -121,14 +121,14 @@ def verified_onset(sample, trips, bit):
             and round(row['current_a'], 2) == sample['i_a'])
 
 
-def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None, uid=bytes(range(12)), trace=None):
+def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None, uid=bytes(range(12)), trace=None, *, strict=False):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
     from marsemu.plant.battery import LfpPack
     device = B2500(image, pv=[300, 300], extension_packs=ext,
                    pack=LfpPack(cells_n=14, capacity_ah=50, soc=soc / 100),
                    control_kwargs=dict(network=Network(http='offline', mqtt='offline', sockets='offline'),
-                                       uid=uid))
+                                       uid=uid, strict=strict))
     control = device.control
     cpu = control.machine
     module = control.fc41d
@@ -216,7 +216,8 @@ def exercise(image, seconds=70, period=100, soc=50, ext=0, sink=None, uid=bytes(
                     replies=replies, commands=dict(commands), events=injected, changed_pages=pages,
                     flash_warnings=sorted(cpu.bus.get('FLASH')._warned), code_intact=baseline[:len(image)] == end[:len(image)],
                     resets=s['resets'], fault=bool(s['last_fault']), halted=bool(s['halted']),
-                    bad_crc=s['afe']['bad_crc'], cpi=cpu.cpi)
+                    bad_crc=s['afe']['bad_crc'], cpi=cpu.cpi,
+                    **(dict(strict=cpu.strict, diagnostics=cpu.violations()) if strict else {}))
     finally:
         device.close()
 
@@ -250,6 +251,9 @@ def health(side, record, plan, options):
     problems = []
     if any(record[k] for k in ('resets', 'fault', 'halted', 'bad_crc', 'flash_warnings')):
         problems.append('MCU, AFE or flash diagnostic raised')
+    if 'strict' in record and (not record['strict'] or
+                               any(not item.get('note') for item in record['diagnostics'])):
+        problems.append('strict MCU diagnostic raised')
     if not record['code_intact']:
         problems.append('distribution bytes changed')
     if record['events'] != plan:

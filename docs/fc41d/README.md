@@ -7,9 +7,169 @@ stock B2500 controller has no such relay. Choose the native MCU relay below or t
 [separate UART adapter](#isolated-radio-simulation) for an isolated module.
 Neither option installs the initial MCU patch over Bluetooth.
 
-## Native B2500 maintenance build
+## On-demand updates on B2500 V230.7 and V232.2
 
-**Have an independent recovery path for both processors.** The maintenance
+This opt-in build normally runs the stock controller. A BLE request switches
+the FC41D into the maintenance service for one transfer. The controller cycles
+the radio alone, then restarts its normal radio task automatically. No MCU
+reflash is required to exit. You still need a separate way to install the
+initial MCU image and recover either processor. Use an isolated bench with
+a stable power supply and no load. Physical installation remains unverified.
+
+Build from an exact stock MCU file with GNU Arm Embedded GCC, objcopy and
+nm on PATH. This is a standalone profile. It does not stack on top of a
+Marsforge discovery or adaptive-power image. The patch keeps the normal
+BLE service, clock and MQTT routines. **Periodic vendor HTTP telemetry
+uploads are disabled even in normal mode.** Their code space and the space
+saved by lossless packing of stock text tables hold the relay. The
+on-demand profile uses 2 KiB of SRAM above the stock initial stack.
+
+### Build and test
+
+Generate a different private activation file per device. The example uses
+the [community archive](https://github.com/sphings79/marstek-firmware-archiv)
+HMA-1 radio 202512040635 as the starting version and 202409090159 as the
+target. See [downgrade considerations](#testing-a-downgrade-in-marsemu).
+Use an unprovisioned radio. The tests run offline and do not establish
+reliability during concurrent Wi-Fi association.
+
+```sh
+python -m marsforge fc41d activation-key device.mfkey
+python -m marsforge fc41d build-mcu stock.bin 202409090159.rbl integrated.bin \
+  --starting-radio 202512040635 --activation-file device.mfkey
+python -m marsforge fc41d simulate-mcu integrated.bin 202512040635.rbl 202409090159.rbl \
+  --activation-file device.mfkey
+```
+
+The simulator reads the controller's device information, requests maintenance
+on FF01, reconnects to the maintenance service, and verifies the installed
+application. It then waits for the original BLE name and requests device
+information again. Both processors run their firmware. Marsemu enforces
+strict mode on the B2500 MCU. No host code writes to the MCU UART.
+
+### Sending on an isolated bench
+
+With the integrated controller already installed, supply the normal
+`HM_B2500_…` address, the same activation file and the exact target RBL.
+
+```sh
+python -m pip install bleak
+python -m marsforge fc41d send-mcu ADDRESS 202409090159.rbl --activation-file device.mfkey
+```
+
+The sender writes an activation request to FF01 and reconnects only when
+the same address advertises `MF_B2500`. After the final staging acknowledgement
+it watches for normal advertising. This requires a stable Bluetooth identifier.
+Confirm the installed radio version independently. Returning to normal
+advertising alone does not establish successful installation.
+
+The activation file holds 16 random bytes. The trigger is `MF!:` followed
+by 32 uppercase hexadecimal characters, with at most two seconds between
+bytes. It is embedded in the MCU binary and sent in clear over the existing
+radio UART. This is a replayable activation code. Anyone who obtains it
+can interrupt service. Keep the key and patched image private. The MCU
+independently checks the starting AT version and the pinned image chain.
+Changing the authorized target requires a new MCU build.
+
+The stock radio task pauses during maintenance. The watchdog and protection
+loops continue running. The MCU waits five seconds with radio power off
+before startup. A bad block, unexpected version or 45-second phase timeout
+ends the session. A disconnect can leave the MCU waiting until timeout.
+After completion or failure the MCU allows ten seconds for the radio before
+cycling its power and re-entering stock startup. Do not remove power or
+blindly repeat a transfer. There is no resume or automatic radio rollback.
+Normal BLE and remote meter communication are unavailable during this window.
+
+To repeat the recovery checks with the 2024 starting radio and the
+202512040647 target, set the two MCU paths and both radio paths.
+
+```sh
+export B2500_V230=stock-v230.bin B2500_STOCK=stock-v232.bin
+export FC41D_STOCK=202409090159.rbl FC41D_TARGET=202512040647.rbl
+FC41D_RECOVERY=1 python -m unittest -v tests.fc41d.test_maintenance
+```
+
+### On-demand verification
+
+[Four full strict-mode reports](../../verification/fc41d/on-demand.json)
+use Marsemu `3d018331450172459a3811da10e9a695edf0781b`, a fixed emulator-only
+activation fixture and 396-byte BLE writes. Each radio application matched
+the intended bytes. Both device-info requests returned 92 bytes on every
+run. No unexpected MCU resets, battery protection trips, AFE CRC errors
+or strict errors occurred during the transfers. The radio restarts alone.
+
+| MCU | Radio change | Time from staging to normal BLE |
+| --- | --- | ---: |
+| V230.7 | 202409090159 to 202512040647 | 19.90 s |
+| V230.7 | 202512040635 to 202409090159 | 20.40 s |
+| V232.2 | 202409090159 to 202512040647 | 20.10 s |
+| V232.2 | 202512040635 to 202409090159 | 20.64 s |
+
+The final response can contain both OK and `+QFOTASTA:reboot` between
+foreground calls. The on-demand relay recognizes that sequence. The
+simulator rejects recovery later than 40 seconds after staging, so a
+45-second phase timeout cannot pass the success test. Both MCUs also
+passed rejection of a wrong activation code, corrupt frame recovery,
+re-entry and automatic return after a partial block and BLE disconnect.
+
+### Normal operation comparison
+
+**Review required before hardware testing.** The 70-second strict-mode
+comparisons for [V230.7](../../verification/fc41d/normal-230.json) and
+[V232.2](../../verification/fc41d/normal-232.json) used the Marsemu radio
+model and injected PV, load, inverter, MQTT, sensor and cell faults with
+maintenance inactive. Both versions matched the stock protection trip and
+release times. Both subscribed to MQTT again and replied to all three
+telemetry requests before and after the forced disconnect.
+
+The PB14 output-enable sequence had the same 15 edges, but the largest
+shift after fault recovery was about 0.58 s on each version, over the
+0.1 s comparison limit. During MCU flash programming around 44.33 s
+Marsemu reported seven lost UART bytes on stock V230.7 and six on patched
+V232.2. The other two runs had no UART loss note. The stock V232.2 trace
+also missed the plant tick timing check at 58.2 s. The two versions
+changed in opposite directions. The cause of the timing differences is
+unresolved. No comparison thresholds were relaxed.
+
+To repeat the normal-operation comparison for the selected stock and
+integrated files, use the repository's differential runner from Python.
+
+```python
+from pathlib import Path
+from devices.b2500.differential import analyze, exercise, revision
+
+stock = exercise(Path("stock.bin").read_bytes(), strict=True)
+candidate = exercise(Path("integrated.bin").read_bytes(), strict=True)
+print(analyze(stock, candidate, 70, 100, 50, 0, {}, revision()))
+```
+
+## Transparent UART over BLE
+
+On a connected, subscribed FF00 service, the FC41D accepts
+`AT+QBLETRANMODE=ff02` with CRLF on its AT UART. FF01 writes already go to
+the UART as raw bytes. This command makes the reverse direction transparent
+too. UART data goes out as FF02 notifications, including literal AT commands.
+A bare `+++` from the UART side returned `OK` and restored AT parsing without
+disconnecting BLE. The test left 1.2 seconds of silence on either side of
+the escape sequence. It did not establish the minimum guard time.
+
+The bridge exposes the MCU-facing data stream. A phone cannot issue AT
+commands to the radio just by sending them to FF01. Do not assume arbitrary
+binary data containing the escape sequence, sustained throughput or message
+boundaries are preserved. QFOTA needs AT mode, so the updater leaves the
+bridge off. Exposing the live UART could disclose sensitive traffic.
+
+The isolated radio probe checked both directions with NUL and 0xff bytes,
+ordinary AT traffic and escape handling on the four archive packages.
+
+```sh
+FC41D_BRIDGE=202409090159.rbl:202512040635.rbl:202512040647.rbl:202512040649.rbl \
+  python -m unittest -v tests.fc41d.test_transparent
+```
+
+## Dedicated B2500 maintenance build
+
+Without `--activation-file`, the build is dedicated to maintenance. This
 image takes over the radio at every boot. It stays in maintenance mode
 after success, timeout or failure. Restore your saved normal MCU image
 separately. Do not rely on cloud, normal BLE or MQTT to restore it.
@@ -60,7 +220,7 @@ disrupt a transfer. Protect the bench and check the package source separately.
 
 ### What changes during the update
 
-The stock MCU still powers up the module. At its version query the patch
+In dedicated mode the stock MCU still powers up the module. At its version query the patch
 runs a foreground state machine and replaces the USART1 interrupt handler.
 This dedicates the radio to the update, suspending normal Bluetooth, Wi-Fi,
 meter communication via the radio and remote controls. Battery protection

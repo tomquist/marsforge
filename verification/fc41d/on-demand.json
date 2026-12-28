@@ -1,0 +1,393 @@
+{
+  "chunk": 396,
+  "runs": [
+    {
+      "version": "V230.7",
+      "build": {
+        "starting_radio": "202409090159",
+        "stock_sha256": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+        "sha256": "0c9f63d990ffc3de450b3b590477f4e94bd75aaa9f3e339af52e9f6bbf8e71f2",
+        "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
+        "root": "ccdf9d6e3e993d99d8ae3a7876f5647d49e088d0ed0a222605c4106ed14b938a",
+        "code_bytes": 2724,
+        "on_demand": true,
+        "slot_bytes": 3620
+      },
+      "simulation": {
+        "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+        "strict": true,
+        "mcu_sha256": "0c9f63d990ffc3de450b3b590477f4e94bd75aaa9f3e339af52e9f6bbf8e71f2",
+        "radio_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+        "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
+        "installed": true,
+        "advertisements": [
+          [
+            15.68,
+            "HM_B2500_0002"
+          ],
+          [
+            35.7,
+            "MF_B2500"
+          ],
+          [
+            277.18,
+            "HM_B2500_0002"
+          ]
+        ],
+        "staged_seconds": 257.28,
+        "info_sizes": [
+          92,
+          92
+        ],
+        "bytes": 682928,
+        "blocks": 445,
+        "ble_writes": 1779,
+        "seconds": 282.02,
+        "resets": 0,
+        "notes": [
+          {
+            "kind": "clock",
+            "text": "DAC: written with its clock off (first DR12CH1)",
+            "note": true,
+            "count": 2,
+            "pc": 134274722,
+            "t": 0.004397
+          },
+          {
+            "kind": "clock",
+            "text": "DAC: read with its clock off (first SOTTR)",
+            "note": true,
+            "count": 1,
+            "pc": 134274770,
+            "t": 0.004397
+          },
+          {
+            "kind": "clock",
+            "text": "ADC3: read with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250128,
+            "t": 2.287485
+          },
+          {
+            "kind": "clock",
+            "text": "ADC3: written with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250134,
+            "t": 2.287485
+          },
+          {
+            "kind": "clock",
+            "text": "ADC4: read with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250128,
+            "t": 2.287485
+          },
+          {
+            "kind": "clock",
+            "text": "ADC4: written with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250134,
+            "t": 2.287485
+          }
+        ],
+        "bad_crc": 0,
+        "trips": []
+      }
+    },
+    {
+      "version": "V230.7",
+      "build": {
+        "starting_radio": "202512040635",
+        "stock_sha256": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+        "sha256": "64131b8ec2fa7ed0eeaaa02bc9e645bf96d115604052a2ca6a3e7251fa4fb92f",
+        "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+        "root": "356e9b53b59e0d23ff2cbffa533209020296866693b610cdfeb3c90c17f1bc81",
+        "code_bytes": 2740,
+        "on_demand": true,
+        "slot_bytes": 3620
+      },
+      "simulation": {
+        "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+        "strict": true,
+        "mcu_sha256": "64131b8ec2fa7ed0eeaaa02bc9e645bf96d115604052a2ca6a3e7251fa4fb92f",
+        "radio_sha256": "f5a1155b4384a2f7c14f4d1326cf8200dffabdf63ac37bd17595e63a0fa642dd",
+        "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+        "installed": true,
+        "advertisements": [
+          [
+            15.56,
+            "HM_B2500_0002"
+          ],
+          [
+            35.58,
+            "MF_B2500"
+          ],
+          [
+            277.44,
+            "HM_B2500_0002"
+          ]
+        ],
+        "staged_seconds": 257.04,
+        "info_sizes": [
+          92,
+          92
+        ],
+        "bytes": 679696,
+        "blocks": 443,
+        "ble_writes": 1771,
+        "seconds": 282.22,
+        "resets": 0,
+        "notes": [
+          {
+            "kind": "clock",
+            "text": "DAC: written with its clock off (first DR12CH1)",
+            "note": true,
+            "count": 2,
+            "pc": 134274722,
+            "t": 0.004397
+          },
+          {
+            "kind": "clock",
+            "text": "DAC: read with its clock off (first SOTTR)",
+            "note": true,
+            "count": 1,
+            "pc": 134274770,
+            "t": 0.004397
+          },
+          {
+            "kind": "clock",
+            "text": "ADC3: read with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250128,
+            "t": 2.287485
+          },
+          {
+            "kind": "clock",
+            "text": "ADC3: written with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250134,
+            "t": 2.287485
+          },
+          {
+            "kind": "clock",
+            "text": "ADC4: read with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250128,
+            "t": 2.287485
+          },
+          {
+            "kind": "clock",
+            "text": "ADC4: written with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250134,
+            "t": 2.287485
+          }
+        ],
+        "bad_crc": 0,
+        "trips": []
+      }
+    },
+    {
+      "version": "V232.2",
+      "build": {
+        "starting_radio": "202409090159",
+        "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+        "sha256": "8c61150673b7493f4f7513b4238239c0c8e92b6c31560178bb7e0841bd048e60",
+        "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
+        "root": "ccdf9d6e3e993d99d8ae3a7876f5647d49e088d0ed0a222605c4106ed14b938a",
+        "code_bytes": 2724,
+        "on_demand": true,
+        "slot_bytes": 3620
+      },
+      "simulation": {
+        "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+        "strict": true,
+        "mcu_sha256": "8c61150673b7493f4f7513b4238239c0c8e92b6c31560178bb7e0841bd048e60",
+        "radio_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+        "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
+        "installed": true,
+        "advertisements": [
+          [
+            15.68,
+            "HM_B2500_0002"
+          ],
+          [
+            35.7,
+            "MF_B2500"
+          ],
+          [
+            277.88,
+            "HM_B2500_0002"
+          ]
+        ],
+        "staged_seconds": 257.78,
+        "info_sizes": [
+          92,
+          92
+        ],
+        "bytes": 682928,
+        "blocks": 445,
+        "ble_writes": 1779,
+        "seconds": 282.72,
+        "resets": 0,
+        "notes": [
+          {
+            "kind": "clock",
+            "text": "DAC: written with its clock off (first DR12CH1)",
+            "note": true,
+            "count": 2,
+            "pc": 134275218,
+            "t": 0.004398
+          },
+          {
+            "kind": "clock",
+            "text": "DAC: read with its clock off (first SOTTR)",
+            "note": true,
+            "count": 1,
+            "pc": 134275266,
+            "t": 0.004398
+          },
+          {
+            "kind": "clock",
+            "text": "ADC3: read with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250128,
+            "t": 2.287612
+          },
+          {
+            "kind": "clock",
+            "text": "ADC3: written with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250134,
+            "t": 2.287612
+          },
+          {
+            "kind": "clock",
+            "text": "ADC4: read with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250128,
+            "t": 2.287612
+          },
+          {
+            "kind": "clock",
+            "text": "ADC4: written with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250134,
+            "t": 2.287612
+          }
+        ],
+        "bad_crc": 0,
+        "trips": []
+      }
+    },
+    {
+      "version": "V232.2",
+      "build": {
+        "starting_radio": "202512040635",
+        "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+        "sha256": "a2f87f03e0408df54a57a2a6fa7d02aa670a97d7c8bd0b4be036d5c95d93ebb5",
+        "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+        "root": "356e9b53b59e0d23ff2cbffa533209020296866693b610cdfeb3c90c17f1bc81",
+        "code_bytes": 2740,
+        "on_demand": true,
+        "slot_bytes": 3620
+      },
+      "simulation": {
+        "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+        "strict": true,
+        "mcu_sha256": "a2f87f03e0408df54a57a2a6fa7d02aa670a97d7c8bd0b4be036d5c95d93ebb5",
+        "radio_sha256": "f5a1155b4384a2f7c14f4d1326cf8200dffabdf63ac37bd17595e63a0fa642dd",
+        "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+        "installed": true,
+        "advertisements": [
+          [
+            15.56,
+            "HM_B2500_0002"
+          ],
+          [
+            35.58,
+            "MF_B2500"
+          ],
+          [
+            277.04,
+            "HM_B2500_0002"
+          ]
+        ],
+        "staged_seconds": 256.4,
+        "info_sizes": [
+          92,
+          92
+        ],
+        "bytes": 679696,
+        "blocks": 443,
+        "ble_writes": 1771,
+        "seconds": 281.84,
+        "resets": 0,
+        "notes": [
+          {
+            "kind": "clock",
+            "text": "DAC: written with its clock off (first DR12CH1)",
+            "note": true,
+            "count": 2,
+            "pc": 134275218,
+            "t": 0.004398
+          },
+          {
+            "kind": "clock",
+            "text": "DAC: read with its clock off (first SOTTR)",
+            "note": true,
+            "count": 1,
+            "pc": 134275266,
+            "t": 0.004398
+          },
+          {
+            "kind": "clock",
+            "text": "ADC3: read with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250128,
+            "t": 2.287612
+          },
+          {
+            "kind": "clock",
+            "text": "ADC3: written with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250134,
+            "t": 2.287612
+          },
+          {
+            "kind": "clock",
+            "text": "ADC4: read with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250128,
+            "t": 2.287612
+          },
+          {
+            "kind": "clock",
+            "text": "ADC4: written with its clock off (first CTRL3)",
+            "note": true,
+            "count": 1,
+            "pc": 134250134,
+            "t": 2.287612
+          }
+        ],
+        "bad_crc": 0,
+        "trips": []
+      }
+    }
+  ]
+}

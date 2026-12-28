@@ -4,6 +4,8 @@ import asyncio
 from dataclasses import asdict
 from hashlib import sha256
 import json
+import os
+import secrets
 from pathlib import Path
 import re
 import sys
@@ -50,7 +52,9 @@ def main(argv=None, prog='marsforge fc41d'):
     send.add_argument('address')
     send.add_argument('image', type=Path)
     send.add_argument('--chunk', type=int, default=128)
-    build = commands.add_parser('build-mcu', help='build a temporary B2500 MCU maintenance image')
+    key = commands.add_parser('activation-key', help='create a private on-demand activation file')
+    key.add_argument('path', type=Path)
+    build = commands.add_parser('build-mcu', help='build a dedicated or on-demand B2500 relay')
     from devices.b2500.relay import DEFAULT_RADIO, RADIOS
     build.add_argument('--starting-radio', choices=RADIOS, default=DEFAULT_RADIO,
                        help='archive version of the installed FC41D firmware')
@@ -66,8 +70,16 @@ def main(argv=None, prog='marsforge fc41d'):
     central.add_argument('address')
     central.add_argument('image', type=Path)
     central.add_argument('--chunk', type=int, default=128)
+    for command in (build, native, central):
+        command.add_argument('--activation-file', type=Path,
+                             help='enable on-demand mode with a file created by activation-key')
     args = parser.parse_args(argv)
     try:
+        if args.command == 'activation-key':
+            with os.fdopen(os.open(args.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as out:
+                out.write(secrets.token_bytes(16))
+            return
+        activation = args.activation_file.read_bytes() if getattr(args, 'activation_file', None) else None
         if args.command == 'relay':
             plan = read_plan(args.plan.read_bytes(), args.approve_plan)
             import serial
@@ -79,14 +91,15 @@ def main(argv=None, prog='marsforge fc41d'):
         plan = Plan.from_image(image)
         if args.command == 'build-mcu':
             from devices.b2500.relay import build as build_relay
-            result, manifest = build_relay(args.stock_mcu.read_bytes(), image, radio=args.starting_radio)
+            result, manifest = build_relay(args.stock_mcu.read_bytes(), image, radio=args.starting_radio,
+                                           activation=activation)
             with args.output.open('xb') as f:
                 f.write(result)
             print(json.dumps(manifest, indent=2))
         elif args.command == 'simulate-mcu':
             from .native import simulate
             print(json.dumps(simulate(args.mcu.read_bytes(), args.stock.read_bytes(), image,
-                                      args.chunk, progress), indent=2))
+                                      args.chunk, progress, activation=activation), indent=2))
         elif args.command == 'prepare':
             raw = (json.dumps(asdict(plan), indent=2) + '\n').encode()
             with args.plan.open('xb') as f:
@@ -97,8 +110,12 @@ def main(argv=None, prog='marsforge fc41d'):
             from .simulation import simulate
             print(json.dumps(simulate(args.stock.read_bytes(), image, args.chunk, progress), indent=2))
         else:
-            asyncio.run(transfer(args.address, image, args.chunk, progress, native=args.command == 'send-mcu'))
-            print('Every block acknowledged. Check the relay and verify the installed version.')
+            asyncio.run(transfer(args.address, image, args.chunk, progress, native=args.command == 'send-mcu',
+                                 activation=activation))
+            if activation is not None:
+                print('Every block acknowledged and normal BLE is advertising again. Verify the installed version.')
+            else:
+                print('Every block acknowledged. Check the relay and verify the installed version.')
     except (CalledProcessError, ImportError, OSError, ValueError, RuntimeError) as error:
         parser.error(str(error))
 

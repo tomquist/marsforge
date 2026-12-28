@@ -13,3 +13,4 @@ lab/
 local/
 fresh-output/
 *.rbl
+*.mfkey

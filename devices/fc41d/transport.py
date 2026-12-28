@@ -43,14 +43,42 @@ async def send(client, image, chunk, progress=None, *, native=False):
             await client.stop_notify(rx)
 
 
-async def transfer(address, image, chunk, progress, *, native=False):
+async def transfer(address, image, chunk, progress, *, native=False, activation=None):
     from bleak import BleakClient, BleakScanner
-    device = await BleakScanner.find_device_by_address(address, timeout=10)
+    if not 20 <= chunk <= 509:
+        raise ValueError('use a BLE write size between 20 and 509')
     name = "MF_B2500" if native else "MF_FC41D"
-    if device is None or device.name != name:
-        raise ValueError(f"select the armed {name} relay")
+    if activation is not None:
+        from devices.b2500.relay import trigger
+        chain(image)  # Reject malformed images before interrupting normal service.
+        request = trigger(activation)
+        device = await BleakScanner.find_device_by_address(address, timeout=10)
+        if not native or device is None or not (device.name or '').startswith('HM_B2500_'):
+            raise ValueError('select the normal B2500 BLE address')
+        async with BleakClient(device) as client:
+            await asyncio.sleep(1.5)
+            for i in range(0, len(request), 20):
+                await client.write_gatt_char(BASE.format('ff01'), request[i:i+20], response=True)
+                await asyncio.sleep(.06)
+        # The radio cycles power, then advertises with its maintenance name.
+        # Use the current advertisement rather than the OS name cache.
+        device = await BleakScanner.find_device_by_filter(
+            lambda dev, adv: dev.address.lower() == address.lower() and adv.local_name == name,
+            timeout=45)
+    else:
+        device = await BleakScanner.find_device_by_address(address, timeout=10)
+        if device and device.name != name:
+            device = None
+    if device is None:
+        raise ValueError(f'no {name} service at selected BLE address')
     async with BleakClient(device) as client:
         await send(client, image, chunk, progress, native=native)
+    if activation is not None:
+        restored = await BleakScanner.find_device_by_filter(
+            lambda dev, adv: dev.address.lower() == address.lower()
+            and (adv.local_name or '').startswith('HM_B2500_'), timeout=100)
+        if restored is None:
+            raise TimeoutError('staged, but normal BLE did not reappear. Check the device before retrying')
 
 
 class Bench:
