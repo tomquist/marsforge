@@ -1,7 +1,8 @@
 {
   "status": "review",
   "issues": [
-    "stock missing or mistimed plant ticks"
+    "stock missing or mistimed plant ticks",
+    "candidate missing or mistimed plant ticks"
   ],
   "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
   "command_count_deltas": {
@@ -32,14 +33,14 @@
       "stock": 2,
       "candidate": 2,
       "sequence_match": true,
-      "peak_s": 0.006517,
+      "peak_s": 0.006655,
       "within": true
     },
     "PB7": {
       "stock": 2,
       "candidate": 2,
       "sequence_match": true,
-      "peak_s": 0.006517,
+      "peak_s": 0.006655,
       "within": true
     },
     "PB12": {
@@ -60,14 +61,14 @@
       "stock": 15,
       "candidate": 15,
       "sequence_match": true,
-      "peak_s": 0.055088,
+      "peak_s": 0.054914,
       "within": true
     },
     "PB15": {
       "stock": 2,
       "candidate": 2,
       "sequence_match": true,
-      "peak_s": 0.006517,
+      "peak_s": 0.006655,
       "within": true
     }
   },
@@ -87,10 +88,12 @@
       "ext_i_a": 0.0
     },
     "differences": {
-      "stock missing or mistimed plant ticks": 119
+      "stock missing or mistimed plant ticks": 119,
+      "candidate missing or mistimed plant ticks": 71
     },
     "first_s": {
-      "stock missing or mistimed plant ticks": 58.2
+      "stock missing or mistimed plant ticks": 58.2,
+      "candidate missing or mistimed plant ticks": 63.0
     },
     "sampled_sp": {
       "stock": {
@@ -334,7 +337,7 @@
     },
     "samples_sha256": {
       "stock": "beff5f248a20bb708029889bf6b5d88022185356f5970af1ac3bd4c864528ff9",
-      "candidate": "b2da737a433a2bfe363dc8180f849ec1d2febab77ac75e2c930821069eda4e18"
+      "candidate": "dff690ebcd8ba6d2ac7fb2ad8514f2b13f4ce4420bf78302c4943612f3c0e07b"
     },
     "checkpoints": [
       [
@@ -1880,7 +1883,7 @@
     ]
   },
   "candidate": {
-    "image": "c6379c53dc9cfd525252f5184d1da0e5404c8c250a820a126ef2e71932006b5e",
+    "image": "226e826954a5b9d9a6718eb352b37fdd60a5e2d458c6c615c3d4c1d47fd5a36f",
     "edges": [
       [
         12.502824,
@@ -1903,87 +1906,87 @@
         1
       ],
       [
-        47.137395,
+        47.137533,
         6,
         0
       ],
       [
-        47.137395,
+        47.137533,
         15,
         0
       ],
       [
-        47.137395,
+        47.137533,
         14,
         0
       ],
       [
-        47.137395,
+        47.137533,
         7,
         0
       ],
       [
-        48.796738,
+        48.796921,
         14,
         1
       ],
       [
-        52.270431,
+        52.270627,
         14,
         0
       ],
       [
-        53.32035,
+        53.320524,
         14,
         1
       ],
       [
-        55.491504,
+        55.491744,
         14,
         0
       ],
       [
-        56.548457,
+        56.548647,
         14,
         1
       ],
       [
-        58.717716,
+        58.717887,
         14,
         0
       ],
       [
-        59.795047,
+        59.795244,
         14,
         1
       ],
       [
-        62.229284,
+        62.229507,
         14,
         0
       ],
       [
-        63.286162,
+        63.286424,
         14,
         1
       ],
       [
-        65.424167,
+        65.424417,
         14,
         0
       ],
       [
-        66.481087,
+        66.481367,
         14,
         1
       ],
       [
-        68.730687,
+        68.730967,
         14,
         0
       ],
       [
-        69.844724,
+        69.844952,
         14,
         1
       ]
@@ -2476,7 +2479,7 @@
     },
     "samples_sha256": {
       "stock": "1e333bf68da3e9e1f5da15e564340d2e792519f24c2d9586d528f013488800d7",
-      "candidate": "03e49a1dda97e4b1bc875ba31c1020294c0918618a63547ccc129fca3679bce1"
+      "candidate": "ece17c4d2a419f65111b05fa64c85a13f2619b553d8975d3597c485ebf5c5530"
     },
     "checkpoints": [
       [
@@ -3695,6 +3698,6 @@
       ]
     ],
     "stock_peak_us": 0.0139,
-    "candidate_peak_us": 0.0
+    "candidate_peak_us": 0.0139
   }
 }

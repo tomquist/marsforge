@@ -1,0 +1,39 @@
+{
+  "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+  "install": {
+    "strict": true,
+    "violations": [],
+    "direction": "install",
+    "input_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "target_file": "053b259eb46512a028327ce920a27b074e57ce565ee93e45b9d75dfe8296a238",
+    "flash_sha256": "def32a326db4c9c80a477e225db731c7813b98999be6fe673d1f459e486f0745",
+    "final_ack": "73000752000127",
+    "app_entry": "0x80079ac",
+    "installed_app": "574baaaba95bb691afc2126ac44da393958c500be4dc1b0bd1cb76eb364dca48",
+    "bytes": 165888,
+    "blocks_acknowledged": 1296,
+    "pages_read_back": 81,
+    "reset": true,
+    "pending_cleared": true,
+    "bootloader_and_header_preserved": true
+  },
+  "restore": {
+    "strict": true,
+    "violations": [],
+    "direction": "restore",
+    "input_sha256": "def32a326db4c9c80a477e225db731c7813b98999be6fe673d1f459e486f0745",
+    "target_file": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "flash_sha256": "4d8a837bdece05b420662cf06b0f8ac90b1c45e96dcbe93df26759caa3edc346",
+    "final_ack": "73000752000127",
+    "app_entry": "0x80079ac",
+    "installed_app": "641745082e4b86e20777a80f2896591361d64de411011f994d8f49829d99733a",
+    "bytes": 165888,
+    "blocks_acknowledged": 1296,
+    "pages_read_back": 81,
+    "reset": true,
+    "pending_cleared": true,
+    "bootloader_and_header_preserved": true
+  },
+  "restored_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+  "erased_bytes": 0
+}

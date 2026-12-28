@@ -28,28 +28,31 @@ fingerprinted stock inputs and the integrated local profile.
 
 | Space available to the linker | V230.7 | V232.2 |
 | --- | ---: | ---: |
-| Duplicate model tables after alignment | 6,404 B | 6,404 B |
-| Routines shared with the existing loader | 2,162 B | 2,162 B |
+| Duplicate model tables after alignment | 5,356 B | 5,356 B |
+| Retired HTTP response parser and completion states | 2,974 B | 3,030 B |
 | Retired HTTP upload code and formats | 1,560 B | 1,560 B |
 | Unoccupied adaptive and tail slots | 732 B | 260 B |
-| Total | 10,858 B | 10,386 B |
+| Total | 10,622 B | 10,206 B |
 
-The builder checks six copies of the model data, points HMA name lookups
-at the identical 912-byte loader table and keeps a separate region table.
-It verifies the matching library routines, including relocated division
-calls and clock table contents. It redirects 99 direct calls and 11 data
-references. The linker packs whole functions and constants into the reviewed
-ranges. Both builds store the gzip page in two fragments and return the same
-dashboard bytes. The local profile already disabled vendor HTTP uploads.
-The date query, MQTT, BLE and meter tasks remain in place.
+The builder checks six identical tables, retains one complete copy in the
+application and points 11 model and region references to it. All 99 calls
+previously redirected to the loader now keep their original destinations.
+The linker rejects symbols outside the application. Both builds serve
+the same gzip page from two fragments.
 
-**The installed loader must match the one in the exact stock input.**
-See [checking the installed loader](loader-check.md) for the read-only BLE screen and exact readback comparison.
-The build report gives the required `loader_sha256` for the first 28 KiB.
-MCU OTA leaves the resident loader in place. A matching application version
-alone cannot establish that the referenced loader bytes are present.
-The emulated tests start with the correct loader and cannot confirm the
-one on a physical device.
+The local profile already disabled vendor POST uploads. The
+[additional slots](../../devices/b2500/post_space.py) cover their private
+response parser and upload states 3 through 10. The builder checks the
+original bytes and redirects stale upload states to the existing state 11
+retry path. The clock request, shared literals, return sequence and retry
+handler remain intact.
+
+**A matching loader digest is no longer required.** The application still
+needs the B2500 v3 startup and OTA layout. The build report records
+`loader_sha256` for the packaged stock input and sets
+`requires_loader_match` to false. The [BLE loader check](loader-check.md)
+remains useful for identifying older builds. It cannot certify hardware
+compatibility or the installed loader bytes.
 
 ## Build
 
@@ -183,6 +186,22 @@ python -m marsforge fc41d simulate-mcu "$lab/combined.bin" 202512040635.rbl \
   202409090159.rbl --activation-file "$lab/ble.mfkey" > "$lab/ble.json"
 ```
 
+To simulate installation onto the other supported MCU version, set
+`OTHER_STOCK` to its original image. The test retains the resident loader
+and header and uses the original resident application for rollback.
+
+```sh
+python -m marsforge b2500 integrated-ota-emu "$STOCK" "$lab/combined.bin" \
+  --resident "$OTHER_STOCK" > "$lab/cross.json"
+```
+
+Set `B2500_V230` and `B2500_STOCK` to the V230.7 and V232.2 inputs, and
+`B2500_INTEGRATED_230` and `B2500_INTEGRATED_232` to the corresponding
+combined builds. Run the independent access trace and isolated dispatch tests
+with `python -m unittest tests.b2500.test_loader_independence tests.b2500.test_post_space`.
+The dispatch test stubs external calls and checks all 256 state bytes,
+four return values and three RAM patterns per build in Unicorn.
+
 Repeat for each supported MCU. The two comparison commands return nonzero
 for any review issue. Inspect the JSON even on failure. The archive tests
 check recorded evidence and are separate from these live comparisons.
@@ -219,7 +238,7 @@ a fresh boot with that radio already installed.
 
 | MCU | Stock FC41D | Meter polls, stock / combined | Longest gap, stock / combined | Peak AC difference, host / matched |
 | --- | --- | ---: | ---: | ---: |
-| V230.7 | 2024 | 23 / 25 | 3.3 / 1.6 s | 15.6 / 15.6 W |
+| V230.7 | 2024 | 23 / 25 | 3.3 / 1.5 s | 15.6 / 15.6 W |
 | V230.7 | 2025 | 28 / 27 | 1.7 / 1.6 s | 20.9 / 17.8 W |
 | V232.2 | 2024 | 23 / 26 | 3.3 / 1.5 s | 23.3 / 13.0 W |
 | V232.2 | 2025 | 28 / 27 | 1.7 / 1.7 s | 17.8 / 18.9 W |
@@ -233,36 +252,37 @@ at a battery update was under 1 microsecond in these runs. The archive
 preserves both measurements. Neither establishes electrical equivalence
 on a physical device.
 
-Both V232.2 radio runs were repeated with the same final MCU bytes. The
-2025 reports were byte-identical. With the 2024 radio only the two
-candidate sample digests differed. The reported peaks, timings, controls
-and health checks agreed. Earlier layouts showed intermittent HTTP
-timeouts or UART loss during the control phase, so the results apply to
-the recorded image hashes and test scenarios.
-
 The test client waits for all announcements before issuing MQTT commands.
 Continuous output switching may defer discovery. The tests cover sequential
 writes with readback, not general delivery under concurrent browser and
 broker traffic.
 
 In the 70-second fault tests both versions reproduced all 15 PB14
-transitions. The maximum shifts were 48.7 ms on V230.7 and 55.1 ms on
+transitions. The maximum shifts were 48.7 ms on V230.7 and 54.9 ms on
 V232.2, within the 100 ms limit. The cold and overvoltage trips and their
 clear times matched stock, and all six MQTT queries got responses.
 All 700 paired observations per version met the limits. The V230.7
-candidate and V232.2 stock trace retained host sampling warnings.
+candidate and both V232.2 traces retained host sampling warnings.
 
 Repeating V230.7 with the 2024 radio and `--idle` (no browser requests)
 gave the same 15.6 W peak as the web test. The first integrated prototype reached
 125.5 W in both scenarios. All 520 matched idle observations now meet
 the limits.
 
-Both MCU install and restore cycles completed in strict mode with no
+All four MCU install and restore cycles (each application on each resident
+loader) completed in strict mode with no
 violations. Each leg acknowledged 1,296 blocks and read back 81 pages.
-V230.7 used 10,125 of the 10,858 reclaimed bytes and V232.2 used 9,696
-of 10,386. The remaining bytes are fragmented and include alignment
+V230.7 used 10,125 of the 10,622 reclaimed bytes and V232.2 used 9,696
+of 10,206. The remaining bytes are fragmented and include alignment
 padding. The restore started with the installed flash contents and recovered
 the exact original file using the stock-length transfer.
+
+Separate cross-version installs produced identical flash hashes to the
+corresponding rollback tests. Both patched and stock applications answered
+the BLE query on the opposite loader. V230.7 reported loader 108 and V232.2
+reported 107. From application entry through the reply, the CPU trace
+recorded no reads, writes or execution in the loader or its flash alias.
+This trace covers startup and the query, not every possible instruction path.
 
 The separate 90-second CT002 runs made 57 polls on each combined image
 against 58 on stock. Final import was 31.9 W on V230.7 and 30.2 W on

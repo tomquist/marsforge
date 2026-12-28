@@ -29,22 +29,30 @@ def transfer_image(image):
     return bytes(out)
 
 
-def simulate_ota(stock, candidate):
+def simulate_ota(stock, candidate, *, resident=None):
     """Run the actual BLE loader in strict Marsemu, preserving flash across legs."""
     from . import ota, differential
     if digest(stock) not in COMMAND or candidate[:ota.HEADER] != stock[:ota.HEADER]:
         raise ValueError('unsupported stock or changed bootloader')
-    ota.package(stock)
+    # Validate the target distribution separately from the device's starting
+    # image. An application update never transfers the packaged loader.
+    if resident is None:
+        resident = stock
+    if digest(resident) not in COMMAND:
+        raise ValueError('unsupported resident firmware')
+    ota.package(resident)
     extended = len(candidate) == LIMIT
     if not extended and len(candidate) != BASE:
         raise ValueError("unexpected integrated image size")
     # Older experimental images left credentials beyond the stock transfer.
     # Only their rollback needs extra erased pages.
-    rollback = transfer_image(stock) if extended else stock
-    installed, install = ota._simulate('install', stock, candidate, strict=True, extended=extended)
+    if extended and resident != stock:
+        raise ValueError('legacy transfer requires the original resident image')
+    rollback = transfer_image(resident) if extended else resident
+    installed, install = ota._simulate('install', resident, candidate, strict=True, extended=extended)
     restored, restore = ota._simulate('restore', installed, rollback, strict=True, extended=extended)
     extra = len(rollback)-BASE
-    if restored[:BASE] != stock or restored[BASE:BASE+extra] != b'\xff' * extra:
+    if restored[:BASE] != resident or restored[BASE:BASE+extra] != b'\xff' * extra:
         raise ValueError('incomplete stock restore or residual extension')
     return dict(marsemu=differential.revision(), install=install, restore=restore,
                 restored_sha256=digest(restored[:BASE]), erased_bytes=extra)
@@ -174,7 +182,7 @@ extern unsigned web_account(unsigned);
     used = sum(len(blob) for _,blob in sections)
     return result, dict(scope='Marsemu only', stock_sha256=key, sha256=digest(result),
                         adaptive_sha256=digest(base), starting_radio=radio, ota_sha256=digest(image),
-                        loader_sha256=digest(stock[:ota.HEADER]),
+                        loader_sha256=digest(stock[:ota.HEADER]), requires_loader_match=False,
                         extension_bytes=0, reclaimed_bytes=sum(n for _,n in slots), payload_bytes=used,
                         transfer_bytes=len(result), html_gzip=len(data), options=options)
 
@@ -243,5 +251,14 @@ def _link(web, plan, bindings, script, slots, data):
         for _,a,n in placed:
             sections.append((a,payload[a-first:a-first+n]))
         listing = check_output([tool+'nm','--defined-only','all.elf'], cwd=tmp, text=True)
-    addr = {name:int(a,16)-FLASH for a, kind, name in (line.split() for line in listing.splitlines()) if kind=='T'}
+    addr = {}
+    for line in listing.splitlines():
+        value, kind, name = line.split()
+        offset = int(value,16) - FLASH
+        # Absolute bindings include the stock helpers and both dashboard
+        # fragments. None may silently bind to a loader or header address.
+        if not 0x7800 <= offset < BASE:
+            raise ValueError(f'linked symbol outside the application: {name}')
+        if kind == 'T':
+            addr[name] = offset
     return sections, addr

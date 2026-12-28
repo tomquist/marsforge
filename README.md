@@ -15,9 +15,9 @@ vendor HTTP reporting.
 
 The [combined Marsemu profile](docs/b2500/integrated.md) adds writable
 dashboard settings, Home Assistant discovery, adaptive power and the BLE
-relay to one image. Both versions fit the stock 192 KiB distribution. The application
-calls routines in the corresponding unmodified loader. A matching loader
-is essential. Hardware use remains unverified.
+relay to one image. Both versions fit the stock 192 KiB distribution. The
+application keeps its own routines and data. A compatible stock loader
+still handles startup and updates. Hardware use remains unverified.
 
 ## FC41D Bluetooth updates
 

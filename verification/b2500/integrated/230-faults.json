@@ -335,7 +335,7 @@
     },
     "samples_sha256": {
       "stock": "5e97e2224c8363d2319bc6a52767e637dd38049e9a93ff77661421b90628e279",
-      "candidate": "7dbe89d092fc548bf4d111dc37c74007be6c982f20ecd755c342a39f2bd2e309"
+      "candidate": "8fd0a1c636f76ae2d840d19aec1e1a27ff80b9cf74266f1996f47a65e772d669"
     },
     "checkpoints": [
       [
@@ -1889,7 +1889,7 @@
     ]
   },
   "candidate": {
-    "image": "fc1a2d85d2af0306aa1b8d808484ab876b3c42051a439efdc231a2e6b90c14de",
+    "image": "053b259eb46512a028327ce920a27b074e57ce565ee93e45b9d75dfe8296a238",
     "edges": [
       [
         12.502836,
@@ -2485,7 +2485,7 @@
     },
     "samples_sha256": {
       "stock": "3c4db920d17b53ce6b2a9d80e107833d3e7eb60b160496c337a42752657a55b3",
-      "candidate": "73ca5942471e0f7157fda03cfe50ca6a7120356172a404088047fdb164f07a6e"
+      "candidate": "938c51e2dcc561760317526bf78ab16b7b6adc6b195dc0b2b36216598ea3d8f9"
     },
     "checkpoints": [
       [

@@ -22,6 +22,7 @@ def main(argv=None, *, prog=None):
     cycle = commands.add_parser('integrated-ota-emu', help='simulate integrated install and clean restore')
     cycle.add_argument('stock', type=Path)
     cycle.add_argument('image', type=Path)
+    cycle.add_argument('--resident', type=Path, help='starting stock image to preserve and restore')
     combined = commands.add_parser('integrated-emu', help='stock-size integrated Marsemu image')
     combined.add_argument('stock', type=Path)
     combined.add_argument('recipe', type=Path)
@@ -48,7 +49,9 @@ def main(argv=None, *, prog=None):
             return {'match': 0, 'unverified': 3}.get(result['status'], 1)
         if args.command == 'integrated-ota-emu':
             from .integrated import simulate_ota
-            print(json.dumps(simulate_ota(args.stock.read_bytes(), args.image.read_bytes()), indent=2))
+            resident = args.resident.read_bytes() if args.resident else None
+            report = simulate_ota(args.stock.read_bytes(), args.image.read_bytes(), resident=resident)
+            print(json.dumps(report, indent=2))
         elif args.command == 'web-key':
             import os
             import secrets

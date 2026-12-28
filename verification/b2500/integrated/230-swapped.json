@@ -1,0 +1,79 @@
+{
+  "stock": {
+    "image": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+    "resident": "1dfd738e2960c8061f89ef13cc89dfb665840557ec993f39dd3b52e60eb84868",
+    "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+    "install": {
+      "strict": true,
+      "violations": [],
+      "direction": "install",
+      "input_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "target_file": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+      "flash_sha256": "d27290d497301dc29014ef5f09d0b2c5a8d70e684e4869c67fd40177ed274989",
+      "final_ack": "73000752000127",
+      "app_entry": "0x80079ac",
+      "installed_app": "ad8f7cbcf3af66f2c8f07789a56249162c7b8b6da7a38036124101324fe59fd3",
+      "bytes": 165888,
+      "blocks_acknowledged": 1296,
+      "pages_read_back": 81,
+      "reset": true,
+      "pending_cleared": true,
+      "bootloader_and_header_preserved": true
+    },
+    "info": [
+      [
+        "230.7",
+        108
+      ]
+    ],
+    "entries": [
+      1
+    ],
+    "loader_access": {},
+    "strict": true,
+    "code_intact": true,
+    "resets": 0,
+    "halted": null,
+    "fault": null,
+    "issues": []
+  },
+  "candidate": {
+    "image": "053b259eb46512a028327ce920a27b074e57ce565ee93e45b9d75dfe8296a238",
+    "resident": "1dfd738e2960c8061f89ef13cc89dfb665840557ec993f39dd3b52e60eb84868",
+    "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+    "install": {
+      "strict": true,
+      "violations": [],
+      "direction": "install",
+      "input_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "target_file": "053b259eb46512a028327ce920a27b074e57ce565ee93e45b9d75dfe8296a238",
+      "flash_sha256": "def32a326db4c9c80a477e225db731c7813b98999be6fe673d1f459e486f0745",
+      "final_ack": "73000752000127",
+      "app_entry": "0x80079ac",
+      "installed_app": "574baaaba95bb691afc2126ac44da393958c500be4dc1b0bd1cb76eb364dca48",
+      "bytes": 165888,
+      "blocks_acknowledged": 1296,
+      "pages_read_back": 81,
+      "reset": true,
+      "pending_cleared": true,
+      "bootloader_and_header_preserved": true
+    },
+    "info": [
+      [
+        "230.7",
+        108
+      ]
+    ],
+    "entries": [
+      1
+    ],
+    "loader_access": {},
+    "strict": true,
+    "code_intact": true,
+    "resets": 0,
+    "halted": null,
+    "fault": null,
+    "issues": []
+  },
+  "new_loader_references": []
+}

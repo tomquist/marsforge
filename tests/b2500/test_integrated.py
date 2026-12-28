@@ -94,11 +94,31 @@ class Combined(unittest.TestCase):
                 adaptive, _ = m.firmware.build(stock, report['options'])
                 slots, redirects = compact.layout(adaptive, target)
                 self.assertEqual(sum(n for _,n in slots),report['reclaimed_bytes'])
-                self.assertEqual(len(redirects),110)
+                self.assertFalse(report['requires_loader_match'])
+                self.assertEqual(len(redirects),12)
+                # Changes are confined to the HTTP state table and 11
+                # application model pointers. Retain the stock routines.
+                table,old,new = redirects[0]
+                self.assertEqual(new, old[:3]+old[-1:]*9)
+                self.assertEqual(len(new),12)
+                for at,old,new in redirects[1:]:
+                    dest = int.from_bytes(new,'little') - compact.FLASH
+                    source = int.from_bytes(old,'little') - compact.FLASH
+                    self.assertTrue(ota.APP <= dest < m.BASE)
+                    size = 24 if adaptive[source:source+2]==b'eu' else 912
+                    self.assertEqual(image[dest:dest+size], adaptive[source:source+size])
+                starts = ((0x1222c, 0x12730, 0x1f33c, 0x26870) if target is BASIC else
+                          (0x1243c, 0x12940, 0x1f6a4, 0x26c64))
+                for start,n in zip(starts,(350,294,396,1122)):
+                    self.assertEqual(image[start:start+n], adaptive[start:start+n])
+                # Erasing the source loader cannot change allocation or
+                # redirection choices for the application.
+                self.assertEqual(compact.layout(bytes(ota.APP)+adaptive[ota.APP:], target),
+                                 (slots, redirects))
                 for at,old,new in redirects:
                     self.assertEqual(adaptive[at:at+len(old)],old)
                     self.assertEqual(image[at:at+len(new)],new)
-                for at in (*compact.LIBRARY[target.sha256], slots[0][0], redirects[-1][0], slots[-1][0]):
+                for at in (slots[0][0], slots[4][0], redirects[-1][0], slots[-1][0]):
                     damaged = bytearray(adaptive)
                     damaged[at] ^= 1
                     with self.assertRaises(ValueError):
@@ -123,25 +143,30 @@ class IntegratedEvidence(unittest.TestCase):
         self.assertEqual(build['stock_sha256'], target.sha256)
         self.assertEqual(build['options'], json.loads(RECIPE.read_text()))
         self.assertEqual(build['extension_bytes'], 0)
+        self.assertFalse(build['requires_loader_match'])
         self.assertEqual(len(bytes.fromhex(build['loader_sha256'])), 32)
         self.assertLessEqual(build['payload_bytes'],build['reclaimed_bytes'])
         self.assertEqual(build['transfer_bytes'], m.BASE)
-        cycle = read('ota')
-        self.assertEqual(cycle['erased_bytes'], 0)
-        self.assertEqual(cycle['restore']['target_file'], target.sha256)
-        self.assertEqual(cycle['restored_sha256'], target.sha256)
-        self.assertEqual(cycle['install']['target_file'], build['sha256'])
-        self.assertEqual(cycle['install']['input_sha256'], target.sha256)
-        self.assertEqual(cycle['restore']['input_sha256'], cycle['install']['flash_sha256'])
-        for leg in ('install', 'restore'):
-            trace = cycle[leg]
-            self.assertTrue(trace['strict'] and trace['reset'] and trace['pending_cleared'])
-            self.assertTrue(trace['bootloader_and_header_preserved'])
-            self.assertFalse(trace['violations'])
-            self.assertEqual(trace['pages_read_back']*ota.PAGE, m.BASE-ota.APP)
-            self.assertEqual(trace['blocks_acknowledged']*ota.BLOCK, m.BASE-ota.APP)
         ble = read('ble')
-        self.assertEqual(cycle['marsemu'], ble['marsemu'])
+        other = LOCAL if target is BASIC else BASIC
+        for name, resident in [('ota', target), ('cross', other)]:
+            cycle = read(name)
+            self.assertEqual(cycle['marsemu'], ble['marsemu'])
+            self.assertEqual(cycle['erased_bytes'], 0)
+            self.assertEqual(cycle['restore']['target_file'], resident.sha256)
+            self.assertEqual(cycle['restored_sha256'], resident.sha256)
+            self.assertEqual(cycle['install']['target_file'], build['sha256'])
+            self.assertEqual(cycle['install']['input_sha256'], resident.sha256)
+            self.assertEqual(cycle['restore']['input_sha256'], cycle['install']['flash_sha256'])
+            for leg in ('install', 'restore'):
+                trace = cycle[leg]
+                self.assertTrue(trace['strict'] and trace['reset'] and trace['pending_cleared'])
+                self.assertTrue(trace['bootloader_and_header_preserved'])
+                self.assertFalse(trace['violations'])
+                self.assertEqual(trace['pages_read_back']*ota.PAGE, m.BASE-ota.APP)
+                self.assertEqual(trace['blocks_acknowledged']*ota.BLOCK, m.BASE-ota.APP)
+        self.assertEqual(read('cross')['install']['flash_sha256'],
+                         read('swapped')['candidate']['install']['flash_sha256'])
         self.assertEqual(ble['mcu_sha256'], build['sha256'])
         self.assertEqual(ble['ota_sha256'], build['ota_sha256'])
         self.assertTrue(ble['installed'] and ble['strict'])

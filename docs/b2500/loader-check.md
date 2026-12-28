@@ -1,7 +1,9 @@
 # Checking the installed B2500 loader
 
-The integrated HMA-1 application calls routines at fixed addresses in the
-resident loader. A normal MCU update replaces only the application. The
+The [current combined build](integrated.md) keeps its own code and data.
+This optional diagnostic is particularly relevant to earlier Marsforge
+builds that called fixed addresses in the resident loader, including
+`bf2ba87`. A normal MCU update replaces only the application. The
 loader bundled with a downloaded firmware file therefore cannot tell you
 which loader is installed. This check is read-only and never initiates
 an update. The combined profile remains emulator-only.
@@ -52,8 +54,8 @@ certify hardware safety.
 
 With Marsemu `3d018331450172459a3811da10e9a695edf0781b` and the stock
 2025 FC41D, we queried the two **stock** applications with their own and
-each other's resident loader and header. The integrated images were never
-run on a mismatched loader. The captured replies are regression fixtures
+each other's resident loader and header. This version survey used only stock applications.
+See the integrated profile for independent cross-loader tests. The captured replies are regression fixtures
 in [test_loader_check.py](../../tests/b2500/test_loader_check.py).
 
 | Stock application | Loader from V230.7 | Loader from V232.2 |
@@ -74,6 +76,6 @@ recovery mode with versions 107, 107 and 108 respectively.
 
 The offsets for V222.1 identify matching prefixes, not a supported target.
 No collision was observed for 108 in this sample. That does not prove
-uniqueness. A future loader-independent application could compute and
+uniqueness. An application with a diagnostic command could compute and
 return a digest over BLE, but installing it would itself require a first
 update. It cannot verify an untouched battery before that first update.

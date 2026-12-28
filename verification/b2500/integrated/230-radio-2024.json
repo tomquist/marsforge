@@ -2,7 +2,8 @@
   "status": "review",
   "issues": [
     "stock UART diagnostics",
-    "stock missing or mistimed plant ticks"
+    "stock missing or mistimed plant ticks",
+    "candidate missing or mistimed plant ticks"
   ],
   "seconds": 52,
   "period_ms": 100,
@@ -148,7 +149,7 @@
     "resets": 0
   },
   "candidate": {
-    "image": "fc1a2d85d2af0306aa1b8d808484ab876b3c42051a439efdc231a2e6b90c14de",
+    "image": "053b259eb46512a028327ce920a27b074e57ce565ee93e45b9d75dfe8296a238",
     "radio": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
     "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
     "edges": [
@@ -186,17 +187,17 @@
       33.2,
       34.4,
       35.5,
-      36.6,
+      36.7,
       37.8,
-      38.9,
-      40.0,
-      41.1,
-      42.3,
-      43.4,
+      39.0,
+      40.1,
+      41.2,
+      42.4,
+      43.5,
       44.6,
-      45.7,
-      46.8,
-      48.2,
+      46.0,
+      47.2,
+      48.3,
       49.8,
       50.9
     ],
@@ -205,7 +206,7 @@
     ],
     "publications": [
       [
-        49.28,
+        49.3,
         473
       ]
     ],
@@ -237,7 +238,7 @@
       },
       {
         "start": 40,
-        "elapsed": 0.4,
+        "elapsed": 0.5,
         "path": "/live",
         "status": 200,
         "valid": true,
@@ -245,19 +246,19 @@
       },
       {
         "start": 43,
-        "elapsed": 0.8,
+        "elapsed": 1.1,
         "path": "/live",
         "status": 200,
         "valid": true,
-        "body_sha256": "1e770be9306277e2c410fc28e779700e1323c0ca2684df71a515045ffdc72576"
+        "body_sha256": "4f67e7694b27b6ede4f41ac25c7ca727f419cde033e0e05317ad5629e61a3ce5"
       },
       {
         "start": 46,
-        "elapsed": 1.4,
+        "elapsed": 0.4,
         "path": "/live",
         "status": 200,
         "valid": true,
-        "body_sha256": "888afce9cc193de866453ac1e3f21fc4faf17791faf81cf681c773d44054e9fc"
+        "body_sha256": "1dbb6283a0252a2ccf5fd01486bad2dd37d69bbdb21dfcf0ef2817d1b50031e6"
       }
     ],
     "strict": true,
@@ -376,7 +377,7 @@
     },
     "samples_sha256": {
       "stock": "bc814b89565933ed707e21fed27cf4dcfb9111387ed2de39f2c16fb3caac0d46",
-      "candidate": "ee13e7a9e475f71509e6e10091bf344265a340252610369c3a952fc935c24846"
+      "candidate": "627b959200bd626bdfb48b8b7ae8b02ba60130470b2a9afc17672ba2249da485"
     },
     "checkpoints": [
       [
@@ -1265,7 +1266,7 @@
       ]
     ],
     "stock_peak_us": 0.0208,
-    "candidate_peak_us": 0.0
+    "candidate_peak_us": 0.0278
   },
   "meter": {
     "stock": {
@@ -1274,7 +1275,7 @@
     },
     "candidate": {
       "count": 25,
-      "max_gap_s": 1.6
+      "max_gap_s": 1.5
     }
   },
   "pins": {
@@ -1337,10 +1338,12 @@
       "ext_i_a": 0.0
     },
     "differences": {
-      "stock missing or mistimed plant ticks": 167
+      "stock missing or mistimed plant ticks": 167,
+      "candidate missing or mistimed plant ticks": 166
     },
     "first_s": {
-      "stock missing or mistimed plant ticks": 35.4
+      "stock missing or mistimed plant ticks": 35.4,
+      "candidate missing or mistimed plant ticks": 35.5
     },
     "sampled_sp": {
       "stock": {
@@ -1370,7 +1373,7 @@
     },
     "samples_sha256": {
       "stock": "cb2261bd788f5d706537cc8efa1e2b3042e62c6f5e51aed2609c2cde21dc8115",
-      "candidate": "ee13e7a9e475f71509e6e10091bf344265a340252610369c3a952fc935c24846"
+      "candidate": "3da3eadf2cbb2e15e211a3053baa57cc940aa390617c1c834071eaae52d01f38"
     },
     "checkpoints": [
       [
@@ -1996,7 +1999,7 @@
         ],
         [
           713.0,
-          -4.47,
+          -4.5,
           3,
           [],
           0
@@ -3069,28 +3072,28 @@
         0,
         0,
         1,
-        80
-      ],
-      [
-        1,
-        1,
-        1,
-        0,
-        80
-      ],
-      [
-        0,
-        1,
-        1,
-        0,
-        80
-      ],
-      [
-        0,
-        0,
-        0,
-        1,
         100
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        80
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        80
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        80
       ]
     ],
     "actions": [
@@ -3110,19 +3113,19 @@
         "path": "/set/2/1",
         "status": 401,
         "settings": [],
-        "elapsed": 1.0
+        "elapsed": 0.84
       },
       {
         "path": "/set/4/101",
         "status": 400,
         "settings": [],
-        "elapsed": 0.82
+        "elapsed": 0.94
       },
       {
         "path": "/set/5/1",
         "status": 400,
         "settings": [],
-        "elapsed": 0.9
+        "elapsed": 0.88
       },
       {
         "path": "/live",
@@ -3134,7 +3137,7 @@
           1,
           100
         ],
-        "elapsed": 0.9
+        "elapsed": 0.86
       },
       {
         "path": "/set/4/80",
@@ -3146,7 +3149,7 @@
           1,
           80
         ],
-        "elapsed": 0.84
+        "elapsed": 0.92
       },
       {
         "path": "/set/0/1",
@@ -3158,7 +3161,7 @@
           1,
           80
         ],
-        "elapsed": 1.0
+        "elapsed": 0.94
       },
       {
         "path": "/set/1/1",
@@ -3170,7 +3173,7 @@
           1,
           80
         ],
-        "elapsed": 0.98
+        "elapsed": 0.74
       },
       {
         "path": "/set/2/1",
@@ -3182,7 +3185,7 @@
           1,
           80
         ],
-        "elapsed": 0.98
+        "elapsed": 1.14
       },
       {
         "path": "/set/3/0",
@@ -3194,7 +3197,7 @@
           0,
           80
         ],
-        "elapsed": 0.92
+        "elapsed": 0.96
       },
       {
         "path": "/live",
@@ -3202,18 +3205,6 @@
         "settings": [
           0,
           1,
-          1,
-          0,
-          80
-        ],
-        "elapsed": 0.44
-      },
-      {
-        "path": "/live",
-        "status": 200,
-        "settings": [
-          0,
-          0,
           1,
           0,
           80
@@ -3226,7 +3217,7 @@
         "settings": [
           0,
           0,
-          0,
+          1,
           0,
           80
         ],
@@ -3239,7 +3230,7 @@
           0,
           0,
           0,
-          1,
+          0,
           80
         ],
         "elapsed": 1.24
@@ -3252,9 +3243,21 @@
           0,
           0,
           1,
+          80
+        ],
+        "elapsed": 1.4
+      },
+      {
+        "path": "/live",
+        "status": 200,
+        "settings": [
+          0,
+          0,
+          0,
+          1,
           100
         ],
-        "elapsed": 1.36
+        "elapsed": 1.24
       }
     ],
     "retries": [],
@@ -3299,10 +3302,19 @@
       36,
       37,
       38,
-      39
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
     ],
     "health": {
-      "time": 121.32,
+      "time": 116.621,
       "resets": 0,
       "fault": false,
       "halted": null,
