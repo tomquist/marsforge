@@ -2,7 +2,8 @@
 import argparse
 from pathlib import Path
 from .build import check, digest
-from .profile import SIZE, VERSIONS
+from .profile import SIZE
+from .profile.targets import PAGE_EXPORT
 
 BASE = 0x08000000
 FLASH = 0x40000
@@ -32,7 +33,7 @@ def hex_image(image, pages):
 
 def prepare(directory, backup):
     stock, patched = check(directory)
-    if digest(stock) not in VERSIONS:
+    if digest(stock) not in PAGE_EXPORT:
         raise ValueError('external page export limited to HMA-1 V230 and V232')
     if patched[0x1B0D2:0x1B0D6] != stock[0x1B0D2:0x1B0D6]:
         raise ValueError('experimental balance_status is restricted to emulation')

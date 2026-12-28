@@ -1,9 +1,12 @@
 """Marstek B2500 HMA-1 V230/V232, raw MCU flash image."""
 import re
+from struct import pack
 
-STOCK = 'c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c'
-V230 = '73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f'
-VERSIONS = {V230: 230, STOCK: 232}
+from .targets import BASIC, LOCAL, TARGETS
+
+STOCK = LOCAL.sha256
+V230 = BASIC.sha256
+VERSIONS = {sha: target.version for sha, target in TARGETS.items()}
 SIZE = 0x30000
 APP = 0x7800
 
@@ -16,7 +19,21 @@ def hostname(value, limit):
     return value.encode('ascii')
 
 
-def network(image, options, version=232):
+def _format_address(offset):
+    """Load the selected command's flash address into r1 (Thumb MOVW, MOVT)."""
+    def move(opcode, value):
+        # T3 immediate split into imm4, i, imm3 and imm8.
+        first = opcode | ((value >> 1) & 0x400) | (value >> 12)
+        second = ((value & 0x700) << 4) | 0x100 | (value & 0xff)
+        return pack('<HH', first, second)
+
+    if not APP <= offset < SIZE:
+        raise ValueError('MQTT command outside application')
+    address = 0x08000000 + offset
+    return move(0xf240, address & 0xffff) + move(0xf2c0, address >> 16) + b'\x00\xbf'
+
+
+def network(image, options, mapping=LOCAL.communications):
     if 'mqtt_port' in options and 'mqtt_host' not in options:
         raise ValueError('mqtt_port requires mqtt_host')
     if 'mqtt_host' in options:
@@ -25,22 +42,20 @@ def network(image, options, version=232):
         if type(port) is not int or not 1 <= port <= 65535:
             raise ValueError('invalid MQTT port')
         # Replace the three argument loads and ADR before sprintf with
-        # MOVW r1,#0xfe00 / MOVT r1,#0x0802 / NOP. The constant format
+        # a load of the mapped string address. The constant format
         # needs no varargs. Preserve the destination load and call.
         command = b'AT+QMTOPEN=0,"' + host + b'",' + str(port).encode() + b'\r\n\0'
-        yield (0x1851e if version == 230 else 0x1876a), bytes.fromhex('ef48 b0f8263b eb4a efa1'), bytes.fromhex('4ff60061 c0f60201 00bf')
-        yield 0x2fe00, b'\xff' * len(command), command
+        yield mapping.mqtt_open, bytes.fromhex('ef48 b0f8263b eb4a efa1'), _format_address(mapping.mqtt_command)
+        yield mapping.mqtt_command, b'\xff' * len(command), command
 
     if 'http_domain' in options:
         domain = hostname(options['http_domain'], len('hamedata.com'))
         # Keep the region argument and every subsequent printf conversion.
-        for offset, prefix in [(0x2f7f8, b'%s'), (0x2f840, b'eu'), (0x2f890, b'%s'),
-                               (0x2f8e8, b'%s'), (0x2fbac, b'%s')]:
-            if offset == 0x2fbac and options.get('private_clock'):
+        for offset, prefix in zip(mapping.urls, (b'%s', b'eu', b'%s', b'%s', b'%s'), strict=True):
+            clock = offset == mapping.urls[-1]
+            if clock and options.get('private_clock'):
                 continue  # reliability.edits supplies the full URL
-            if version == 230:
-                offset -= 0x2ac
-            start = (b'AT+QHTTPCFG="url","' if offset not in (0x2fbac, 0x2f900) else b'') + b'http://' + prefix + b'.'
+            start = (b'' if clock else b'AT+QHTTPCFG="url","') + b'http://' + prefix + b'.'
             end = image.index(b"\0", offset)
             old = image[offset:end]
             if not old.startswith(start + b"hamedata.com/"):

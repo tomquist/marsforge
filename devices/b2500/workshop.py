@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from .build import build, digest, read_json, unique
 from .discovery import entity_count
-from .profile import VERSIONS
+from .profile.targets import TARGETS
 from .catalog import identify
 
 
@@ -93,21 +93,21 @@ does not change balancing or protection thresholds.</p>
 
 def page(stock):
     entry = identify(stock)
-    version = VERSIONS.get(digest(stock))
-    name = f'HMA-1 V{version}' if version else entry['name']
-    extra = '' if version != 232 else """
+    target = TARGETS.get(digest(stock))
+    name = target.name if target else entry['name']
+    extra = '' if not target or not target.native_mqtt else """
 <label>Clock timeout (10–59 s)<input name=http_timeout_s type=number min=10 max=59 placeholder=60></label>
 <label><input name=private_clock type=checkbox> Remove clock query identifiers</label>
 <label><input name=heatsink_adc type=checkbox> Include both heatsink ADC readings</label>
 <label><input name=balance_status type=checkbox> Read balance mask (emulator only)</label>"""
-    presets = ''.join(preset_form(name, label) for name, label in PRESETS.items()) if version == 232 else ''
+    presets = ''.join(preset_form(name, label) for name, label in PRESETS.items()) if target and target.native_mqtt else ''
     if presets:
         presets += '<h2>Individual patches</h2>'
     advanced = """<label>MQTT host<input name=mqtt_host maxlength=63 placeholder="Stock broker"></label>
 <label>MQTT port<input name=mqtt_port type=number min=1 max=65535 placeholder=8883></label>
 <label>Topic root<input name=mqtt_topic_root maxlength=11 placeholder="Stock topics"></label>
-<label><input name=fix_duplicate_h2 type=checkbox> Rename duplicate h2 field to h3</label>""" if version else ""
-    hint = ("A custom MQTT host defaults to port 8883." if version else
+<label><input name=fix_duplicate_h2 type=checkbox> Rename duplicate h2 field to h3</label>""" if target else ""
+    hint = ("A custom MQTT host defaults to port 8883." if target else
             "Portable profile. Use exactly 12 characters for a replacement HTTP domain. Emulator builds only.")
     return f"""<!doctype html><html lang=en><meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">

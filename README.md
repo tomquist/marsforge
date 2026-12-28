@@ -40,7 +40,7 @@ Open the [version explorer](verification/b2500/v4/index.html) locally after clon
 
 ## Build a B2500 bundle
 
-Supply your own original firmware. The portable recipe changes the MQTT keepalive and BLE advertising interval. Review the plan before building. Use a fresh output directory for each build.
+Supply your own original firmware. The [firmware profile](docs/b2500/firmware-profiles.md) determines which options and recipes appear in `inspect`. The portable recipe changes the MQTT keepalive and BLE advertising interval. Review the plan before building. Use a fresh output directory for each build.
 
 ```sh
 export B2500_STOCK=/path/to/stock.bin

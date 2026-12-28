@@ -205,7 +205,7 @@ This is B2500 hardware v2, Marsemu profile b2500-v3. The app starts at
 offset 0x7800. The bootloader stays intact. The builder updates the
 little-endian complemented byte sum at 0x7004 over 0x7800 through EOF.
 The MQTT edit loads the constant command at 0x0802FE00 into the formatter
-at 0x1876A (V232) or 0x1851E (V230). The original destination and call remain. See [profile.py](../../devices/b2500/profile.py)
+at 0x1876A (V232) or 0x1851E (V230). The original destination and call remain. See [profile bindings](../../devices/b2500/profile/)
 and [communication settings](features.md). Each new patch supplies the
 offset, expected bytes and same-length replacement. Add a profile with
 independently verified offsets, layout and tests for another build.

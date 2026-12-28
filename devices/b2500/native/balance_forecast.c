@@ -4,9 +4,6 @@
 
 extern int cells(char *), format(char *, const char *, ...);
 extern unsigned length(const char *);
-#define CACHE ((volatile const uint8_t *)0x200089c0) /* SCONF1..TR */
-#define PACK  ((volatile const uint8_t *)0x2000abef) /* main battery */
-#define ALERT (*(volatile const uint16_t *)0x0802edfe)
 #define SECTION(name) __attribute__((section(".balance_forecast." #name)))
 
 #ifdef DETAIL

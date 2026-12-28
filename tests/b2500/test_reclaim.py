@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from devices.b2500 import build, reclaim
+from devices.b2500.profile.targets import LOCAL
 
 ROOT = Path(__file__).parents[2]
 CONTROLS = build.read_json(ROOT / 'recipes/b2500/controls.json')
@@ -55,7 +56,7 @@ class Stock(unittest.TestCase):
     def setUpClass(cls):
         cls.stock = Path(STOCK).read_bytes()
         cls.controls = build.build(cls.stock, CONTROLS)[0]
-        changes = build.detailed(cls.stock, 232, CONTROLS)
+        changes = build.detailed(cls.stock, LOCAL, CONTROLS)
         changes.extend(reclaim.edits(cls.stock, OPTIONS))
         cls.image = build.apply(cls.stock, changes)
 

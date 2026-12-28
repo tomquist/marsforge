@@ -6,8 +6,10 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from devices.b2500.profile.targets import LOCAL
+
 ROOT = Path(__file__).resolve().parents[1] / 'devices/b2500/native'
-OUTPUT = ROOT / 'discovery.json'
+OUTPUT = ROOT / 'objects' / LOCAL.binding.name
 
 
 def check_clock():
@@ -25,47 +27,42 @@ def check_clock():
                 raise ValueError(f'embedded clock {section} differs from assembly')
 
 
-def generate(controls=False, extended=False, detail=False, live=False):
+def generate(controls=False, extended=False, detail=False, live=False, *, target=LOCAL):
+    if not target.native_mqtt:
+        raise ValueError('no reviewed native MQTT binding')
     with tempfile.TemporaryDirectory() as work:
         elf = Path(work) / 'discovery.elf'
-        sources = ['discovery.c', 'discovery.ld']
-        linker = 'discovery.ld'
-        extra = []
-        if live:
-            detail = True
-        if detail:
-            extended = True
-        if extended:
-            controls = True
-            sources.extend(['balance_forecast.c', 'balance_forecast.ld'])
-            extra = ['-DEXTENDED', 'balance_forecast.c']
-            if detail:
-                extra.append('-DDETAIL')
-            linker = Path(work)/'extended.ld'
-            linker.write_text((ROOT/'discovery.ld').read_text().replace(' .task 0x', '''
- INCLUDE balance_forecast.ld
- .telemetry 0x080146bc : { *(.telemetry) }
- .extension 0x0802ee00 : { *(.extension) *(.extra) }
- .task 0x'''))
-        if live:
-            sources.append('policy.c')
-            extra.extend(['-DLIVE','policy.c'])
-            linker.write_text(linker.read_text().replace(' .task 0x', '''
- stock_number = 0x08007b8f;
- .policy 0x0801454c : { *(.policy_read) . = 68; *(.policy_code) }
- .policy_ui 0x08014c48 : { *(.policy_ui) *(.policy_data) }
- .task 0x'''))
+        header = f'bindings/{target.binding.name}.h'
+        script = f'bindings/{target.binding.name}.ld.S'
+        sources = ['discovery.c', header, script]
+        linker = Path(work)/'firmware.ld'
+        defines = []
+        extra = ['-include', header]
         names = ['config', 'commands', 'table', 'task']
         if live:
+            detail = True
+            sources.append('policy.c')
+            extra.append('policy.c')
+            defines.append('-DLIVE')
             names.extend(['policy', 'policy_ui'])
+        if detail:
+            extended = True
+            defines.append('-DDETAIL')
+        if extended:
+            controls = True
+            sources.append('balance_forecast.c')
+            extra.append('balance_forecast.c')
+            defines.append('-DEXTENDED')
+            names.extend(['balance_forecast', 'extension', 'telemetry'])
         if controls:
             names.extend(['settings', 'render'])
-            extra.extend(['-DCONTROLS', '-Wl,--defsym,controls_build=1'])
-        if extended:
-            names.extend(['balance_forecast', 'extension', 'telemetry'])
+            defines.append('-DCONTROLS')
+            extra.append('-Wl,--defsym,controls_build=1')
+        subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *defines,
+                        script, '-o', linker], cwd=ROOT, check=True)
         subprocess.run(['arm-none-eabi-gcc', '-mcpu=cortex-m4', '-mthumb', '-Os',
                         '-ffreestanding', '-fno-builtin', '-nostdlib', '-T', linker,
-                        *extra, 'discovery.c', '-o', elf], cwd=ROOT, check=True)
+                        *defines, *extra, 'discovery.c', '-o', elf], cwd=ROOT, check=True)
         sections = {}
         for name in names:
             path = elf.with_suffix('.' + name)
@@ -75,8 +72,9 @@ def generate(controls=False, extended=False, detail=False, live=False):
             if not data:
                 raise ValueError(f'empty section {name}')
             sections[name] = data.hex()
-        return dict(sources={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                             for p in (ROOT / name for name in sources)}, sections=sections)
+        return dict(target=target.sha256,
+                    sources={name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                             for name in sources}, sections=sections)
 
 
 if __name__ == '__main__':
@@ -84,8 +82,8 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true', help='update the bundled sections for review')
     args = parser.parse_args()
     check_clock()
-    for name in ('discovery', 'controls', 'adaptive', 'cell_diagnostics', 'live_control'):
-        output = OUTPUT.with_name(name + '.json')
+    for name in LOCAL.binding.hashes:
+        output = OUTPUT / (name + '.json')
         generated = generate(name != 'discovery', name == 'adaptive', name == 'cell_diagnostics', name == 'live_control')
         if args.write:
             output.write_text(json.dumps(generated, indent=2) + '\n')

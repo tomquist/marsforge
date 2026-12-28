@@ -2,9 +2,6 @@
  * topic and payload length. Preserve ordinary commands via stock atoi. */
 #include <stdint.h>
 #define CODE __attribute__((section(".policy_code")))
-#define SESSION (*(volatile uint32_t *)0x2000e3a8)
-#define DEFAULTS (*(volatile const uint32_t *)0x0802f020)
-#define SIZE (*(volatile const uint16_t *)0x20007d20)
 extern int stock_number(const char *);
 
 /* Return target and deadband in the same halfword order as recipe flash.

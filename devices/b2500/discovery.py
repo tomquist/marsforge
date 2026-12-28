@@ -4,14 +4,10 @@ import ipaddress
 import json
 
 from core.bundles import digest
+from .profile.targets import LOCAL
 from . import balance, local_json, sensors
 
 NATIVE = Path(__file__).with_name('native')
-SECTIONS_SHA = '5308565ff3171e90d77adadfe9335f77b764502444ccd9ef315d4766a9bfea60'
-CONTROLS_SHA = '08fe9a3571338865adadbd39b141915d5f2e08108936925ccecbe3e6e4bcb988'
-ADAPTIVE_SHA = 'f13153274e4fa92948e14dd674d684e1f9901dae92906e9d77880fff821e52c1'
-DETAIL_SHA = '67e16ace1338a80ed29d2e8498ee472b81a44e14fceb8225582c7963b2b705ec'
-LIVE_SHA = 'c3e536ad7b8ce73d0f13326fbec427428e7bd4a5ccf5f3d702e4df5c23315dba'
 KEYS = {'mqtt_controls', 'mqtt_discovery', 'mqtt_publish_interval_s'}
 QUIET_BASE = 0x2EF4C
 
@@ -55,21 +51,26 @@ def local_broker(host):
                for network in ('192.168.0.0/16', '172.16.0.0/12', '10.0.0.0/8'))
 
 
-def sections(controls=False, extended=False, detail=False, live=False):
+def sections(controls=False, extended=False, detail=False, live=False, *, target=LOCAL):
     if live:
-        name, expected = 'live_control', LIVE_SHA
+        name = 'live_control'
     elif detail:
-        name, expected = 'cell_diagnostics', DETAIL_SHA
+        name = 'cell_diagnostics'
     elif extended:
-        name, expected = 'adaptive', ADAPTIVE_SHA
+        name = 'adaptive'
     elif controls:
-        name, expected = 'controls', CONTROLS_SHA
+        name = 'controls'
     else:
-        name, expected = 'discovery', SECTIONS_SHA
-    raw = (NATIVE / f'{name}.json').read_bytes()
-    if digest(raw) != expected:
+        name = 'discovery'
+    if not target.native_mqtt:
+        raise ValueError('no reviewed native MQTT binding')
+    binding = target.binding
+    raw = (NATIVE / 'objects' / binding.name / f'{name}.json').read_bytes()
+    if digest(raw) != binding.hashes.get(name):
         raise ValueError('unrecognized discovery build')
     data = json.loads(raw)
+    if data['target'] != target.sha256:
+        raise ValueError('native code linked for a different firmware')
     for name in data['sources']:
         if digest((NATIVE / name).read_bytes()) != data['sources'][name]:
             raise ValueError('discovery source and bundled sections differ')
@@ -77,6 +78,8 @@ def sections(controls=False, extended=False, detail=False, live=False):
 
 
 def edits(image, options):
+    if digest(image) != LOCAL.sha256:
+        raise ValueError('discovery hooks do not match stock image')
     if (options.get('mqtt_discovery') is not True or options.get('local_json') is not True
             or options.get('mqtt_topic_root') != 'marsforge' or options.get('http_domain') != 'home.arpa'
             or not local_broker(options.get('mqtt_host'))):

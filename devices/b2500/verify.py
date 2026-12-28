@@ -170,8 +170,9 @@ def strict_delta(before, after):
 def compare(stock, candidate, options):
     if build(stock, options)[0] != candidate:
         raise ValueError("candidate differs from recipe build")
-    from . import catalog, portable, profile
-    if digest(stock) not in profile.VERSIONS:
+    from . import catalog, portable
+    from .profile.targets import TARGETS
+    if digest(stock) not in TARGETS:
         return portable.compare(stock, candidate, catalog.identify(stock), options)
     with ProcessPoolExecutor(max_workers=2) as pool:
         strict = 'reclaim_flash' in options

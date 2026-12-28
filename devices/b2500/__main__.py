@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .build import activate, build, check, digest, read_json, save
+from .build import activate, build, check, digest, inspect, read_json, save
 
 
 def main(argv=None, *, prog=None):
@@ -20,11 +20,7 @@ def main(argv=None, *, prog=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'inspect':
-            from .catalog import identify
-            from .profile import VERSIONS
-            image = args.stock.read_bytes()
-            info = identify(image)
-            print(json.dumps(dict(**info, sha256=digest(image), detailed=digest(image) in VERSIONS), indent=2))
+            print(json.dumps(inspect(args.stock.read_bytes()), indent=2))
         elif args.command in ('plan', 'build', 'trial'):
             stock = args.stock.read_bytes()
             patched, manifest = build(stock, read_json(args.recipe))

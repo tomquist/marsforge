@@ -1,5 +1,7 @@
 # B2500 version coverage
 
+See [firmware profiles](firmware-profiles.md) for per-image recipes and the MCU memory maps.
+
 Scope is the local HMA, HMB and HMJ B2500 archive. 139 paths collapse to
 99 unique files by SHA-256. See [the catalog](../../devices/b2500/catalog.json) for all
 aliases and full hashes. No filename can override a fingerprint mismatch.

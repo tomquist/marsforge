@@ -2,14 +2,6 @@
  * No interrupt, GPIO, power-management or battery-control writes. */
 #include <stdint.h>
 #define ATTR(name) __attribute__((section("." #name),used))
-#define BYTE(a) (*(volatile uint8_t *)(a))
-#define HALF(a) (*(volatile uint16_t *)(a))
-#define RAW ((char *)0x2000dfad)
-#define AT ((char *)0x2000e3ad)
-#define ID ((const char *)0x2000d826)
-/* Last nine bytes of the report buffer. Cleared on MQTT setup. */
-#define LAST HALF(0x2000e3a4)
-#define SLOT BYTE(0x2000e3a6)
 
 extern void mqtt_task(void);
 extern int format(char *, const char *, ...);
@@ -100,7 +92,6 @@ static const struct { uint8_t field; char name[22], unit[3]; } more[] ATTR(telem
     {88,"Import step cap","W"}, {89,"Spread alert level","mV"}
 };
 /* Three immutable halfwords in the recipe, including a zero policy. */
-#define SETTINGS ((volatile const uint16_t *)0x0802f020)
 #ifdef LIVE
 extern unsigned policy_read(void);
 static const char tail[] ATTR(extra) = ",6,%d,%d,%d,%d]";
@@ -123,9 +114,9 @@ static __attribute__((noinline)) void ATTR(extension) extended_runtime(char *raw
     if (n && n < 975 && raw[n-1] == ']') {
 #ifdef LIVE
         unsigned pair = policy_read();
-        format(raw+n-1,tail,pair & 65535,pair >> 16,SETTINGS[2],HALF(0x0802edfe));
+        format(raw+n-1,tail,pair & 65535,pair >> 16,SETTINGS[2],ALERT);
 #else
-        format(raw+n-1,tail,SETTINGS[0],SETTINGS[1],SETTINGS[2],HALF(0x0802edfe));
+        format(raw+n-1,tail,SETTINGS[0],SETTINGS[1],SETTINGS[2],ALERT);
 #endif
     }
 }
@@ -163,10 +154,10 @@ static __attribute__((noinline)) void ATTR(extension) extra(unsigned k) {
 
 void ATTR(task) task(void) {
     mqtt_task();
-    if (BYTE(0x20007c8e)!=1 || BYTE(0x20007c90)!=4 || BYTE(0x20007c9c) ||
-        BYTE(0x20007d2d)!=3 || BYTE(0x20007d34)!=2 || BYTE(0x20007d44) ||
-        BYTE(0x20007d03) || BYTE(0x20007da3)==9) return;
-    uint16_t now = HALF(0x20007872);
+    if (RADIO_READY!=1 || RADIO_STATE!=4 || TX_BUSY ||
+        MQTT_STATE!=3 || CLOCK_STATE!=2 || RADIO_PENDING ||
+        AT_PENDING || DISPATCH_STATE==9) return;
+    uint16_t now = TICK_MS;
     /* Leave the radio to the stock clock and meter tasks at startup.
      * Also pause before each new round of discovery after slot wrap. */
     unsigned slot = SLOT;
@@ -176,14 +167,14 @@ void ATTR(task) task(void) {
         if (age < 5000) return;
     }
     /* One frame per slot. The builder writes a 10..30 s cycle in 16 slots. */
-    uint16_t period = HALF(0x0802f7a8);
+    uint16_t period = SLOT_PERIOD;
     if (age < period) return;
     /* Yield to the shared AT dispatcher and meter send, receive and read.
      * CT002 state 8 waits 900 ms. Leave room for the transmit guard. */
-    unsigned ct = BYTE(0x20007d7e);
-    if (HALF(0x20007dbc) || HALF(0x20007dc6) || BYTE(0x20007da3)==13 ||
+    unsigned ct = METER_STATE;
+    if (AT_TIMER || METER_TIMER || DISPATCH_STATE==13 ||
         ct==5 || ct==7) return;
-    uint16_t start = HALF(0x20007d92), elapsed = now - start;
+    uint16_t start = METER_START, elapsed = now - start;
     if (ct==8 && (!start || elapsed > 740)) return;
     /* A missing meter can leave state 3 waiting for 2700 ms.
      * Reserve the first 500 ms for replies and avoid the retry edge. */
@@ -204,10 +195,10 @@ void ATTR(task) task(void) {
     /* Use the subscribed ID only for the verified default radio profile. */
     for (unsigned i=0; i<32; ++i) {
         unsigned char c = ID[i];
-        if (c != BYTE(0x2000dd35 + i)) return;
+        if (c != SUBSCRIBED_ID[i]) return;
         if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return;
     }
-    if (ID[32] || BYTE(0x2000dd55) != '/') return;
+    if (ID[32] || SUBSCRIBED_ID[32] != '/') return;
     if (n < 3) {
         unsigned kind = n==0 ? 1 : n==1 ? 13 : 16;
 #ifdef EXTENDED
@@ -251,9 +242,9 @@ void ATTR(task) task(void) {
 transmit:
 #endif
     send_line(AT);
-    BYTE(0x20007c9c)=1;
+    TX_BUSY=1;
     /* A full 500 ms busy window on every announcement starves CT polls.
      * Backdate only our own window by 399 or 400 ms. The low bit keeps
      * the timer nonzero across wrap so it cannot restart for 500 ms. */
-    HALF(0x20007c9e)=(uint16_t)(now - 400) | 1;
+    TX_START=(uint16_t)(now - 400) | 1;
 }

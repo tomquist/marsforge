@@ -7,6 +7,7 @@ import tempfile
 import struct
 import sys
 
+from .profile.targets import PAGE_EXPORT
 from . import build, catalog, ota, profile, programmer, staged, composition
 
 PAGE = programmer.PAGE
@@ -190,7 +191,7 @@ def audit(directory, *, backups=(), pages=None, installed=None, restored=None):
     checks, changed = _inspect(stock, image, manifest)
     options = manifest['options']
     risk = classify(options)
-    eligible = manifest['stock_sha256'] in profile.VERSIONS and risk != 'emulator_only'
+    eligible = manifest['stock_sha256'] in PAGE_EXPORT and risk != 'emulator_only'
     files = None
     if backups or any(x is not None for x in (pages, installed, restored)):
         _require(eligible, 'no programmer file review for this image or recipe')
