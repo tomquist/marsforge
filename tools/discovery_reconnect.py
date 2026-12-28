@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from devices.b2500.discovery import entity_count, observation_seconds
 from devices.b2500.build import check, read_json
 from devices.b2500.clock import body
 
@@ -15,8 +16,8 @@ def run(bundle):
     _, image = check(bundle)
     options = read_json(bundle/'manifest.json')['options']
     v5 = 'balance_alert_mv' in options
-    count = 52 if v5 else 35 if options.get('mqtt_controls') else 29
-    duration = 75 + (4 if v5 else 3) * options.get('mqtt_publish_interval_s', 10)
+    count = entity_count(options)
+    duration = 40 + observation_seconds(options)
     net = Network()
     net.fake_cloud = False
     net.add_http_rule(r'^http://eu\.home\.arpa/app/neng/getDateInfoeu\.php\?clock=1$',

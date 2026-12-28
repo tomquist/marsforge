@@ -111,11 +111,21 @@ static __attribute__((noinline)) void ATTR(extension) v5_runtime(char *raw) {
 static const char labels[][23] ATTR(extra) = {
     "Balance host mode", "Balance threshold", "Estimated balance mask", "Cell spread alert"
 };
+#ifdef DETAIL
+static const char detail_labels[][19] ATTR(extra) = {
+    "Thermal flags", "Lowest voltage", "Highest voltage", "Est. balance count"
+};
+#endif
 static __attribute__((noinline)) void ATTR(extension) extra(unsigned k) {
     if (k < 35) {
         control(k);
         return;
     }
+#ifdef DETAIL
+    if (k >= 52)
+        sensor_config(k,detail_labels[k-52],13,k+3,(k==53 || k==54)?"mV":"");
+    else
+#endif
     if (k < 39)
         sensor_config(k,labels[k-35],13,k+16,k==36?"mV":"");
     else
@@ -155,7 +165,9 @@ void ATTR(task) task(void) {
     LAST = age > period + 450 ? now : last + period;
     SLOT = slot + 1;  /* wraps at 256 for periodic rediscovery */
     unsigned n = slot % 16;
-#ifdef V5
+#ifdef DETAIL
+    if (n >= 3 && slot >= 71) return;
+#elif defined(V5)
     if (n >= 3 && slot >= 64) return;
 #else
     if (n >= 3 && slot >= 48) return;

@@ -26,6 +26,8 @@ def unpack(line):
         keys = CELLS + ["bal", "bstat"]
     elif row[0] == 13 and len(row) == 51 + len(v5balance.FIELDS):
         keys = CELLS + ["bal", "bstat", *v5balance.FIELDS]
+    elif row[0] == 13 and len(row) == 51 + len(v5balance.FIELDS) + len(v5balance.DETAIL):
+        keys = CELLS + ["bal", "bstat", *v5balance.FIELDS, *v5balance.DETAIL]
     if not keys or len(row) != len(keys) + 1:
         raise ValueError("unknown report or invalid length")
     return dict(zip(keys, row[1:]))

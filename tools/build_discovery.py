@@ -25,16 +25,20 @@ def check_clock():
                 raise ValueError(f'embedded clock {section} differs from assembly')
 
 
-def generate(controls=False, v5=False):
+def generate(controls=False, v5=False, detail=False):
     with tempfile.TemporaryDirectory() as work:
         elf = Path(work) / 'discovery.elf'
         sources = ['discovery.c', 'discovery.ld']
         linker = 'discovery.ld'
         extra = []
+        if detail:
+            v5 = True
         if v5:
             controls = True
             sources.extend(['v5balance.c', 'v5balance.ld'])
             extra = ['-DV5', 'v5balance.c']
+            if detail:
+                extra.append('-DDETAIL')
             linker = Path(work)/'v5.ld'
             linker.write_text((ROOT/'discovery.ld').read_text().replace(' .task 0x', '''
  INCLUDE v5balance.ld
@@ -68,9 +72,9 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true', help='update the bundled sections for review')
     args = parser.parse_args()
     check_clock()
-    for name in ('discovery', 'controls', 'v5'):
+    for name in ('discovery', 'controls', 'v5', 'v52'):
         output = OUTPUT.with_name(name + '.json')
-        generated = generate(name != 'discovery', name == 'v5')
+        generated = generate(name != 'discovery', name == 'v5', name == 'v52')
         if args.write:
             output.write_text(json.dumps(generated, indent=2) + '\n')
         elif json.loads(output.read_text()) != generated:

@@ -1,0 +1,28 @@
+[
+  {
+    "strict": true,
+    "violations": [],
+    "direction": "power cut",
+    "blocks": 144,
+    "page_count": 9,
+    "flash_sha256": "2c8cc9e6ee23694e1e0f4e3a3190c7fa18d6828d4087f6d5ea8900ad1e9d6436",
+    "pending": 2
+  },
+  {
+    "strict": true,
+    "violations": [],
+    "direction": "recover",
+    "input_sha256": "2c8cc9e6ee23694e1e0f4e3a3190c7fa18d6828d4087f6d5ea8900ad1e9d6436",
+    "target_file": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "flash_sha256": "4d8a837bdece05b420662cf06b0f8ac90b1c45e96dcbe93df26759caa3edc346",
+    "final_ack": "73000752000127",
+    "app_entry": "0x80079ac",
+    "installed_app": "641745082e4b86e20777a80f2896591361d64de411011f994d8f49829d99733a",
+    "bytes": 165888,
+    "blocks_acknowledged": 1296,
+    "pages_read_back": 81,
+    "reset": true,
+    "pending_cleared": true,
+    "bootloader_and_header_preserved": true
+  }
+]

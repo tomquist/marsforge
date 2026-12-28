@@ -42,6 +42,14 @@ class NativeV5(unittest.TestCase):
             self.assertEqual(json.loads(z.read('recipe.json')), RECIPE)
         with self.assertRaises(ValueError):
             workshop.bundle(stock, urlencode(dict(fields, preset='v5', mqtt_topic_root='x')))
+        for preset in ('v51', 'v52'):
+            options = build.read_json(ROOT / f'recipes/b2500/{preset}.json')
+            form = urlencode(dict(fields, preset=preset, default_schedule_w=100))
+            with ZipFile(BytesIO(workshop.bundle(stock, form))) as z:
+                self.assertEqual(z.read('patched.bin'), build.build(stock, options)[0])
+                self.assertEqual(json.loads(z.read('recipe.json')), options)
+            with self.assertRaises(ValueError):
+                workshop.bundle(stock, urlencode(dict(fields, preset=preset)))
         for option in [dict(balance_alert_mv=0), dict(mqtt_controls=False), dict(reclaim_flash=1),
                        dict(grid_import_w=101), dict(grid_ramp_w=1), dict(local_json=False),
                        dict(mqtt_host='x'*40 + '.test')]:

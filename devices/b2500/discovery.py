@@ -7,10 +7,34 @@ from core.bundles import digest
 from . import balance, local_json, sensors
 
 NATIVE = Path(__file__).with_name('native')
-SECTIONS_SHA = '694555f5a2961a20148b4df5a887c88bde548cd5ac2fb9c1348a6f9f7c2d04a3'
-CONTROLS_SHA = '1039ff438b016ff859cadeb31b1263a92def369228d1a717d997faf47beb539e'
-V5_SHA = 'a6a6ff163623caffaa16521c9a95bf6f8db4a82f4a3b11b04041530b09a79d17'
+SECTIONS_SHA = '5dfd1ca7e6a0b200dfe027fd0979f49fb4db126066afbabcdddcdb0c2eff0783'
+CONTROLS_SHA = '059229d3c6b2faed7e4049aad790b03557937858e13a60bc2e326c36300255fb'
+V5_SHA = 'ef9707234e7ae1dac6bfc6cc51931247302c2f9d734379f243590532a169bec3'
+DETAIL_SHA = '79e7d5536848027d484f8eac6145b4d35f85692bbf7a040db212d60280038aaf'
 KEYS = {'mqtt_controls', 'mqtt_discovery', 'mqtt_publish_interval_s'}
+QUIET_BASE = 0x2EF4C
+
+
+def entity_count(options):
+    if options.get('balance_detail'):
+        return 56
+    if 'balance_alert_mv' in options:
+        return 52
+    return 35 if options.get('mqtt_controls') else 29
+
+
+def observation_seconds(options):
+    # The accounting guard can defer the final announcements into a fifth cycle.
+    cycles = 4 if 'balance_alert_mv' in options else 3
+    if options.get('balance_detail') or options.get('quiet_discovery'):
+        cycles = 5
+    return 35 + cycles * options.get('mqtt_publish_interval_s', 10)
+
+
+def entry(options):
+    if not options.get('quiet_discovery'):
+        return 0x2F940
+    return 0x2EFC0 if options.get('balance_detail') else QUIET_BASE
 
 
 def local_broker(host):
@@ -26,9 +50,17 @@ def local_broker(host):
                for network in ('192.168.0.0/16', '172.16.0.0/12', '10.0.0.0/8'))
 
 
-def sections(controls=False, v5=False):
-    raw = (NATIVE / ('v5.json' if v5 else 'controls.json' if controls else 'discovery.json')).read_bytes()
-    if digest(raw) != (V5_SHA if v5 else CONTROLS_SHA if controls else SECTIONS_SHA):
+def sections(controls=False, v5=False, detail=False):
+    if detail:
+        name, expected = 'v52', DETAIL_SHA
+    elif v5:
+        name, expected = 'v5', V5_SHA
+    elif controls:
+        name, expected = 'controls', CONTROLS_SHA
+    else:
+        name, expected = 'discovery', SECTIONS_SHA
+    raw = (NATIVE / f'{name}.json').read_bytes()
+    if digest(raw) != expected:
         raise ValueError('unrecognized discovery build')
     data = json.loads(raw)
     for name in data['sources']:
@@ -48,7 +80,7 @@ def edits(image, options):
     controls = options.get('mqtt_controls', False)
     if 'mqtt_controls' in options and controls is not True:
         raise ValueError('mqtt_controls requires true')
-    code = sections(controls, 'balance_alert_mv' in options)
+    code = sections(controls, 'balance_alert_mv' in options, options.get('balance_detail'))
     if controls:
         # Skip only the now-unused varargs preparation for local=1. The
         # destination, literal pool, sprintf and continuation stay in place.
@@ -61,7 +93,7 @@ def edits(image, options):
     # Reserve the last nine bytes of the 1 KiB formatter buffer. The stock
     # MQTT setup clears the full buffer, restarting the schedule on reconnect.
     yield 0x1B56A, bytes.fromhex('4ff48061'), bytes.fromhex('40f2f731')
-    yield 0xEDBA, bytes.fromhex('0bf073ff'), balance._call(0xEDBA, 0x2F940)
+    yield 0xEDBA, bytes.fromhex('0bf073ff'), balance._call(0xEDBA, entry(options))
 
     # Replace the two shortened JSON format tails without overlapping edits.
     for offset, old, fmt in local_json.edits(image):
@@ -131,7 +163,7 @@ def check_control(item, ident, key):
                 raise ValueError('invalid switch polarity')
 
 
-def audit(events, ident, interval, controls=False, v5=False):
+def audit(events, ident, interval, controls=False, v5=False, detail=False):
     """Check actual radio publications, including retain flags and timing."""
     import re
     from .monitor import decode
@@ -162,7 +194,7 @@ def audit(events, ident, interval, controls=False, v5=False):
             group, values = decode(payload)
             frames[row[0]].append(t)
             first.setdefault(group, (payload, values))
-    count = 52 if v5 else 35 if controls else 29
+    count = 56 if detail else 52 if v5 else 35 if controls else 29
     if v5:
         for index in range(35, 39):
             item = configs.get(index, {})
@@ -174,6 +206,12 @@ def audit(events, ident, interval, controls=False, v5=False):
             if (item.get('stat_t') != f'mf/{ident}/1'
                     or item.get('val_tpl') != "{{value_json[" + str(field) + "]|default('unknown')}}"):
                 raise ValueError('missing or misdirected regulation telemetry')
+    if detail:
+        for index in range(52, 56):
+            item = configs.get(index, {})
+            if (item.get('stat_t') != f'mf/{ident}/13'
+                    or item.get('val_tpl') != "{{value_json[" + str(index+3) + "]|default('unknown')}}"):
+                raise ValueError('missing or misdirected cell details')
     if set(configs) != set(range(count)) or len({c['name'] for c in configs.values()}) != count:
         raise ValueError('missing or duplicate sensor')
     for item in configs.values():

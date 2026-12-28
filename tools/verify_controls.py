@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
+from devices.b2500.discovery import entity_count, observation_seconds
 from devices.b2500.build import check, digest, read_json
 from devices.b2500.discovery import CONTROL_FIELDS, check_control
 from devices.b2500.local_json import unpack
@@ -33,8 +34,8 @@ def trial(bundle):
         connect_house(device, House({'A': 400}))
         device.control.on('mqtt_subscribe', subs.append)
         device.control.on('mqtt_publish', publish)
-        device.run(35 + (4 if v5 else 3) * period)
-        if len(subs) != 1 or len(configs) != (52 if v5 else 35) or not reports:
+        device.run(observation_seconds(options))
+        if len(subs) != 1 or len(configs) != entity_count(options) or not reports:
             raise ValueError('incomplete discovery')
         ident = subs[0].split('/')[3]
         initial = reports[-1][1]

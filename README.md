@@ -6,6 +6,13 @@ Build and verify MCU firmware patches for Marstek and Hame energy storage system
 
 **Experimental.** Installation and rollback commands operate on local files or the emulator. Hardware deployment remains unverified. In particular, simulated interruptions during V119 update metadata writes left the controller in the loader for the full 30-second observation window.
 
+## V5.2 experimental build
+
+[Compare the V232.2 recipes](docs/b2500/v52.md). V5.2 lowers the initial
+timed schedule to 100 W, adds four native Home Assistant sensors and tracks
+per-cell balancing estimates in the simulator. The grid target cannot prevent
+export. These builds are for emulator testing only.
+
 ## V5 experimental build
 
 [HMA-1 V232.2](docs/b2500/v5.md) adds a native grid import target, cell

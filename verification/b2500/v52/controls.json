@@ -1,0 +1,54 @@
+{
+  "strict": true,
+  "sha256": "368a1933eb2dd4d139da085ac32eeca5b2ee33c446419e4bd145ba0bf8fb72cb",
+  "topic": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+  "initial": {
+    "fktc": 0,
+    "cs": 0,
+    "md": 0,
+    "tc_dis": 1,
+    "do": 100
+  },
+  "rounds": [
+    {
+      "commands": [
+        "cd=38,fktc=1",
+        "cd=17,md=1",
+        "cd=18,md=1",
+        "cd=31,touchuan_disa=0",
+        "cd=19,md=80"
+      ],
+      "readback": [
+        101.34,
+        {
+          "fktc": 1,
+          "cs": 1,
+          "md": 1,
+          "tc_dis": 0,
+          "do": 80
+        }
+      ]
+    },
+    {
+      "commands": [
+        "cd=38,fktc=0",
+        "cd=17,md=0",
+        "cd=18,md=0",
+        "cd=31,touchuan_disa=1",
+        "cd=19,md=100"
+      ],
+      "readback": [
+        115.0,
+        {
+          "fktc": 0,
+          "cs": 0,
+          "md": 0,
+          "tc_dis": 1,
+          "do": 100
+        }
+      ]
+    }
+  ],
+  "resets": 1,
+  "fault": null
+}

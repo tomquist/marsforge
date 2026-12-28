@@ -9,7 +9,12 @@ extern unsigned length(const char *);
 #define ALERT (*(volatile const uint16_t *)0x0802edfe)
 #define SECTION(name) __attribute__((section(".v5balance." #name)))
 
+#ifdef DETAIL
+static const char suffix[] SECTION(data) = ",%d,%d,%d,%d,%d,%d,%d,%d]";
+#else
 static const char suffix[] SECTION(data) = ",%d,%d,%d,%d]";
+
+#endif
 
 int SECTION(entry) v5_cells(char *raw) {
     cells(raw);
@@ -38,7 +43,16 @@ int SECTION(entry) v5_cells(char *raw) {
     if (p != raw + n - 1) return n;
     unsigned manual = (cfg >> 4) & 1;
     if (manual) predicted = host & 0x3fff;
+#ifdef DETAIL
+    unsigned thermal = PACK[0x4e] & 15;
+    if (thermal) predicted = 0;
+    unsigned count = 0;
+    for (unsigned bits = predicted; bits; bits &= bits - 1) ++count;
+    format(raw + n - 1, suffix, manual, threshold, predicted, hi - lo >= ALERT,
+           thermal, lo, hi, count);
+#else
     if (PACK[0x4e] & 0x0f) predicted = 0; /* BSTATUS2 temperature interlocks */
     format(raw + n - 1, suffix, manual, threshold, predicted, hi - lo >= ALERT);
+#endif
     return length(raw);
 }

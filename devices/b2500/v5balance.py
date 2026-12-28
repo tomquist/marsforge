@@ -1,5 +1,6 @@
 """V232.2 read-only balance forecast and configurable cell spread notification."""
 FIELDS = ('balance_host', 'balance_threshold_mv', 'balance_estimate', 'balance_alert')
+DETAIL = ('balance_thermal', 'cell_low_mv', 'cell_high_mv', 'balance_count')
 
 
 def configure(section_bytes, options):
@@ -62,7 +63,7 @@ def thermal_trial(image, seed=5):
         device.close()
 
 
-def thermal_issues(stock, candidate, alert_mv):
+def thermal_issues(stock, candidate, alert_mv, detail=False):
     """Match strict-mode evidence and check the simulated over-temperature interlock."""
     from .profile import STOCK
 
@@ -97,9 +98,12 @@ def thermal_issues(stock, candidate, alert_mv):
         errors.append('no hot or recovered report')
     for report in reports:
         data = report['fields']
-        if (len(data) != 6 or data[0] != 0 or data[2:] != [
+        if (len(data) != (10 if detail else 6) or data[0] != 0 or data[2:6] != [
                 0, 3500, report['effective'], int(report['spread'] >= alert_mv)]):
             errors.append(f"balance forecast mismatch at {report['t']}")
+        if detail and (len(data) != 10 or bool(data[6]) != bool(report['trips'])
+                       or data[8] - data[7] != report['spread'] or data[9] != report['effective'].bit_count()):
+            errors.append(f"balance details mismatch at {report['t']}")
     return errors
 
 
@@ -113,10 +117,10 @@ if __name__ == '__main__':
     parser.add_argument('bundle', type=Path)
     folder = parser.parse_args().bundle
     stock_image, candidate_image = check(folder)
-    level = read_json(folder / 'manifest.json')['options']['balance_alert_mv']
+    options = read_json(folder / 'manifest.json')['options']
     baseline = thermal_trial(stock_image)
     patched = thermal_trial(candidate_image)
-    failures = thermal_issues(baseline, patched, level)
+    failures = thermal_issues(baseline, patched, options['balance_alert_mv'], options.get('balance_detail'))
     print(json.dumps(dict(stock=baseline, candidate=patched, issues=failures), indent=2))
     if failures:
         raise SystemExit(1)

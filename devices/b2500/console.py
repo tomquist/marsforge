@@ -5,6 +5,7 @@ import cmd
 import json
 from pathlib import Path
 
+from .balance_history import BalanceHistory
 from .monitor import decode
 
 QUERIES = {'runtime': 'cd=1', 'cells': 'cd=13', 'electrical': 'cd=16', 'diagnosis': 'cd=28'}
@@ -14,11 +15,12 @@ class Console(cmd.Cmd):
     prompt = 'b2500> '
     intro = 'Offline HMA-1. Type help to see commands. Simulated state is discarded on exit.'
 
-    def __init__(self, device, house, topic):
+    def __init__(self, device, house, topic, period=10):
         super().__init__()
         self.device = device
         self.house = house
         self.topic = topic
+        self.balance = BalanceHistory(period)
         self.latest = {}
         self.telemetry = {}
         self.history = deque(maxlen=144)
@@ -30,9 +32,13 @@ class Console(cmd.Cmd):
 
     def receive(self, topic, payload):
         if self.prefix and topic.startswith(self.prefix):
+            t = round(self.device.time, 3)
+            cell_topic = topic == self.prefix + '13'
             try:
                 group, values = decode(bytes(payload).decode('ascii'))
-                t = round(self.device.time, 3)
+                if cell_topic:
+                    model = self.device.plant.afe.balancing()
+                    self.balance.record(t, values if group == 'cells' else {}, model)
                 self.telemetry[group] = dict(time=t, values=values)
                 if group == 'cells' and all(f'a{i:x}' in values for i in range(14)):
                     cells = [values[f'a{i:x}'] for i in range(14)]
@@ -45,7 +51,8 @@ class Console(cmd.Cmd):
                         self.flags[key] = values[key]
                         self.alerts.append(dict(time=t, field=key, state=values[key]))
             except ValueError:
-                pass
+                if cell_topic:
+                    self.balance.record(t, {})
         if topic == self.topic.replace('/App/', '/device/'):
             try:
                 group, values = decode(bytes(payload).decode('ascii'))
@@ -76,6 +83,10 @@ class Console(cmd.Cmd):
     def do_history(self, arg):
         """history — show up to 144 observed cell reports and 32 alarm state changes."""
         print(json.dumps(dict(cells=list(self.history), events=list(self.alerts)), indent=2))
+
+    def do_balance(self, arg):
+        """balance — estimate per-cell eligibility time and compare with the simulator."""
+        print(json.dumps(self.balance.report(round(self.device.time, 3)), indent=2))
 
     def do_plant(self, arg):
         """plant — show the simulated battery, grid and balancing registers."""
@@ -122,9 +133,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('image', type=Path)
     parser.add_argument('--strict', action='store_true', help='enable strict chip checks')
+    parser.add_argument('--period', type=int, default=10, choices=range(10, 31),
+                        help='expected cell report period in seconds for gap detection')
+    parser.add_argument('--uneven-pack', action='store_true',
+                        help='simulate a 95%% charged pack with cell 4 at 100%%')
     args = parser.parse_args()
+    settings = {}
+    if args.uneven_pack:
+        from marsemu.plant.battery import LfpPack
+        pack = LfpPack(cells_n=14, capacity_ah=50, soc=.95)
+        pack.cells[3].soc = 1
+        settings['pack'] = pack
     battery = B2500(args.image.read_bytes(), pv=[300, 300],
-                     control_kwargs={'strict': True} if args.strict else {})
+                     control_kwargs={'strict': True} if args.strict else {}, **settings)
     try:
         house = House({'A': 400})
         connect_house(battery, house)
@@ -133,8 +154,9 @@ def main():
         battery.run(40, until=lambda: bool(topics))
         if not topics:
             parser.error('no command subscription')
+        console = Console(battery, house, topics[0], args.period)
         battery.run(6)
-        Console(battery, house, topics[0]).cmdloop()
+        console.cmdloop()
     finally:
         battery.close()
 

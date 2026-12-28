@@ -13,6 +13,10 @@ FIELDS = {
     "balance_alert_mv": ("Cell spread alert level", "mV"),
     "balance_host": ("Host balance mode", ""),
     "balance_threshold_mv": ("Automatic balance threshold", "mV"),
+    "balance_thermal": ("Balance temperature flags", None),
+    "cell_low_mv": ("Main cell minimum", "mV"),
+    "cell_high_mv": ("Main cell maximum", "mV"),
+    "balance_count": ("Estimated balancing cell count", None),
     "balance_estimate": ("Estimated balance mask", None),
     "balance_alert": ("Firmware cell spread alert", ""),
     "estimated_cells": ("Estimated balance cells (1–14)", None),
@@ -148,6 +152,15 @@ def cells(data, spread_limit=None):
         values.update(balance_host=flag(host), balance_threshold_mv=threshold,
                       balance_estimate=mask, balance_alert=flag(alert))
         values["estimated_cells"] = ", ".join(str(i + 1) for i in range(14) if mask & (1 << i)) or "None"
+    if any(field in data for field in v5balance.DETAIL):
+        flags, low, high, count = (data.get(key, -1) for key in v5balance.DETAIL)
+        main = [data.get(f"a{i:x}", 0) for i in range(14)]
+        if (not 0 <= flags <= 15 or not 0 < low <= high <= 5120
+                or (min(main), max(main)) != (low, high)
+                or "balance_estimate" not in values or count != values["balance_estimate"].bit_count()
+                or (flags and count)):
+            raise ValueError("inconsistent balancing details")
+        values.update({key: data[key] for key in v5balance.DETAIL})
     if "bal" in data:
         mask = data["bal"]
         if not 0 <= mask <= 0xFFFF:

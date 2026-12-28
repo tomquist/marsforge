@@ -18,7 +18,13 @@ def bundle(stock, form):
     if 'preset' in raw:
         allowed = {'mqtt_host', 'mqtt_port', 'mqtt_publish_interval_s', 'balance_alert_mv',
                    'grid_import_w', 'grid_deadband_w', 'grid_ramp_w'}
-        if raw.pop('preset') != 'v5' or raw.keys() != allowed or any(not v for v in raw.values()):
+        preset = raw.pop('preset')
+        if preset in ('v51', 'v52'):
+            allowed.add('default_schedule_w')
+            options['quiet_discovery'] = True
+            if preset == 'v52':
+                options['balance_detail'] = True
+        if preset not in ('v5', 'v51', 'v52') or raw.keys() != allowed or any(not v for v in raw.values()):
             raise ValueError('invalid v5 settings')
         options.update(mqtt_topic_root='marsforge', http_domain='home.arpa', private_clock=True,
                        heatsink_adc=True, balance_status=True, local_json=True, mqtt_discovery=True,
@@ -26,7 +32,7 @@ def bundle(stock, form):
     for key, value in raw.items():
         if not value:
             continue
-        if key in {'mqtt_publish_interval_s', 'balance_alert_mv', 'grid_import_w',
+        if key in {'default_schedule_w', 'mqtt_publish_interval_s', 'balance_alert_mv', 'grid_import_w',
                    'grid_deadband_w', 'grid_ramp_w', 'mqtt_port', 'mqtt_keepalive_s', 'ble_advertising_units', 'http_timeout_s'}:
             value = int(value)
         elif key in {'private_clock', 'fix_duplicate_h2', 'heatsink_adc', 'balance_status'}:
@@ -44,23 +50,20 @@ def bundle(stock, form):
     return out.getvalue()
 
 
-def page(stock):
-    entry = identify(stock)
-    version = VERSIONS.get(digest(stock))
-    name = f'HMA-1 V{version}' if version else entry['name']
-    extra = '' if version != 232 else """
-<label>Clock timeout (10–59 s)<input name=http_timeout_s type=number min=10 max=59 placeholder=60></label>
-<label><input name=private_clock type=checkbox> Remove clock query identifiers</label>
-<label><input name=heatsink_adc type=checkbox> Include both heatsink ADC readings</label>
-<label><input name=balance_status type=checkbox> Read balance mask (emulator only)</label>"""
-    v5 = '' if version != 232 else """
-<details><summary>V5 · Home Assistant and adaptive power</summary>
-<p>Emulator only. This profile includes local MQTT, 47 sensors and five controls.
+def preset_form(preset, label, count):
+    schedule = '' if preset == 'v5' else """
+<label>Factory schedule (W)
+<input name=default_schedule_w type=number min=50 max=255 value=100 required>
+Applies when defaults load. Existing schedules can still export power.</label>"""
+    return f"""
+<details><summary>{label} · Home Assistant and adaptive power</summary>
+<p>Emulator only. This profile includes local MQTT, {count} sensors and five controls.
 A local clock responder is required. The import target cannot prevent export.
 Keep the archive private. It contains firmware and provisioning data.</p>
 <form action=/build method=post>
-<input name=preset type=hidden value=v5>
+<input name=preset type=hidden value={preset}>
 <section>
+{schedule}
 <label>LAN broker<input name=mqtt_host value=mqtt.home.arpa required></label>
 <label>MQTT port<input name=mqtt_port type=number min=1 max=65535 value=8883 required></label>
 <label>Reporting interval (s)<input name=mqtt_publish_interval_s type=number min=10 max=30 value=10 required></label>
@@ -71,8 +74,22 @@ Keep the archive private. It contains firmware and provisioning data.</p>
 </section>
 <p>Use zero for all three grid settings to keep stock regulation. The spread alert
 does not change balancing or protection thresholds.</p>
-<button>Download v5 simulation bundle ↓</button></form></details>
-<h2>Individual patches</h2>"""
+<button>Download {label} simulation bundle ↓</button></form></details>"""
+
+
+def page(stock):
+    entry = identify(stock)
+    version = VERSIONS.get(digest(stock))
+    name = f'HMA-1 V{version}' if version else entry['name']
+    extra = '' if version != 232 else """
+<label>Clock timeout (10–59 s)<input name=http_timeout_s type=number min=10 max=59 placeholder=60></label>
+<label><input name=private_clock type=checkbox> Remove clock query identifiers</label>
+<label><input name=heatsink_adc type=checkbox> Include both heatsink ADC readings</label>
+<label><input name=balance_status type=checkbox> Read balance mask (emulator only)</label>"""
+    v5 = ''.join(preset_form(preset, label, count) for preset, label, count in (
+        ('v52', 'V5.2', 51), ('v51', 'V5.1', 47), ('v5', 'V5', 47))) if version == 232 else ''
+    if v5:
+        v5 += '<h2>Individual patches</h2>'
     advanced = """<label>MQTT host<input name=mqtt_host maxlength=63 placeholder="Stock broker"></label>
 <label>MQTT port<input name=mqtt_port type=number min=1 max=65535 placeholder=8883></label>
 <label>Topic root<input name=mqtt_topic_root maxlength=11 placeholder="Stock topics"></label>

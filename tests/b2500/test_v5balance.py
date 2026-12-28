@@ -48,7 +48,7 @@ class BalanceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 monitor.decode(json.dumps(base + bad))
 
-    def native(self, row, cfg=0x6e, trips=0, failed=0, level=50):
+    def native(self, row, cfg=0x6e, trips=0, failed=0, level=50, detail=False):
         try:
             import unicorn as uc
             from unicorn import arm_const as a
@@ -58,7 +58,7 @@ class BalanceTests(unittest.TestCase):
         buf, sp, end = 0x2000dfad, 0x20001000, 0x0802fff0
         cpu.mem_map(0x08000000, 0x30000)
         cpu.mem_map(0x20000000, 0x10000)
-        blob = discovery.sections(v5=True)['v5balance']
+        blob = discovery.sections(v5=True, detail=detail)['v5balance']
         cpu.mem_write(0x0802ec00, v5balance.configure(blob, {'balance_alert_mv': level}))
         cpu.mem_write(0x200089c0, bytes([cfg]) + bytes(7) + bytes([175]))
         cpu.mem_write(0x2000abf0, bytes([failed]))
@@ -77,7 +77,8 @@ class BalanceTests(unittest.TestCase):
                 m.reg_write(a.UC_ARM_REG_R0, m.mem_read(buf, 1024).index(0))
             elif addr == fmt:
                 args = tuple(m.reg_read(r) for r in (a.UC_ARM_REG_R2, a.UC_ARM_REG_R3))
-                args += struct.unpack('<II', m.mem_read(m.reg_read(a.UC_ARM_REG_SP), 8))
+                size = 6 if detail else 2
+                args += struct.unpack('<' + 'I'*size, m.mem_read(m.reg_read(a.UC_ARM_REG_SP), 4*size))
                 template = bytes(m.mem_read(m.reg_read(a.UC_ARM_REG_R1), 32)).split(b'\0')[0]
                 m.mem_write(m.reg_read(a.UC_ARM_REG_R0), template % args + b'\0')
 
@@ -89,6 +90,20 @@ class BalanceTests(unittest.TestCase):
         self.assertEqual(cpu.reg_read(a.UC_ARM_REG_SP), sp)
         self.assertTrue(all(sp - 128 <= pos < sp for pos in writes))
         return json.loads(bytes(cpu.mem_read(buf, cpu.reg_read(a.UC_ARM_REG_R0))))
+
+    def test_detail(self):
+        base = frame([3540]*12 + [3500, 3300])
+        for flags in range(16):
+            row = self.native(base, trips=flags, detail=True)
+            self.assertEqual(row, base + [0, 3500, 0 if flags else 4095, 1,
+                                          flags, 3300, 3540, 0 if flags else 12])
+            self.assertEqual(monitor.decode(json.dumps(row))[1]['balance_thermal'], flags)
+        for i in range(1, 5):
+            bad = row.copy()
+            bad[-i] += 1
+            with self.assertRaises(ValueError):
+                monitor.decode(json.dumps(bad))
+        self.assertEqual(self.native(base, detail=True, failed=128), base)
 
     def test_native_boundaries(self):
         base = frame([3500]*13 + [3550], 0xc108)
