@@ -91,8 +91,9 @@ FC41D_RECOVERY=1 python -m unittest -v tests.fc41d.test_maintenance
 
 ### On-demand verification
 
-[Four full strict-mode reports](../../verification/fc41d/on-demand.json)
-use Marsemu `3d018331450172459a3811da10e9a695edf0781b`, a fixed emulator-only
+The [four full strict-mode reports](../../verification/fc41d/on-demand.json)
+cover the original integrated images at `2977fe3`. They use Marsemu
+`3d018331450172459a3811da10e9a695edf0781b`, a fixed emulator-only
 activation fixture and 396-byte BLE writes. Each radio application matched
 the intended bytes. Both device-info requests returned 92 bytes on every
 run. No unexpected MCU resets, battery protection trips, AFE CRC errors
@@ -114,22 +115,73 @@ re-entry and automatic return after a partial block and BLE disconnect.
 
 ### Normal operation comparison
 
-**Review required before hardware testing.** The 70-second strict-mode
-comparisons for [V230.7](../../verification/fc41d/normal-230.json) and
-[V232.2](../../verification/fc41d/normal-232.json) used the Marsemu radio
-model and injected PV, load, inverter, MQTT, sensor and cell faults with
-maintenance inactive. Both versions matched the stock protection trip and
-release times. Both subscribed to MQTT again and replied to all three
-telemetry requests before and after the forced disconnect.
+**Review required before hardware testing.** The [original V230.7](../../verification/fc41d/normal-230.json) and
+[V232.2](../../verification/fc41d/normal-232.json) comparisons at `2977fe3`
+showed a 0.58 s shift on PB14. The MQTT disconnect triggered radio setup.
+At 44.33 s, stock V230.7 and the original integrated V232.2 sent
+`AT+QBLEGATTSSRV` on the same scheduler pass as a charge accounting save.
+Internal flash programming stalled UART reception. Losing the response
+forced a retry. The other two images avoided that collision. This changed
+when the controller handled MQTT requests after reconnecting and shifted
+later output-enable edges.
 
-The PB14 output-enable sequence had the same 15 edges, but the largest
-shift after fault recovery was about 0.58 s on each version, over the
-0.1 s comparison limit. During MCU flash programming around 44.33 s
-Marsemu reported seven lost UART bytes on stock V230.7 and six on patched
-V232.2. The other two runs had no UART loss note. The stock V232.2 trace
-also missed the plant tick timing check at 58.2 s. The two versions
-changed in opposite directions. The cause of the timing differences is
-unresolved. No comparison thresholds were relaxed.
+The new builds coordinate accounting with the radio task. A pending
+charge save gets priority over issuing a fresh command. An accounting
+caller that yields keeps its original state and retries on a later pass.
+V230.7 also reserves one second of radio setup time after the first idle
+charge save during registration. This preserves the reconnect cadence
+without losing a response. The wait only affects foreground radio work.
+The patch does not change PB14, protection thresholds or control loops.
+
+When V230.7 queues both discharge and output saves during a command
+such as `AT+QSTAST`, the radio task reserves one 500 ms retry interval
+from the start of the command. UART receive interrupts stay active.
+Both versions defer the three accounting writes during the first 100 ms
+of an outstanding AT command. Unrelated settings writes are unchanged.
+
+Strict Marsemu `3d018331450172459a3811da10e9a695edf0781b` ran each stock
+and integrated controller for 70 seconds with maintenance inactive and
+the offline radio model. The scenario includes PV and load changes,
+inverter loss, MQTT disconnect, AFE communication faults, an open
+thermistor, cell overvoltage and a heatsink sensor fault.
+
+| MCU and report | Peak PB14 shift | UART bytes lost, stock | UART bytes lost, integrated | MQTT resubscription, both |
+| --- | ---: | ---: | ---: | ---: |
+| [V230.7](../../verification/fc41d/timing-230.json) | 1.674 ms | 7 | 0 | 53.56 s |
+| [V232.2](../../verification/fc41d/timing-232.json) | 0.134 ms | 0 | 0 | 52.14 s |
+
+All 15 PB14 edges matched in order within the original 100 ms limit.
+Both candidates matched the stock protection trips and release times,
+changed the same flash pages, answered all six telemetry requests and
+completed all 7,000 plant ticks. V230.7 passed. **V232.2 remains in
+review** because its stock run recorded 6,999 ticks, with the first
+timing discrepancy at 58.2 s. The integrated V232.2 had no flagged
+differences of its own. These comparisons cover the emulator fixture,
+not all hardware, device IDs or traffic patterns.
+
+The same scenario with builds pinned for 202512040635 to 202409090159
+also showed zero UART loss. Peak PB14 shifts were
+[1.500 ms on V230.7](../../verification/fc41d/downgrade-timing-230.json)
+and [0.133 ms on V232.2](../../verification/fc41d/downgrade-timing-232.json).
+The V230.7 downgrade build also recorded 6,999 ticks, flagged at 56.5 s.
+These are normal operation tests. The full transfers above predate
+the timing changes. Both revised 2024-to-2025 builds separately passed
+the dual-processor recovery test with a wrong key, corrupt frame,
+second activation and disconnect during a partial frame.
+
+To investigate the tick warnings we repeated both affected images and
+read `plant.m.clock.cycles` at each `_read_refs` call. Relative to the
+expected 1,440,000 cycles per tick, each trace accumulated two cycles
+of delay (13.9 ns at 144 MHz). The V230.7 downgrade gained one cycle
+each at ticks 5,640 and 5,740. Stock V232.2 gained one each at ticks
+5,814 and 5,816. Marsemu schedules each tick from the last callback,
+placing tick 7,000 just beyond the 70 s cutoff. Both repeats produced
+identical records to the first runs. The reports retain the warnings.
+
+With the MCU paths above and `FC41D_TARGET` pointing to 202512040647,
+run `FC41D_TIMING=1 python -m unittest -v tests.fc41d.test_timing`
+to rebuild using the fixed test key (bytes 0 through 15) and repeat
+the paired checks. Never use this key on hardware.
 
 To repeat the normal-operation comparison for the selected stock and
 integrated files, use the repository's differential runner from Python.

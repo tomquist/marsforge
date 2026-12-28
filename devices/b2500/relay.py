@@ -51,11 +51,15 @@ class Hooks:
     post: int
     post_call: int
     system_init: int
+    output_save: int
+    registration_pause_ms: int
 
 
 HOOKS = {
-    BASIC.sha256: Hooks(0xe824, (0x29550, 0x298fe), 0xe6ac, 0x20007c84, 0x14300, 0x13bb4, 0x221fd),
-    LOCAL.sha256: Hooks(0xea14, (0x29958, 0x29d06), 0xe89c, 0x20007c90, 0x1454c, 0x13dec, 0x225f1),
+    BASIC.sha256: Hooks(0xe824, (0x29550, 0x298fe), 0xe6ac, 0x20007c84, 0x14300, 0x13bb4, 0x221fd,
+                        0x1deda, 1000),
+    LOCAL.sha256: Hooks(0xea14, (0x29958, 0x29d06), 0xe89c, 0x20007c90, 0x1454c, 0x13dec, 0x225f1,
+                        0x1e1a2, 0),
 }
 
 
@@ -65,9 +69,10 @@ def trigger(key):
     return b'MF!:' + key.hex().upper().encode()
 
 
-def compile_relay(layout, size, root, radio, hooks=None, key=None, extra=None):
+def compile_relay(target, size, root, radio, hooks=None, key=None, extra=None):
     # Leave an inert BX LR at the retired cloud entry. All addresses below
     # are file offsets except the linker VMA and absolute Thumb pointers.
+    layout = BINDINGS[target.sha256]
     entry = FLASH + layout.cloud + 4
     defines = ''
     flags = []
@@ -82,6 +87,9 @@ def compile_relay(layout, size, root, radio, hooks=None, key=None, extra=None):
 #define STOCK_TASK {FLASH+hooks.task+1}u
 #define STOCK_IRQ {FLASH+layout.irq+1}u
 #define RADIO_RAM {hooks.state}u
+#define AT_TIMER (*(volatile uint16_t *){target.binding.telemetry.at_timer}u)
+#define REGISTRATION_PAUSE_MS {hooks.registration_pause_ms}
+#define ACCOUNT ((volatile uint8_t *){target.binding.telemetry.accounting}u)
 #define TRIGGER "{trigger(key).decode()}"
 """
     tool = 'arm-none-eabi-'
@@ -123,8 +131,9 @@ def build(stock, image, *, radio=DEFAULT_RADIO, activation=None):
     layout = BINDINGS[key]
     root, _ = chain(image)
     hooks = HOOKS[key] if activation is not None else None
-    region = reclaim.layout(BASIC if key == BASIC.sha256 else LOCAL)
-    code, symbols, payload = compile_relay(layout, len(image), root, radio, hooks, activation, region.base)
+    target = BASIC if key == BASIC.sha256 else LOCAL
+    region = reclaim.layout(target)
+    code, symbols, payload = compile_relay(target, len(image), root, radio, hooks, activation, region.base)
     site = layout.version_query
     base = hooks.post if hooks else layout.cloud
     changes = [
@@ -144,7 +153,8 @@ def build(stock, image, *, radio=DEFAULT_RADIO, activation=None):
         # Dedicated mode stays in the radio power-up substate.
         changes.append((site, bytes.fromhex('4ff4fa711aa0'),
                         _call(site, symbols['task']) + bytes.fromhex('2ae0')))
-    for at in layout.accounting:
+    sites = layout.accounting + ((hooks.output_save,) if hooks else ())
+    for at in sites:
         changes.append((at, _call(at, layout.save) + b'\0\x20', _call(at, symbols['account']) + b'\0\xbf'))
     result = apply(stock, changes)
     return result, dict(starting_radio=radio, stock_sha256=key, sha256=digest(result), ota_sha256=digest(image),

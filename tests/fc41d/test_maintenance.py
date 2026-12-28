@@ -163,7 +163,7 @@ class Activation(unittest.TestCase):
 
     def test_on_demand_layout(self):
         import shutil
-        from devices.b2500.relay import BINDINGS
+        from devices.b2500.relay import BINDINGS, HOOKS
         from devices.b2500.build import checksum
         from .test_stream import sample
 
@@ -181,7 +181,15 @@ class Activation(unittest.TestCase):
             self.assertEqual(result[0x7004:0x7008], checksum(result))
             self.assertIn(trigger(key), result)
             self.assertNotIn(key.hex(), str(manifest).lower())
-            version = BINDINGS[manifest['stock_sha256']].version_query
+            layout = BINDINGS[manifest['stock_sha256']]
+            version = layout.version_query
+            # All three callers must write back the returned state. A
+            # leftover MOVS r0,#0 would silently discard a deferred save.
+            sites = layout.accounting + (HOOKS[manifest['stock_sha256']].output_save,)
+            for site in sites:
+                self.assertNotEqual(stock[site:site+4], result[site:site+4])
+                self.assertEqual(result[site+4:site+6], bytes.fromhex('00bf'))
+                self.assertEqual(stock[site+6:site+10], result[site+6:site+10])
             self.assertEqual(result[version:version+6], stock[version:version+6])
             self.assertEqual(result, build(stock, image, activation=key)[0])
             self.assertNotEqual(result, build(stock, image, activation=bytes(16))[0])

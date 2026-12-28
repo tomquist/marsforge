@@ -12,7 +12,9 @@ enum { START, VERSION, INIT, NAME, SERVICE, WRITE_CHAR, NOTIFY_CHAR, ERASE,
 
 struct state {
     volatile uint32_t magic, offset;
-    volatile uint16_t rx, tx;
+    // The transfer buffer is idle during stock radio registration.
+    union { volatile uint16_t rx, registration_held; };
+    volatile uint16_t tx;
     volatile uint16_t since;
     volatile uint8_t phase;
     const uint8_t *volatile cursor;
@@ -34,11 +36,19 @@ struct service {
 };
 #define G (*(struct service *)(RAM+2044))
 
+static inline __attribute__((always_inline)) void reset_service(void) {
+#if REGISTRATION_PAUSE_MS
+    S.registration_held=0;
+#endif
+    S.since=0;
+    S.magic=0;
+}
+
 // Clear retained RAM on every MCU reset, then tail-call the original SystemInit.
 void startup(void) {
     G.mode=NORMAL;
     G.matched=0;
-    S.magic=0;
+    reset_service();
     CALL(SYSTEM_INIT);
 }
 
@@ -248,10 +258,42 @@ void task(void) {
     }
 }
 
-// Keep accounting pending while receiving. Flash stalls are safe mid-TX.
+// Each stock caller stores our return value back to its own state byte.
+// Leave the save pending during a short AT reply, or during maintenance
+// reception. The next foreground pass retries without masking interrupts.
+// V230.7 needs the extra flash slot for this routine.
+#define CHARGE_SAVE 4
+#define OUTPUT_SAVE 3
+#define AT_REPLY_MS 100
+#define AT_RETRY_MS 500
+#if REGISTRATION_PAUSE_MS
+EXTRA
+#endif
 unsigned account(unsigned pending) {
+#ifdef ON_DEMAND
+    uint16_t at=AT_TIMER;
+    if (G.mode==NORMAL && at && (uint16_t)(NOW-at)<AT_REPLY_MS) {
+#if REGISTRATION_PAUSE_MS
+        // V230.7 can queue both discharge and output saves in the same
+        // pass as QSTAST. Reserve one retry interval from command start
+        // while RX interrupts keep collecting the reply. Backdate the
+        // shared timer so dispatch uses the same wrap-safe elapsed check.
+        if (pending==OUTPUT_SAVE && ACCOUNT[10]==OUTPUT_SAVE && ACCOUNT[20]==OUTPUT_SAVE)
+            S.since=at-(REGISTRATION_PAUSE_MS-AT_RETRY_MS);
+#endif
+        return pending;
+    }
+#endif
     if (S.magic==MAGIC && S.phase>=VERSION && S.phase<COMPLETE &&
         !(S.phase==WRITE && S.tx>600)) return pending;
+#if REGISTRATION_PAUSE_MS
+    // Give GATT setup one quiet accounting cycle on V230.7. Repeated
+    // charge saves must not keep restarting this pause.
+    if (G.mode==NORMAL && !at && !S.registration_held && RADIO_STATE==2 && pending==CHARGE_SAVE) {
+        S.registration_held=1;
+        S.since=NOW;
+    }
+#endif
     ((void (*)(void))SAVE)();
     return 0;
 }
@@ -264,12 +306,22 @@ void dispatch(void) {
     unsigned mode=G.mode;
     unsigned age=(uint16_t)(NOW-G.at);
     if (mode==NORMAL) {
+        // Stock runs radio before accounting. Give an imminent charge
+        // save this pass unless an outstanding command needs servicing.
+        if (!AT_TIMER && ACCOUNT[0]==CHARGE_SAVE) return;
+#if REGISTRATION_PAUSE_MS
+        if (RADIO_STATE!=2) S.registration_held=0;
+        if (S.since) {
+            if ((uint16_t)(NOW-S.since)<REGISTRATION_PAUSE_MS) return;
+            S.since=0;
+        }
+#endif
         CALL(STOCK_TASK);
     } else if (mode==REQUESTED) {
         if (age<150) return;
         UART[3]&=~128u;
         POWER[5]=1u<<15;
-        S.magic=0;
+        reset_service();
         G.at=NOW;
         G.mode=OFF;
     } else if (mode==OFF) {
@@ -286,7 +338,7 @@ void dispatch(void) {
     } else if (age>=10000) {
         UART[3]&=~128u;
         POWER[5]=1u<<15;
-        S.magic=0;
+        reset_service();
         BOOT_STATE=0;
         RADIO_STATE=0;
         G.mode=NORMAL;

@@ -254,6 +254,11 @@ def health(side, record, plan, options):
     if 'strict' in record and (not record['strict'] or
                                any(not item.get('note') for item in record['diagnostics'])):
         problems.append('strict MCU diagnostic raised')
+    # Marsemu reports flash-induced overruns as informational even when
+    # a whole reply is lost. Preserve stock notes as baseline evidence.
+    if side == 'candidate' and any(v['kind'] == 'uart' and 'lost received bytes' in v['text']
+                                   for v in record.get('diagnostics', ())):
+        problems.append('UART receive overrun')
     if not record['code_intact']:
         problems.append('distribution bytes changed')
     if record['events'] != plan:

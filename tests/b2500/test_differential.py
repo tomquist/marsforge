@@ -65,6 +65,11 @@ class DifferentialTests(unittest.TestCase):
         record['replies'].extend([[56, 'runtime', []], [59, 'cells', []], [62, 'electrical', []]])
         self.assertFalse(d.health('candidate', record, plan, {}))
         self.assertTrue(d.health('candidate', record, plan, {'balance_status': True}))
+        record.update(strict=True, diagnostics=[dict(kind='uart', note=True,
+                                                    text='USART1 lost received bytes during flash')])
+        self.assertFalse(d.health('stock', record, plan, {}))
+        self.assertEqual(d.health('candidate', record, plan, {}), ['candidate: UART receive overrun'])
+        record['diagnostics'].clear()
         record['code_intact'] = False
         self.assertTrue(d.health('candidate', record, plan, {}))
 
