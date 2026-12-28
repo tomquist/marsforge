@@ -1,6 +1,14 @@
 // FC41D socket 3 in buffered mode.
 #include <stdint.h>
 #include "web.h"
+#ifndef INTEGRATED
+#define FIELD_SEPARATOR '='
+#else
+#define FIELD_SEPARATOR ','
+#endif
+#ifndef PACKET_SIZE
+#define PACKET_SIZE 2200
+#endif
 extern void system_init(void), stock_task(void), stock_irq(void), stock_byte(unsigned);
 extern int format(char *, const char *, ...), runtime(char *), cells(char *), electrical(char *);
 extern unsigned length(const char *);
@@ -13,13 +21,20 @@ struct web {
     uint8_t listening, client, used;
     uint16_t since, last, offset, total;
     const char *volatile cursor;
+#ifdef INTEGRATED
+    uint16_t subscribed;
+#if REGISTRATION_PAUSE_MS
+    uint16_t changed;
+    uint8_t outputs;
+#endif
+#endif
     uint16_t quiet, held;
 #if REGISTRATION_PAUSE_MS
     uint16_t online;
 #endif
-    char line[64], reply[1600], packet[2200], cmd[3000], raw[1536];
+    char line[64], reply[1600], packet[PACKET_SIZE], cmd[3000], raw[1536];
 };
-_Static_assert(sizeof(struct web) <= 0x2200, "web SRAM overflow");
+_Static_assert(sizeof(struct web) <= 0x2200 + PACKET_SIZE - 2200, "web SRAM overflow");
 
 // Clear all state consulted before the first transaction, including warm starts.
 void startup(void) {
@@ -29,6 +44,13 @@ void startup(void) {
     S.quiet=S.held=0;
 #endif
     S.phase=S.used=S.listening=S.pending=S.ready=S.last=0;
+#ifdef INTEGRATED
+#if REGISTRATION_PAUSE_MS
+    S.subscribed=S.changed=S.outputs=0;
+#else
+    S.subscribed=0;
+#endif
+#endif
     system_init();
 }
 static int starts(const char *p,const char *prefix) {
@@ -99,7 +121,7 @@ static void issue(unsigned phase,const char *cmd) {
 
 __attribute__((section(".tail"),noinline)) static char *field(char *dst,unsigned index) {
     const char *p=S.raw;
-    while (*p && index) if (*p++=='=') index--;
+    while (*p && index) if (*p++==FIELD_SEPARATOR) index--;
     if (*p=='-') *dst++=*p++;
     for (unsigned n=0;n<10 && *p>='0' && *p<='9';n++) *dst++=*p++;
     *dst++=',';
@@ -117,6 +139,11 @@ static void live(char *dst) {
     while (*order) dst=field(dst,*order++);
     cells(S.raw);
     for (unsigned i=1;i<=14;i++) dst=field(dst,i);
+#ifdef INTEGRATED
+    runtime(S.raw);
+    const unsigned char settings[]={84,8,21,82,13};
+    for (unsigned i=0;i<5;i++) dst=field(dst,settings[i]);
+#endif
     dst[-1]=']';
     *dst=0;
 }
@@ -127,6 +154,62 @@ static char *find(char *p,const char *s) {
     }
     return 0;
 }
+
+#ifdef INTEGRATED
+// Reuse the stock command handler and its persistence rules. Only fixed
+// templates reach it. Never pass an HTTP string into the MQTT parser.
+extern void mqtt_task(void), discovery_task(void);
+// Web clients get the next available meter gap. Stock MQTT dispatch
+// continues even when we defer publishing discovery.
+void schedule(void) {
+    // Give initial MQTT queries, clock and CT pairing a quiet interval.
+    if (MQTT_STATE!=3) S.subscribed=0;
+    else if (!S.subscribed) S.subscribed=TICK_MS;
+#if REGISTRATION_PAUSE_MS
+    // V230.7 can collide with flash saves during changes to PB14/15.
+    // Wait for four stable seconds before adding discovery traffic.
+    unsigned pins=(*(volatile uint32_t *)0x40010c0c)>>14;
+    if (S.outputs!=pins) {
+        S.outputs=pins;
+        S.changed=TICK_MS;
+    }
+#endif
+    if (S.pending || S.phase ||
+#if REGISTRATION_PAUSE_MS
+        (uint16_t)(TICK_MS-S.changed)<4000 ||
+#endif
+        (!SLOT && (uint16_t)(TICK_MS-S.subscribed)<12000)) mqtt_task();
+    else discovery_task();
+}
+extern void command(char *, unsigned);
+static int change(char *p) {
+    static const char *const fields[]={"38,fktc","17,md","18,md","31,touchuan_disa","19,md"};
+    unsigned k=*p++-'0';
+    if (k>=5 || *p++!='/') return 400;
+    unsigned value=0, digits=0;
+    while (*p>='0' && *p<='9' && digits<3) {
+        value=value*10+*p++-'0';
+        digits++;
+    }
+    if (!digits || !starts(p," HTTP/1.") || value>(k==4?100:1)) return 400;
+    if (MQTT_STATE!=3 || !SUBSCRIBED_ID[0]) return 503;
+    runtime(S.raw);
+    char before[16];
+    *field(before,((const uint8_t[]){84,8,21,82,13})[k])=0;
+    char expected[8];
+    format(expected,"%d,",value);
+    if (!starts(before,expected)) {
+        format(S.raw,"cd=%s=%d",fields[k],value);
+        format(S.cmd,"+QMTRECV: 0,0,\"marsforge/HMA-1/App/%s/ctrl\",%d,\"%s\"\r\n",
+               ID,length(S.raw),S.raw);
+        command(S.cmd,length(S.cmd));
+        runtime(S.raw);
+        *field(before,((const uint8_t[]){84,8,21,82,13})[k])=0;
+        if (!starts(before,expected)) return 409;
+    }
+    return 200;
+}
+#endif
 
 #define HEAD "HTTP/1.0 200 OK\r\nCache-Control: no-store\r\nContent-Type: "
 static void response(char *p) {
@@ -140,10 +223,27 @@ static void response(char *p) {
     } else {
         char *end=find(p,"\r\n\r\n");
         if (end) end[2]=0;
-        if (!starts(p,"GET /live HTTP/1.")) format(buf,"HTTP/1.0 404 Missing\r\n\r\n");
+#ifdef INTEGRATED
+        int write=starts(p,"POST /set/");
+        if (!write && !starts(p,"GET /live HTTP/1."))
+#else
+        if (!starts(p,"GET /live HTTP/1."))
+#endif
+            format(buf,"HTTP/1.0 404 Missing\r\n\r\n");
         else if (!end || !find(p,"\r\nAuthorization: Bearer " TOKEN "\r\n"))
             format(buf,"HTTP/1.0 401 Unauthorized\r\n\r\n");
         else {
+#ifdef INTEGRATED
+            if (write) {
+                int status=change(p+10);
+                if (status!=200) {
+                    format(buf,"HTTP/1.0 %d Rejected\r\n\r\n",status);
+                    S.total=length(buf);
+                    S.offset=0;
+                    return;
+                }
+            }
+#endif
             format(buf,HEAD "application/json\r\n\r\n");
             live(buf+length(buf));
         }
@@ -169,6 +269,9 @@ static void send_part(void) {
 // Leave energy accounting pending during the receive windows.
 unsigned account(unsigned pending) {
     uint16_t a=AT_TIMER,m=METER_TIMER;
+#ifdef INTEGRATED
+    if (TX_BUSY && (uint16_t)(TICK_MS-TX_START)<520) return pending;
+#endif
     if (S.phase || (m && (uint16_t)(TICK_MS-m)<100)) return pending;
 #if !REGISTRATION_PAUSE_MS
     // Allow the UART to drain its last socket notification before erase.
@@ -194,7 +297,11 @@ unsigned account(unsigned pending) {
 void dispatch(void) {
     unsigned phase=S.phase;
     if (phase==IDLE) {
+#if defined(INTEGRATED) && REGISTRATION_PAUSE_MS
+        if (!AT_TIMER && (ACCOUNT[0]==4 || ACCOUNT[10]==3 || ACCOUNT[20]==3)) return;
+#else
         if (!AT_TIMER && ACCOUNT[0]==4) return;
+#endif
 #if REGISTRATION_PAUSE_MS
         if (RADIO_STATE!=2) S.held=0;
         if (S.quiet) {
@@ -203,6 +310,9 @@ void dispatch(void) {
         }
 #endif
         stock_task();
+#ifdef INTEGRATED
+        if (TX_BUSY || (TX_START && (uint16_t)(TICK_MS-TX_START)<450)) return;
+#endif
         if (RADIO_STATE!=4) {
 #if REGISTRATION_PAUSE_MS
             S.online=S.pending=S.listening=0;
@@ -221,6 +331,10 @@ void dispatch(void) {
         if (!S.listening) {
 #if REGISTRATION_PAUSE_MS
             if (CLOCK_STATE!=2 && (uint16_t)(TICK_MS-S.online)<5000) return;
+#endif
+#ifdef INTEGRATED
+            // Do not steal a pending CT reply during socket setup.
+            if (METER_STATE==5 || METER_STATE==3 || DISPATCH_STATE==13) return;
 #endif
             issue(OPEN,"AT+QIOPEN=3,\"TCP LISTENER\",\"0.0.0.0\",0,80,0\r\n");
         } else {

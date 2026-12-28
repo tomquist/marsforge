@@ -17,7 +17,7 @@ REQUESTS = {28: ('/', None), 34: ('/live', KEY), 37: ('/live', '0'*32),
             40: ('/live', KEY), 43: ('/live', KEY), 46: ('/live', KEY)}
 
 
-def run(image, radio_image, web=False):
+def run(image, radio_image, web=False, scenario=None):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
     device = B2500(image, pv=[300, 300], control_kwargs=dict(
@@ -43,6 +43,8 @@ def run(image, radio_image, web=False):
     initial = cpu.flash_bytes()
     try:
         meter = connect_house(device, House({'A': 400}))
+        if scenario:
+            control.on('mqtt_publish', scenario.publish)
         control.on('mqtt_subscribe', subscribed)
         control.on('mqtt_publish', published)
         device.plant.gpiob.watchers.append(edge)
@@ -65,7 +67,7 @@ def run(image, radio_image, web=False):
                     control.mqtt_inject(topics[0], 'cd=1')
                 if web:
                     if peer and peer.closed:
-                        requests.append(check(peer, started, s))
+                        requests.append((scenario.check if scenario else check)(peer, started, s))
                         peer = None
                     if tick / 10 in REQUESTS:
                         if peer:
@@ -77,7 +79,7 @@ def run(image, radio_image, web=False):
             if not s["halted"]:
                 aligned.finish(SECONDS)
         end = cpu.flash_bytes()
-        return dict(image=sha256(image).hexdigest(), radio=sha256(radio_image).hexdigest(),
+        result = dict(image=sha256(image).hexdigest(), radio=sha256(radio_image).hexdigest(),
                     marsemu=d.revision(), integrations=aligned.data(), samples=samples, edges=edges, polls=polls,
                     subscriptions=subscriptions, publications=publications,
                     connected=bool(radio.mqtt.get(0) and radio.mqtt[0].connected),
@@ -87,6 +89,12 @@ def run(image, radio_image, web=False):
                                    if initial[i:i+2048] != end[i:i+2048]],
                     flash_warnings=sorted(cpu.bus.get('FLASH')._warned), bad_crc=s['afe']['bad_crc'],
                     fault=bool(s['last_fault']), halted=bool(s['halted']), resets=s['resets'])
+        if scenario:
+            # Freeze the paired window before intentional setting changes.
+            from copy import deepcopy
+            result = deepcopy(result)
+            scenario.controls(device, radio)
+        return result
     finally:
         device.close()
 

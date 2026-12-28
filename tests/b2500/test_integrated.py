@@ -1,0 +1,154 @@
+"""Reproduce the two emulator-only combined builds without distributing images."""
+from contextlib import redirect_stdout, redirect_stderr
+import gzip
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+from devices.b2500 import integrated as m
+from devices.b2500.__main__ import main
+from devices.b2500.build import checksum, digest
+from devices.b2500.profile.targets import BASIC, LOCAL
+
+ROOT = Path(__file__).resolve().parents[2]
+RECIPE = ROOT/'recipes/b2500/adaptive.json'
+
+
+class Combined(unittest.TestCase):
+    def test_page(self):
+        html = m.page()
+        self.assertIn(b"method:path?'POST':'GET'",html)
+        self.assertIn(b"confirm(",html)
+        self.assertIn(b"if(k==3)n=1-n",html)
+        self.assertNotIn(b'/* measurements */',html)
+        self.assertNotIn(b'http://',html)
+        self.assertLessEqual(len(gzip.compress(html)),3700)
+
+    def test_unknown(self):
+        with self.assertRaisesRegex(ValueError, 'exact'):
+            m.build(bytes(m.BASE),b'',radio='202512040635',activation=b'',token=b'',options={})
+
+    @unittest.skipUnless(shutil.which('arm-none-eabi-gcc'), 'requires ARM toolchain')
+    def test_build(self):
+        for env,target in [('B2500_V230',BASIC),('B2500_STOCK',LOCAL)]:
+            if not (os.getenv(env) and os.getenv('FC41D_TARGET')):
+                self.skipTest('requires both stocks and FC41D_TARGET')
+            stock = Path(os.environ[env]).read_bytes()
+            token = bytes(range(16))
+            activation = bytes(range(16,32))
+            with self.assertRaisesRegex(ValueError, 'separate'):
+                m.build(stock,b'',radio='202512040635',activation=token,token=token,options={})
+            with tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                key, ble, out = (folder/name for name in ['web.mfkey','ble.mfkey','image.bin'])
+                key.write_text(token.hex())
+                ble.write_bytes(activation)
+                args = ['integrated-emu',os.environ[env],str(RECIPE),os.environ['FC41D_TARGET'],
+                        str(out),'--key',str(key),'--activation-file',str(ble),
+                        '--starting-radio','202512040635']
+                with redirect_stdout(io.StringIO()) as capture:
+                    main(args)
+                image = out.read_bytes()
+                report = json.loads(capture.getvalue())
+                self.assertEqual(out.stat().st_mode & 0o777,0o600)
+                self.assertEqual(report['stock_sha256'],target.sha256)
+                self.assertEqual(report['sha256'],digest(image))
+                self.assertEqual(image[:0x7000],stock[:0x7000])
+                self.assertEqual(image[0x7004:0x7008],checksum(image[:m.BASE]))
+                self.assertEqual(len(image),m.BASE+report['extension_bytes'])
+                self.assertLessEqual(len(image),m.LIMIT)
+                self.assertEqual(gzip.decompress(image[m.BASE:m.BASE+report['html_gzip']]),m.page())
+                for secret in [token.hex(),activation.hex().upper()]:
+                    self.assertIn(secret.encode(),image[m.BASE:])
+                    self.assertNotIn(secret,capture.getvalue())
+                    self.assertNotIn(secret.encode(),m.page())
+                with redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
+                    main(args)
+
+
+class IntegratedEvidence(unittest.TestCase):
+    """Check capture integrity. A review result is never a hardware release."""
+
+    def check_version(self, version, target):
+        def read(name):
+            path = ROOT/'verification/b2500/integrated'/f'{version}-{name}.json'
+            return json.loads(path.read_text())
+
+        build = read('build')
+        self.assertEqual(build['stock_sha256'], target.sha256)
+        self.assertEqual(build['options'], json.loads(RECIPE.read_text()))
+        self.assertLessEqual(m.BASE + build['extension_bytes'], m.LIMIT)
+        ble = read('ble')
+        self.assertEqual(ble['mcu_sha256'], build['sha256'])
+        self.assertEqual(ble['ota_sha256'], build['ota_sha256'])
+        self.assertTrue(ble['installed'] and ble['strict'])
+        self.assertFalse(ble['resets'] or ble['bad_crc'] or ble['trips'])
+        self.assertEqual(ble['blocks'], (ble['bytes']+1535)//1536)
+        names = [name for time, name in ble['advertisements']]
+        self.assertEqual(names[0], names[-1])
+        self.assertEqual(names[1], 'MF_B2500')
+        self.assertTrue(all(ble['info_sizes']))
+
+        for test in ('faults', 'radio', 'radio-2024'):
+            report = read(test)
+            a, b = report['stock'], report['candidate']
+            self.assertEqual(a['image'], target.sha256)
+            self.assertEqual(b['image'], build['sha256'])
+            self.assertTrue(a['strict'] and b['strict'])
+            self.assertFalse(b['fault'] or b['resets'] or b['halted'])
+            self.assertTrue(b['code_intact'])
+            self.assertFalse(any(z['kind']=='uart' for z in b['diagnostics']))
+            if test=='radio-2024' and version=='230':
+                self.assertIn('ac_w', report['integrations']['differences'])
+                self.assertIn('ac_w', report['issues'])
+            else:
+                self.assertEqual(report['integrations']['differences'], {})
+            self.assertEqual(report['integrations']['pairs'], 10*report['seconds'])
+            self.assertEqual(report['status'], 'review' if report['issues'] else 'pass')
+            if test == 'faults':
+                self.assertEqual(report['marsemu'], ble['marsemu'])
+                self.assertEqual(len(b['replies']), 6)
+                self.assertTrue(report['pins']['PB14']['sequence_match'])
+                self.assertEqual(report['comparison']['trip_edges']['stock'],
+                                 report['comparison']['trip_edges']['candidate'])
+                if not report['pins']['PB14']['within']:
+                    self.assertIn('GPIO transition discrepancy', report['issues'])
+                continue
+            self.assertEqual(b['radio'], ble['radio_sha256' if test=='radio' else 'ota_sha256'])
+            self.assertEqual(b['marsemu'], ble['marsemu'])
+            self.assertEqual([x['status'] for x in b['requests'] if x['valid']],
+                             [200,200,401,200,200,200])
+            self.assertEqual(b['requests'][0]['body_sha256'], digest(m.page()))
+            control = report['controls']
+            self.assertEqual(set(map(int,control['configs'])), set(range(52)))
+            actions = control['actions']
+            self.assertEqual([x['status'] for x in actions[1:4]], [401,400,400])
+            self.assertEqual(actions[0]['settings'], actions[4]['settings'])
+            self.assertEqual(actions[0]['settings'], actions[-1]['settings'])
+            self.assertIn(actions[9]['settings'], control['states'])
+            self.assertEqual({x['path'].split('/')[2] for x in actions[5:10]
+                              if x['status']==200}, set('01234'))
+            for index in control['retries']:
+                self.assertIn(f'MQTT readback {index}', report['issues'])
+
+        before, after = read('stock-meter'), read('meter')
+        self.assertEqual(before['image'], target.sha256)
+        self.assertEqual(after['image'], build['sha256'])
+        self.assertEqual(after['revision'], ble['marsemu'])
+        for key in ('uid','seed','scenario','revision'):
+            self.assertEqual(before[key],after[key])
+        self.assertTrue(before['strict'] and after['strict'])
+        self.assertFalse(after['resets'] or after['fault'] or after['balance_writes'])
+        self.assertEqual(after['readback'][-1][1:], ['1','3'])
+        self.assertEqual(len(after['configs']), 52)
+        self.assertLessEqual(abs(after['samples'][-1]['grid_w']-build['options']['grid_import_w']),5)
+
+    def test_v230(self):
+        self.check_version('230', BASIC)
+
+    def test_v232(self):
+        self.check_version('232', LOCAL)

@@ -1,0 +1,68 @@
+<style>
+select,#depth{background:#243c49;color:white;border:1px solid #45606c;border-radius:8px;padding:10px;font:inherit;max-width:70%}
+#edit{display:flex;justify-content:space-between;gap:12px}
+#toggle,#depth{flex:1}
+#apply{font-weight:bold;min-width:80px}
+#result{color:#61e5bc}
+</style>
+<article id=panel hidden>
+<b>Power settings</b>
+<p>Changes apply immediately. Routing and feed-in persist after reboot. Only allow export where permitted.</p>
+<div><label for=setting>Setting</label>
+<select id=setting><option>Full battery passthrough<option>Charge first<option>Adaptive power<option>Surplus feed-in<option>Discharge depth</select></div>
+<p id=current></p>
+<form id=edit><select id=toggle><option value=0>Off<option value=1>On</select>
+<input id=depth type=number min=0 max=100 step=1 required disabled hidden placeholder="%">
+<button id=apply>Apply</button></form>
+<p id=result role=status></p>
+</article>
+<script>
+let values,busy=false
+function refresh(reset){
+ let k=setting.selectedIndex,n=values[k]
+ if(k==3)n=1-n
+ current.textContent='Current: '+(k==4?n+'%':n?'On':'Off')
+ toggle.hidden=k==4
+ depth.hidden=depth.disabled=k!=4
+ if(reset){toggle.value=n;depth.value=n}
+}
+setting.onchange=()=>{result.textContent='';refresh(true)}
+edit.onsubmit=e=>{
+ e.preventDefault()
+ let k=setting.selectedIndex,n=+(k==4?depth.value:toggle.value)
+ if(!busy&&confirm('Apply '+setting.selectedOptions[0].text+' = '+(k==4?n+'%':n?'On':'Off')+'?'))
+  poll('/set/'+k+'/'+(k==3?1-n:n))
+}
+let timer,key=location.hash.slice(1)
+history.replaceState(null,'','/')
+t.onsubmit=e=>{e.preventDefault();key=w.value.trim();w.value='';poll()}
+async function poll(path){
+ if(busy)return
+ clearTimeout(timer)
+ s.className=''
+ t.hidden=/^[a-f0-9]{32}$/.test(key)
+ if(!t.hidden){panel.hidden=true;return s.textContent='Locked'}
+ busy=true;apply.disabled=true
+ setting.disabled=toggle.disabled=!!path
+ if(path)result.textContent='Saving…'
+ s.textContent='Syncing'
+ try{
+  let res=await fetch(path||'/live',{method:path?'POST':'GET',headers:{Authorization:'Bearer '+key},cache:'no-store',signal:AbortSignal.timeout(8000)})
+  if(res.status==401){key='';s.textContent='Locked';panel.hidden=true;t.hidden=false;return}
+  let [q,u,j,x,y,h,k,...c]=await res.json()
+  if(!res.ok||c.length!=19||![q,u,j,x,y,h,k,...c].every(Number.isFinite))throw 0
+  let reset=!values||!!path
+  values=c.splice(14)
+  panel.hidden=false;refresh(reset)
+  if(path)result.textContent='Confirmed by device'
+  /* measurements */
+ }catch{
+  s.textContent=path?'Write unconfirmed':'Offline'
+  result.textContent='Check current value before retrying'
+ }finally{
+  busy=false;apply.disabled=setting.disabled=toggle.disabled=false
+  if(key)timer=setTimeout(poll,10000)
+ }
+}
+poll()
+</script>

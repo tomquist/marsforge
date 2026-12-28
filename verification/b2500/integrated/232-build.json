@@ -1,0 +1,28 @@
+{
+  "scope": "Marsemu only",
+  "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+  "sha256": "72ba2fd2b58c9435ab22bf34915a8ad583d4d80d8b41c2c9aa4f22db2ab16e62",
+  "adaptive_sha256": "a948c61d8cc1777a839ddff3fe9724a00f3f60b350ae457839a893d128073e28",
+  "starting_radio": "202512040635",
+  "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+  "extension_bytes": 8572,
+  "html_gzip": 2477,
+  "options": {
+    "mqtt_host": "mqtt.home.arpa",
+    "mqtt_port": 8883,
+    "mqtt_topic_root": "marsforge",
+    "http_domain": "home.arpa",
+    "private_clock": true,
+    "heatsink_adc": true,
+    "balance_status": true,
+    "local_json": true,
+    "mqtt_controls": true,
+    "mqtt_discovery": true,
+    "mqtt_publish_interval_s": 10,
+    "reclaim_flash": true,
+    "balance_alert_mv": 50,
+    "grid_import_w": 30,
+    "grid_deadband_w": 0,
+    "grid_ramp_w": 0
+  }
+}

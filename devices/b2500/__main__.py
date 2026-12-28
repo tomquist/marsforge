@@ -14,6 +14,14 @@ def main(argv=None, *, prog=None):
     web.add_argument('stock', type=Path)
     web.add_argument('image', type=Path)
     web.add_argument('--key', required=True, type=Path)
+    combined = commands.add_parser('integrated-emu', help='extended Marsemu image only, incompatible with stock OTA')
+    combined.add_argument('stock', type=Path)
+    combined.add_argument('recipe', type=Path)
+    combined.add_argument('radio_image', type=Path, help='pinned FC41D update target')
+    combined.add_argument('image', type=Path)
+    combined.add_argument('--starting-radio', required=True)
+    combined.add_argument('--activation-file', required=True, type=Path)
+    combined.add_argument('--key', required=True, type=Path)
     for name in ('plan', 'build', 'trial'):
         cmd = commands.add_parser(name)
         cmd.add_argument('stock', type=Path)
@@ -29,11 +37,18 @@ def main(argv=None, *, prog=None):
             import secrets
             with os.fdopen(os.open(args.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'w') as f:
                 f.write(secrets.token_hex(16) + '\n')
-        elif args.command == 'web':
+        elif args.command in ('web', 'integrated-emu'):
             import os
             from .web import build as build_web
             token = bytes.fromhex(args.key.read_text().strip())
-            image, manifest = build_web(args.stock.read_bytes(), token)
+            if args.command == 'integrated-emu':
+                from .integrated import build as build_integrated
+                image, manifest = build_integrated(
+                    args.stock.read_bytes(), args.radio_image.read_bytes(),
+                    radio=args.starting_radio, activation=args.activation_file.read_bytes(),
+                    token=token, options=read_json(args.recipe))
+            else:
+                image, manifest = build_web(args.stock.read_bytes(), token)
             with os.fdopen(os.open(args.image, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as f:
                 f.write(image)
             print(json.dumps(manifest, indent=2))

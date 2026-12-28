@@ -49,13 +49,21 @@ void startup(void) {
     G.mode=NORMAL;
     G.matched=0;
     reset_service();
+#ifdef INTEGRATED
+    web_startup();
+#else
     CALL(SYSTEM_INIT);
+#endif
 }
 
 // Preserve the stock receive path, including every unmatched byte.
 // The trigger is printable ASCII and contains no stock frame start byte.
 void observe(unsigned byte) {
+#ifdef INTEGRATED
+    web_observe(byte);
+#else
     ((void (*)(unsigned))STOCK_BYTE)(byte);
+#endif
     unsigned n=G.matched;
     if (n && (uint16_t)(NOW-G.at)>2000) n=0;
     if (RADIO_STATE==3 && G.mode==NORMAL && byte==TRIGGER[n]) {
@@ -74,7 +82,11 @@ void observe(unsigned byte) {
 void irq(void) {
 #ifdef ON_DEMAND
     if (G.mode<=REQUESTED) {
+#ifdef INTEGRATED
+        web_irq();
+#else
         CALL(STOCK_IRQ);
+#endif
         return;
     }
 #endif
@@ -270,6 +282,9 @@ void task(void) {
 EXTRA
 #endif
 unsigned account(unsigned pending) {
+#ifdef INTEGRATED
+    if (G.mode==NORMAL) return web_account(pending);
+#endif
 #ifdef ON_DEMAND
     uint16_t at=AT_TIMER;
     if (G.mode==NORMAL && at && (uint16_t)(NOW-at)<AT_REPLY_MS) {
@@ -306,6 +321,9 @@ void dispatch(void) {
     unsigned mode=G.mode;
     unsigned age=(uint16_t)(NOW-G.at);
     if (mode==NORMAL) {
+#ifdef INTEGRATED
+        web_dispatch();
+#else
         // Stock runs radio before accounting. Give an imminent charge
         // save this pass unless an outstanding command needs servicing.
         if (!AT_TIMER && ACCOUNT[0]==CHARGE_SAVE) return;
@@ -317,6 +335,7 @@ void dispatch(void) {
         }
 #endif
         CALL(STOCK_TASK);
+#endif
     } else if (mode==REQUESTED) {
         if (age<150) return;
         UART[3]&=~128u;

@@ -1,0 +1,242 @@
+{
+  "readback": [
+    [
+      47.06,
+      "1",
+      "3"
+    ],
+    [
+      84.08,
+      "1",
+      "3"
+    ]
+  ],
+  "image": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+  "revision": "3d018331450172459a3811da10e9a695edf0781b",
+  "strict": true,
+  "seed": 5,
+  "uid": "f8621cea4503c5895d14a866",
+  "scenario": "meter",
+  "subscriptions": [
+    "marstek_energy/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl"
+  ],
+  "configs": {},
+  "cells": [],
+  "samples": [
+    {
+      "second": 5,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 0,
+      "pack_v": 46.199,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 10,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 0,
+      "pack_v": 46.199,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 15,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 0,
+      "pack_v": 46.221,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 20,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 4,
+      "pack_v": 46.329,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 25,
+      "grid_w": 133.3,
+      "ac_w": 66.7,
+      "polls": 6,
+      "pack_v": 46.318,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 30,
+      "grid_w": 126.8,
+      "ac_w": 73.2,
+      "polls": 8,
+      "pack_v": 46.322,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 35,
+      "grid_w": -563.4,
+      "ac_w": 763.4,
+      "polls": 12,
+      "pack_v": 46.153,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 40,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 17,
+      "pack_v": 46.353,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 45,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 21,
+      "pack_v": 46.361,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 50,
+      "grid_w": 200.0,
+      "ac_w": 0.0,
+      "polls": 24,
+      "pack_v": 46.368,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 55,
+      "grid_w": 132.9,
+      "ac_w": 67.1,
+      "polls": 29,
+      "pack_v": 46.355,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 60,
+      "grid_w": 314.4,
+      "ac_w": 135.6,
+      "polls": 33,
+      "pack_v": 46.343,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 65,
+      "grid_w": -274.4,
+      "ac_w": 724.4,
+      "polls": 37,
+      "pack_v": 46.183,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 70,
+      "grid_w": -117.7,
+      "ac_w": 567.7,
+      "polls": 41,
+      "pack_v": 46.22,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 75,
+      "grid_w": -313.8,
+      "ac_w": 763.8,
+      "polls": 46,
+      "pack_v": 46.163,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 80,
+      "grid_w": -0.4,
+      "ac_w": 250.4,
+      "polls": 50,
+      "pack_v": 46.297,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 85,
+      "grid_w": 6.0,
+      "ac_w": 244.0,
+      "polls": 54,
+      "pack_v": 46.302,
+      "mask": 0,
+      "trips": []
+    },
+    {
+      "second": 90,
+      "grid_w": -0.7,
+      "ac_w": 250.7,
+      "polls": 58,
+      "pack_v": 46.303,
+      "mask": 0,
+      "trips": []
+    }
+  ],
+  "balance_writes": [],
+  "resets": 0,
+  "fault": null,
+  "violations": [
+    {
+      "kind": "clock",
+      "text": "DAC: written with its clock off (first DR12CH1)",
+      "note": true,
+      "count": 2,
+      "pc": 134274722,
+      "t": 0.004397
+    },
+    {
+      "kind": "clock",
+      "text": "DAC: read with its clock off (first SOTTR)",
+      "note": true,
+      "count": 1,
+      "pc": 134274770,
+      "t": 0.004397
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287389
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287389
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287389
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287389
+    }
+  ]
+}

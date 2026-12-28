@@ -13,6 +13,10 @@ The MCU serves the page and live measurements through an unmodified FC41D.
 This experimental standalone build needs a trusted LAN and replaces periodic
 vendor HTTP reporting.
 
+The [combined Marsemu profile](docs/b2500/integrated.md) adds writable
+dashboard settings, Home Assistant discovery, adaptive power and the BLE
+relay to one image. Its flash extension is **incompatible with stock OTA**.
+
 ## FC41D Bluetooth updates
 
 [Stream an OTA image over BLE](docs/fc41d/README.md) through B2500 V230.7 or V232.2. The on-demand profile restores normal BLE automatically after a transfer or timeout. It disables periodic vendor HTTP reporting. Dedicated maintenance builds and an isolated UART bench relay are also available.
