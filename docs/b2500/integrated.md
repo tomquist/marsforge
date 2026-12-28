@@ -5,19 +5,50 @@ on-demand BLE update relay in one HMA-1 MCU image. It works with the stock
 FC41D AT interface. The browser connects to the module on port 80. The
 MCU supplies the page, validates settings and returns measurements.
 
-**Emulator only. Do not install on a battery.** The combined image uses
-five additional 2 KiB application pages at offsets 0x30000 through 0x327ff.
-The transfer header covers all 176,128 application bytes, including erased
-padding. The image is 206,848 bytes including the unchanged stock loader
-and the transfer header. This extends beyond the stock distribution. The
-physical allocation of these pages on real devices remains unverified.
+**Emulator only. Do not install on a battery.** Both combined builds use
+the stock 196,608-byte distribution. The first 28 KiB contain the unchanged
+loader. The next 2 KiB hold the transfer header. The remaining 162 KiB are
+the application, sent as 1,296 blocks across 81 pages. No extra pages are
+required. Rollback uses the original stock package. The simulation also
+recognizes earlier 206,848-byte experimental images and retains their
+extended restore path so their five extra pages are cleared.
 
-An ordinary stock-length restore leaves the additional pages intact,
-including the credentials. Use the paired strict simulation below. Its
-second transfer sends the stock application followed by five erased pages.
-The loader keeps its original header page. The simulation verifies the
-entire original file and every byte of the cleared extension after reboot.
-The normal bundle and package validators still reject oversize images.
+## Capacity and layout
+
+The [B2500 hardware notes](https://github.com/tomquist/hm2500#readme)
+identify an N32G452RCL7. In [Nations' ordering table, page 80](https://www.nationstech.com/uploads/Microcontrollers/N32G452xx_V3.5.0/2-Datasheet/EN_DS_N32G452_Series_Datasheet_V2.5.0.pdf#page=80)
+the R means 64 pins and the following C denotes 256 KiB of flash.
+That specifies chip capacity. The 64 KiB beyond the distributed image
+also contains device state, including the update record at offset
+`0x3b800`. The datasheet cannot identify which pages the vendor reserves,
+the exact fitted part on every board, or the installed loader revision.
+
+[The slot map](../../devices/b2500/compact.py) applies only to the two
+fingerprinted stock inputs and the integrated local profile.
+
+| Space available to the linker | V230.7 | V232.2 |
+| --- | ---: | ---: |
+| Duplicate model tables after alignment | 6,404 B | 6,404 B |
+| Routines shared with the existing loader | 2,162 B | 2,162 B |
+| Retired HTTP upload code and formats | 1,560 B | 1,560 B |
+| Unoccupied adaptive and tail slots | 732 B | 260 B |
+| Total | 10,858 B | 10,386 B |
+
+The builder checks six copies of the model data, points HMA name lookups
+at the identical 912-byte loader table and keeps a separate region table.
+It verifies the matching library routines, including relocated division
+calls and clock table contents. It redirects 99 direct calls and 11 data
+references. The linker packs whole functions and constants into the reviewed
+ranges. Both builds store the gzip page in two fragments and return the same
+dashboard bytes. The local profile already disabled vendor HTTP uploads.
+The date query, MQTT, BLE and meter tasks remain in place.
+
+**The installed loader must match the one in the exact stock input.**
+The build report gives the required `loader_sha256` for the first 28 KiB.
+MCU OTA leaves the resident loader in place. A matching application version
+alone cannot establish that the referenced loader bytes are present.
+The emulated tests start with the correct loader and cannot confirm the
+one on a physical device.
 
 ## Build
 
@@ -115,7 +146,7 @@ switching can delay announcements.
   reply guard uses 400 ms. The observer also tracks complete requests for
   reports 1, 13 and 16 and reissues a request once if the stock formatter
   has not handled it. Only one outstanding request per report is tracked.
-* V232.2 reserves one second before the socket status query when a
+* V232.2 reserves 1,040 ms before the socket status query when a
   previous listener is reconnecting and the meter is in setup state 30.
   Its compact cell reply has a 680 ms transmit guard. Other solicited
   replies retain about 500 ms and discovery keeps about 100 ms.
@@ -201,29 +232,36 @@ at a battery update was under 1 microsecond in these runs. The archive
 preserves both measurements. Neither establishes electrical equivalence
 on a physical device.
 
+Both V232.2 radio runs were repeated with the same final MCU bytes. The
+2025 reports were byte-identical. With the 2024 radio only the two
+candidate sample digests differed. The reported peaks, timings, controls
+and health checks agreed. Earlier layouts showed intermittent HTTP
+timeouts or UART loss during the control phase, so the results apply to
+the recorded image hashes and test scenarios.
+
 The test client waits for all announcements before issuing MQTT commands.
 Continuous output switching may defer discovery. The tests cover sequential
 writes with readback, not general delivery under concurrent browser and
 broker traffic.
 
 In the 70-second fault tests both versions reproduced all 15 PB14
-transitions. The maximum shifts were 56.9 ms on V230.7 and 55.1 ms on
+transitions. The maximum shifts were 48.7 ms on V230.7 and 55.1 ms on
 V232.2, within the 100 ms limit. The cold and overvoltage trips and their
 clear times matched stock, and all six MQTT queries got responses.
-All 700 paired observations per version met the limits. V232.2 retained
-host sampling warnings.
+All 700 paired observations per version met the limits. The V230.7
+candidate and V232.2 stock trace retained host sampling warnings.
 
 Repeating V230.7 with the 2024 radio and `--idle` (no browser requests)
-gave the same 15.6 W peak as the web test. The previous build reached
+gave the same 15.6 W peak as the web test. The first integrated prototype reached
 125.5 W in both scenarios. All 520 matched idle observations now meet
 the limits.
 
 Both MCU install and restore cycles completed in strict mode with no
-violations. Each leg acknowledged 1,376 blocks and read back 86 pages.
-V230.7 used 10,060 of the 10,240 extra bytes and V232.2 used 9,636.
-The restore started from the installed flash contents, recovered the exact
-stock file and cleared all 10,240 extra bytes. This result applies only to
-the extended transfer in Marsemu.
+violations. Each leg acknowledged 1,296 blocks and read back 81 pages.
+V230.7 used 10,125 of the 10,858 reclaimed bytes and V232.2 used 9,696
+of 10,386. The remaining bytes are fragmented and include alignment
+padding. The restore started with the installed flash contents and recovered
+the exact original file using the stock-length transfer.
 
 The separate 90-second CT002 runs made 57 polls on each combined image
 against 58 on stock. Final import was 31.9 W on V230.7 and 30.2 W on

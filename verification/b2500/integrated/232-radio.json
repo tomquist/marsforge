@@ -145,7 +145,7 @@
     "resets": 0
   },
   "candidate": {
-    "image": "1953271a4f1fbcc5e9287cc3c3dc173e2c97eac5b7aef9c81b95bafb14b120f5",
+    "image": "c6379c53dc9cfd525252f5184d1da0e5404c8c250a820a126ef2e71932006b5e",
     "radio": "f5a1155b4384a2f7c14f4d1326cf8200dffabdf63ac37bd17595e63a0fa642dd",
     "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
     "edges": [
@@ -375,7 +375,7 @@
     },
     "samples_sha256": {
       "stock": "df078b12e591c920144834eed00fdce3033023ae32070d1c7645e61009aa0bc0",
-      "candidate": "15bada1db918b50c9acc32ab70ffd1e234bd529864c502bcc1e27bc1ce28b347"
+      "candidate": "dba034dc78be37daad2f9aa5be3c4f6a9fd61e425f1c38ae2c03e691cb6bcc71"
     },
     "checkpoints": [
       [
@@ -1264,7 +1264,7 @@
       ]
     ],
     "stock_peak_us": 0.6667,
-    "candidate_peak_us": 0.0139
+    "candidate_peak_us": 0.0278
   },
   "meter": {
     "stock": {
@@ -1371,7 +1371,7 @@
     },
     "samples_sha256": {
       "stock": "cab972559ae048a6896518c81e070468f196e2ec02b9179ad7260e1bbaed04d9",
-      "candidate": "aadab1bac4545305d3ed2646eb1077cbdb0b671ac98fcf837ebb593a4b597e4f"
+      "candidate": "ab67e23cb1c7732041c6d690ae534c30eed2738be0c8704a7f75633f683d1d06"
     },
     "checkpoints": [
       [

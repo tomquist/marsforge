@@ -1,7 +1,7 @@
 {
   "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
   "strict": true,
-  "mcu_sha256": "468740eac863b53085f812ea18e4da95cf35e77865c17690886a6a43f28865c0",
+  "mcu_sha256": "fc1a2d85d2af0306aa1b8d808484ab876b3c42051a439efdc231a2e6b90c14de",
   "radio_sha256": "f5a1155b4384a2f7c14f4d1326cf8200dffabdf63ac37bd17595e63a0fa642dd",
   "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
   "installed": true,

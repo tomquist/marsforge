@@ -1,4 +1,4 @@
-"""Marsemu-only extended B2500 image. Never truncate for stock OTA."""
+"""Integrated HMA-1 application within the original distribution."""
 import gzip
 import re
 from pathlib import Path
@@ -7,14 +7,15 @@ from subprocess import check_output, run
 from tempfile import TemporaryDirectory
 
 from core.bundles import digest
-from . import build as firmware, relay
+from . import build as firmware, relay, compact
 from .balance import _call
 from .profile.targets import TARGETS, BASIC, LOCAL
 from .relay import FLASH, USART1_VECTOR
 from .web import ROOT, NATIVE
 
 BASE = 0x30000
-LIMIT = 0x32800
+LIMIT = 0x32800  # Legacy emulator transfers only
+PAGE_SPLIT = 1600
 COMMAND = {BASIC.sha256: 0x18b24, LOCAL.sha256: 0x18d70}
 
 
@@ -34,14 +35,19 @@ def simulate_ota(stock, candidate):
     if digest(stock) not in COMMAND or candidate[:ota.HEADER] != stock[:ota.HEADER]:
         raise ValueError('unsupported stock or changed bootloader')
     ota.package(stock)
-    installed, install = ota._simulate('install', stock, candidate, strict=True, extended=True)
-    # A stock-length transfer leaves embedded credentials in the extra pages.
-    restored, restore = ota._simulate('restore', installed, transfer_image(stock),
-                                     strict=True, extended=True)
-    if restored[:BASE] != stock or restored[BASE:LIMIT] != b'\xff' * (LIMIT-BASE):
+    extended = len(candidate) == LIMIT
+    if not extended and len(candidate) != BASE:
+        raise ValueError("unexpected integrated image size")
+    # Older experimental images left credentials beyond the stock transfer.
+    # Only their rollback needs extra erased pages.
+    rollback = transfer_image(stock) if extended else stock
+    installed, install = ota._simulate('install', stock, candidate, strict=True, extended=extended)
+    restored, restore = ota._simulate('restore', installed, rollback, strict=True, extended=extended)
+    extra = len(rollback)-BASE
+    if restored[:BASE] != stock or restored[BASE:BASE+extra] != b'\xff' * extra:
         raise ValueError('incomplete stock restore or residual extension')
     return dict(marsemu=differential.revision(), install=install, restore=restore,
-                restored_sha256=digest(restored[:BASE]), erased_bytes=LIMIT-BASE)
+                restored_sha256=digest(restored[:BASE]), erased_bytes=extra)
 
 
 def page():
@@ -77,8 +83,8 @@ def build(stock, image, *, radio, activation, token, options):
     hooks, layout = relay.HOOKS[key], relay.BINDINGS[key]
     bindings = NATIVE / 'bindings' / target.binding.name
     data = gzip.compress(page(), compresslevel=9, mtime=0)
-    if len(data) > 3700:
-        raise ValueError('dashboard exceeds HTTP buffer')
+    if not PAGE_SPLIT < len(data) <= 3700:
+        raise ValueError('dashboard does not fit the two page fragments')
     common = f"""#define INTEGRATED
 #define ACCOUNT ((volatile uint8_t *){target.binding.telemetry.accounting}u)
 #define REGISTRATION_PAUSE_MS {800 if hooks.registration_pause_ms else 0}
@@ -91,9 +97,8 @@ def build(stock, image, *, radio, activation, token, options):
 #define TOKEN "{token.hex()}"
 #define PACKET_SIZE 3900
 #define SIZE_HTML {len(data)}
-#define FIRST SIZE_HTML
-#define PAGE_A ((const char *){FLASH+BASE}u)
-#define PAGE_B PAGE_A
+#define FIRST {PAGE_SPLIT}
+extern const char PAGE_A[], PAGE_B[];
 """
     plan = common + f"""#define ON_DEMAND
 #define RAM 0x20015000u
@@ -113,14 +118,11 @@ extern unsigned web_account(unsigned);
                    stock_irq=layout.irq+1, stock_byte=hooks.receive+1, command=parser+1)
     script = bindings.with_suffix('.ld.S').read_text().split('SECTIONS')[0].replace('ENTRY(task)', 'ENTRY(dispatch)')
     script += ''.join(f'{name} = {FLASH+addr:#x};\n' for name, addr in symbols.items())
-    start = BASE + ((len(data)+3) & ~3)
-    script += f"""SECTIONS {{
- .payload {FLASH+start:#x} : {{ *(.text*) *(.tail) *(.extra) *(.rodata*) }}
- /DISCARD/ : {{ *(.comment) *(.ARM.attributes) }}
-}}"""
-    payload, addr = _link(web, plan, bindings, script)
-    if not payload or start + len(payload) > LIMIT:
-        raise ValueError('extension exceeds emulator reservation')
+    slots, redirects = compact.layout(base, target)
+    if options.get('accounting_retry'):
+        # The optional retry routine already owns the first 56 bytes.
+        slots = [(at+56, n-56) if at == 0x14810 else (at,n) for at,n in slots]
+    sections, addr = _link(web, plan, bindings, script, slots, data)
     rx = layout.irq+0x1e
     changes = [
         (USART1_VECTOR, pack('<I', FLASH+layout.irq+1), pack('<I', FLASH+addr['irq']+1)),
@@ -161,30 +163,85 @@ extern unsigned web_account(unsigned);
             if base[site:site+6] != _call(site,layout.save)+b'\0\x20':
                 raise ValueError('unexpected accounting call')
         changes.append((site,base[site:site+6],_call(site,addr['account'])+b'\0\xbf'))
-    app = firmware.apply(base, changes)
-    result = app + data.ljust(start-BASE,b'\xff') + payload
-    used = len(result)-BASE
-    result = transfer_image(result)
+    changes.extend(redirects)
+    changes.extend((at, base[at:at+len(blob)], blob) for at,blob in sections)
+    result = firmware.apply(base, changes)
+    # Require the ordinary stock OTA validator, even for simulator builds.
+    from . import ota
+    ota.package(result)
+    if len(result) != len(stock) or result[:ota.HEADER] != stock[:ota.HEADER]:
+        raise ValueError('unexpected image length or loader change')
+    used = sum(len(blob) for _,blob in sections)
     return result, dict(scope='Marsemu only', stock_sha256=key, sha256=digest(result),
                         adaptive_sha256=digest(base), starting_radio=radio, ota_sha256=digest(image),
-                        extension_bytes=used, transfer_bytes=len(result), html_gzip=len(data), options=options)
+                        loader_sha256=digest(stock[:ota.HEADER]),
+                        extension_bytes=0, reclaimed_bytes=sum(n for _,n in slots), payload_bytes=used,
+                        transfer_bytes=len(result), html_gzip=len(data), options=options)
 
 
-
-def _link(web, plan, bindings, script):
+def _link(web, plan, bindings, script, slots, data):
     """Compile the two UART users separately with one named interrupt entry."""
     tool = 'arm-none-eabi-'
     with TemporaryDirectory() as tmp:
         path = Path(tmp)
-        for name, text in [('web.h',web), ('plan.h',plan), ('layout.ld',script)]:
+        for name, text in [('web.h',web), ('plan.h',plan)]:
             (path/name).write_text(text)
-        flags = ['-Os','-mcpu=cortex-m4','-mthumb','-ffreestanding','-fno-builtin',
+        flags = ['-Os','-ffunction-sections','-fdata-sections','-mcpu=cortex-m4','-mthumb','-ffreestanding','-fno-builtin',
                  '-nostdlib','-Wall','-Werror','-I.','-I'+str(bindings.parent)]
         rename = ['-D'+s+'=web_'+s for s in ('irq','dispatch','startup','account','observe')]
         run([tool+'gcc', *flags, *rename, '-c', str(NATIVE/'web.c')], cwd=tmp, check=True)
-        run([tool+'gcc', *flags, '-Tlayout.ld', 'web.o', str(ROOT/'relay.c'), '-o', 'all.elf'], cwd=tmp, check=True)
-        run([tool+'objcopy','-O','binary','-j','.payload','all.elf','payload'], cwd=tmp, check=True)
+        run([tool+'gcc', *flags, '-c', str(ROOT/'relay.c')], cwd=tmp, check=True)
+        parts = []
+        for obj in ('web.o','relay.o'):
+            table = check_output([tool+'objdump','-h',obj],cwd=tmp,text=True)
+            for name,size in re.findall(r'(?m)^ +[0-9]+ (\.\S+) +([0-9a-f]+)',table):
+                if int(size,16) and name not in ('.comment','.ARM.attributes'):
+                    parts.append((int(size,16),obj+'('+name+')'))
+        # Keep the compressed page in two fragments, copied directly
+        # to the HTTP packet by the existing firmware response loop.
+        pages = {'PAGE_A': data[:PAGE_SPLIT], 'PAGE_B': data[PAGE_SPLIT:]}
+        parts.extend((len(blob), name) for name, blob in pages.items())
+        space = slots.copy()
+        script += 'SECTIONS {\n'
+        placed = []
+        sections = []
+        # Anchor the dispatcher first, then pack the remaining whole input
+        # sections by descending size into the smallest suitable interval.
+        for n,item in sorted(parts, key=lambda x: (x[1]=='web.o(.text.web_dispatch)',x), reverse=True):
+            choices = [(size,at) for at,size in space if size>=n]
+            if not choices:
+                raise ValueError(f'no space for {item} {n}, remaining {space}')
+            size,at = min(choices)
+            space.remove((at,size))
+            step = (n+3)&~3
+            if size>step:
+                space.append((at+step,size-step))
+            if item in pages:
+                script += f'{item} = {FLASH+at:#x};\n'
+                sections.append((at,pages[item]))
+            else:
+                section = f'.part{len(placed)}'
+                script += f'{section} {FLASH+at:#x} : {{ {item} }}\n'
+                placed.append((section,at,n))
+        script += '/DISCARD/ : { *(.comment) *(.ARM.attributes) } }'
+        (path/'layout.ld').write_text(script)
+        run([tool+'gcc', *flags, '-Tlayout.ld', 'web.o', 'relay.o', '-o', 'all.elf'], cwd=tmp, check=True)
+        table = check_output([tool+'objdump','-h','all.elf'], cwd=tmp, text=True)
+        # GNU ld can shrink merged string sections. It must not move or
+        # expand any section, nor introduce an unallocated output section.
+        linked = {(name, int(addr,16)-FLASH): int(size,16) for name,size,addr in
+                  re.findall(r'(?m)^ +[0-9]+ (\.\S+) +([0-9a-f]+) +([0-9a-f]+)',table)
+                  if int(size,16)}
+        if len(placed) != len(linked) or any(
+                not 0 < linked.get((name, at), 0) <= size for name, at, size in placed):
+            raise ValueError('unexpected linked sections or alignment')
+        run([tool+'objcopy','-O','binary','all.elf','payload'], cwd=tmp, check=True)
         payload = (path/'payload').read_bytes()
+        first = min(a for _,a,_ in placed)
+        if len(payload) != max(a+n for _,a,n in placed)-first:
+            raise ValueError('unexpected linked image size')
+        for _,a,n in placed:
+            sections.append((a,payload[a-first:a-first+n]))
         listing = check_output([tool+'nm','--defined-only','all.elf'], cwd=tmp, text=True)
     addr = {name:int(a,16)-FLASH for a, kind, name in (line.split() for line in listing.splitlines()) if kind=='T'}
-    return payload, addr
+    return sections, addr

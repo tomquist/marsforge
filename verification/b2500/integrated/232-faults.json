@@ -1,12 +1,12 @@
 {
   "status": "review",
   "issues": [
-    "candidate missing or mistimed plant ticks",
     "stock missing or mistimed plant ticks"
   ],
   "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
   "command_count_deltas": {
-    "AT+QIOPEN": 2
+    "AT+QIOPEN": 2,
+    "AT+QISEND": 1
   },
   "seconds": 70,
   "period_ms": 100,
@@ -60,7 +60,7 @@
       "stock": 15,
       "candidate": 15,
       "sequence_match": true,
-      "peak_s": 0.055097,
+      "peak_s": 0.055088,
       "within": true
     },
     "PB15": {
@@ -87,11 +87,9 @@
       "ext_i_a": 0.0
     },
     "differences": {
-      "candidate missing or mistimed plant ticks": 141,
       "stock missing or mistimed plant ticks": 119
     },
     "first_s": {
-      "candidate missing or mistimed plant ticks": 56.0,
       "stock missing or mistimed plant ticks": 58.2
     },
     "sampled_sp": {
@@ -336,7 +334,7 @@
     },
     "samples_sha256": {
       "stock": "beff5f248a20bb708029889bf6b5d88022185356f5970af1ac3bd4c864528ff9",
-      "candidate": "5258c455b9f871601d74dedd8ba1b627532d66cfd60e67573e99db29f6fac3bf"
+      "candidate": "b2da737a433a2bfe363dc8180f849ec1d2febab77ac75e2c930821069eda4e18"
     },
     "checkpoints": [
       [
@@ -1882,7 +1880,7 @@
     ]
   },
   "candidate": {
-    "image": "1953271a4f1fbcc5e9287cc3c3dc173e2c97eac5b7aef9c81b95bafb14b120f5",
+    "image": "c6379c53dc9cfd525252f5184d1da0e5404c8c250a820a126ef2e71932006b5e",
     "edges": [
       [
         12.502824,
@@ -1925,67 +1923,67 @@
         0
       ],
       [
-        48.796716,
+        48.796738,
         14,
         1
       ],
       [
-        52.270467,
+        52.270431,
         14,
         0
       ],
       [
-        53.320341,
+        53.32035,
         14,
         1
       ],
       [
-        55.491587,
+        55.491504,
         14,
         0
       ],
       [
-        56.548529,
+        56.548457,
         14,
         1
       ],
       [
-        58.717837,
+        58.717716,
         14,
         0
       ],
       [
-        59.763336,
+        59.795047,
         14,
         1
       ],
       [
-        62.237684,
+        62.229284,
         14,
         0
       ],
       [
-        63.286284,
+        63.286162,
         14,
         1
       ],
       [
-        65.415967,
+        65.424167,
         14,
         0
       ],
       [
-        66.472907,
+        66.481087,
         14,
         1
       ],
       [
-        68.722512,
+        68.730687,
         14,
         0
       ],
       [
-        69.836464,
+        69.844724,
         14,
         1
       ]
@@ -2022,7 +2020,7 @@
         []
       ],
       [
-        61.98,
+        62.18,
         "cells",
         [
           "bal",
@@ -2030,7 +2028,7 @@
         ]
       ],
       [
-        65.0,
+        65.02,
         "electrical",
         [
           "ntc1",
@@ -2054,7 +2052,7 @@
       "AT+QISTATE": 2,
       "AT+QGETIP": 2,
       "AT+QIOPEN": 4,
-      "AT+QISEND": 28,
+      "AT+QISEND": 29,
       "AT+QGETWIFISTATE": 3,
       "AT+QMTOPEN": 2,
       "AT+QMTCONN": 2,
@@ -2478,7 +2476,7 @@
     },
     "samples_sha256": {
       "stock": "1e333bf68da3e9e1f5da15e564340d2e792519f24c2d9586d528f013488800d7",
-      "candidate": "1724618b4a3a691ff40a2010ea0e8880b52983b745fb5c56e8ae6a6b9eb8de9f"
+      "candidate": "03e49a1dda97e4b1bc875ba31c1020294c0918618a63547ccc129fca3679bce1"
     },
     "checkpoints": [
       [
@@ -3697,6 +3695,6 @@
       ]
     ],
     "stock_peak_us": 0.0139,
-    "candidate_peak_us": 0.0139
+    "candidate_peak_us": 0.0
   }
 }

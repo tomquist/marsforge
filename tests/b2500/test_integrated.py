@@ -9,7 +9,7 @@ import shutil
 import tempfile
 import unittest
 
-from devices.b2500 import integrated as m, ota
+from devices.b2500 import integrated as m, ota, compact
 from devices.b2500.__main__ import main
 from devices.b2500.build import checksum, digest
 from devices.b2500.profile.targets import BASIC, LOCAL
@@ -76,15 +76,35 @@ class Combined(unittest.TestCase):
                 self.assertEqual(report['sha256'],digest(image))
                 self.assertEqual(image[:0x7000],stock[:0x7000])
                 self.assertEqual(image[0x7004:0x7008],checksum(image))
-                self.assertEqual(len(image),m.LIMIT)
+                self.assertEqual(report['loader_sha256'], digest(stock[:ota.HEADER]))
+                with self.assertRaisesRegex(ValueError, 'bootloader'):
+                    m.simulate_ota(stock, bytes([image[0]^1])+image[1:])
+                with self.assertRaisesRegex(ValueError, 'size'):
+                    m.simulate_ota(stock, image[:-1])
+                self.assertEqual(len(image),len(stock))
                 self.assertEqual(len(image),report['transfer_bytes'])
-                self.assertEqual(ota.package(image, extended=True)[1], image[ota.APP:])
-                used = m.BASE + report['extension_bytes']
-                self.assertLessEqual(used, m.LIMIT)
-                self.assertEqual(image[used:], b'\xff' * (m.LIMIT-used))
-                self.assertEqual(gzip.decompress(image[m.BASE:m.BASE+report['html_gzip']]),m.page())
+                self.assertEqual(ota.package(image)[1], image[ota.APP:])
+                self.assertEqual(image[ota.HEADER:ota.HEADER+4],stock[ota.HEADER:ota.HEADER+4])
+                self.assertEqual(report['extension_bytes'], 0)
+                self.assertLessEqual(report['payload_bytes'],report['reclaimed_bytes'])
+                compressed = gzip.compress(m.page(), compresslevel=9, mtime=0)
+                self.assertEqual(len(compressed),report['html_gzip'])
+                self.assertIn(compressed[:m.PAGE_SPLIT], image[ota.APP:])
+                self.assertIn(compressed[m.PAGE_SPLIT:], image[ota.APP:])
+                adaptive, _ = m.firmware.build(stock, report['options'])
+                slots, redirects = compact.layout(adaptive, target)
+                self.assertEqual(sum(n for _,n in slots),report['reclaimed_bytes'])
+                self.assertEqual(len(redirects),110)
+                for at,old,new in redirects:
+                    self.assertEqual(adaptive[at:at+len(old)],old)
+                    self.assertEqual(image[at:at+len(new)],new)
+                for at in (*compact.LIBRARY[target.sha256], slots[0][0], redirects[-1][0], slots[-1][0]):
+                    damaged = bytearray(adaptive)
+                    damaged[at] ^= 1
+                    with self.assertRaises(ValueError):
+                        compact.layout(damaged,target)
                 for secret in [token.hex(),activation.hex().upper()]:
-                    self.assertIn(secret.encode(),image[m.BASE:])
+                    self.assertIn(secret.encode(),image[ota.APP:])
                     self.assertNotIn(secret,capture.getvalue())
                     self.assertNotIn(secret.encode(),m.page())
                 with redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
@@ -102,10 +122,13 @@ class IntegratedEvidence(unittest.TestCase):
         build = read('build')
         self.assertEqual(build['stock_sha256'], target.sha256)
         self.assertEqual(build['options'], json.loads(RECIPE.read_text()))
-        self.assertLessEqual(m.BASE + build['extension_bytes'], m.LIMIT)
-        self.assertEqual(build['transfer_bytes'], m.LIMIT)
+        self.assertEqual(build['extension_bytes'], 0)
+        self.assertEqual(len(bytes.fromhex(build['loader_sha256'])), 32)
+        self.assertLessEqual(build['payload_bytes'],build['reclaimed_bytes'])
+        self.assertEqual(build['transfer_bytes'], m.BASE)
         cycle = read('ota')
-        self.assertEqual(cycle['erased_bytes'], m.LIMIT-m.BASE)
+        self.assertEqual(cycle['erased_bytes'], 0)
+        self.assertEqual(cycle['restore']['target_file'], target.sha256)
         self.assertEqual(cycle['restored_sha256'], target.sha256)
         self.assertEqual(cycle['install']['target_file'], build['sha256'])
         self.assertEqual(cycle['install']['input_sha256'], target.sha256)
@@ -115,8 +138,8 @@ class IntegratedEvidence(unittest.TestCase):
             self.assertTrue(trace['strict'] and trace['reset'] and trace['pending_cleared'])
             self.assertTrue(trace['bootloader_and_header_preserved'])
             self.assertFalse(trace['violations'])
-            self.assertEqual(trace['pages_read_back']*ota.PAGE, m.LIMIT-ota.APP)
-            self.assertEqual(trace['blocks_acknowledged']*ota.BLOCK, m.LIMIT-ota.APP)
+            self.assertEqual(trace['pages_read_back']*ota.PAGE, m.BASE-ota.APP)
+            self.assertEqual(trace['blocks_acknowledged']*ota.BLOCK, m.BASE-ota.APP)
         ble = read('ble')
         self.assertEqual(cycle['marsemu'], ble['marsemu'])
         self.assertEqual(ble['mcu_sha256'], build['sha256'])

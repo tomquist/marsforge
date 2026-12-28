@@ -1,12 +1,15 @@
 {
   "scope": "Marsemu only",
   "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
-  "sha256": "1953271a4f1fbcc5e9287cc3c3dc173e2c97eac5b7aef9c81b95bafb14b120f5",
+  "sha256": "c6379c53dc9cfd525252f5184d1da0e5404c8c250a820a126ef2e71932006b5e",
   "adaptive_sha256": "a948c61d8cc1777a839ddff3fe9724a00f3f60b350ae457839a893d128073e28",
   "starting_radio": "202512040635",
   "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
-  "extension_bytes": 9636,
-  "transfer_bytes": 206848,
+  "loader_sha256": "1dfd738e2960c8061f89ef13cc89dfb665840557ec993f39dd3b52e60eb84868",
+  "extension_bytes": 0,
+  "reclaimed_bytes": 10386,
+  "payload_bytes": 9696,
+  "transfer_bytes": 196608,
   "html_gzip": 2477,
   "options": {
     "mqtt_host": "mqtt.home.arpa",

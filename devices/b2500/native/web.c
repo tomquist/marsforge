@@ -337,11 +337,11 @@ void dispatch(void) {
     if (phase==IDLE) {
         if (!AT_TIMER && ACCOUNT[0]==4) return;
 #if defined(INTEGRATED) && !defined(QUERY_CHECK)
-        // After a previously active listener disconnects, leave one
-        // second for the flash saves before the socket status query.
+        // After a previously active listener disconnects, allow an extra
+        // 40 ms beyond one second for flash saves before the socket query.
         if (S.last && RADIO_STATE==3 && METER_STATE==30) {
             if (!S.quiet) S.quiet=TICK_MS|1;
-            if ((uint16_t)(TICK_MS-S.quiet+1)<1000) return;
+            if ((uint16_t)(TICK_MS-S.quiet+1)<1040) return;
         } else if (RADIO_STATE==3) S.quiet=0;
 #endif
 #if REGISTRATION_PAUSE_MS

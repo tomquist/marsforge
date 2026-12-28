@@ -44,7 +44,7 @@
     },
     "samples_sha256": {
       "stock": "bc814b89565933ed707e21fed27cf4dcfb9111387ed2de39f2c16fb3caac0d46",
-      "candidate": "9c96d7d00e72599571ba34b14c7a06b59d936d1eb192888964f54919ab9b733e"
+      "candidate": "0110aead81c73f1cc7d5b9ab6f6a5846788e5e798a095db0e052db7d28b1b4d7"
     },
     "checkpoints": [
       [
@@ -984,7 +984,7 @@
     },
     "samples_sha256": {
       "stock": "cb2261bd788f5d706537cc8efa1e2b3042e62c6f5e51aed2609c2cde21dc8115",
-      "candidate": "9c96d7d00e72599571ba34b14c7a06b59d936d1eb192888964f54919ab9b733e"
+      "candidate": "0110aead81c73f1cc7d5b9ab6f6a5846788e5e798a095db0e052db7d28b1b4d7"
     },
     "checkpoints": [
       [
@@ -2015,7 +2015,7 @@
     "resets": 0
   },
   "candidate": {
-    "image": "468740eac863b53085f812ea18e4da95cf35e77865c17690886a6a43f28865c0",
+    "image": "fc1a2d85d2af0306aa1b8d808484ab876b3c42051a439efdc231a2e6b90c14de",
     "radio": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
     "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
     "edges": [

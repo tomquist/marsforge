@@ -122,7 +122,7 @@ class Scenario:
         s = device.status()
         self.health = dict(time=s['t'], resets=s['resets'], fault=bool(s['last_fault']),
                            halted=s['halted'], trips=s['afe_trips'], crc=s['afe']['bad_crc'],
-                           code_intact=initial[:integrated.LIMIT]==cpu.flash_bytes()[:integrated.LIMIT],
+                           code_intact=initial[:integrated.BASE]==cpu.flash_bytes()[:integrated.BASE],
                            diagnostics=cpu.violations())
         if (s['resets'] or s['last_fault'] or s['halted'] or s['afe_trips'] or s['afe']['bad_crc']
                 or not self.health['code_intact'] or
@@ -132,10 +132,10 @@ class Scenario:
 
 def exercise(stock, candidate, radio, baseline=None, idle=False):
     from devices.b2500.ota import package
-    package(candidate, extended=True)
-    if (len(stock) != integrated.BASE or len(candidate)!=integrated.LIMIT
+    package(candidate)
+    if (len(stock) != integrated.BASE or len(candidate)!=integrated.BASE
             or candidate[:0x7000] != stock[:0x7000]):
-        raise ValueError('invalid extended image or bootloader')
+        raise ValueError('invalid integrated image or bootloader')
     if baseline:
         original = json.loads(baseline.read_text())
         if original['image'] != sha256(stock).hexdigest():

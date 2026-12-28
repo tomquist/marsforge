@@ -3,7 +3,8 @@
   "issues": [
     "stock UART diagnostics",
     "stock missing or mistimed plant ticks",
-    "ac_w"
+    "ac_w",
+    "candidate missing or mistimed plant ticks"
   ],
   "seconds": 52,
   "period_ms": 100,
@@ -149,7 +150,7 @@
     "resets": 0
   },
   "candidate": {
-    "image": "1953271a4f1fbcc5e9287cc3c3dc173e2c97eac5b7aef9c81b95bafb14b120f5",
+    "image": "c6379c53dc9cfd525252f5184d1da0e5404c8c250a820a126ef2e71932006b5e",
     "radio": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
     "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
     "edges": [
@@ -378,7 +379,7 @@
     },
     "samples_sha256": {
       "stock": "3cda032d29dce00bced1d5d865eb7c279e227e7220db74a8ec84dad037221bc5",
-      "candidate": "dbf8b49e028f06dde6855ef32efeae2410b503649109cc96f545f65e2b182b90"
+      "candidate": "ebe763840f5578885af299df090c0bd01359279aff522273bf879ff28efd22d6"
     },
     "checkpoints": [
       [
@@ -1267,7 +1268,7 @@
       ]
     ],
     "stock_peak_us": 0.6667,
-    "candidate_peak_us": 0.0
+    "candidate_peak_us": 0.0139
   },
   "meter": {
     "stock": {
@@ -1340,11 +1341,13 @@
     },
     "differences": {
       "stock missing or mistimed plant ticks": 262,
-      "ac_w": 1
+      "ac_w": 1,
+      "candidate missing or mistimed plant ticks": 180
     },
     "first_s": {
       "stock missing or mistimed plant ticks": 25.9,
-      "ac_w": 32.4
+      "ac_w": 32.4,
+      "candidate missing or mistimed plant ticks": 34.1
     },
     "sampled_sp": {
       "stock": {
@@ -1374,7 +1377,7 @@
     },
     "samples_sha256": {
       "stock": "f8c0211d9766e8f1feda8a3d99a2012a2464c9ae6f3ea17a8b0010a4f0701298",
-      "candidate": "dbf8b49e028f06dde6855ef32efeae2410b503649109cc96f545f65e2b182b90"
+      "candidate": "1d79e4d62247e27ee75f6c43588f4dfa363c2b52bf09b9ee8728f8330b4a33ae"
     },
     "checkpoints": [
       [
@@ -2000,7 +2003,7 @@
         ],
         [
           713.0,
-          -4.47,
+          -4.5,
           3,
           [],
           0
@@ -3318,7 +3321,7 @@
       51
     ],
     "health": {
-      "time": 115.26,
+      "time": 115.261,
       "resets": 0,
       "fault": false,
       "halted": null,
