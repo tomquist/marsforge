@@ -106,7 +106,7 @@ and page counts to the corresponding uninterrupted restore.
 Other BLE round trips cover [V230](../../verification/b2500/ota-v230.json) with 81 pages,
 [V222.1](../../verification/b2500/ota-v222.json) with 59 and [HMJ-2 V118](../../verification/b2500/ota-hmj-v118.json)
 with 65. All page counts are per direction. These were the four v3.1 examples.
-The [v4 campaign](v4.md) extends portable transfers to all 25 builds.
+The [portable qualification campaign](qualification.md) extends portable transfers to all 25 builds.
 
 ## Earlier staged loader
 

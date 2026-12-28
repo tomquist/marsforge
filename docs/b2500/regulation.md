@@ -1,6 +1,6 @@
 # Native grid import policy on HMA-1 V232.2
 
-The experimental [v5 recipe](../../recipes/b2500/v5.json) changes the
+The experimental [adaptive recipe](../../recipes/b2500/adaptive.json) changes the
 error seen by the stock adaptive controller. A positive import target
 leaves some household demand to the grid. For example, when the house
 uses 450 W and the target is 30 W the controller aims for about 420 W AC.
@@ -9,7 +9,7 @@ inverter power ceiling.
 
 ## Recipe settings
 
-These are integer watts baked into the image. Home Assistant's existing
+The recipe supplies integer defaults in watts. [Live control](live-control.md) can override the target and deadband during a session. Home Assistant's existing
 Adaptive power switch still turns adaptive mode on and off.
 
 | Parameter | Values | Effect |
@@ -56,7 +56,7 @@ Both use strict mode, seed 0, the same synthetic UID, two 300 W solar
 inputs, the standard CT002 setup helper and the same load steps. This
 trial covers the import target. The optional deadband, cap, guards and
 boundary values are tested separately by executing the Thumb code in
-Unicorn. A [second integrated recipe](../../recipes/b2500/v5-tuned.json)
+Unicorn. A [second integrated recipe](../../recipes/b2500/adaptive-tuned.json)
 uses a 5 W deadband and 150 W cap together with the 30 W target. Its
 [strict trial](../../verification/b2500/v5/tuned-meter.json) ended at
 33.6 W versus −0.7 W on stock. This short run does not establish a
@@ -74,6 +74,6 @@ transient. Do not rely on this experiment for export protection.
 
 The isolated runs used passive debugger hooks to inspect the raw CT
 reading and the modified error. The replay script omits those observers.
-For the complete v5 build, use the separate strict meter trial. Marsemu's
+For the complete adaptive build, use the separate strict meter trial. Marsemu's
 stock setup helper parses key-value replies and may resend setup commands
-when presented with v5 JSON.
+when presented with adaptive JSON.

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tools.grid_report import IDS
 from tools.paired import hardware
-from tools.strict_v5 import run
+from tools.strict_comparison import run
 
 
 def trial(job):

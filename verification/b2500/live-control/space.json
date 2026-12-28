@@ -1,0 +1,71 @@
+{
+  "scope": "Unallocated 0xff padding inside the exact stock file. No hardware allocation inferred.",
+  "reports": [
+    {
+      "reclaimed": {
+        "capacity": 2594,
+        "allocated": 2073,
+        "free": 521,
+        "objects": {
+          "balance": {
+            "offset": "0x2ec00",
+            "size": 512
+          },
+          "extension": {
+            "offset": "0x2ee00",
+            "size": 464
+          },
+          "telemetry": {
+            "offset": "0x146bc",
+            "size": 338
+          },
+          "regulation": {
+            "offset": "0x2f030",
+            "size": 100
+          },
+          "quiet": {
+            "offset": "0x2efd8",
+            "size": 72
+          },
+          "settings": {
+            "offset": "0x2f020",
+            "size": 6
+          },
+          "policy": {
+            "offset": "0x1454c",
+            "size": 260
+          },
+          "policy_ui": {
+            "offset": "0x14c48",
+            "size": 321
+          }
+        }
+      },
+      "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "patched": "c5e3933e51084d50ff7d649ba26173d75044fde86575656ad65fec6e27e584d9",
+      "name": "HMA V232-20250811142555",
+      "file_bytes": 196608,
+      "application_bytes": 165888,
+      "growth": 0,
+      "original_ff_tail": 524,
+      "allocated_in_tail": 482,
+      "gaps": [
+        {
+          "offset": "0x2fdf4",
+          "size": 12
+        },
+        {
+          "offset": "0x2fe25",
+          "size": 11
+        },
+        {
+          "offset": "0x2ffed",
+          "size": 19
+        }
+      ],
+      "unallocated_tail": 42,
+      "largest_gap": 19,
+      "at_end": 19
+    }
+  ]
+}

@@ -103,7 +103,7 @@ def _simulate(direction, source, target, *, interrupt=False, pending=True, check
     if probe:
         if entered or cpu.fault or cpu.reset_count != 1 or cpu.bus.get("FLASH")._warned:
             raise ValueError("unexpected application entry, flash warning, reset or CPU fault during handshake")
-        return cpu.flash_bytes(), {"handshake": True, "time": round(device.time, 3)}
+        return cpu.flash_bytes(), {**findings(), "handshake": True, "time": round(device.time, 3)}
     for pos in range(0, len(app), BLOCK):
         address = struct.pack("<I", pos)
         send(0x51, address + app[pos:pos+BLOCK], address)

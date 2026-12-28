@@ -1,8 +1,8 @@
 """Compose only reviewed native objects within the exact V232 local profile."""
 from struct import pack
-from . import balance, discovery, reclaim, regulation, v5balance
+from . import balance, discovery, reclaim, regulation, balance_forecast
 
-STARTUP = {'quiet_discovery', 'default_schedule_w', 'balance_detail', 'accounting_retry'}
+STARTUP = {'live_grid', 'quiet_discovery', 'default_schedule_w', 'balance_detail', 'accounting_retry'}
 KEYS = reclaim.KEYS | regulation.KEYS | {'balance_alert_mv'} | STARTUP
 # Assembled from native/quiet.s.
 QUIET = bytes.fromhex('''
@@ -23,20 +23,23 @@ RETRY = bytes.fromhex('''
 
 def layout(options):
     parts, fixed = {}, {}
+    if 'live_grid' in options and (options['live_grid'] is not True or
+                                   options.get('balance_detail') is not True):
+        raise ValueError('live_grid requires true and full cell diagnostics')
     if 'balance_detail' in options and options['balance_detail'] is not True:
         raise ValueError('balance_detail requires true')
     if 'balance_alert_mv' in options:
         if options.get('mqtt_controls') is not True:
             raise ValueError('balance telemetry requires native controls discovery')
-        code = discovery.sections(True, True, options.get('balance_detail'))
-        parts.update(balance=v5balance.configure(code['v5balance'], options),
+        code = discovery.sections(True, True, options.get('balance_detail'), options.get('live_grid'))
+        parts.update(balance=balance_forecast.configure(code['balance_forecast'], options),
                      extension=code['extension'], telemetry=code['telemetry'],
                      settings=pack('<HHH', *regulation.parameters(options)))
         fixed.update(balance=reclaim.BASE, extension=0x2EE00, telemetry=reclaim.CLOUD_BASE,
                      settings=0x2F020)
     if STARTUP & options.keys():
         if 'balance_alert_mv' not in options:
-            raise ValueError('startup options require v5 discovery')
+            raise ValueError('startup options require adaptive discovery')
         if 'quiet_discovery' in options:
             if options['quiet_discovery'] is not True:
                 raise ValueError('quiet_discovery requires true')
@@ -55,12 +58,18 @@ def layout(options):
         parts['regulation'] = policy
         fixed['regulation'] = regulation.BASE
     locations, payload, cloud = reclaim.allocate(parts, fixed)
-    return {name: (hex(addr), len(parts[name])) for name, addr in locations.items()}, payload, cloud
+    layout = {name: (hex(addr), len(parts[name])) for name, addr in locations.items()}
+    if options.get('live_grid'):
+        for name, (start, end) in reclaim.POST.items():
+            if len(code[name]) > end - start:
+                raise ValueError('policy exceeds retired POST code')
+            layout[name] = (hex(start), len(code[name]))
+    return layout, payload, cloud
 
 
 def edits(image, options):
     if options.get('reclaim_flash') is not True:
-        raise ValueError('v5 settings require reclaim_flash')
+        raise ValueError('native settings require reclaim_flash')
     _, payload, cloud = layout(options)
     if 'default_schedule_w' in options:
         # MOV.W r1, #800 in the first factory schedule initializer.
@@ -68,5 +77,7 @@ def edits(image, options):
     if options.get('accounting_retry'):
         for site in (0x1DE96, 0x1E02E):
             yield site, balance._call(site, 0x25EA8) + b'\0\x20', balance._call(site, RETRY_BASE) + b'\0\xbf'
+    if options.get('live_grid'):
+        yield from reclaim.retire_post(image, discovery.sections(live=True))
     yield from regulation.edits(image, options)
     yield from reclaim.edits(image, options, payload, cloud)

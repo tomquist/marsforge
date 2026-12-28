@@ -17,6 +17,15 @@ TEMPLATE = bytes.fromhex("""
 """)
 
 
+# Same assembly with --defsym LIVE=1, calling the shared session reader.
+LIVE_TEMPLATE = bytes.fromhex('''
+c17b012924d1017b042921d890f86c10f1b990f86d1001291ad8b6f5005f17dc
+16f5005f14db01b50b49884782b2010cbde80140a6eb0206002e09dd0a4607a1
+964298bf00268a8812b1964288bf164690f86c00704700004d45010800000000
+000000bf
+''')
+
+
 def parameters(options):
     values = []
     for key, limit in [('grid_import_w', 100), ('grid_deadband_w', 15), ('grid_ramp_w', 800)]:
@@ -31,7 +40,9 @@ def parameters(options):
 
 def payload(options):
     settings = parameters(options)
-    return TEMPLATE[:-8] + pack('<HHH', *settings) + TEMPLATE[-2:] if any(settings) else b''
+    live = options.get('live_grid')
+    code = LIVE_TEMPLATE if live else TEMPLATE
+    return code[:-8] + pack('<HHH', *settings) + code[-2:] if live or any(settings) else b''
 
 
 def edits(image, options):

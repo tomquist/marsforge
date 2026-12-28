@@ -1,4 +1,4 @@
-# MCU qualification · v4
+# MCU qualification
 
 **Hardware release blocked.** These tests use emulated B2500 controllers and
 local files. They cannot establish electrical safety, physical flash behavior,
@@ -81,9 +81,9 @@ in [the setup guide](README.md), and a local archive with the catalog paths.
 Use a clean checkout of Marsemu at the tested upstream commit.
 
 ```sh
-git clone https://github.com/tomquist/marsemu.git ../marsemu-v4
-git -C ../marsemu-v4 checkout --detach c6917e9c7df6e7b0d642bda9de7eaca9751c7291
-python -m pip install -e ../marsemu-v4
+git clone https://github.com/tomquist/marsemu.git ../marsemu-portable
+git -C ../marsemu-portable checkout --detach c6917e9c7df6e7b0d642bda9de7eaca9751c7291
+python -m pip install -e ../marsemu-portable
 python -m b2500.qualification --archive "$B2500_ARCHIVE" --html checked.html
 python -m b2500.sweep "$B2500_ARCHIVE" fresh-output --jobs 4
 ```

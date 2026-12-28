@@ -1,0 +1,233 @@
+{
+  "commands": [
+    "cd=38,fktc=0",
+    "cd=17,md=0",
+    "cd=18,md=0",
+    "cd=31,touchuan_disa=1",
+    "cd=19,md=100",
+    "cd=90,i=65",
+    "cd=90,d=4",
+    "cd=38,fktc=1",
+    "cd=17,md=1",
+    "cd=18,md=1",
+    "cd=31,touchuan_disa=0",
+    "cd=19,md=80",
+    "cd=90,i=30",
+    "cd=90,d=0"
+  ],
+  "devices": [
+    [
+      "B2500",
+      "Marstek"
+    ]
+  ],
+  "expired": 51,
+  "homeassistant": "2024.12.5",
+  "sensors": {
+    "B2500 Adaptive target": [
+      "80",
+      "W"
+    ],
+    "B2500 Balance host mode": [
+      "0",
+      ""
+    ],
+    "B2500 Balance mask": [
+      "0",
+      ""
+    ],
+    "B2500 Balance threshold": [
+      "3500",
+      "mV"
+    ],
+    "B2500 Capacity": [
+      "1120",
+      "Wh"
+    ],
+    "B2500 Cell 1": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 10": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 11": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 12": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 13": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 14": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 2": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 3": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 4": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 5": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 6": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 7": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 8": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell 9": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Cell spread": [
+      "0",
+      "mV"
+    ],
+    "B2500 Cell spread alert": [
+      "0",
+      ""
+    ],
+    "B2500 Charge": [
+      "50",
+      "%"
+    ],
+    "B2500 Charge temp alarm": [
+      "0",
+      ""
+    ],
+    "B2500 Coolest": [
+      "25",
+      "\u00b0C"
+    ],
+    "B2500 Discharge temp alarm": [
+      "0",
+      ""
+    ],
+    "B2500 Est. balance count": [
+      "0",
+      ""
+    ],
+    "B2500 Estimated balance mask": [
+      "0",
+      ""
+    ],
+    "B2500 Grid reading": [
+      "304",
+      "W"
+    ],
+    "B2500 Heatsink 1": [
+      "3129",
+      "ADC"
+    ],
+    "B2500 Heatsink 2": [
+      "3129",
+      "ADC"
+    ],
+    "B2500 Highest voltage": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Import deadband": [
+      "0",
+      "W"
+    ],
+    "B2500 Import step cap": [
+      "0",
+      "W"
+    ],
+    "B2500 Import target": [
+      "30",
+      "W"
+    ],
+    "B2500 Lowest voltage": [
+      "3312",
+      "mV"
+    ],
+    "B2500 Marsforge version": [
+      "6",
+      ""
+    ],
+    "B2500 Meter connected": [
+      "1",
+      ""
+    ],
+    "B2500 Meter state": [
+      "4",
+      ""
+    ],
+    "B2500 Meter type": [
+      "3",
+      ""
+    ],
+    "B2500 Monitor flags": [
+      "131",
+      ""
+    ],
+    "B2500 Output 1": [
+      "50",
+      "W"
+    ],
+    "B2500 Output 2": [
+      "50",
+      "W"
+    ],
+    "B2500 Pack current": [
+      "10323",
+      "mA"
+    ],
+    "B2500 Pack voltage": [
+      "46368",
+      "mV"
+    ],
+    "B2500 Power limited": [
+      "0",
+      ""
+    ],
+    "B2500 Solar 1": [
+      "300",
+      "W"
+    ],
+    "B2500 Solar 2": [
+      "300",
+      "W"
+    ],
+    "B2500 Spread alert level": [
+      "50",
+      "mV"
+    ],
+    "B2500 Thermal flags": [
+      "0",
+      ""
+    ],
+    "B2500 Warmest": [
+      "25",
+      "\u00b0C"
+    ],
+    "B2500 WiFi": [
+      "-48",
+      "dBm"
+    ]
+  },
+  "synthetic_spread_mv": 75
+}

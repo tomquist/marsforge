@@ -3,13 +3,13 @@ import os
 from pathlib import Path
 import unittest
 
-from devices.b2500 import build, discovery, local_json, preflight, profile, v5, v5balance
+from devices.b2500 import build, discovery, local_json, preflight, profile, composition, balance_forecast
 from tools.grid_report import report
 from devices.b2500.verify import strict_delta
 
 ROOT = Path(__file__).parents[2]
 DATA = ROOT / 'verification/b2500/v52'
-OPTIONS = build.read_json(ROOT / 'recipes/b2500/v52.json')
+OPTIONS = build.read_json(ROOT / 'recipes/b2500/cell-diagnostics.json')
 SHA = '368a1933eb2dd4d139da085ac32eeca5b2ee33c446419e4bd145ba0bf8fb72cb'
 REV = '3d018331450172459a3811da10e9a695edf0781b'
 
@@ -26,7 +26,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(preflight.classify(options), 'emulator_only')
         for change in [dict(accounting_retry=1), dict(quiet_discovery=False)]:
             with self.assertRaises(ValueError):
-                v5.layout(dict(options, **change))
+                composition.layout(dict(options, **change))
         if os.getenv('B2500_STOCK'):
             stock = Path(os.environ['B2500_STOCK']).read_bytes()
             self.assertEqual(build.build(stock, options)[1]['sha256'], after['image'])
@@ -44,7 +44,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(strict_delta(a, b), [])
         self.assertEqual(boot['additional_notes'], [])
         self.assertEqual(preflight.classify(OPTIONS), 'emulator_only')
-        self.assertEqual(sum(size for _, size in v5.layout(OPTIONS)[0].values()), 1460)
+        self.assertEqual(sum(size for _, size in composition.layout(OPTIONS)[0].values()), 1460)
 
     def test_recovery(self):
         install, restore = build.read_json(DATA/'ota.json')
@@ -67,9 +67,9 @@ class Evidence(unittest.TestCase):
         trial = build.read_json(DATA/'thermal.json')
         a, b = trial['stock'], trial['candidate']
         self.assertEqual((b['image'], b['revision']), (SHA, REV))
-        self.assertEqual(v5balance.thermal_issues(a, b, 50, True), [])
+        self.assertEqual(balance_forecast.thermal_issues(a, b, 50, True), [])
         b['reports'][0]['fields'][6] = 0
-        self.assertTrue(v5balance.thermal_issues(a, b, 50, True))
+        self.assertTrue(balance_forecast.thermal_issues(a, b, 50, True))
 
     def test_retained(self):
         rows = build.read_json(DATA/'broker.json')
@@ -78,7 +78,7 @@ class Evidence(unittest.TestCase):
                 for r in rows if r['phase'] == 'live']
         ident = next(t.split('/')[1] for _, t, _, _ in live if t.startswith('mf/'))
         self.assertEqual(late, {t: p for _, t, p, _ in live if t.startswith('homeassistant/')})
-        frames, result = discovery.audit(live, ident, 10, controls=True, v5=True, detail=True)
+        frames, result = discovery.audit(live, ident, 10, controls=True, extended=True, detail=True)
         self.assertEqual(result['retained_configs'], 56)
         self.assertEqual(local_json.unpack(frames['runtime'][0])['h1'], OPTIONS['default_schedule_w'])
         self.assertEqual(frames['cells'][1]['balance_count'], 0)

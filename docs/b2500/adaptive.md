@@ -48,7 +48,7 @@ pairing delay and sends adaptive mode two seconds later.
 
 ## Reproduce the paired tests
 
-Use [Marsemu c6917e9](v4.md#reproduce) and an unmodified V232.2 image.
+Use [Marsemu c6917e9](qualification.md#reproduce) and an unmodified V232.2 image.
 The work directory contains private firmware. Keep it outside version
 control. Run from the repository root.
 

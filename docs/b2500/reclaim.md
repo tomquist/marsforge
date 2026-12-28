@@ -76,7 +76,7 @@ connectivity, or behavior under every interrupt schedule.
 
 [This run](../../verification/b2500/v5/reclaim-controls.json) enabled only
 `reclaim_flash` on top of `recipes/b2500/controls.json`, leaving both
-new regions unused. It isolates the flash changes from v5's new features.
+new regions unused. It isolates the flash changes from the adaptive features.
 Marsemu `0e5ccfb`, strict seed 5, ran the same 65-second uneven-pack
 scenario as the unmodified V232.2 image. All 13 five-second samples
 matched stock on AC power, grid power and effective balance mask.
@@ -86,3 +86,12 @@ Neither run had an unexpected reset, MCU fault, protection trip or host
 balance write. Both recorded the same six peripheral-clock notes with
 matching counts and program counters. Their timestamps differed.
 This stock comparison includes the effects of local MQTT and controls.
+
+## Local grid controls
+
+The [live profile](live-control.md) also retires the vendor telemetry upload
+call at file offset `0x13dec`. This frees two more regions for code and data,
+`[0x1454c, 0x146b4)` (360 bytes) and `[0x14c48, 0x14eb0)` (616 bytes).
+The task still handles disconnection, the idle state and timer reset. Keep the
+clock responder running. Provisioning and time synchronization use separate
+paths. Only the live profile makes this trade.

@@ -7,9 +7,24 @@ from pathlib import Path
 from urllib.parse import parse_qsl
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from .build import build, digest, unique
+from .build import build, digest, read_json, unique
+from .discovery import entity_count
 from .profile import VERSIONS
 from .catalog import identify
+
+
+PRESETS = {
+    'live-control': 'Live grid controls',
+    'cell-diagnostics': 'Cell diagnostics',
+    'quiet-start': 'Quiet startup',
+    'adaptive': 'Adaptive power',
+}
+
+
+def preset_options(name):
+    if name not in PRESETS:
+        raise ValueError('unknown preset')
+    return read_json(Path(__file__).parents[2] / 'recipes' / 'b2500' / f'{name}.json')
 
 
 def bundle(stock, form):
@@ -18,17 +33,11 @@ def bundle(stock, form):
     if 'preset' in raw:
         allowed = {'mqtt_host', 'mqtt_port', 'mqtt_publish_interval_s', 'balance_alert_mv',
                    'grid_import_w', 'grid_deadband_w', 'grid_ramp_w'}
-        preset = raw.pop('preset')
-        if preset in ('v51', 'v52'):
+        options = preset_options(raw.pop('preset'))
+        if 'default_schedule_w' in options:
             allowed.add('default_schedule_w')
-            options['quiet_discovery'] = True
-            if preset == 'v52':
-                options['balance_detail'] = True
-        if preset not in ('v5', 'v51', 'v52') or raw.keys() != allowed or any(not v for v in raw.values()):
-            raise ValueError('invalid v5 settings')
-        options.update(mqtt_topic_root='marsforge', http_domain='home.arpa', private_clock=True,
-                       heatsink_adc=True, balance_status=True, local_json=True, mqtt_discovery=True,
-                       mqtt_controls=True, reclaim_flash=True)
+        if raw.keys() != allowed or any(not v for v in raw.values()):
+            raise ValueError('invalid native settings')
     for key, value in raw.items():
         if not value:
             continue
@@ -50,15 +59,20 @@ def bundle(stock, form):
     return out.getvalue()
 
 
-def preset_form(preset, label, count):
-    schedule = '' if preset == 'v5' else """
+def preset_form(preset, label):
+    options = preset_options(preset)
+    controls = 7 if options.get('live_grid') else 5
+    count = entity_count(options) - controls
+    schedule = '' if 'default_schedule_w' not in options else """
 <label>Factory schedule (W)
 <input name=default_schedule_w type=number min=50 max=255 value=100 required>
 Applies when defaults load. Existing schedules can still export power.</label>"""
+    warning = (' This disables the vendor telemetry upload. Grid changes are volatile.'
+               if options.get('live_grid') else '')
     return f"""
-<details><summary>{label} · Home Assistant and adaptive power</summary>
-<p>Emulator only. This profile includes local MQTT, {count} sensors and five controls.
-A local clock responder is required. The import target cannot prevent export.
+<details><summary>{label}</summary>
+<p>Emulator only. This profile includes local MQTT, {count} sensors and {controls} controls.
+A local clock responder is required. The import target cannot prevent export.{warning}
 Keep the archive private. It contains firmware and provisioning data.</p>
 <form action=/build method=post>
 <input name=preset type=hidden value={preset}>
@@ -72,7 +86,7 @@ Keep the archive private. It contains firmware and provisioning data.</p>
 <label>Import deadband (W)<input name=grid_deadband_w type=number min=0 max=15 value=0 required></label>
 <label>Positive error cap (0 or 50–800 W)<input name=grid_ramp_w type=number min=0 max=800 value=0 required></label>
 </section>
-<p>Use zero for all three grid settings to keep stock regulation. The spread alert
+<p>Zero grid settings request no correction until a live override. The spread alert
 does not change balancing or protection thresholds.</p>
 <button>Download {label} simulation bundle ↓</button></form></details>"""
 
@@ -86,10 +100,9 @@ def page(stock):
 <label><input name=private_clock type=checkbox> Remove clock query identifiers</label>
 <label><input name=heatsink_adc type=checkbox> Include both heatsink ADC readings</label>
 <label><input name=balance_status type=checkbox> Read balance mask (emulator only)</label>"""
-    v5 = ''.join(preset_form(preset, label, count) for preset, label, count in (
-        ('v52', 'V5.2', 51), ('v51', 'V5.1', 47), ('v5', 'V5', 47))) if version == 232 else ''
-    if v5:
-        v5 += '<h2>Individual patches</h2>'
+    presets = ''.join(preset_form(name, label) for name, label in PRESETS.items()) if version == 232 else ''
+    if presets:
+        presets += '<h2>Individual patches</h2>'
     advanced = """<label>MQTT host<input name=mqtt_host maxlength=63 placeholder="Stock broker"></label>
 <label>MQTT port<input name=mqtt_port type=number min=1 max=65535 placeholder=8883></label>
 <label>Topic root<input name=mqtt_topic_root maxlength=11 placeholder="Stock topics"></label>
@@ -107,7 +120,7 @@ input:not([type=checkbox]){{display:block;box-sizing:border-box;width:100%;margi
 summary{{cursor:pointer;color:#92ddc2;font-weight:bold}}details{{margin-top:24px}}input{{accent-color:#92ddc2}}button{{padding:14px 22px;background:#92ddc2;border:none;color:#102225;border-radius:40px;font:bold 16px system-ui;cursor:pointer}}
 </style><main><small>{name} &nbsp; / &nbsp; VERIFIED STOCK HASH</small>
 <h1>B2500 workshop</h1><code>{digest(stock)}</code>
-{v5}
+{presets}
 <p>Choose one or more changes. Blank fields keep the original settings. {hint}</p>
 <form action=/build method=post><section>
 {advanced}

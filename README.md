@@ -6,33 +6,24 @@ Build and verify MCU firmware patches for Marstek and Hame energy storage system
 
 **Experimental.** Installation and rollback commands operate on local files or the emulator. Hardware deployment remains unverified. In particular, simulated interruptions during V119 update metadata writes left the controller in the loader for the full 30-second observation window.
 
-## V5.2 experimental build
+## Native MQTT and Home Assistant
 
-[Compare the V232.2 recipes](docs/b2500/v52.md). V5.2 lowers the initial
-timed schedule to 100 W, adds four native Home Assistant sensors and tracks
-per-cell balancing estimates in the simulator. The grid target cannot prevent
-export. These builds are for emulator testing only.
+On HMA-1 V232.2 the MCU can publish measurements, discover Home Assistant
+entities and accept controls over a local broker. Use the
+[profile guide](docs/b2500/native-profiles.md) to choose a recipe.
 
-## V5 experimental build
+| Goal | Recipe | Guide |
+| --- | --- | --- |
+| Publish measurements | `discovery.json` | [LAN setup and discovery](docs/b2500/discovery.md) |
+| Configure passthrough and charge priority | `controls.json` | [Control semantics](docs/b2500/controls.md) |
+| Set a grid import target at build time | `adaptive.json` | [Adaptive power](docs/b2500/regulation.md) |
+| Reduce initial scheduled output | `quiet-start.json` | [Startup behavior](docs/b2500/cell-diagnostics.md) |
+| Monitor individual cells and thermal flags | `cell-diagnostics.json` | [Balancing history](docs/b2500/balance-history.md) |
+| Adjust import target and deadband over MQTT | `live-control.json` | [Live grid controls](docs/b2500/live-control.md) |
 
-[HMA-1 V232.2](docs/b2500/v5.md) adds a native grid import target, cell
-balancing estimates and alerts, a local recipe editor and 52 MQTT discovery
-entities. Read the strict-mode comparisons and startup export warning before
-using the simulation bundle.
-
-## Native Home Assistant discovery
-
-The opt-in [V232.2 controls build](docs/b2500/controls.md) adds full-battery
-routing, surplus feed-in, charge priority, adaptive power, discharge depth
-and cell voltage spread in emulation.
-
-The experimental [V232.2 discovery recipe](docs/b2500/discovery.md) sends
-29 sensor definitions and periodic readings from the MCU through MQTT.
-Home Assistant Core recognized one device and all 29 sensors in replay.
-The firmware still needs a local clock responder and a compatible MQTT
-connection. This recipe is restricted to emulation. See the
-[CT002 startup fix and stock comparisons](docs/b2500/adaptive.md) and
-[protection timing analysis](docs/b2500/protection.md).
+These profiles require a local clock responder and a compatible MQTT connection.
+The grid target cannot prevent export. Review [CT002 startup behavior](docs/b2500/adaptive.md)
+and [protection timing](docs/b2500/protection.md) before simulating a device.
 
 ## Try it without firmware
 
@@ -61,11 +52,11 @@ python -m marsforge b2500 check local/portable
 python -m b2500.space --bundle local/portable
 ```
 
-Keep bundles, backups and private recipes outside version control. The original `python -m b2500` entry point remains available. Recipe paths now start with `recipes/b2500/`.
+Keep bundles, backups and private recipes outside version control. Use `recipes/b2500/` for B2500 recipes. The family CLI is also available as `python -m b2500`.
 
 ## Coverage and limitations
 
-The [v4 campaign](docs/b2500/v4.md) compared early boot on 96 distinct applications. It exercised simulated install and stock restoration on 25 BLE builds and 67 staged builds. Four early versions support file replacement only. Three migration utilities are excluded. Advanced patches have narrower version support.
+The [portable qualification campaign](docs/b2500/qualification.md) compared early boot on 96 distinct applications. It exercised simulated install and stock restoration on 25 BLE builds and 67 staged builds. Four early versions support file replacement only. Three migration utilities are excluded. Advanced patches have narrower version support.
 
 - [B2500 guide](docs/b2500/README.md) and [version compatibility](docs/b2500/compatibility.md)
 - [Flash budgets](docs/b2500/space.md), [preflight](docs/b2500/preflight.md) and [OTA recovery](docs/b2500/ota.md)
@@ -76,4 +67,4 @@ For standard reports, use [hm2mqtt](https://github.com/tomquist/hm2mqtt). The op
 
 ## Development
 
-Run `python -m unittest discover` for the available tests and `python -m tools.verify` to audit every registered family. Tests requiring private images, Marsemu or local network services skip when unavailable. See the [reproduction guide](docs/b2500/v4.md#reproduce) to run the emulator campaign and [adding a device family](docs/device-families.md) to extend Marsforge.
+Run `python -m unittest discover` for the available tests and `python -m tools.verify` to audit every registered family. Tests requiring private images, Marsemu or local network services skip when unavailable. See the [reproduction guide](docs/b2500/qualification.md#reproduce) to run the emulator campaign and [adding a device family](docs/device-families.md) to extend Marsforge.

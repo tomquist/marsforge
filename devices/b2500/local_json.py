@@ -1,7 +1,7 @@
 """V232 numeric MQTT frames for local consumers. Array element zero is the report ID."""
 import json
 
-from . import v5balance
+from . import balance_forecast
 
 RUNTIME = ("p1 p2 w1 w2 pe vv sv cs cd am o1 o2 do lv cj kn g1 g2 b1 b2 md "
            "d1 e1h e1m f1h f1m h1 d2 e2h e2m f2h f2m h2 d3 e3h e3m f3h f3m h3 "
@@ -19,15 +19,15 @@ def unpack(line):
             any(type(n) is not int or not -(2**31) <= n < 2**31 for n in row)):
         raise ValueError("invalid numeric frame")
     keys = FIELDS.get(row[0])
-    if row[0] == 1 and len(row) == 90 and row[85] == 5:
+    if row[0] == 1 and len(row) == 90 and row[85] in (5, 6):
         keys = RUNTIME + ['forge_version', 'grid_import_w', 'grid_deadband_w',
                           'grid_ramp_w', 'balance_alert_mv']
     if row[0] == 13 and len(row) == 51:
         keys = CELLS + ["bal", "bstat"]
-    elif row[0] == 13 and len(row) == 51 + len(v5balance.FIELDS):
-        keys = CELLS + ["bal", "bstat", *v5balance.FIELDS]
-    elif row[0] == 13 and len(row) == 51 + len(v5balance.FIELDS) + len(v5balance.DETAIL):
-        keys = CELLS + ["bal", "bstat", *v5balance.FIELDS, *v5balance.DETAIL]
+    elif row[0] == 13 and len(row) == 51 + len(balance_forecast.FIELDS):
+        keys = CELLS + ["bal", "bstat", *balance_forecast.FIELDS]
+    elif row[0] == 13 and len(row) == 51 + len(balance_forecast.FIELDS) + len(balance_forecast.DETAIL):
+        keys = CELLS + ["bal", "bstat", *balance_forecast.FIELDS, *balance_forecast.DETAIL]
     if not keys or len(row) != len(keys) + 1:
         raise ValueError("unknown report or invalid length")
     return dict(zip(keys, row[1:]))

@@ -25,32 +25,44 @@ def check_clock():
                 raise ValueError(f'embedded clock {section} differs from assembly')
 
 
-def generate(controls=False, v5=False, detail=False):
+def generate(controls=False, extended=False, detail=False, live=False):
     with tempfile.TemporaryDirectory() as work:
         elf = Path(work) / 'discovery.elf'
         sources = ['discovery.c', 'discovery.ld']
         linker = 'discovery.ld'
         extra = []
+        if live:
+            detail = True
         if detail:
-            v5 = True
-        if v5:
+            extended = True
+        if extended:
             controls = True
-            sources.extend(['v5balance.c', 'v5balance.ld'])
-            extra = ['-DV5', 'v5balance.c']
+            sources.extend(['balance_forecast.c', 'balance_forecast.ld'])
+            extra = ['-DEXTENDED', 'balance_forecast.c']
             if detail:
                 extra.append('-DDETAIL')
-            linker = Path(work)/'v5.ld'
+            linker = Path(work)/'extended.ld'
             linker.write_text((ROOT/'discovery.ld').read_text().replace(' .task 0x', '''
- INCLUDE v5balance.ld
+ INCLUDE balance_forecast.ld
  .telemetry 0x080146bc : { *(.telemetry) }
  .extension 0x0802ee00 : { *(.extension) *(.extra) }
  .task 0x'''))
+        if live:
+            sources.append('policy.c')
+            extra.extend(['-DLIVE','policy.c'])
+            linker.write_text(linker.read_text().replace(' .task 0x', '''
+ stock_number = 0x08007b8f;
+ .policy 0x0801454c : { *(.policy_read) . = 68; *(.policy_code) }
+ .policy_ui 0x08014c48 : { *(.policy_ui) *(.policy_data) }
+ .task 0x'''))
         names = ['config', 'commands', 'table', 'task']
+        if live:
+            names.extend(['policy', 'policy_ui'])
         if controls:
             names.extend(['settings', 'render'])
             extra.extend(['-DCONTROLS', '-Wl,--defsym,controls_build=1'])
-        if v5:
-            names.extend(['v5balance', 'extension', 'telemetry'])
+        if extended:
+            names.extend(['balance_forecast', 'extension', 'telemetry'])
         subprocess.run(['arm-none-eabi-gcc', '-mcpu=cortex-m4', '-mthumb', '-Os',
                         '-ffreestanding', '-fno-builtin', '-nostdlib', '-T', linker,
                         *extra, 'discovery.c', '-o', elf], cwd=ROOT, check=True)
@@ -72,9 +84,9 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true', help='update the bundled sections for review')
     args = parser.parse_args()
     check_clock()
-    for name in ('discovery', 'controls', 'v5', 'v52'):
+    for name in ('discovery', 'controls', 'adaptive', 'cell_diagnostics', 'live_control'):
         output = OUTPUT.with_name(name + '.json')
-        generated = generate(name != 'discovery', name == 'v5', name == 'v52')
+        generated = generate(name != 'discovery', name == 'adaptive', name == 'cell_diagnostics', name == 'live_control')
         if args.write:
             output.write_text(json.dumps(generated, indent=2) + '\n')
         elif json.loads(output.read_text()) != generated:

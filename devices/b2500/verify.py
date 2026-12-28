@@ -126,8 +126,8 @@ def boot(image, options, strict=False, seconds=None):
         from .discovery import audit
         reports, extra['discovery'] = audit(
             records, subscribed[0].split('/')[3], period,
-            controls=options.get('mqtt_controls', False), v5='balance_alert_mv' in options,
-            detail=options.get('balance_detail', False))
+            controls=options.get('mqtt_controls', False), extended='balance_alert_mv' in options,
+            detail=options.get('balance_detail', False), live=options.get('live_grid', False))
     missing = (expected | {date_prefix}) - seen
     if missing:
         errors.append(f"missing AT commands {sorted(missing)}")

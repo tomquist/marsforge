@@ -1,0 +1,632 @@
+{
+  "revision": "3d018331450172459a3811da10e9a695edf0781b",
+  "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+  "candidate": "c5e3933e51084d50ff7d649ba26173d75044fde86575656ad65fec6e27e584d9",
+  "transfers": {
+    "install": {
+      "strict": true,
+      "violations": [],
+      "direction": "install",
+      "input_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "target_file": "c5e3933e51084d50ff7d649ba26173d75044fde86575656ad65fec6e27e584d9",
+      "flash_sha256": "13e4ceed2b57e52132094491bcc08bbd48e7813d090d1bfbb5e407e55b9340c9",
+      "final_ack": "73000752000127",
+      "app_entry": "0x80079ac",
+      "installed_app": "e0f8897a45a03f59f810b057ed8474b6124b3ddabbdd995fe8fcaab0e58fd1d1",
+      "bytes": 165888,
+      "blocks_acknowledged": 1296,
+      "pages_read_back": 81,
+      "reset": true,
+      "pending_cleared": true,
+      "bootloader_and_header_preserved": true
+    },
+    "restore": {
+      "strict": true,
+      "violations": [],
+      "direction": "restore",
+      "input_sha256": "13e4ceed2b57e52132094491bcc08bbd48e7813d090d1bfbb5e407e55b9340c9",
+      "target_file": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "flash_sha256": "4d8a837bdece05b420662cf06b0f8ac90b1c45e96dcbe93df26759caa3edc346",
+      "final_ack": "73000752000127",
+      "app_entry": "0x80079ac",
+      "installed_app": "641745082e4b86e20777a80f2896591361d64de411011f994d8f49829d99733a",
+      "bytes": 165888,
+      "blocks_acknowledged": 1296,
+      "pages_read_back": 81,
+      "reset": true,
+      "pending_cleared": true,
+      "bootloader_and_header_preserved": true
+    }
+  },
+  "boundaries": 82,
+  "full_recoveries": {
+    "install": "2c8cc9e6ee23694e1e0f4e3a3190c7fa18d6828d4087f6d5ea8900ad1e9d6436",
+    "restore": "5f8dc6b25bab6d020621bcd581d3d027bed507575bfdfd72a9263e85a1a609c7"
+  },
+  "cold": {
+    "c351c9897fe897f8ee5a2d8833a15d4a29d24553f748368289453c1164825396": {
+      "install": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "restore": [
+        81
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "2c8cc9e6ee23694e1e0f4e3a3190c7fa18d6828d4087f6d5ea8900ad1e9d6436": {
+      "install": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "direction": "recover",
+        "input_sha256": "2c8cc9e6ee23694e1e0f4e3a3190c7fa18d6828d4087f6d5ea8900ad1e9d6436",
+        "target_file": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+        "flash_sha256": "4d8a837bdece05b420662cf06b0f8ac90b1c45e96dcbe93df26759caa3edc346",
+        "final_ack": "73000752000127",
+        "app_entry": "0x80079ac",
+        "installed_app": "641745082e4b86e20777a80f2896591361d64de411011f994d8f49829d99733a",
+        "bytes": 165888,
+        "blocks_acknowledged": 1296,
+        "pages_read_back": 81,
+        "reset": true,
+        "pending_cleared": true,
+        "bootloader_and_header_preserved": true
+      }
+    },
+    "009cee235c09452a38be55ba69afa4e5b852a47b00ef8fa0cc046b8609cc7aa5": {
+      "install": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "7ae88d7496196a1404e6f342ba98955d08962bb5fff0c2aa6c74af0638bb82b8": {
+      "install": [
+        23,
+        24
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "b08d4a18e92032bc33da9447b674640940909d731607402098f3b088fc954b3b": {
+      "install": [
+        25
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "dfa44acf2dcc6d059365961c102c714eda462dad7e810453e3a1ce5cefeb2f73": {
+      "install": [
+        26
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "5a17fbae3f405b066c30382012bc6653a73b9b9a0a58ec6bdb5bc1990173759a": {
+      "install": [
+        27,
+        28,
+        29
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "cfa6cba2c18d1fe40bbc82b173014c2faac1aeefc95e3d855086b27f75051dc5": {
+      "install": [
+        30,
+        31,
+        32,
+        33
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "2725eab461c3adcaacd9008894f58bc2536020b97c5ab0a7838d6c08f23541c9": {
+      "install": [
+        34
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "1821d70d80f0a797bd9f1f6b7c1db69d848783a8b45e7853c6e4184339017ac5": {
+      "install": [
+        35,
+        36,
+        37,
+        38
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "bcd4e7ce064974b3186fe9c86c811853b631ff671d9524e3548a4bdf01473db0": {
+      "install": [
+        39
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "a9638962ba351384954877005651cd538435f0f11a982c0490d971da00c4052b": {
+      "install": [
+        40
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "900d326ed6255c5ed4519c8183c0e3607d55d5eeffdab56baaf8b719a0209e28": {
+      "install": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "9bd5a8a2da5c2b6d892060c4839524601300dfb42b3ae27a490b5681254279b7": {
+      "install": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "82e469c9c167a2e1389297df0ac8a016b7e021dc9b67e4f30b65e157254c0580": {
+      "install": [
+        77
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "8b80959f9f1c1b8da98cc52442157110929f5838524866ceb80b0545a8bc393a": {
+      "install": [
+        78
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "85b63f0328631491650b5914038265e853aa1944abfb63a877a31602dab9d4c2": {
+      "install": [
+        79
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "e7475d12a3afad63651e0a237a1c15ab153ba64f0fad70984dfa7f80cf6d29bd": {
+      "install": [
+        80
+      ],
+      "restore": [],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "72733468aa39015fa930f4b368cb5364608721889c2e6d9fb7611832d2a7286c": {
+      "install": [
+        81
+      ],
+      "restore": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "5f8dc6b25bab6d020621bcd581d3d027bed507575bfdfd72a9263e85a1a609c7": {
+      "install": [],
+      "restore": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "direction": "recover",
+        "input_sha256": "5f8dc6b25bab6d020621bcd581d3d027bed507575bfdfd72a9263e85a1a609c7",
+        "target_file": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+        "flash_sha256": "4d8a837bdece05b420662cf06b0f8ac90b1c45e96dcbe93df26759caa3edc346",
+        "final_ack": "73000752000127",
+        "app_entry": "0x80079ac",
+        "installed_app": "641745082e4b86e20777a80f2896591361d64de411011f994d8f49829d99733a",
+        "bytes": 165888,
+        "blocks_acknowledged": 1296,
+        "pages_read_back": 81,
+        "reset": true,
+        "pending_cleared": true,
+        "bootloader_and_header_preserved": true
+      }
+    },
+    "3bcf7fc42fdc367970a49b04f050349cca95a5bc9c86910e3858153521c1c991": {
+      "install": [],
+      "restore": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "512a176977985d0f183a9aa3c1ce6861b8d9f23fcdc8538b759babde7ee55ae6": {
+      "install": [],
+      "restore": [
+        23,
+        24
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "2b26cc74ee8d28d29b72596acf5acb3698a8f8f5dff9c68e2a9b2fcf86b44b63": {
+      "install": [],
+      "restore": [
+        25
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "dd7813ec2a2ab22bacc9d4fab21f5f7c1704ba4389b28c0cb7d2fe79f02a7475": {
+      "install": [],
+      "restore": [
+        26
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "89a1c487d1380d3cfae2c69447c002d8b070fabf18ecb91174e288ef1c561abe": {
+      "install": [],
+      "restore": [
+        27,
+        28,
+        29
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "e01d396adc5f97fa4c3752cac0aac228ac0a8a163ce6fe995936524082b943ed": {
+      "install": [],
+      "restore": [
+        30,
+        31,
+        32,
+        33
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "195a1e69f89700e05bfe14290f4f26fb62292bc19e28acd78a0d8d07030a45c4": {
+      "install": [],
+      "restore": [
+        34
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "3b210209129e7319b2061df8fbd88a9ce1b2a5a327bef1af55a22a53f7bbe9b3": {
+      "install": [],
+      "restore": [
+        35,
+        36,
+        37,
+        38
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "48f1fde107af4769c5c4d53b4c7301f0855ef1a4915da020ba40acd1e8f16f03": {
+      "install": [],
+      "restore": [
+        39
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "48ca51a82f777f7b2e5631c91a40f9cff2bd145aee876a02d15710d4b0d4066d": {
+      "install": [],
+      "restore": [
+        40
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "34832dc354ec594816f9a3d393b5efc6cc26c6f43c01f914d9a36e2b0f75c406": {
+      "install": [],
+      "restore": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "07a9d915de1a0657121cf7ffe7a2bc92b8dd76f6659f1ada8e42615bea8ada3b": {
+      "install": [],
+      "restore": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "8e97d93e6a7489afd1c9b78b4ee7c454f510cb5df3ac7f661876b14d9f48327d": {
+      "install": [],
+      "restore": [
+        77
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "ed4ec66bf17fe3fb0e5c176469af7f9da85a6a2d6e1d543f543ed84aa38b3763": {
+      "install": [],
+      "restore": [
+        78
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "f16aae99d9ec4d483c9f20971896baa08120e8a2fb0814bccec57897eb14bf83": {
+      "install": [],
+      "restore": [
+        79
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    },
+    "9f1069432dd99d82f9904e2208925ae89cd38e08826bc22f13b13f0b925d719d": {
+      "install": [],
+      "restore": [
+        80
+      ],
+      "result": {
+        "strict": true,
+        "violations": [],
+        "handshake": true,
+        "time": 8.535
+      }
+    }
+  }
+}

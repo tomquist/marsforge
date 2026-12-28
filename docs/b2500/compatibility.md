@@ -8,7 +8,7 @@ aliases and full hashes. No filename can override a fingerprint mismatch.
 |---:|---|---|
 | 4 | 0 | Early single images. No known container checksum. Emulator only. |
 | 67 | 0x2800 | Portable settings and [staged install and restore](../../verification/b2500/v4/staged.jsonl) |
-| 25 | 0x7800 | Portable settings and [BLE round trips](../../verification/b2500/v4/ble.jsonl) on all 25. See [limits](v4.md). |
+| 25 | 0x7800 | Portable settings and [BLE round trips](../../verification/b2500/v4/ble.jsonl) on all 25. See [limits](qualification.md). |
 | 3 | Migration tools | Identification and reset only. Patching refused. |
 
 All 96 applications support the [portable recipe](../../recipes/b2500/portable.json).

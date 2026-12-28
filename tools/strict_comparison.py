@@ -91,8 +91,9 @@ def run(image, scenario, seed, capture=None, hardware=None):
         device.close()
 
 
-def compare(before, after, detail=False):
+def compare(before, after, detail=False, live=False):
     """Compare the same strict workload. Reject mismatched profiles and newly observed faults."""
+    detail = detail or live
     from devices.b2500.profile import STOCK
     if before['image'] != STOCK or before['image'] == after['image'] or not before['revision']:
         raise ValueError('requires V232 stock and a distinct candidate with a recorded Marsemu revision')
@@ -113,8 +114,8 @@ def compare(before, after, detail=False):
             if not any(t >= 80 and mode == '1' and meter == '3'
                        for t, mode, meter in row.get('readback', [])):
                 raise ValueError('missing final adaptive CT002 readback')
-        if len(after['configs']) != (56 if detail else 52):
-            raise ValueError('incomplete v5 meter discovery')
+        if len(after['configs']) != (58 if live else 56 if detail else 52):
+            raise ValueError('incomplete adaptive meter discovery')
     if notes[0] != notes[1]:
         raise ValueError('strict note changes')
     a, b = before['samples'], after['samples']
@@ -142,11 +143,12 @@ if __name__ == '__main__':
     parser.add_argument('image', type=Path)
     parser.add_argument('scenario', choices=['uneven', 'meter', 'retry'])
     parser.add_argument('--seed', type=int, default=5)
+    parser.add_argument('--live', action='store_true')
     parser.add_argument('--detail', action='store_true')
     parser.add_argument('--capture', type=Path)
     parser.add_argument('--baseline', type=Path, help='strict stock JSON from the same scenario and seed')
     args = parser.parse_args()
     result = run(args.image.read_bytes(), args.scenario, args.seed, args.capture)
     if args.baseline:
-        result['comparison'] = compare(json.loads(args.baseline.read_text()), result, args.detail)
+        result['comparison'] = compare(json.loads(args.baseline.read_text()), result, args.detail, args.live)
     print(json.dumps(result, indent=2))

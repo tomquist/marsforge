@@ -37,10 +37,15 @@ def check(ok, reason):
 def read_capture(path):
     raw = path.read_bytes()
     # Discovery payloads include Jinja templates. Reject all other inputs.
-    detail = hashlib.sha256(raw).hexdigest() == "2ca1f7ca5d234d02e27d7c661c512a6c5f3c09e920e643db1f716527bf114aed"
-    v5 = detail or hashlib.sha256(raw).hexdigest() == "76e04d0b2abceaa7d5b85b990f987702caf16d5e06b0eab63c389d62285b3558"
-    controls = v5 or hashlib.sha256(raw).hexdigest() == CONTROLS_SHA
-    check(controls or hashlib.sha256(raw).hexdigest() == SHA256, "unrecognized discovery capture")
+    counts = {
+        SHA256: 29,
+        CONTROLS_SHA: 35,
+        "76e04d0b2abceaa7d5b85b990f987702caf16d5e06b0eab63c389d62285b3558": 52,
+        "2ca1f7ca5d234d02e27d7c661c512a6c5f3c09e920e643db1f716527bf114aed": 56,
+        "96dac7938cb81e43f7f966de6d1f3181362f41ef86d4465c7bb026722ba1fc0e": 58,
+    }
+    count = counts.get(hashlib.sha256(raw).hexdigest())
+    check(count, "unrecognized discovery capture")
     configs, states = {}, {}
     for row in json.loads(raw):
         topic = row["topic"]
@@ -48,7 +53,7 @@ def read_capture(path):
             configs[topic] = row["payload"]
         elif row["phase"] == "live" and topic.startswith("mf/"):
             states[topic] = row["payload"]
-    check(len(configs) == (56 if detail else 52 if v5 else 35 if controls else 29) and len(states) == 3, "missing retained configs or live reports")
+    check(len(configs) == count and len(states) == 3, "missing retained configs or live reports")
     expected = {}
     for payload in configs.values():
         cfg = json.loads(payload)
@@ -89,8 +94,9 @@ async def check_commands(hass, broker, publisher, states):
     publisher.publish(cells_topic, states[cells_topic])
     registry = entity_registry.async_get(hass)
     entities = {}
-    for key in range(30, 35):
-        domain = "number" if key == 34 else "switch"
+    live = len(runtime) == 90 and runtime[85] == 6
+    for key in [*range(30, 35), *([56, 57] if live else [])]:
+        domain = "number" if key >= 34 else "switch"
         uid = f"mf_{ident}_{key}"
         entities[key] = registry.async_get_entity_id(domain, "mqtt", uid)
         check(entities[key], f"missing {uid}")
@@ -107,6 +113,8 @@ async def check_commands(hass, broker, publisher, states):
     for value in (1, 0):
         for key, index in enumerate((84, 8, 21, 82, 13), 30):
             runtime[index] = (80 if value else 100) if key == 34 else (1-value if key == 33 else value)
+        if live:
+            runtime[86:88] = [30, 0] if value else [65, 4]
         await wait_for(lambda: bool(broker._subscriptions.get(topic)), "missing runtime subscription")
         publisher.publish(topic, json.dumps(runtime))
         await asyncio.sleep(0.5)
@@ -115,19 +123,25 @@ async def check_commands(hass, broker, publisher, states):
                                    for k in range(30, 34)) and
                        hass.states.get(entities[34]).state in (str(runtime[13]), str(float(runtime[13]))),
                        f"readback mismatch {value} {[hass.states.get(e).state for e in entities.values()]}")
+        numbers = {34: 100 if value else 80}
+        if live:
+            await wait_for(lambda: all(float(hass.states.get(entities[k]).state) == runtime[k+30]
+                                       for k in (56, 57)), "live control readback mismatch")
+            numbers.update({56: 65 if value else 30, 57: 4 if value else 0})
         for key, entity in entities.items():
-            if key == 34:
+            if key in numbers:
                 await hass.services.async_call("number", "set_value",
-                    {"entity_id": entity, "value": 100 if value else 80}, blocking=True)
+                    {"entity_id": entity, "value": numbers[key]}, blocking=True)
             else:
                 await hass.services.async_call("switch", "turn_off" if value else "turn_on",
                                                {"entity_id": entity}, blocking=True)
-        await wait_for(lambda: len(received) >= (5 if value else 10), "missing MQTT commands")
+        await wait_for(lambda: len(received) >= len(entities) * (1 if value else 2), "missing MQTT commands")
         check(hass.states.is_state(entities[30], "on" if value else "off"), "optimistic readback")
     check(command not in broker._retained_messages, "retained write")
     check(received == [cmd for v in (0, 1) for cmd in (
         f"cd=38,fktc={v}", f"cd=17,md={v}", f"cd=18,md={v}",
-        f"cd=31,touchuan_disa={1-v}", f"cd=19,md={100-20*v}")], "unexpected payloads")
+        f"cd=31,touchuan_disa={1-v}", f"cd=19,md={100-20*v}",
+        *([f"cd=90,i={65-35*v}", f"cd=90,d={4-4*v}"] if live else []))], "unexpected payloads")
     return received
 
 

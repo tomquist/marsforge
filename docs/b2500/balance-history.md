@@ -1,11 +1,11 @@
 # Cell balancing over time in the simulation console
 
-Run a [v5-compatible image](v5balance.md) in strict Marsemu with an uneven
+Run an [image with balance forecasts](balance-forecast.md) in strict Marsemu with an uneven
 14-cell pack. The simulated main pack starts at 95% charge, except cell 4 at
 100%. Set `--period` to the recipe's `mqtt_publish_interval_s` (default 10).
 
 ```sh
-python -m b2500.console lab-v51/patched.bin --strict --uneven-pack --period 10
+python -m b2500.console lab-quiet/patched.bin --strict --uneven-pack --period 10
 ```
 
 At the prompt, enter `step 45 400 300 300`, then `balance`. The console
@@ -31,7 +31,7 @@ Use `history` for timestamped reports and `status` for chip findings.
 - `model_mismatches` counts reports with a different mask, including possible
   threshold rounding. Check `model_comparisons` for how many forecasts could
   be checked. Prior firmware without estimates yields no comparisons.
-- With v5.2 detailed cell reports, `thermal_interlock` means the latest fresh
+- With detailed cell reports, `thermal_interlock` means the latest fresh
   sample has nonzero temperature flags. `estimated_thermal_block_s` counts
   intervals with an interlock at both ends, excluding gaps and changes in
   balancing mode or threshold. It is null without detailed reports. Check
@@ -47,12 +47,12 @@ balance switches. The optional test runs a 65-second uneven-pack simulation
 with seed 5 and a fixed MCU identity. Use a 10-second recipe for this test.
 
 ```sh
-B2500_BALANCE_IMAGE=lab-v51/patched.bin python -m unittest tests.b2500.test_balance_history
+B2500_BALANCE_IMAGE=lab-quiet/patched.bin python -m unittest tests.b2500.test_balance_history
 ```
 
-The strict test on v5.1 image `aa5579926319af95159eaa617fca8782d8f8907bcf8bb8e8c64ccf131037673a`
+The strict test on the quiet startup image `aa5579926319af95159eaa617fca8782d8f8907bcf8bb8e8c64ccf131037673a`
 with Marsemu `0e5ccfb` received three forecasts in 65 seconds. All three
 matched the model's cell 4 mask. The reports spanned 24.16 seconds, all
 estimated eligible for cell 4. The last spread was 287 mV and the persistent
-warning appeared. This older image has no thermal detail. Synthetic v5.2
+warning appeared. This older image has no thermal detail. Synthetic cell diagnostics
 frames test the separate thermal warning and gap handling.

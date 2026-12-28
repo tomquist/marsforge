@@ -7,7 +7,7 @@ extern unsigned length(const char *);
 #define CACHE ((volatile const uint8_t *)0x200089c0) /* SCONF1..TR */
 #define PACK  ((volatile const uint8_t *)0x2000abef) /* main battery */
 #define ALERT (*(volatile const uint16_t *)0x0802edfe)
-#define SECTION(name) __attribute__((section(".v5balance." #name)))
+#define SECTION(name) __attribute__((section(".balance_forecast." #name)))
 
 #ifdef DETAIL
 static const char suffix[] SECTION(data) = ",%d,%d,%d,%d,%d,%d,%d,%d]";
@@ -16,7 +16,7 @@ static const char suffix[] SECTION(data) = ",%d,%d,%d,%d]";
 
 #endif
 
-int SECTION(entry) v5_cells(char *raw) {
+int SECTION(entry) forecast_cells(char *raw) {
     cells(raw);
     unsigned n = length(raw);
     /* Preserve the shorter, valid stock JSON on a failed register read,

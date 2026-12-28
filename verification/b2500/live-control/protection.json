@@ -1,0 +1,427 @@
+{
+  "stock": {
+    "image": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+    "strict": true,
+    "fault": null,
+    "resets": 0,
+    "violations": [
+      {
+        "kind": "clock",
+        "text": "DAC: written with its clock off (first DR12CH1)",
+        "note": true,
+        "count": 2,
+        "pc": 134275218,
+        "t": 0.004398
+      },
+      {
+        "kind": "clock",
+        "text": "DAC: read with its clock off (first SOTTR)",
+        "note": true,
+        "count": 1,
+        "pc": 134275266,
+        "t": 0.004398
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287536
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287536
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287536
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287536
+      },
+      {
+        "kind": "uart",
+        "text": "USART1 lost received bytes that were not read in time, during a flash operation",
+        "note": true,
+        "count": 13,
+        "pc": 134292794,
+        "t": 25.002789
+      }
+    ],
+    "transitions": [
+      [
+        10,
+        [],
+        3
+      ],
+      [
+        6000,
+        [
+          "OV"
+        ],
+        1
+      ],
+      [
+        6150,
+        [],
+        3
+      ],
+      [
+        7100,
+        [
+          "OV"
+        ],
+        1
+      ],
+      [
+        9200,
+        [],
+        3
+      ],
+      [
+        15000,
+        [
+          "UV"
+        ],
+        2
+      ],
+      [
+        18200,
+        [],
+        3
+      ],
+      [
+        25000,
+        [
+          "OTC",
+          "OTD"
+        ],
+        0
+      ],
+      [
+        29000,
+        [],
+        3
+      ]
+    ],
+    "gate_errors": [],
+    "balance_writes": []
+  },
+  "candidate": {
+    "image": "c5e3933e51084d50ff7d649ba26173d75044fde86575656ad65fec6e27e584d9",
+    "strict": true,
+    "fault": null,
+    "resets": 0,
+    "violations": [
+      {
+        "kind": "clock",
+        "text": "DAC: written with its clock off (first DR12CH1)",
+        "note": true,
+        "count": 2,
+        "pc": 134275218,
+        "t": 0.004398
+      },
+      {
+        "kind": "clock",
+        "text": "DAC: read with its clock off (first SOTTR)",
+        "note": true,
+        "count": 1,
+        "pc": 134275266,
+        "t": 0.004398
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287874
+      },
+      {
+        "kind": "clock",
+        "text": "ADC3: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287874
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: read with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250128,
+        "t": 2.287874
+      },
+      {
+        "kind": "clock",
+        "text": "ADC4: written with its clock off (first CTRL3)",
+        "note": true,
+        "count": 1,
+        "pc": 134250134,
+        "t": 2.287874
+      }
+    ],
+    "transitions": [
+      [
+        10,
+        [],
+        3
+      ],
+      [
+        6000,
+        [
+          "OV"
+        ],
+        1
+      ],
+      [
+        6150,
+        [],
+        3
+      ],
+      [
+        7100,
+        [
+          "OV"
+        ],
+        1
+      ],
+      [
+        9200,
+        [],
+        3
+      ],
+      [
+        15000,
+        [
+          "UV"
+        ],
+        2
+      ],
+      [
+        18200,
+        [],
+        3
+      ],
+      [
+        25000,
+        [
+          "OTC",
+          "OTD"
+        ],
+        0
+      ],
+      [
+        29000,
+        [],
+        3
+      ]
+    ],
+    "gate_errors": [],
+    "balance_writes": []
+  },
+  "levels": [
+    [
+      212,
+      67,
+      29
+    ],
+    [
+      315,
+      199,
+      388
+    ],
+    [
+      164,
+      140,
+      189
+    ],
+    [
+      263,
+      252,
+      24
+    ],
+    [
+      240,
+      80,
+      159
+    ],
+    [
+      293,
+      390,
+      688
+    ],
+    [
+      243,
+      61,
+      27
+    ],
+    [
+      64,
+      258,
+      145
+    ],
+    [
+      92,
+      172,
+      124
+    ],
+    [
+      87,
+      367,
+      243
+    ],
+    [
+      352,
+      291,
+      684
+    ],
+    [
+      322,
+      119,
+      930
+    ],
+    [
+      228,
+      31,
+      934
+    ],
+    [
+      140,
+      172,
+      4
+    ],
+    [
+      163,
+      86,
+      529
+    ],
+    [
+      172,
+      344,
+      364
+    ],
+    [
+      310,
+      201,
+      413
+    ],
+    [
+      164,
+      377,
+      314
+    ],
+    [
+      85,
+      176,
+      615
+    ],
+    [
+      286,
+      248,
+      274
+    ],
+    [
+      225,
+      40,
+      828
+    ],
+    [
+      370,
+      244,
+      262
+    ],
+    [
+      85,
+      312,
+      170
+    ],
+    [
+      144,
+      246,
+      284
+    ],
+    [
+      43,
+      51,
+      744
+    ],
+    [
+      193,
+      220,
+      681
+    ],
+    [
+      238,
+      241,
+      234
+    ],
+    [
+      253,
+      114,
+      107
+    ],
+    [
+      317,
+      228,
+      424
+    ],
+    [
+      278,
+      215,
+      226
+    ],
+    [
+      127,
+      186,
+      731
+    ],
+    [
+      110,
+      270,
+      391
+    ]
+  ],
+  "faults": {
+    "5": [
+      "cell4",
+      3950
+    ],
+    "9": [
+      "cell4",
+      null
+    ],
+    "14": [
+      "cell9",
+      2050
+    ],
+    "18": [
+      "cell9",
+      null
+    ],
+    "23": [
+      "ntc1",
+      85
+    ],
+    "27": [
+      "ntc1",
+      null
+    ]
+  },
+  "revision": "3d018331450172459a3811da10e9a695edf0781b"
+}

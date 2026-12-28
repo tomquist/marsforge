@@ -7,15 +7,18 @@ from core.bundles import digest
 from . import balance, local_json, sensors
 
 NATIVE = Path(__file__).with_name('native')
-SECTIONS_SHA = '5dfd1ca7e6a0b200dfe027fd0979f49fb4db126066afbabcdddcdb0c2eff0783'
-CONTROLS_SHA = '059229d3c6b2faed7e4049aad790b03557937858e13a60bc2e326c36300255fb'
-V5_SHA = 'ef9707234e7ae1dac6bfc6cc51931247302c2f9d734379f243590532a169bec3'
-DETAIL_SHA = '79e7d5536848027d484f8eac6145b4d35f85692bbf7a040db212d60280038aaf'
+SECTIONS_SHA = '5308565ff3171e90d77adadfe9335f77b764502444ccd9ef315d4766a9bfea60'
+CONTROLS_SHA = '08fe9a3571338865adadbd39b141915d5f2e08108936925ccecbe3e6e4bcb988'
+ADAPTIVE_SHA = 'f13153274e4fa92948e14dd674d684e1f9901dae92906e9d77880fff821e52c1'
+DETAIL_SHA = '67e16ace1338a80ed29d2e8498ee472b81a44e14fceb8225582c7963b2b705ec'
+LIVE_SHA = 'c3e536ad7b8ce73d0f13326fbec427428e7bd4a5ccf5f3d702e4df5c23315dba'
 KEYS = {'mqtt_controls', 'mqtt_discovery', 'mqtt_publish_interval_s'}
 QUIET_BASE = 0x2EF4C
 
 
 def entity_count(options):
+    if options.get('live_grid'):
+        return 58
     if options.get('balance_detail'):
         return 56
     if 'balance_alert_mv' in options:
@@ -34,6 +37,8 @@ def observation_seconds(options):
 def entry(options):
     if not options.get('quiet_discovery'):
         return 0x2F940
+    if options.get('live_grid'):
+        return 0x2EFD8
     return 0x2EFC0 if options.get('balance_detail') else QUIET_BASE
 
 
@@ -50,11 +55,13 @@ def local_broker(host):
                for network in ('192.168.0.0/16', '172.16.0.0/12', '10.0.0.0/8'))
 
 
-def sections(controls=False, v5=False, detail=False):
-    if detail:
-        name, expected = 'v52', DETAIL_SHA
-    elif v5:
-        name, expected = 'v5', V5_SHA
+def sections(controls=False, extended=False, detail=False, live=False):
+    if live:
+        name, expected = 'live_control', LIVE_SHA
+    elif detail:
+        name, expected = 'cell_diagnostics', DETAIL_SHA
+    elif extended:
+        name, expected = 'adaptive', ADAPTIVE_SHA
     elif controls:
         name, expected = 'controls', CONTROLS_SHA
     else:
@@ -80,7 +87,7 @@ def edits(image, options):
     controls = options.get('mqtt_controls', False)
     if 'mqtt_controls' in options and controls is not True:
         raise ValueError('mqtt_controls requires true')
-    code = sections(controls, 'balance_alert_mv' in options, options.get('balance_detail'))
+    code = sections(controls, 'balance_alert_mv' in options, options.get('balance_detail'), options.get('live_grid'))
     if controls:
         # Skip only the now-unused varargs preparation for local=1. The
         # destination, literal pool, sprintf and continuation stay in place.
@@ -143,18 +150,28 @@ CONTROL_FIELDS = {
 }
 
 
+GRID_NUMBERS = {
+    56: (86, 'cd=90,i=', 100),
+    57: (87, 'cd=90,d=', 15),
+}
+
+
 def check_control(item, ident, key):
-    field, prefix = CONTROL_FIELDS[key]
-    index = local_json.RUNTIME.index(field) + 1
+    if key in GRID_NUMBERS:
+        index, prefix, maximum = GRID_NUMBERS[key]
+    else:
+        field, prefix = CONTROL_FIELDS[key]
+        index, maximum = local_json.RUNTIME.index(field) + 1, 100
     if (item.get('cmd_t') != f'marsforge/HMA-1/App/{ident}/ctrl'
             or item.get('stat_t') != f'mf/{ident}/1'
             or item.get('val_tpl') != '{{value_json[' + str(index) + ']}}'
             or item.get('ret', False) is not False or item.get('opt', False) is not False):
         raise ValueError('invalid command or readback')
-    if key == 34:
+    if key == 34 or key in GRID_NUMBERS:
         if (item.get('cmd_tpl') != prefix + '{{value|int}}'
-                or (item.get('min'), item.get('max')) != (0, 100)):
-            raise ValueError('invalid discharge depth')
+                or (item.get('min'), item.get('max')) != (0, maximum)
+                or (key in GRID_NUMBERS and item.get('unit_of_meas') != 'W')):
+            raise ValueError('invalid number control')
     else:
         if key == 33 and item.get('en') is not False:
             raise ValueError('export must be disabled by default')
@@ -163,10 +180,12 @@ def check_control(item, ident, key):
                 raise ValueError('invalid switch polarity')
 
 
-def audit(events, ident, interval, controls=False, v5=False, detail=False):
+def audit(events, ident, interval, controls=False, extended=False, detail=False, live=False):
     """Check actual radio publications, including retain flags and timing."""
     import re
     from .monitor import decode
+    if live:
+        controls = extended = detail = True
     configs = {}
     frames = {1: [], 13: [], 16: []}
     first = {}
@@ -179,8 +198,8 @@ def audit(events, ident, interval, controls=False, v5=False, detail=False):
             key = int(match[2])
             if item.get('dev', {}).get('ids') != ['mf_' + ident]:
                 raise ValueError('device mismatch')
-            if controls and key in CONTROL_FIELDS:
-                if match[1] != ('number' if key == 34 else 'switch'):
+            if (controls and key in CONTROL_FIELDS) or (live and key in GRID_NUMBERS):
+                if match[1] != ('number' if key == 34 or key in GRID_NUMBERS else 'switch'):
                     raise ValueError('incorrect control type')
                 check_control(item, ident, key)
             elif match[1] != 'sensor' or item.get('exp_aft') != 90 or 'cmd_t' in item:
@@ -192,10 +211,12 @@ def audit(events, ident, interval, controls=False, v5=False, detail=False):
                     or topic != f'mf/{ident}/{row[0]}'):
                 raise ValueError('unexpected state frame')
             group, values = decode(payload)
+            if live and group == 'runtime' and values.get('forge_version') != 6:
+                raise ValueError('missing live policy readback')
             frames[row[0]].append(t)
             first.setdefault(group, (payload, values))
-    count = 56 if detail else 52 if v5 else 35 if controls else 29
-    if v5:
+    count = 58 if live else 56 if detail else 52 if extended else 35 if controls else 29
+    if extended:
         for index in range(35, 39):
             item = configs.get(index, {})
             if (item.get('stat_t') != f'mf/{ident}/13'
@@ -222,9 +243,9 @@ def audit(events, ident, interval, controls=False, v5=False, detail=False):
         # A deferred slot can reclaim up to 450 ms on the next cycle.
         # Keep the 100 ms acquisition allowance, and reject sustained early
         # drift even when individual gaps are within the catch-up budget.
-        early = 0.55 if v5 else 0.1
+        early = 0.55 if extended else 0.1
         if (len(times) < 3 or any(not interval-early <= b-a <= interval+5 for a, b in zip(times, times[1:]))
-                or (v5 and any(t-times[0] < i*interval-early for i, t in enumerate(times)))):
+                or (extended and any(t-times[0] < i*interval-early for i, t in enumerate(times)))):
             raise ValueError('missing or mistimed autonomous state')
     return first, dict(retained_configs=len(configs), expiry_seconds=90,
                        states_s={str(k): v for k, v in frames.items()}, polling=False)

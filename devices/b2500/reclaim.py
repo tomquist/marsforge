@@ -23,6 +23,22 @@ CODE = bytes.fromhex(
 ) + ALPHABET
 
 
+# Two non-overlapping sections of the dedicated HTTP upload routine.
+# Leave literal pools, the LAN clock, TLS initialization and other users alone.
+POST = {'policy': (0x1454C, 0x146B4), 'policy_ui': (0x14C48, 0x14EB0)}
+
+
+def retire_post(image, code):
+    # Leave the clock state at 2 when connected. State 1 would restart time sync.
+    # Retain the disconnected branch and timer clear at 13df8.
+    yield 0x13DEA, bytes.fromhex('10b100f0aefb'), bytes.fromhex('10b100bf00bf')
+    for name, (start, end) in POST.items():
+        if len(code[name]) > end - start:
+            raise ValueError('oversized live control section')
+        yield start, image[start:end], code[name].ljust(end - start, b'\xff')
+    yield 0x18ECE, _call(0x18ECE, 0x7B8E), _call(0x18ECE, 0x14590)
+
+
 def pack(image):
     """Put four character indices in each little-endian 24-bit word."""
     output = bytearray()
@@ -64,10 +80,11 @@ def edits(image, options, payload=b'', cloud=b''):
         # This second call site has three embedded jumps inside its
         # argument stores. Retarget the TBB slots and conditional edges
         # to their relocated jumps before releasing the entire interval.
-        yield 0x14568, bytes.fromhex('fd6efc'), bytes.fromhex('ab6eaa')
-        yield 0x14698, bytes.fromhex('7ed0'), bytes.fromhex('0dd0')
-        yield 0x146A0, bytes.fromhex('7ad1'), bytes.fromhex('09d1')
-        yield 0x146A8, bytes.fromhex('76da'), bytes.fromhex('05da')
+        if not options.get('live_grid'):
+            yield 0x14568, bytes.fromhex('fd6efc'), bytes.fromhex('ab6eaa')
+            yield 0x14698, bytes.fromhex('7ed0'), bytes.fromhex('0dd0')
+            yield 0x146A0, bytes.fromhex('7ad1'), bytes.fromhex('09d1')
+            yield 0x146A8, bytes.fromhex('76da'), bytes.fromhex('05da')
         # B 14852 (format), 1485e (alternate), 14d94 (6), 14d0e (4).
         jumps = bytes.fromhex('cde0 d2e0 6ce3 28e3')
         yield CLOUD_BASE-8, image[CLOUD_BASE-8:CLOUD_END], jumps + cloud.ljust(CLOUD_CAPACITY, b'\xff')

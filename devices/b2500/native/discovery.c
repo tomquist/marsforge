@@ -89,8 +89,8 @@ static __attribute__((noinline)) void ATTR(render) control(unsigned k) {
 }
 #endif
 
-#ifdef V5
-extern int v5_cells(char *raw);
+#ifdef EXTENDED
+extern int forecast_cells(char *raw);
 /* New readings occupy a fourth pass of the existing 16-slot cycle. */
 static const struct { uint8_t field; char name[22], unit[3]; } more[] ATTR(telemetry) = {
     {40,"Meter connected",""}, {41,"Adaptive target","W"}, {42,"Grid reading","W"},
@@ -101,12 +101,33 @@ static const struct { uint8_t field; char name[22], unit[3]; } more[] ATTR(telem
 };
 /* Three immutable halfwords in the recipe, including a zero policy. */
 #define SETTINGS ((volatile const uint16_t *)0x0802f020)
+#ifdef LIVE
+extern unsigned policy_read(void);
+static const char tail[] ATTR(extra) = ",6,%d,%d,%d,%d]";
+static const char import_name[] ATTR(policy_data) = "Set import target";
+static const char deadband_name[] ATTR(policy_data) = "Set import deadband";
+#define OPTION(key,limit) "\"cmd_tpl\":\"cd=90," key "={{value|int}}\",\"min\":0,\"max\":" limit ",\"mode\":\"box\",\"unit_of_meas\":\"W\""
+static const char import_option[] ATTR(policy_data) = OPTION("i","100");
+static const char deadband_option[] ATTR(policy_data) = OPTION("d","15");
+static __attribute__((noinline)) void ATTR(policy_ui) policy_number(unsigned k) {
+    format(RAW,control_config,k==56?import_name:deadband_name,ID,k,ID,k+30,ID,ID,
+           k==56?import_option:deadband_option);
+    format(AT,control_at,number_type,ID,k,length(RAW),RAW);
+}
+#else
 static const char tail[] ATTR(extra) = ",5,%d,%d,%d,%d]";
-static __attribute__((noinline)) void ATTR(extension) v5_runtime(char *raw) {
+#endif
+static __attribute__((noinline)) void ATTR(extension) extended_runtime(char *raw) {
     runtime(raw);
     unsigned n = length(raw);
-    if (n && n < 975 && raw[n-1] == ']')
+    if (n && n < 975 && raw[n-1] == ']') {
+#ifdef LIVE
+        unsigned pair = policy_read();
+        format(raw+n-1,tail,pair & 65535,pair >> 16,SETTINGS[2],HALF(0x0802edfe));
+#else
         format(raw+n-1,tail,SETTINGS[0],SETTINGS[1],SETTINGS[2],HALF(0x0802edfe));
+#endif
+    }
 }
 static const char labels[][23] ATTR(extra) = {
     "Balance host mode", "Balance threshold", "Estimated balance mask", "Cell spread alert"
@@ -122,6 +143,12 @@ static __attribute__((noinline)) void ATTR(extension) extra(unsigned k) {
         return;
     }
 #ifdef DETAIL
+#ifdef LIVE
+    if (k >= 56) {
+        policy_number(k);
+        return;
+    }
+#endif
     if (k >= 52)
         sensor_config(k,detail_labels[k-52],13,k+3,(k==53 || k==54)?"mV":"");
     else
@@ -165,9 +192,11 @@ void ATTR(task) task(void) {
     LAST = age > period + 450 ? now : last + period;
     SLOT = slot + 1;  /* wraps at 256 for periodic rediscovery */
     unsigned n = slot % 16;
-#ifdef DETAIL
+#ifdef LIVE
+    if (n >= 3 && slot >= 73) return;
+#elif defined(DETAIL)
     if (n >= 3 && slot >= 71) return;
-#elif defined(V5)
+#elif defined(EXTENDED)
     if (n >= 3 && slot >= 64) return;
 #else
     if (n >= 3 && slot >= 48) return;
@@ -181,9 +210,9 @@ void ATTR(task) task(void) {
     if (ID[32] || BYTE(0x2000dd55) != '/') return;
     if (n < 3) {
         unsigned kind = n==0 ? 1 : n==1 ? 13 : 16;
-#ifdef V5
-        if (!n) v5_runtime(RAW);
-        else if (n==1) v5_cells(RAW);
+#ifdef EXTENDED
+        if (!n) extended_runtime(RAW);
+        else if (n==1) forecast_cells(RAW);
 #else
         if (!n) runtime(RAW);
         else if (n==1) cells(RAW);
@@ -193,7 +222,7 @@ void ATTR(task) task(void) {
     } else {
         unsigned k = slot/16*13 + n-3;
         const unsigned fixed = sizeof fields / sizeof fields[0];
-#ifdef V5
+#ifdef EXTENDED
         if (k >= 30) { extra(k); goto transmit; }
 #elif defined(CONTROLS)
         if (k >= 35) return;

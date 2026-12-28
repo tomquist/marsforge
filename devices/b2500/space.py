@@ -38,10 +38,12 @@ def measure(stock,image,manifest):
     lengths=[b-a for a,b in free]
     extra = {}
     if manifest.get('options', {}).get('reclaim_flash'):
-        from . import reclaim, v5
+        from . import reclaim, composition
         options = manifest['options']
-        layout, _, _ = v5.layout(options)
+        layout, _, _ = composition.layout(options)
         capacity = reclaim.CAPACITY + (reclaim.CLOUD_CAPACITY if options.get('mqtt_discovery') else 0)
+        if options.get('live_grid'):
+            capacity += sum(end - start for start, end in reclaim.POST.values())
         allocated = sum(size for _, size in layout.values())
         extra['reclaimed'] = dict(capacity=capacity, allocated=allocated, free=capacity-allocated,
                                   objects={name: dict(offset=at, size=size)

@@ -6,7 +6,7 @@ DETAIL = ('balance_thermal', 'cell_low_mv', 'cell_high_mv', 'balance_count')
 def configure(section_bytes, options):
     """Patch the alert level only. Leave the SH367309 balancing voltage intact."""
     if len(section_bytes) != 512 or section_bytes[-2:] != b'\xff\xff':
-        raise ValueError('unexpected v5balance section')
+        raise ValueError('unexpected balance_forecast section')
     limit = options.get('balance_alert_mv', 50)
     if type(limit) is not int or not 1 <= limit <= 500:
         raise ValueError('balance_alert_mv requires an integer in 1..500 mV')
@@ -69,7 +69,7 @@ def thermal_issues(stock, candidate, alert_mv, detail=False):
 
     errors = []
     if not stock['revision'] or stock['image'] != STOCK or candidate['image'] == STOCK:
-        errors.append('expected matching V232 stock and a distinct v5 candidate')
+        errors.append('expected matching V232 stock and a distinct adaptive candidate')
     for key in ('revision', 'seed', 'ntc1_c', 'seconds'):
         if stock[key] != candidate[key]:
             errors.append(f'unpaired {key}')

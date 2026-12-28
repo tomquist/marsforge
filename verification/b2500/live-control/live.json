@@ -1,0 +1,230 @@
+{
+  "image": "c5e3933e51084d50ff7d649ba26173d75044fde86575656ad65fec6e27e584d9",
+  "revision": "3d018331450172459a3811da10e9a695edf0781b",
+  "strict": true,
+  "resets": 0,
+  "fault": null,
+  "violations": [
+    {
+      "kind": "clock",
+      "text": "DAC: written with its clock off (first DR12CH1)",
+      "note": true,
+      "count": 2,
+      "pc": 134275218,
+      "t": 0.004398
+    },
+    {
+      "kind": "clock",
+      "text": "DAC: read with its clock off (first SOTTR)",
+      "note": true,
+      "count": 1,
+      "pc": 134275266,
+      "t": 0.004398
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287612
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287612
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287612
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287612
+    },
+    {
+      "kind": "uart",
+      "text": "USART1 lost received bytes that were not read in time, during a flash operation",
+      "note": true,
+      "count": 33,
+      "pc": 134292794,
+      "t": 67.003522
+    }
+  ],
+  "subscriptions": [
+    "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl"
+  ],
+  "configs": 58,
+  "numbers": [
+    {
+      "name": "Set import target",
+      "uniq_id": "mf_69fe087914abec3a00d4841bb5a91bca_56",
+      "stat_t": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+      "val_tpl": "{{value_json[86]}}",
+      "dev": {
+        "ids": [
+          "mf_69fe087914abec3a00d4841bb5a91bca"
+        ]
+      },
+      "cmd_t": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "cmd_tpl": "cd=90,i={{value|int}}",
+      "min": 0,
+      "max": 100,
+      "mode": "box",
+      "unit_of_meas": "W"
+    },
+    {
+      "name": "Set import deadband",
+      "uniq_id": "mf_69fe087914abec3a00d4841bb5a91bca_57",
+      "stat_t": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+      "val_tpl": "{{value_json[87]}}",
+      "dev": {
+        "ids": [
+          "mf_69fe087914abec3a00d4841bb5a91bca"
+        ]
+      },
+      "cmd_t": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+      "cmd_tpl": "cd=90,d={{value|int}}",
+      "min": 0,
+      "max": 15,
+      "mode": "box",
+      "unit_of_meas": "W"
+    }
+  ],
+  "commands": [
+    [
+      35,
+      "cd=27,meter=3,mac=112233445566",
+      "00000000"
+    ],
+    [
+      39,
+      "cd=18,md=1",
+      "00000000"
+    ],
+    [
+      43,
+      "cd=18,md=1",
+      "00000000"
+    ],
+    [
+      48,
+      "cd=90,i=65",
+      "41a0be5f"
+    ],
+    [
+      51,
+      "cd=90,d=4",
+      "41a4be5b"
+    ],
+    [
+      60,
+      "cd=90,i=101",
+      "41a4be5b"
+    ],
+    [
+      63,
+      "cd=90,d=16",
+      "41a4be5b"
+    ],
+    [
+      67,
+      "cd=90,i=-1",
+      "41a4be5b"
+    ],
+    [
+      70,
+      "cd=90,i=9x",
+      "41a4be5b"
+    ],
+    [
+      97,
+      "cd=90,i=30",
+      "1ea4e15b"
+    ],
+    [
+      100,
+      "cd=90,d=0",
+      "1ea0e15f"
+    ]
+  ],
+  "readings": [
+    [
+      29.58,
+      6,
+      30,
+      0,
+      0,
+      326.8
+    ],
+    [
+      42.58,
+      6,
+      30,
+      0,
+      1,
+      400.0
+    ],
+    [
+      55.92,
+      6,
+      65,
+      4,
+      1,
+      338.8
+    ],
+    [
+      68.86,
+      6,
+      65,
+      4,
+      1,
+      158.7
+    ],
+    [
+      79.94,
+      6,
+      65,
+      4,
+      1,
+      67.3
+    ],
+    [
+      90.08,
+      6,
+      65,
+      4,
+      1,
+      62.7
+    ],
+    [
+      100.84,
+      6,
+      30,
+      0,
+      1,
+      31.0
+    ],
+    [
+      110.54,
+      6,
+      30,
+      0,
+      1,
+      29.3
+    ]
+  ],
+  "polls": 81,
+  "trips": []
+}

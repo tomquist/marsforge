@@ -19,7 +19,7 @@ have not been validated. Physical page export is blocked for this recipe.
 
 ## Run the experiment
 
-Use the [Marsemu checkout](v4.md#reproduce) and an empty output directory.
+Use the [Marsemu checkout](qualification.md#reproduce) and an empty output directory.
 
 ```sh
 mkdir -p local

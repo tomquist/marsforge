@@ -1,0 +1,431 @@
+{
+  "strict": true,
+  "image": "c5e3933e51084d50ff7d649ba26173d75044fde86575656ad65fec6e27e584d9",
+  "seconds": 125,
+  "resets": 0,
+  "fault": null,
+  "events": [
+    {
+      "seconds": 20.74,
+      "event": "sub"
+    },
+    {
+      "seconds": 29.58,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+      "bytes": 236
+    },
+    {
+      "seconds": 30.66,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+      "bytes": 173
+    },
+    {
+      "seconds": 30.86,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+      "bytes": 125
+    },
+    {
+      "seconds": 31.76,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/0/config",
+      "bytes": 281
+    },
+    {
+      "seconds": 32.12,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/1/config",
+      "bytes": 282
+    },
+    {
+      "seconds": 32.86,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/2/config",
+      "bytes": 282
+    },
+    {
+      "seconds": 33.0,
+      "event": "drop"
+    },
+    {
+      "seconds": 49.64,
+      "event": "sub"
+    },
+    {
+      "seconds": 58.26,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+      "bytes": 237
+    },
+    {
+      "seconds": 59.34,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+      "bytes": 173
+    },
+    {
+      "seconds": 59.64,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+      "bytes": 127
+    },
+    {
+      "seconds": 60.42,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/0/config",
+      "bytes": 281
+    },
+    {
+      "seconds": 60.78,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/1/config",
+      "bytes": 282
+    },
+    {
+      "seconds": 61.54,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/2/config",
+      "bytes": 282
+    },
+    {
+      "seconds": 62.06,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/3/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 62.68,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/4/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 63.8,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/5/config",
+      "bytes": 290
+    },
+    {
+      "seconds": 65.08,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/6/config",
+      "bytes": 290
+    },
+    {
+      "seconds": 66.36,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/7/config",
+      "bytes": 289
+    },
+    {
+      "seconds": 67.0,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/8/config",
+      "bytes": 289
+    },
+    {
+      "seconds": 68.02,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/9/config",
+      "bytes": 288
+    },
+    {
+      "seconds": 68.6,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/10/config",
+      "bytes": 290
+    },
+    {
+      "seconds": 68.88,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/11/config",
+      "bytes": 286
+    },
+    {
+      "seconds": 69.7,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/12/config",
+      "bytes": 286
+    },
+    {
+      "seconds": 70.2,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+      "bytes": 237
+    },
+    {
+      "seconds": 71.06,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+      "bytes": 173
+    },
+    {
+      "seconds": 71.38,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+      "bytes": 127
+    },
+    {
+      "seconds": 72.16,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/13/config",
+      "bytes": 286
+    },
+    {
+      "seconds": 72.72,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/14/config",
+      "bytes": 283
+    },
+    {
+      "seconds": 73.44,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/15/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 73.88,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/16/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 74.56,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/17/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 75.64,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/18/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 76.72,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/19/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 77.78,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/20/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 78.86,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/21/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 80.02,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/22/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 81.14,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/23/config",
+      "bytes": 284
+    },
+    {
+      "seconds": 82.26,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/24/config",
+      "bytes": 286
+    },
+    {
+      "seconds": 83.54,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/25/config",
+      "bytes": 286
+    },
+    {
+      "seconds": 84.24,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+      "bytes": 238
+    },
+    {
+      "seconds": 84.84,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+      "bytes": 173
+    },
+    {
+      "seconds": 85.42,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+      "bytes": 127
+    },
+    {
+      "seconds": 86.16,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/26/config",
+      "bytes": 286
+    },
+    {
+      "seconds": 87.24,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/27/config",
+      "bytes": 286
+    },
+    {
+      "seconds": 88.3,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/28/config",
+      "bytes": 286
+    },
+    {
+      "seconds": 88.96,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/29/config",
+      "bytes": 317
+    },
+    {
+      "seconds": 89.64,
+      "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/30/config",
+      "bytes": 364
+    },
+    {
+      "seconds": 90.72,
+      "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/31/config",
+      "bytes": 347
+    },
+    {
+      "seconds": 91.82,
+      "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/32/config",
+      "bytes": 350
+    },
+    {
+      "seconds": 92.9,
+      "topic": "homeassistant/switch/69fe087914abec3a00d4841bb5a91bca/33/config",
+      "bytes": 384
+    },
+    {
+      "seconds": 93.98,
+      "topic": "homeassistant/number/69fe087914abec3a00d4841bb5a91bca/34/config",
+      "bytes": 364
+    },
+    {
+      "seconds": 94.68,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/35/config",
+      "bytes": 294
+    },
+    {
+      "seconds": 95.38,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/36/config",
+      "bytes": 296
+    },
+    {
+      "seconds": 96.22,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/37/config",
+      "bytes": 299
+    },
+    {
+      "seconds": 96.48,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/38/config",
+      "bytes": 294
+    },
+    {
+      "seconds": 97.32,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+      "bytes": 238
+    },
+    {
+      "seconds": 97.92,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+      "bytes": 173
+    },
+    {
+      "seconds": 98.46,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+      "bytes": 127
+    },
+    {
+      "seconds": 99.02,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/39/config",
+      "bytes": 291
+    },
+    {
+      "seconds": 99.76,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/40/config",
+      "bytes": 292
+    },
+    {
+      "seconds": 100.44,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/41/config",
+      "bytes": 289
+    },
+    {
+      "seconds": 101.22,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/42/config",
+      "bytes": 287
+    },
+    {
+      "seconds": 101.54,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/43/config",
+      "bytes": 293
+    },
+    {
+      "seconds": 102.32,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/44/config",
+      "bytes": 296
+    },
+    {
+      "seconds": 102.74,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/45/config",
+      "bytes": 289
+    },
+    {
+      "seconds": 103.44,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/46/config",
+      "bytes": 286
+    },
+    {
+      "seconds": 104.52,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/47/config",
+      "bytes": 293
+    },
+    {
+      "seconds": 105.6,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/48/config",
+      "bytes": 290
+    },
+    {
+      "seconds": 106.72,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/49/config",
+      "bytes": 292
+    },
+    {
+      "seconds": 107.4,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/50/config",
+      "bytes": 292
+    },
+    {
+      "seconds": 108.04,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/51/config",
+      "bytes": 296
+    },
+    {
+      "seconds": 109.16,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+      "bytes": 239
+    },
+    {
+      "seconds": 110.22,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+      "bytes": 173
+    },
+    {
+      "seconds": 110.4,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+      "bytes": 127
+    },
+    {
+      "seconds": 111.32,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/52/config",
+      "bytes": 290
+    },
+    {
+      "seconds": 111.76,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/53/config",
+      "bytes": 293
+    },
+    {
+      "seconds": 112.44,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/54/config",
+      "bytes": 294
+    },
+    {
+      "seconds": 113.12,
+      "topic": "homeassistant/sensor/69fe087914abec3a00d4841bb5a91bca/55/config",
+      "bytes": 295
+    },
+    {
+      "seconds": 113.6,
+      "topic": "homeassistant/number/69fe087914abec3a00d4841bb5a91bca/56/config",
+      "bytes": 365
+    },
+    {
+      "seconds": 114.2,
+      "topic": "homeassistant/number/69fe087914abec3a00d4841bb5a91bca/57/config",
+      "bytes": 366
+    },
+    {
+      "seconds": 120.24,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/1",
+      "bytes": 239
+    },
+    {
+      "seconds": 121.0,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/13",
+      "bytes": 173
+    },
+    {
+      "seconds": 121.8,
+      "topic": "mf/69fe087914abec3a00d4841bb5a91bca/16",
+      "bytes": 127
+    }
+  ]
+}

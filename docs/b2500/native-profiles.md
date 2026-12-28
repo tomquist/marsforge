@@ -1,13 +1,23 @@
-# Marsforge v5 for HMA-1 V232.2
+# Native profiles for HMA-1 V232.2
 
-**Experimental, emulator only.** The [recipe](../../recipes/b2500/v5.json)
-targets stock SHA-256 `c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c`.
-The [v4 matrix](v4.md) covers a different set of patches. It does not qualify
-these native hooks for other releases or devices. No radio changes are required
-in the emulator. A physical radio still needs compatible credentials, TLS and a
-reachable LAN broker. Do not rely on this firmware to prevent export.
+Recipes are complete JSON objects. Pick the narrowest profile that covers your goal.
+All share the same patch builder. Keep the original file and the exact recipe for rollback.
 
-## What changes
+* [Discovery](discovery.md) publishes local sensor data.
+* [Controls](controls.md) adds two routing preferences, charge priority, adaptive mode and discharge depth.
+* [Adaptive power](regulation.md) adds build-time grid settings and [balance forecasts](balance-forecast.md).
+* [Quiet startup and cell diagnostics](cell-diagnostics.md) change the first schedule and radio timing.
+* [Live control](live-control.md) lets the operator change target and deadband in RAM.
+
+## Compatibility
+
+All profiles target stock SHA-256 `c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c`.
+The [portable qualification matrix](qualification.md) covers a different set of patches.
+No radio changes are required in the emulator. A physical radio still needs
+compatible credentials, TLS and a reachable LAN broker. Do not rely on this
+firmware to prevent export.
+
+## Adaptive recipe
 
 * [Flash reclamation](reclaim.md) provides 1,618 bytes in two ranges.
   The [allocation report](../../verification/b2500/v5/space.json) shows 1,272
@@ -19,15 +29,14 @@ reachable LAN broker. Do not rely on this firmware to prevent export.
   Setting all three grid parameters to zero removes this hook. The two optional
   limits affect positive corrections only. The original controller handles
   output limits, phase selection, diagnosis and missing readings.
-* [Balancing](v5balance.md) reports whether the chip uses host control, its
+* [Balancing](balance-forecast.md) reports whether the chip uses host control, its
   cached threshold, a per-cell estimate and a configurable spread warning.
   A nonzero estimate is a prediction. There is no measurement of the actual
   bleed current. The warning setting does not change any protection threshold.
 * [Home Assistant](controls.md) gets 47 sensors and five controls over MQTT.
-  The five controls and their storage semantics are unchanged. The new
-  parameters are read back from flash and changed by rebuilding. This avoids
-  adding live command handlers or writing unverified configuration pages.
-* The simulation console now records up to 144 main-pack readings and 32
+  Grid settings are read from flash. Choose [live control](live-control.md)
+  to change the target and deadband during operation.
+* The simulation console records up to 144 main-pack readings and 32
   changes in temperature, power limiting and spread alerts in memory.
   This history disappears when the console exits.
 
@@ -39,15 +48,15 @@ Use a private working directory. Generated bundles contain both images.
 
 ```sh
 python -m marsforge b2500 inspect "$B2500_STOCK"
-python -m marsforge b2500 trial "$B2500_STOCK" recipes/b2500/v5.json lab-v5
-python -m b2500.space --bundle lab-v5
-python -m b2500.console lab-v5/patched.bin --strict
+python -m marsforge b2500 trial "$B2500_STOCK" recipes/b2500/adaptive.json lab-adaptive
+python -m b2500.space --bundle lab-adaptive
+python -m b2500.console lab-adaptive/patched.bin --strict
 ```
 
 In the console, try `step 60 400 300 300`, then `status`, `history` and `quit`.
 The console communicates only with the emulator. To edit the recipe in a
 browser, run `python -m b2500.workshop "$B2500_STOCK"` and open the loopback
-URL it prints. Expand **V5 · Home Assistant and adaptive power**. This creates
+URL it prints. Expand **Adaptive power**. This creates
 a bundle without running verification. Use `python -m b2500.verify` with the
 unpacked stock, patched image and recipe to test it.
 
@@ -57,7 +66,7 @@ Follow the [LAN clock, MQTT and radio setup](discovery.md) and
 [command permissions](controls.md). The firmware uses a fourth group of
 discovery slots, keeping the three periodic report topics. The broker trial
 observed the last announcement at 69.36 s. After rollback, remove obsolete
-retained discovery configs. V5 adds sensor IDs 35–51. Keep IDs 0–34 if
+retained discovery configs. The adaptive profile adds sensor IDs 35–51. Keep IDs 0–34 if
 returning to the controls recipe. Returning to stock requires clearing all
 52 configs. Never retain a command.
 
@@ -78,9 +87,9 @@ The paired runs fix device ID, randomized SRAM seed, plant and input timing
 within each scenario. The comparison rejects additional strict findings,
 unexpected resets, trips, balance writes and mismatched modeled masks.
 Clock-off accesses at startup produced the same six notes at the same program
-counters in stock and v5. Neither run had a non-note violation.
+counters in stock and the adaptive profile. Neither run had a non-note violation.
 
-| Scenario | Stock | V5 |
+| Scenario | Stock | Adaptive |
 | --- | --- | --- |
 | Uneven 95% pack, cell 4 at 100%, 65 s | Effective mask 8 after startup | All four forecasts matched mask 8. Maximum pack difference 1 mV. AC samples matched |
 | 85 °C thermistor injection at 20 s, released at 39 s | Both FETs off and mask 0 at 22 s, recovery at 41 s | Same transitions and no host balance writes |
@@ -98,20 +107,20 @@ meter performance across IDs, loads or reply delays.
 The [broker capture](../../verification/b2500/v5/broker.json) was replayed
 in Home Assistant Core 2024.12.5. The separate [command trial](../../verification/b2500/v5/controls.json)
 injected the same payloads into the strict MCU and verified periodic readback.
-A delayed meter slot can reclaim up to 450 ms during the next cycle. The v5
+A delayed meter slot can reclaim up to 450 ms during the next cycle. The adaptive
 audit allows that plus 100 ms acquisition tolerance and checks cumulative
 drift. The 10 s broker trial saw 9.72–10.66 s between runtime reports.
 
 ```sh
 for scenario in meter uneven
 do
-  python -m tools.strict_v5 lab-v5/stock.bin "$scenario" > "stock-$scenario.json"
-  python -m tools.strict_v5 lab-v5/patched.bin "$scenario" --baseline "stock-$scenario.json" > "v5-$scenario.json"
+  python -m tools.strict_comparison lab-adaptive/stock.bin "$scenario" > "stock-$scenario.json"
+  python -m tools.strict_comparison lab-adaptive/patched.bin "$scenario" --baseline "stock-$scenario.json" > "adaptive-$scenario.json"
 done
-python -m tools.verify_controls lab-v5
-python -m tools.discovery_broker lab-v5
-python -m b2500.ota lab-v5 --strict
-python -m b2500.ota lab-v5 --strict --direction interrupted
+python -m tools.verify_controls lab-adaptive
+python -m tools.discovery_broker lab-adaptive
+python -m b2500.ota lab-adaptive --strict
+python -m b2500.ota lab-adaptive --strict --direction interrupted
 ```
 
 Use the [HA replay environment](discovery.md) for
@@ -126,9 +135,9 @@ behavior and arbitrary power cuts remain unverified.
 The [reconnect trial](../../verification/b2500/v5/reconnect.json) disconnected
 the simulated radio at 33 s during initial discovery. The MCU subscribed
 again at 49.68 s and completed all 52 announcements by 98 s. Run
-`python -m tools.discovery_reconnect lab-v5` to repeat the test.
+`python -m tools.discovery_reconnect lab-adaptive` to repeat the test.
 
-The earlier clock-only test now explicitly supplies a LAN time response
+The clock-only test supplies a LAN time response
 and verifies both subscriptions. One request six seconds after the second
 subscription went unanswered under strict timing. The test allows one
 additional status request after confirming reconnection. This retry is
@@ -138,15 +147,15 @@ of each command. Verify a fresh runtime report before depending on a setting.
 Before hardware evaluation, check radio traces during flash writes, independent
 export limits, current and cell-voltage calibration, thermal trips under load,
 stack margin and a tested recovery path for the exact controller and loader.
-Keep physical programming blocked. The emulated cut covers only one page boundary. Balancing actuation, charge
+Keep physical programming blocked. The adaptive recipe covers one interrupted page boundary. See [live control](live-control.md) for all page boundaries on that profile. Balancing actuation, charge
 ceilings, thermal derating, new routing algorithms and authenticated remote
 terminal access remain outside this build. Hardware rollback and recovery still require independent verification.
 
 ### Radio receive loss during flash operations
 
 The [75-second boot comparison](../../verification/b2500/v5/results.json)
-exposed an additional strict-mode note at 44.534 s. V5 had three USART1
-receive losses during a flash operation. Stock had none. The previous
+exposed an additional strict-mode note at 44.534 s. The adaptive build had three USART1
+receive losses during a flash operation. Stock had none. The
 [controls image](../../verification/b2500/v5/radio-controls.json) had four
 and the [same image with reclamation](../../verification/b2500/v5/radio-packed.json)
 also had four. These are counts of receive losses, not a count of lost MQTT

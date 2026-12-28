@@ -1,6 +1,6 @@
-# B2500 MCU firmware workshop · v5
+# B2500 MCU firmware workshop
 
-See [v5 native features and strict comparisons](v5.md) for the HMA-1 V232.2 build.
+See [native profiles](native-profiles.md) and [live grid controls](live-control.md) for HMA-1 V232.2.
 
 Build a custom B2500 MCU image locally, compare it with stock in
 [Marsemu](https://github.com/tomquist/marsemu), then inspect the resulting
@@ -20,7 +20,7 @@ remained high at the next reading. Verify power flow independently.
 
 Open the [offline version explorer](../../verification/b2500/v4/index.html), search by
 filename or stock hash, and inspect the method and coverage for that image.
-Read the [v4 results and reproduction guide](v4.md) before relying on any test.
+Read the [qualification results and reproduction guide](qualification.md) before relying on any test.
 
 * [Capacity](space.md) reports image growth and padding per recipe.
 * [Preflight](preflight.md) checks image identity and file recovery readiness.
@@ -62,7 +62,7 @@ python -m b2500 build "$B2500_STOCK" recipes/b2500/portable.json bundle
 Run from the repository root with Python 3.11+ and your own stock image.
 The builder, monitor and programmer export use the standard library.
 The emulator commands need a Python environment with Marsemu installed.
-For the V232 examples, set the path to your own firmware. See [Marsemu setup](v4.md#reproduce).
+For the V232 examples, set the path to your own firmware. See [Marsemu setup](qualification.md#reproduce).
 
 ```sh
 export B2500_STOCK=/path/to/20250811142555618dc1427.bin

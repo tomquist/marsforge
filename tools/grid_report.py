@@ -7,7 +7,7 @@ import re
 
 from core.bundles import read_json
 from tools.paired import hardware
-from tools.strict_v5 import compare
+from tools.strict_comparison import compare
 
 IDS = (0, 1, 2, 6, 7, 8)
 WINDOWS = (('before_pairing', 0, 35), ('setup', 35, 55),
@@ -69,7 +69,8 @@ def validate(row, index, topic_root):
     return topics[0].split('/')[3]
 
 
-def report(stock, candidate, ids=IDS, target=30, detail=False):
+def report(stock, candidate, ids=IDS, target=30, detail=False, live=False):
+    detail = detail or live
     if (not ids or len(ids) != len(set(ids)) or min(ids) < 0
             or type(target) is not int or not 0 <= target <= 100):
         raise ValueError('invalid hardware indices or import target')
@@ -83,9 +84,9 @@ def report(stock, candidate, ids=IDS, target=30, detail=False):
             device = validate(a, index, 'marstek_energy')
             if validate(b, index, 'marsforge') != device:
                 raise ValueError('different device subscriptions')
-            if set(b['configs']) != {str(i) for i in range(56 if detail else 52)}:
+            if set(b['configs']) != {str(i) for i in range(58 if live else 56 if detail else 52)}:
                 raise ValueError('unexpected discovery identifiers')
-            result = compare(a, b, detail)
+            result = compare(a, b, detail, live)
             identity = {key: result[key] for key in ('stock', 'candidate', 'revision')}
             if not pairs:
                 expected = identity
@@ -114,11 +115,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stock', type=Path)
     parser.add_argument('candidate', type=Path)
+    parser.add_argument('--live', action='store_true')
     parser.add_argument('--detail', action='store_true')
     parser.add_argument('--ids', nargs='+', type=int, default=IDS)
     parser.add_argument('--target', type=int, default=30, help='candidate grid_import_w in watts')
     args = parser.parse_args()
     try:
-        print(json.dumps(report(args.stock, args.candidate, args.ids, args.target, args.detail), indent=2, allow_nan=False))
+        print(json.dumps(report(args.stock, args.candidate, args.ids, args.target, args.detail, args.live), indent=2, allow_nan=False))
     except (OSError, ValueError) as error:
         parser.error(str(error))

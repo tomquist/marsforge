@@ -15,14 +15,14 @@ def run(bundle):
     from marsemu.fc41d.net import Network
     _, image = check(bundle)
     options = read_json(bundle/'manifest.json')['options']
-    v5 = 'balance_alert_mv' in options
+    extended = 'balance_alert_mv' in options
     count = entity_count(options)
     duration = 40 + observation_seconds(options)
     net = Network()
     net.fake_cloud = False
     net.add_http_rule(r'^http://eu\.home\.arpa/app/neng/getDateInfoeu\.php\?clock=1$',
                       200, body(datetime(2026, 1, 1)))
-    device = B2500(image, pv=[300, 300], control_kwargs={'network': net, 'uid': bytes(range(12)), **({'strict': True} if v5 else {})})
+    device = B2500(image, pv=[300, 300], control_kwargs={'network': net, 'uid': bytes(range(12)), **({'strict': True} if extended else {})})
     events = []
 
     def record(**data):
@@ -51,9 +51,9 @@ def run(bundle):
             raise RuntimeError('interruption missed initial discovery')
         if len({r['topic'] for r in configs if r['seconds'] > 33}) != count:
             raise RuntimeError('incomplete rediscovery')
-        if v5 and any(not v['note'] for v in machine.violations()):
+        if extended and any(not v['note'] for v in machine.violations()):
             raise RuntimeError('strict chip violation')
-        return dict(strict=v5, image=hashlib.sha256(image).hexdigest(), seconds=duration, resets=0, fault=None, events=events)
+        return dict(strict=extended, image=hashlib.sha256(image).hexdigest(), seconds=duration, resets=0, fault=None, events=events)
     finally:
         device.close()
 

@@ -1,7 +1,9 @@
 # Comparing adaptive power in strict Marsemu
 
-Use the original HMA-1 V232.2 image and a local MQTT image with the 52-entity
-discovery layout or v5.2. For v5.2 append `--detail` to the grid report command. Give each run a fresh directory. Keep the report outside
+Compare the original HMA-1 V232.2 image with the local MQTT recipe.
+For the grid report use no layout flag for adaptive power or quiet startup,
+`--detail` for cell diagnostics and `--live` for live grid controls.
+Give each run a fresh directory. Keep the report outside
 those directories. Set `--target` to the candidate recipe's `grid_import_w`.
 
 ```sh

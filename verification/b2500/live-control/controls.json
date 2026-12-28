@@ -1,0 +1,220 @@
+{
+  "strict": true,
+  "sha256": "c5e3933e51084d50ff7d649ba26173d75044fde86575656ad65fec6e27e584d9",
+  "topic": "marsforge/HMA-1/App/69fe087914abec3a00d4841bb5a91bca/ctrl",
+  "initial": {
+    "fktc": 0,
+    "cs": 0,
+    "md": 0,
+    "tc_dis": 1,
+    "do": 100,
+    "grid_import_w": 30,
+    "grid_deadband_w": 0
+  },
+  "rounds": [
+    {
+      "commands": [
+        "cd=38,fktc=1",
+        "cd=17,md=1",
+        "cd=18,md=1",
+        "cd=31,touchuan_disa=0",
+        "cd=19,md=80",
+        "cd=90,i=65",
+        "cd=90,d=4"
+      ],
+      "readback": [
+        113.66,
+        {
+          "fktc": 1,
+          "cs": 1,
+          "md": 1,
+          "tc_dis": 0,
+          "do": 80,
+          "grid_import_w": 65,
+          "grid_deadband_w": 4
+        }
+      ],
+      "retries": [
+        {
+          "command": "cd=90,i=65",
+          "before": [
+            101.36,
+            {
+              "fktc": 1,
+              "cs": 1,
+              "md": 1,
+              "tc_dis": 0,
+              "do": 80,
+              "grid_import_w": 30,
+              "grid_deadband_w": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "commands": [
+        "cd=38,fktc=0",
+        "cd=17,md=0",
+        "cd=18,md=0",
+        "cd=31,touchuan_disa=1",
+        "cd=19,md=100",
+        "cd=90,i=30",
+        "cd=90,d=0"
+      ],
+      "readback": [
+        139.22,
+        {
+          "fktc": 0,
+          "cs": 0,
+          "md": 0,
+          "tc_dis": 1,
+          "do": 100,
+          "grid_import_w": 30,
+          "grid_deadband_w": 0
+        }
+      ],
+      "retries": []
+    }
+  ],
+  "resets": 1,
+  "fault": null,
+  "dispatch": [
+    85.04,
+    86.02,
+    87.04,
+    88.02,
+    89.06,
+    91.02,
+    107.0,
+    123.04,
+    124.02,
+    125.02,
+    126.02,
+    127.02,
+    128.0,
+    129.06
+  ],
+  "words": [
+    [
+      86.0,
+      "cd=38,fktc=1",
+      "00000000"
+    ],
+    [
+      87.0,
+      "cd=17,md=1",
+      "00000000"
+    ],
+    [
+      88.0,
+      "cd=18,md=1",
+      "00000000"
+    ],
+    [
+      89.0,
+      "cd=31,touchuan_disa=0",
+      "00000000"
+    ],
+    [
+      90.0,
+      "cd=19,md=80",
+      "00000000"
+    ],
+    [
+      91.0,
+      "cd=90,i=65",
+      "00000000"
+    ],
+    [
+      92.0,
+      "cd=90,d=4",
+      "1ea4e15b"
+    ],
+    [
+      124.0,
+      "cd=38,fktc=0",
+      "41a4be5b"
+    ],
+    [
+      125.0,
+      "cd=17,md=0",
+      "41a4be5b"
+    ],
+    [
+      126.0,
+      "cd=18,md=0",
+      "41a4be5b"
+    ],
+    [
+      127.0,
+      "cd=31,touchuan_disa=1",
+      "41a4be5b"
+    ],
+    [
+      128.0,
+      "cd=19,md=100",
+      "41a4be5b"
+    ],
+    [
+      129.0,
+      "cd=90,i=30",
+      "1ea4e15b"
+    ],
+    [
+      130.0,
+      "cd=90,d=0",
+      "1ea0e15f"
+    ]
+  ],
+  "violations": [
+    {
+      "kind": "clock",
+      "text": "DAC: written with its clock off (first DR12CH1)",
+      "note": true,
+      "count": 2,
+      "pc": 134275218,
+      "t": 0.004398
+    },
+    {
+      "kind": "clock",
+      "text": "DAC: read with its clock off (first SOTTR)",
+      "note": true,
+      "count": 1,
+      "pc": 134275266,
+      "t": 0.004398
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287612
+    },
+    {
+      "kind": "clock",
+      "text": "ADC3: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287612
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: read with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250128,
+      "t": 2.287612
+    },
+    {
+      "kind": "clock",
+      "text": "ADC4: written with its clock off (first CTRL3)",
+      "note": true,
+      "count": 1,
+      "pc": 134250134,
+      "t": 2.287612
+    }
+  ]
+}

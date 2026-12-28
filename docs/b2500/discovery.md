@@ -133,7 +133,7 @@ egress restricted. See [the clock dependency](local-mqtt.md#remaining-cloud-depe
 
 ## Reproduce
 
-Use the [pinned Marsemu setup](v4.md#reproduce) and your own V232.2 image.
+Use the [pinned Marsemu setup](qualification.md#reproduce) and your own V232.2 image.
 The bundled Thumb sections contain only the custom routines and constants.
 To rebuild and compare them, run `python -m tools.build_discovery` with
 Arm GNU Embedded GCC 10.3.1 and arm-none-eabi-objcopy on PATH.

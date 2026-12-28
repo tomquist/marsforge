@@ -3,7 +3,7 @@ import json
 import struct
 import unittest
 
-from devices.b2500 import discovery, local_json, monitor, v5balance
+from devices.b2500 import discovery, local_json, monitor, balance_forecast
 
 
 def frame(main, mask=0):
@@ -12,15 +12,15 @@ def frame(main, mask=0):
 
 class BalanceTests(unittest.TestCase):
     def test_patch_alert(self):
-        blob = discovery.sections(v5=True)['v5balance']
+        blob = discovery.sections(extended=True)['balance_forecast']
         for value in (1, 50, 500):
-            patched = v5balance.configure(blob, {'balance_alert_mv': value})
+            patched = balance_forecast.configure(blob, {'balance_alert_mv': value})
             self.assertEqual(patched, blob[:-2] + value.to_bytes(2, 'little'))
         for invalid in (False, True, 0, '30', 1.5, 501):
             with self.assertRaises(ValueError):
-                v5balance.configure(blob, {'balance_alert_mv': invalid})
+                balance_forecast.configure(blob, {'balance_alert_mv': invalid})
         with self.assertRaises(ValueError):
-            v5balance.configure(blob[:-1], {})
+            balance_forecast.configure(blob[:-1], {})
 
     def test_settings_readback(self):
         base = [1] + [0] * len(local_json.RUNTIME)
@@ -31,7 +31,7 @@ class BalanceTests(unittest.TestCase):
         self.assertEqual(fields['grid_deadband_w'], 5)
         self.assertEqual(fields['grid_ramp_w'], 200)
         self.assertEqual(fields['balance_alert_mv'], 70)
-        for invalid in ([5, 0, 0, 0, 0], [5, 0, 0, 30, 50], [5, 101, 0, 0, 50], [6, 0, 0, 0, 50]):
+        for invalid in ([5, 0, 0, 0, 0], [5, 0, 0, 30, 50], [5, 101, 0, 0, 50], [7, 0, 0, 0, 50]):
             with self.assertRaises(ValueError):
                 monitor.decode(json.dumps(base + invalid))
 
@@ -58,8 +58,8 @@ class BalanceTests(unittest.TestCase):
         buf, sp, end = 0x2000dfad, 0x20001000, 0x0802fff0
         cpu.mem_map(0x08000000, 0x30000)
         cpu.mem_map(0x20000000, 0x10000)
-        blob = discovery.sections(v5=True, detail=detail)['v5balance']
-        cpu.mem_write(0x0802ec00, v5balance.configure(blob, {'balance_alert_mv': level}))
+        blob = discovery.sections(extended=True, detail=detail)['balance_forecast']
+        cpu.mem_write(0x0802ec00, balance_forecast.configure(blob, {'balance_alert_mv': level}))
         cpu.mem_write(0x200089c0, bytes([cfg]) + bytes(7) + bytes([175]))
         cpu.mem_write(0x2000abf0, bytes([failed]))
         cpu.mem_write(0x2000abef + 0x4e, bytes([trips]))
@@ -124,9 +124,9 @@ class BalanceTests(unittest.TestCase):
         result = json.loads(capture.read_text())
         baseline, patched = result['stock'], result['candidate']
         self.assertEqual(result['issues'], [])
-        self.assertEqual(v5balance.thermal_issues(baseline, patched, 50), [])
+        self.assertEqual(balance_forecast.thermal_issues(baseline, patched, 50), [])
         for change in (dict(strict=False), dict(balance_writes=[[32, 65, 1]]),
                        dict(violations=[]), dict(seed=19), dict(reports=[])):
-            self.assertTrue(v5balance.thermal_issues(baseline, dict(patched, **change), 50))
+            self.assertTrue(balance_forecast.thermal_issues(baseline, dict(patched, **change), 50))
         patched['reports'][0]['fields'][4] ^= 8
-        self.assertTrue(v5balance.thermal_issues(baseline, patched, 50))
+        self.assertTrue(balance_forecast.thermal_issues(baseline, patched, 50))

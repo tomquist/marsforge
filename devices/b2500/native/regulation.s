@@ -24,12 +24,26 @@ regulate:
     bgt done
     cmn r6, #8192
     blt done
+.ifdef LIVE
+    push {r0, lr}
+    ldr r1, =0x0801454d
+    blx r1
+    uxth r2, r0
+    lsrs r1, r0, #16
+    pop {r0, lr}
+.else
     adr r1, parameters
     ldrh r2, [r1]
+.endif
     sub r6, r6, r2
     cmp r6, #0                   /* never slow the response to excess output */
     ble done
+.ifdef LIVE
+    mov r2, r1
+    adr r1, parameters
+.else
     ldrh r2, [r1, #2]
+.endif
     cmp r6, r2
     it ls
     movls r6, #0
@@ -41,6 +55,7 @@ regulate:
 done:
     ldrb.w r0, [r0, #108]        /* displaced instruction */
     bx lr
+.ltorg
 .balign 4
 parameters:
     .hword 0, 0, 0

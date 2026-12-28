@@ -1,4 +1,4 @@
-"""Offline v5.2 balance diagnostics, with an optional full MCU run."""
+"""Offline cell balance diagnostics, with an optional full MCU run."""
 from contextlib import redirect_stdout
 from io import StringIO
 import json

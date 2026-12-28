@@ -1,4 +1,4 @@
-"""Reproduce the v5 image, run negative checks and validate paired strict evidence."""
+"""Reproduce the adaptive image, run negative checks and validate paired strict evidence."""
 from io import BytesIO
 import json
 import os
@@ -7,18 +7,18 @@ import unittest
 from urllib.parse import urlencode
 from zipfile import ZipFile
 
-from devices.b2500 import build, discovery, local_json, preflight, profile, regulation, v5, workshop
-from tools.strict_v5 import compare
+from devices.b2500 import build, discovery, local_json, preflight, profile, regulation, composition, workshop
+from tools.strict_comparison import compare
 
 ROOT = Path(__file__).parents[2]
 DATA = ROOT / 'verification/b2500/v5'
-RECIPE = build.read_json(ROOT / 'recipes/b2500/v5.json')
+RECIPE = build.read_json(ROOT / 'recipes/b2500/adaptive.json')
 SHA = 'a948c61d8cc1777a839ddff3fe9724a00f3f60b350ae457839a893d128073e28'
 
 
-class NativeV5(unittest.TestCase):
+class AdaptiveProfile(unittest.TestCase):
     def test_layout(self):
-        sections, _, _ = v5.layout(RECIPE)
+        sections, _, _ = composition.layout(RECIPE)
         self.assertEqual(preflight.classify(RECIPE), 'emulator_only')
         self.assertEqual(sections['balance'], ('0x2ec00', 512))
         self.assertEqual(sections['telemetry'], ('0x146bc', 338))
@@ -34,15 +34,15 @@ class NativeV5(unittest.TestCase):
         self.assertEqual(stock[:0x7004], patched[:0x7004])
         self.assertEqual(stock[0x7008:profile.APP], patched[0x7008:profile.APP])
         self.assertEqual(len(patched), len(stock))
-        self.assertIn(b'name=preset type=hidden value=v5', workshop.page(stock))
+        self.assertIn(b'name=preset type=hidden value=adaptive', workshop.page(stock))
         fields = {k: RECIPE[k] for k in ('mqtt_host', 'mqtt_port', 'balance_alert_mv',
                   'mqtt_publish_interval_s', *regulation.KEYS)}
-        with ZipFile(BytesIO(workshop.bundle(stock, urlencode(dict(fields, preset='v5'))))) as z:
+        with ZipFile(BytesIO(workshop.bundle(stock, urlencode(dict(fields, preset='adaptive'))))) as z:
             self.assertEqual(z.read('patched.bin'), patched)
             self.assertEqual(json.loads(z.read('recipe.json')), RECIPE)
         with self.assertRaises(ValueError):
-            workshop.bundle(stock, urlencode(dict(fields, preset='v5', mqtt_topic_root='x')))
-        for preset in ('v51', 'v52'):
+            workshop.bundle(stock, urlencode(dict(fields, preset='adaptive', mqtt_topic_root='x')))
+        for preset in ('quiet-start', 'cell-diagnostics'):
             options = build.read_json(ROOT / f'recipes/b2500/{preset}.json')
             form = urlencode(dict(fields, preset=preset, default_schedule_w=100))
             with ZipFile(BytesIO(workshop.bundle(stock, form))) as z:
@@ -143,7 +143,7 @@ class NativeV5(unittest.TestCase):
         device.control.mqtt_inject.assert_not_called()
 
     def test_tuned_profile(self):
-        opts = build.read_json(ROOT/'recipes/b2500/v5-tuned.json')
+        opts = build.read_json(ROOT/'recipes/b2500/adaptive-tuned.json')
         result = build.read_json(DATA/'tuned-meter.json')
         self.assertEqual(regulation.parameters(opts), (30, 5, 150))
         self.assertEqual(result['comparison'], compare(build.read_json(DATA/'stock-meter.json'), result))

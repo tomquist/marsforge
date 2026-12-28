@@ -17,7 +17,7 @@ and the next bit allows charging.
 
 ## Reproduce
 
-Use the [Marsemu checkout and dependencies](v4.md#reproduce) and an
+Use the [Marsemu checkout and dependencies](qualification.md#reproduce) and an
 unmodified HMA-1 V232.2 image. All communications are simulated.
 
 ```sh

@@ -2,7 +2,7 @@
 
 import math
 
-from . import v5balance
+from . import balance_forecast
 
 # An empty unit denotes a binary sensor, None denotes a text sensor.
 FIELDS = {
@@ -91,9 +91,9 @@ def runtime(data):
     values = {}
     if "forge_version" in data:
         from . import regulation
-        if (data["forge_version"] != 5 or not regulation.KEYS <= data.keys()
+        if (data["forge_version"] not in (5, 6) or not regulation.KEYS <= data.keys()
                 or not 1 <= data.get("balance_alert_mv", 0) <= 500):
-            raise ValueError("invalid v5 telemetry settings")
+            raise ValueError("invalid adaptive telemetry settings")
         regulation.parameters(data)
         for key in ("forge_version", "grid_import_w", "grid_deadband_w", "grid_ramp_w", "balance_alert_mv"):
             values[key] = data[key]
@@ -144,23 +144,23 @@ def diagnosis(data):
 def cells(data, spread_limit=None):
     """Exclude absent extensions. Never calculate spread across gaps or across packs."""
     values = {}
-    if any(field in data for field in v5balance.FIELDS):
-        host, threshold, mask, alert = (data.get(key, -1) for key in v5balance.FIELDS)
+    if any(field in data for field in balance_forecast.FIELDS):
+        host, threshold, mask, alert = (data.get(key, -1) for key in balance_forecast.FIELDS)
         if (host not in (0, 1) or not 20 <= threshold <= 5100 or threshold % 20
                 or not 0 <= mask <= 0x3fff or alert not in (0, 1)):
             raise ValueError("invalid balance forecast")
         values.update(balance_host=flag(host), balance_threshold_mv=threshold,
                       balance_estimate=mask, balance_alert=flag(alert))
         values["estimated_cells"] = ", ".join(str(i + 1) for i in range(14) if mask & (1 << i)) or "None"
-    if any(field in data for field in v5balance.DETAIL):
-        flags, low, high, count = (data.get(key, -1) for key in v5balance.DETAIL)
+    if any(field in data for field in balance_forecast.DETAIL):
+        flags, low, high, count = (data.get(key, -1) for key in balance_forecast.DETAIL)
         main = [data.get(f"a{i:x}", 0) for i in range(14)]
         if (not 0 <= flags <= 15 or not 0 < low <= high <= 5120
                 or (min(main), max(main)) != (low, high)
                 or "balance_estimate" not in values or count != values["balance_estimate"].bit_count()
                 or (flags and count)):
             raise ValueError("inconsistent balancing details")
-        values.update({key: data[key] for key in v5balance.DETAIL})
+        values.update({key: data[key] for key in balance_forecast.DETAIL})
     if "bal" in data:
         mask = data["bal"]
         if not 0 <= mask <= 0xFFFF:
