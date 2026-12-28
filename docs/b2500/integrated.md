@@ -44,6 +44,7 @@ dashboard bytes. The local profile already disabled vendor HTTP uploads.
 The date query, MQTT, BLE and meter tasks remain in place.
 
 **The installed loader must match the one in the exact stock input.**
+See [checking the installed loader](loader-check.md) for the read-only BLE screen and exact readback comparison.
 The build report gives the required `loader_sha256` for the first 28 KiB.
 MCU OTA leaves the resident loader in place. A matching application version
 alone cannot establish that the referenced loader bytes are present.

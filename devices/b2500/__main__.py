@@ -14,6 +14,11 @@ def main(argv=None, *, prog=None):
     web.add_argument('stock', type=Path)
     web.add_argument('image', type=Path)
     web.add_argument('--key', required=True, type=Path)
+    loader = commands.add_parser('loader-check', help='screen BLE version or compare a loader readback')
+    loader.add_argument('stock', type=Path, help='stock input for the intended integrated image')
+    source = loader.add_mutually_exclusive_group(required=True)
+    source.add_argument('--ble', metavar='ADDRESS', help='version only, never verifies loader bytes')
+    source.add_argument('--readback', type=Path, help='trusted 28 KiB readback from this device')
     cycle = commands.add_parser('integrated-ota-emu', help='simulate integrated install and clean restore')
     cycle.add_argument('stock', type=Path)
     cycle.add_argument('image', type=Path)
@@ -35,6 +40,12 @@ def main(argv=None, *, prog=None):
         commands.add_parser(name).add_argument('directory', type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == 'loader-check':
+            from .loader_check import check as check_loader
+            result = check_loader(args.stock.read_bytes(), address=args.ble,
+                                  readback=args.readback.read_bytes() if args.readback else None)
+            print(json.dumps(result, indent=2))
+            return {'match': 0, 'unverified': 3}.get(result['status'], 1)
         if args.command == 'integrated-ota-emu':
             from .integrated import simulate_ota
             print(json.dumps(simulate_ota(args.stock.read_bytes(), args.image.read_bytes()), indent=2))
