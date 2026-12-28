@@ -200,6 +200,11 @@ class Captures(unittest.TestCase):
         import json
         root = Path(__file__).parents[2] / 'verification/fc41d'
         report = json.loads((root / 'on-demand.json').read_text())
+        upgrades = {r['version']: r for r in json.loads((root / 'native.json').read_text())
+                    if r['target'] == 'official'}
+        archive = json.loads((root / 'downgrade.json').read_text())
+        downgrades = {(r['version'], r['build']['starting_radio']): r for r in archive['runs']}
+        self.assertEqual(report['chunk'], 396)
         runs = report['runs']
         self.assertEqual(len(runs), 4)
         self.assertEqual({(r['version'], r['build']['starting_radio']) for r in runs},
@@ -219,12 +224,27 @@ class Captures(unittest.TestCase):
             self.assertLess(active[0], check['staged_seconds'])
             self.assertLess(check['staged_seconds'], restored[0])
             self.assertLessEqual(restored[0] - check['staged_seconds'], 40)
-            self.assertEqual(len(check['info_sizes']), 2)
-            self.assertGreater(min(check['info_sizes']), 0)
-            if build_info['starting_radio'] == '202409090159':
-                normal = json.loads((root / ('normal-' + row['version'][1:4] + '.json')).read_text())
-                self.assertEqual(normal['candidate']['image'], check['mcu_sha256'])
-                self.assertEqual(normal['marsemu'], check['marsemu'])
-                for side in ('stock', 'candidate'):
-                    self.assertTrue(normal[side]['strict'])
-                    self.assertFalse(normal[side]['fault'] or normal[side]['resets'])
+            upgrade = build_info['starting_radio'] == '202409090159'
+            self.assertEqual(row['target_radio'], '202512040647' if upgrade else '202409090159')
+            self.assertNotEqual(check['radio_sha256'], check['ota_sha256'])
+            self.assertFalse([v for v in check['notes'] if v['kind'] == 'uart'])
+            self.assertEqual(check['info_sizes'], [92, 92])
+
+            # Compare the complete transfer to the same package delivered
+            # by the dedicated relay, independently of the timing builds.
+            if upgrade:
+                expected = upgrades[row['version']]['simulation']
+            else:
+                expected = downgrades[row['version'], build_info['starting_radio']]['simulation']
+                self.assertEqual(row['target_application_sha256'], archive['target_application_sha256'])
+            for field in ('radio_sha256', 'ota_sha256', 'bytes', 'blocks', 'ble_writes'):
+                self.assertEqual(check[field], expected[field], field)
+
+            prefix = 'timing-' if upgrade else 'downgrade-timing-'
+            normal = json.loads((root / (prefix + row['version'][1:4] + '.json')).read_text())
+            self.assertEqual(normal['candidate']['image'], check['mcu_sha256'])
+            self.assertEqual(normal['stock']['image'], build_info['stock_sha256'])
+            self.assertEqual(normal['marsemu'], check['marsemu'])
+            for side in ('stock', 'candidate'):
+                self.assertTrue(normal[side]['strict'])
+                self.assertFalse(normal[side]['fault'] or normal[side]['resets'])

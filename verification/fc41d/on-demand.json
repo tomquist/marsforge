@@ -1,4 +1,5 @@
 {
+  "marsforge": "6f6ef568dbeed4a5259080a5d2019794759749ee",
   "chunk": 396,
   "runs": [
     {
@@ -6,17 +7,17 @@
       "build": {
         "starting_radio": "202409090159",
         "stock_sha256": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
-        "sha256": "0c9f63d990ffc3de450b3b590477f4e94bd75aaa9f3e339af52e9f6bbf8e71f2",
+        "sha256": "8b6a3b64008607ef2d520311cbc1d05d23eae97d37c0f4f057f028fb7a840773",
         "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
         "root": "ccdf9d6e3e993d99d8ae3a7876f5647d49e088d0ed0a222605c4106ed14b938a",
-        "code_bytes": 2724,
+        "code_bytes": 2940,
         "on_demand": true,
         "slot_bytes": 3620
       },
       "simulation": {
         "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
         "strict": true,
-        "mcu_sha256": "0c9f63d990ffc3de450b3b590477f4e94bd75aaa9f3e339af52e9f6bbf8e71f2",
+        "mcu_sha256": "8b6a3b64008607ef2d520311cbc1d05d23eae97d37c0f4f057f028fb7a840773",
         "radio_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
         "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
         "installed": true,
@@ -30,11 +31,11 @@
             "MF_B2500"
           ],
           [
-            277.18,
+            277.58,
             "HM_B2500_0002"
           ]
         ],
-        "staged_seconds": 257.28,
+        "staged_seconds": 257.78,
         "info_sizes": [
           92,
           92
@@ -42,7 +43,7 @@
         "bytes": 682928,
         "blocks": 445,
         "ble_writes": 1779,
-        "seconds": 282.02,
+        "seconds": 282.42,
         "resets": 0,
         "notes": [
           {
@@ -96,24 +97,26 @@
         ],
         "bad_crc": 0,
         "trips": []
-      }
+      },
+      "target_radio": "202512040647",
+      "target_application_sha256": "b4ef745ee9b79c8e1ad9cc8ad191659bf01dae06976c60258bc75b5f2cbfef9e"
     },
     {
       "version": "V230.7",
       "build": {
         "starting_radio": "202512040635",
         "stock_sha256": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
-        "sha256": "64131b8ec2fa7ed0eeaaa02bc9e645bf96d115604052a2ca6a3e7251fa4fb92f",
+        "sha256": "be5354654e3340b45e12c964f354a957461fdf381b122dc403ffd3dba7ed3a0d",
         "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
         "root": "356e9b53b59e0d23ff2cbffa533209020296866693b610cdfeb3c90c17f1bc81",
-        "code_bytes": 2740,
+        "code_bytes": 2956,
         "on_demand": true,
         "slot_bytes": 3620
       },
       "simulation": {
         "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
         "strict": true,
-        "mcu_sha256": "64131b8ec2fa7ed0eeaaa02bc9e645bf96d115604052a2ca6a3e7251fa4fb92f",
+        "mcu_sha256": "be5354654e3340b45e12c964f354a957461fdf381b122dc403ffd3dba7ed3a0d",
         "radio_sha256": "f5a1155b4384a2f7c14f4d1326cf8200dffabdf63ac37bd17595e63a0fa642dd",
         "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
         "installed": true,
@@ -193,24 +196,26 @@
         ],
         "bad_crc": 0,
         "trips": []
-      }
+      },
+      "target_radio": "202409090159",
+      "target_application_sha256": "0fea9e8ecbf18ad23f77bc20a58204f06071ba824c21b3d8b06a75e62e157cbb"
     },
     {
       "version": "V232.2",
       "build": {
         "starting_radio": "202409090159",
         "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
-        "sha256": "8c61150673b7493f4f7513b4238239c0c8e92b6c31560178bb7e0841bd048e60",
+        "sha256": "da6ebfe3ff4374a4946c81122fce03c05ea9011e516be2880e4d7a8e7ea80826",
         "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
         "root": "ccdf9d6e3e993d99d8ae3a7876f5647d49e088d0ed0a222605c4106ed14b938a",
-        "code_bytes": 2724,
+        "code_bytes": 2800,
         "on_demand": true,
         "slot_bytes": 3620
       },
       "simulation": {
         "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
         "strict": true,
-        "mcu_sha256": "8c61150673b7493f4f7513b4238239c0c8e92b6c31560178bb7e0841bd048e60",
+        "mcu_sha256": "da6ebfe3ff4374a4946c81122fce03c05ea9011e516be2880e4d7a8e7ea80826",
         "radio_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
         "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
         "installed": true,
@@ -228,7 +233,7 @@
             "HM_B2500_0002"
           ]
         ],
-        "staged_seconds": 257.78,
+        "staged_seconds": 257.76,
         "info_sizes": [
           92,
           92
@@ -236,7 +241,7 @@
         "bytes": 682928,
         "blocks": 445,
         "ble_writes": 1779,
-        "seconds": 282.72,
+        "seconds": 282.7,
         "resets": 0,
         "notes": [
           {
@@ -290,24 +295,26 @@
         ],
         "bad_crc": 0,
         "trips": []
-      }
+      },
+      "target_radio": "202512040647",
+      "target_application_sha256": "b4ef745ee9b79c8e1ad9cc8ad191659bf01dae06976c60258bc75b5f2cbfef9e"
     },
     {
       "version": "V232.2",
       "build": {
         "starting_radio": "202512040635",
         "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
-        "sha256": "a2f87f03e0408df54a57a2a6fa7d02aa670a97d7c8bd0b4be036d5c95d93ebb5",
+        "sha256": "bdd95bb5bd44ba3b3f6b021d10c79cf171a2dd5cfa7b50cd30db924530051126",
         "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
         "root": "356e9b53b59e0d23ff2cbffa533209020296866693b610cdfeb3c90c17f1bc81",
-        "code_bytes": 2740,
+        "code_bytes": 2816,
         "on_demand": true,
         "slot_bytes": 3620
       },
       "simulation": {
         "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
         "strict": true,
-        "mcu_sha256": "a2f87f03e0408df54a57a2a6fa7d02aa670a97d7c8bd0b4be036d5c95d93ebb5",
+        "mcu_sha256": "bdd95bb5bd44ba3b3f6b021d10c79cf171a2dd5cfa7b50cd30db924530051126",
         "radio_sha256": "f5a1155b4384a2f7c14f4d1326cf8200dffabdf63ac37bd17595e63a0fa642dd",
         "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
         "installed": true,
@@ -321,11 +328,11 @@
             "MF_B2500"
           ],
           [
-            277.04,
+            277.74,
             "HM_B2500_0002"
           ]
         ],
-        "staged_seconds": 256.4,
+        "staged_seconds": 257.06,
         "info_sizes": [
           92,
           92
@@ -333,7 +340,7 @@
         "bytes": 679696,
         "blocks": 443,
         "ble_writes": 1771,
-        "seconds": 281.84,
+        "seconds": 282.6,
         "resets": 0,
         "notes": [
           {
@@ -387,7 +394,9 @@
         ],
         "bad_crc": 0,
         "trips": []
-      }
+      },
+      "target_radio": "202409090159",
+      "target_application_sha256": "0fea9e8ecbf18ad23f77bc20a58204f06071ba824c21b3d8b06a75e62e157cbb"
     }
   ]
 }

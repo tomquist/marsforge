@@ -92,19 +92,24 @@ FC41D_RECOVERY=1 python -m unittest -v tests.fc41d.test_maintenance
 ### On-demand verification
 
 The [four full strict-mode reports](../../verification/fc41d/on-demand.json)
-cover the original integrated images at `2977fe3`. They use Marsemu
+cover the revised integrated builds at `6f6ef56`. They use Marsemu
 `3d018331450172459a3811da10e9a695edf0781b`, a fixed emulator-only
 activation fixture and 396-byte BLE writes. Each radio application matched
 the intended bytes. Both device-info requests returned 92 bytes on every
 run. No unexpected MCU resets, battery protection trips, AFE CRC errors
 or strict errors occurred during the transfers. The radio restarts alone.
+Each upgrade sent 682,928 bytes in 1,779 BLE writes and received 445 block
+acknowledgements. Each downgrade sent 679,696 bytes in 1,771 writes and
+received 443 acknowledgements. All four runs reported only DAC and ADC
+clock notes, with no UART loss. The reported MCU hashes match the
+normal-operation comparisons below in both directions.
 
 | MCU | Radio change | Time from staging to normal BLE |
 | --- | --- | ---: |
-| V230.7 | 202409090159 to 202512040647 | 19.90 s |
+| V230.7 | 202409090159 to 202512040647 | 19.80 s |
 | V230.7 | 202512040635 to 202409090159 | 20.40 s |
-| V232.2 | 202409090159 to 202512040647 | 20.10 s |
-| V232.2 | 202512040635 to 202409090159 | 20.64 s |
+| V232.2 | 202409090159 to 202512040647 | 20.12 s |
+| V232.2 | 202512040635 to 202409090159 | 20.68 s |
 
 The final response can contain both OK and `+QFOTASTA:reboot` between
 foreground calls. The on-demand relay recognizes that sequence. The
@@ -164,8 +169,8 @@ also showed zero UART loss. Peak PB14 shifts were
 [1.500 ms on V230.7](../../verification/fc41d/downgrade-timing-230.json)
 and [0.133 ms on V232.2](../../verification/fc41d/downgrade-timing-232.json).
 The V230.7 downgrade build also recorded 6,999 ticks, flagged at 56.5 s.
-These are normal operation tests. The full transfers above predate
-the timing changes. Both revised 2024-to-2025 builds separately passed
+These comparisons exercise normal operation. Both revised 2024-to-2025
+builds separately passed
 the dual-processor recovery test with a wrong key, corrupt frame,
 second activation and disconnect during a partial frame.
 
