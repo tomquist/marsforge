@@ -6,6 +6,10 @@ Build and verify MCU firmware patches for Marstek and Hame energy storage system
 
 **Experimental.** Installation and rollback commands operate on local files or the emulator. Hardware deployment remains unverified. In particular, simulated interruptions during V119 update metadata writes left the controller in the loader for the full 30-second observation window.
 
+## FC41D Bluetooth updates
+
+[Stream an OTA image over BLE](docs/fc41d/README.md) using the FC41D radio and a dedicated UART bench relay. The simulator runs the stock radio firmware offline. An unmodified B2500 MCU cannot relay this transfer.
+
 ## Native MQTT and Home Assistant
 
 HMA-1 V230.7 and V232.2 can publish measurements and announce 29 Home Assistant

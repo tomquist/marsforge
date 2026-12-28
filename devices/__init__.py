@@ -2,4 +2,5 @@
 
 FAMILIES = {
     "b2500": "devices.b2500",
+    "fc41d": "devices.fc41d",
 }

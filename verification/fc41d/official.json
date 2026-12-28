@@ -1,0 +1,10 @@
+{
+  "stock_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+  "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
+  "bytes": 682928,
+  "blocks": 223,
+  "ble_writes": 2001,
+  "installed": true,
+  "wifi_provisioned": false,
+  "seconds": 147.714
+}
