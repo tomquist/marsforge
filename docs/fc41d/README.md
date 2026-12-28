@@ -20,8 +20,11 @@ Use exact HMA-1 V230.7 or V232.2 full stock MCU binaries and an independently
 verified plain application OTA RBL. Put GNU Arm Embedded GCC, objcopy and
 nm on PATH (tested with GCC 10.3.1). The build creates a new full MCU file
 and prints its hashes and flash usage. Keep the original file for recovery.
-The tested starting radio is an unprovisioned FC41DAAR18A04M02_HM.bin_202409090159.
-Other version replies stop the relay before staging. Keep Wi-Fi unconfigured.
+The default starting radio is FC41DAAR18A04M02_HM.bin_202409090159.
+Use `--starting-radio` to select the installed archive version when building
+for another supported radio. The MCU checks the exact expected AT version
+reply before staging. This check identifies a version string and cannot
+authenticate the installed firmware. Keep Wi-Fi unconfigured.
 
 ```sh
 python -m marsforge fc41d build-mcu stock-mcu.bin target.ota.rbl maintenance.bin
@@ -97,6 +100,30 @@ bytes of the 4,540 or 4,560 available. The six DAC and ADC clock notes in
 each report matched the corresponding stock startup probe, including
 counts and timestamps. All builds reproduced byte for byte. The separate
 fault checks below passed on the vendor target.
+
+### Testing a downgrade in Marsemu
+
+The [community archive](https://github.com/sphings79/marstek-firmware-archiv/tree/2be5a50ffe761af14cbf38d30f2b8ffaef3945cd/firmwares)
+lists 202512040635 for HMA-1. The 202409090159 target appears under
+HMJ-2 and VNSD-0. The archive has no separate 2024 HMA-1 radio package.
+
+```sh
+python -m marsforge fc41d build-mcu stock-mcu.bin 202409090159.rbl maintenance.bin --starting-radio 202512040635
+python -m marsforge fc41d simulate-mcu maintenance.bin 202512040635.rbl 202409090159.rbl
+```
+
+Other starting options include 202512040647 (Venus) and 202512040649
+(HMI-5). The HMI-5 package has a signature wrapper and carries exactly
+the same application as 0647. Both reply with 0647. These identifiers
+describe the starting package only. The target must still be a plain
+application OTA RBL. A simulation cannot determine whether hardware
+enforces a signature requirement or a rollback restriction.
+
+[Strict downgrade results](../../verification/fc41d/downgrade.json)
+show exact installed application matches for both V230.7 and V232.2
+from each of 0635 and 0649. Each transfer used 1,771 BLE writes and
+443 acknowledged blocks. The simulations took 238.76 to 240 seconds.
+No MCU reset, AFE CRC error, protection trip or strict error occurred.
 
 ### Reproduce the fault checks
 

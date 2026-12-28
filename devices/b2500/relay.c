@@ -178,7 +178,7 @@ void task(void) {
     } else if (phase==PROMPT) {
         if (ends(">\r\n")) transmit(WRITE,S.frame+12,n);
     } else if (ends("OK\r\n")) {
-        if (phase==VERSION && !ends("+QVERSION:FC41DAAR18A04M02_HM.bin_202409090159\r\nOK\r\n"))
+        if (phase==VERSION && !ends("+QVERSION:" RADIO_VERSION "\r\nOK\r\n"))
             S.phase=FAILED;
         else if (phase<ADVERTISE) line(phase+1,setup[phase+1]);
         else if (phase==WRITE) {

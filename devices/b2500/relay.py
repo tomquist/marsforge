@@ -11,6 +11,15 @@ from .balance import _call
 from .build import apply
 from .profile.targets import BASIC, LOCAL
 
+DEFAULT_RADIO = '202409090159'
+RADIOS = {
+    DEFAULT_RADIO: 'FC41DAAR18A04M02_HM.bin_202409090159',
+    '202512040635': 'FC41DAAR18A04M02_HM_BETA20251204.bin_202512040635',
+    '202512040647': 'FC41DAAR18A05M02_HM.bin_202512040647',
+    # The HMI-5 package has the same application as 0647.
+    '202512040649': 'FC41DAAR18A05M02_HM.bin_202512040647',
+}
+
 FLASH = 0x08000000
 USART1_VECTOR = 0x78D4
 
@@ -32,7 +41,7 @@ BINDINGS = {
 }
 
 
-def compile_relay(layout, size, root):
+def compile_relay(layout, size, root, radio):
     # Leave an inert BX LR at the retired cloud entry. All addresses below
     # are file offsets except the linker VMA and absolute Thumb pointers.
     entry = FLASH + layout.cloud + 4
@@ -40,6 +49,7 @@ def compile_relay(layout, size, root):
     with TemporaryDirectory() as tmp:
         path = Path(tmp)
         (path / 'plan.h').write_text(
+            f'#define RADIO_VERSION "{RADIOS[radio]}"\n'
             f'#define RAM {layout.scratch}u\n#define TOTAL {size}u\n'
             f'#define SAVE {FLASH + layout.save + 1}u\n'
             '#define ROOT {' + ','.join(map(str, root)) + '}\n')
@@ -58,13 +68,15 @@ def compile_relay(layout, size, root):
     return code, symbols
 
 
-def build(stock, image):
+def build(stock, image, *, radio=DEFAULT_RADIO):
+    if radio not in RADIOS:
+        raise ValueError('unsupported starting FC41D firmware')
     key = digest(stock)
     if key not in BINDINGS:
         raise ValueError('requires exact V230.7 or V232.2 stock MCU')
     layout = BINDINGS[key]
     root, _ = chain(image)
-    code, symbols = compile_relay(layout, len(image), root)
+    code, symbols = compile_relay(layout, len(image), root, radio)
     site = layout.version_query
     base = layout.cloud
     # Both versions enter the same power-up substate. Return through its
@@ -77,5 +89,5 @@ def build(stock, image):
     for at in layout.accounting:
         changes.append((at, _call(at, layout.save) + b'\0\x20', _call(at, symbols['account']) + b'\0\xbf'))
     result = apply(stock, changes)
-    return result, dict(stock_sha256=key, sha256=digest(result), ota_sha256=digest(image),
+    return result, dict(starting_radio=radio, stock_sha256=key, sha256=digest(result), ota_sha256=digest(image),
                         root=root.hex(), code_bytes=len(code), slot_bytes=layout.end-base)

@@ -48,6 +48,14 @@ class Native(unittest.TestCase):
             self.assertEqual(relay.build(stock, image)[0], output)
             with self.assertRaises(ValueError):
                 relay.build(output, image)
+            with self.assertRaises(ValueError):
+                relay.build(stock, image, radio='unknown')
+            for radio, identity in relay.RADIOS.items():
+                candidate, metadata = relay.build(stock, image, radio=radio)
+                self.assertEqual(metadata['starting_radio'], radio)
+                self.assertIn(b'+QVERSION:' + identity.encode() + b'\r\nOK\r\n', candidate)
+                self.assertEqual(candidate == output, radio == relay.DEFAULT_RADIO)
+                self.assertEqual(metadata['root'], report['root'])
 
 
 @unittest.skipUnless(os.getenv('FC41D_REJECTION'), 'opt-in dual processor rejection run')

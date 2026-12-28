@@ -51,6 +51,9 @@ def main(argv=None, prog='marsforge fc41d'):
     send.add_argument('image', type=Path)
     send.add_argument('--chunk', type=int, default=128)
     build = commands.add_parser('build-mcu', help='build a temporary B2500 MCU maintenance image')
+    from devices.b2500.relay import DEFAULT_RADIO, RADIOS
+    build.add_argument('--starting-radio', choices=RADIOS, default=DEFAULT_RADIO,
+                       help='archive version of the installed FC41D firmware')
     build.add_argument('stock_mcu', type=Path)
     build.add_argument('image', type=Path)
     build.add_argument('output', type=Path)
@@ -76,7 +79,7 @@ def main(argv=None, prog='marsforge fc41d'):
         plan = Plan.from_image(image)
         if args.command == 'build-mcu':
             from devices.b2500.relay import build as build_relay
-            result, manifest = build_relay(args.stock_mcu.read_bytes(), image)
+            result, manifest = build_relay(args.stock_mcu.read_bytes(), image, radio=args.starting_radio)
             with args.output.open('xb') as f:
                 f.write(result)
             print(json.dumps(manifest, indent=2))
