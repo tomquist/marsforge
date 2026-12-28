@@ -1,25 +1,25 @@
 {
   "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
   "strict": true,
-  "mcu_sha256": "72ba2fd2b58c9435ab22bf34915a8ad583d4d80d8b41c2c9aa4f22db2ab16e62",
+  "mcu_sha256": "1953271a4f1fbcc5e9287cc3c3dc173e2c97eac5b7aef9c81b95bafb14b120f5",
   "radio_sha256": "f5a1155b4384a2f7c14f4d1326cf8200dffabdf63ac37bd17595e63a0fa642dd",
   "ota_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
   "installed": true,
   "advertisements": [
     [
-      15.52,
+      15.56,
       "HM_B2500_0002"
     ],
     [
-      35.84,
+      35.58,
       "MF_B2500"
     ],
     [
-      277.1,
+      277.82,
       "HM_B2500_0002"
     ]
   ],
-  "staged_seconds": 256.26,
+  "staged_seconds": 257.16,
   "info_sizes": [
     92,
     92
@@ -27,7 +27,7 @@
   "bytes": 679696,
   "blocks": 443,
   "ble_writes": 1771,
-  "seconds": 281.98,
+  "seconds": 282.68,
   "resets": 0,
   "notes": [
     {

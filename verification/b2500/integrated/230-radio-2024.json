@@ -1,17 +1,8 @@
 {
   "status": "review",
   "issues": [
-    "ac_w",
-    "i_a",
-    "dc_w",
     "stock UART diagnostics",
-    "ac_w",
-    "i_a",
-    "dc_w",
-    "stock missing or mistimed plant ticks",
-    "candidate missing or mistimed plant ticks",
-    "MQTT readback 2",
-    "MQTT readback 4"
+    "stock missing or mistimed plant ticks"
   ],
   "seconds": 52,
   "period_ms": 100,
@@ -157,27 +148,27 @@
     "resets": 0
   },
   "candidate": {
-    "image": "d4dc9c386a7e4c5a192cc48b5e95781f76c3d10111d202744f807643e7fda1e7",
+    "image": "468740eac863b53085f812ea18e4da95cf35e77865c17690886a6a43f28865c0",
     "radio": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
     "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
     "edges": [
       [
-        11.826916,
+        11.882376,
         15,
         1
       ],
       [
-        11.826916,
+        11.882376,
         14,
         1
       ],
       [
-        14.066357,
+        14.065641,
         6,
         1
       ],
       [
-        14.066357,
+        14.065656,
         7,
         1
       ]
@@ -189,39 +180,40 @@
       26.0,
       27.2,
       28.3,
-      29.4,
-      32.3,
-      33.5,
-      34.6,
-      35.8,
-      37.0,
-      38.1,
-      39.5,
-      40.6,
-      41.7,
-      42.9,
-      44.0,
-      45.2,
-      46.3,
-      47.5,
-      48.6,
-      49.9,
-      51.1
+      29.5,
+      30.7,
+      31.8,
+      33.2,
+      34.4,
+      35.5,
+      36.6,
+      37.8,
+      38.9,
+      40.0,
+      41.1,
+      42.3,
+      43.4,
+      44.6,
+      45.7,
+      46.8,
+      48.2,
+      49.8,
+      50.9
     ],
     "subscriptions": [
       20.86
     ],
     "publications": [
       [
-        49.12,
-        229
+        49.28,
+        473
       ]
     ],
     "connected": true,
     "requests": [
       {
         "start": 28,
-        "elapsed": 1.4,
+        "elapsed": 1.3,
         "path": "/",
         "status": 200,
         "valid": true,
@@ -229,15 +221,15 @@
       },
       {
         "start": 34,
-        "elapsed": 1.0,
+        "elapsed": 0.8,
         "path": "/live",
         "status": 200,
         "valid": true,
-        "body_sha256": "fa12cfa2a0c349033351d45f72c96c9e7f737a1dd84aaca2540d7d875bdc15aa"
+        "body_sha256": "0d24020f7a17ef116bb04ea7682765eceb1b291004ce310b0254d7bfa1312395"
       },
       {
         "start": 37,
-        "elapsed": 1.6,
+        "elapsed": 1.3,
         "path": "/live",
         "status": 401,
         "valid": true,
@@ -245,23 +237,23 @@
       },
       {
         "start": 40,
-        "elapsed": 1.0,
+        "elapsed": 0.4,
         "path": "/live",
         "status": 200,
         "valid": true,
-        "body_sha256": "6b1f9d27ec9dff0c60c2910452773811d484e080e83d01d66488384af98449ed"
+        "body_sha256": "809ab081f378c16f6fec0a8624a50527444f5b2917998eeb9ca3983dbc929295"
       },
       {
         "start": 43,
-        "elapsed": 1.4,
+        "elapsed": 0.8,
         "path": "/live",
         "status": 200,
         "valid": true,
-        "body_sha256": "888afce9cc193de866453ac1e3f21fc4faf17791faf81cf681c773d44054e9fc"
+        "body_sha256": "1e770be9306277e2c410fc28e779700e1323c0ca2684df71a515045ffdc72576"
       },
       {
         "start": 46,
-        "elapsed": 0.7,
+        "elapsed": 1.4,
         "path": "/live",
         "status": 200,
         "valid": true,
@@ -342,28 +334,20 @@
   "integrations": {
     "pairs": 520,
     "peaks": {
-      "ac_w": 125.5,
-      "i_a": 2.93,
-      "pack_v": 0.03,
+      "ac_w": 15.6,
+      "i_a": 0.36,
+      "pack_v": 0.01,
       "soc": 0.01,
-      "pv_w": 4.8,
-      "cells": 2.4,
-      "dc_w": 65.7,
-      "inputs": 2.4,
+      "pv_w": 8.8,
+      "cells": 0.3,
+      "dc_w": 8.1,
+      "inputs": 4.4,
       "ext_soc": 0.0,
       "ext_pack_v": 0.0,
       "ext_i_a": 0.0
     },
-    "differences": {
-      "ac_w": 8,
-      "i_a": 6,
-      "dc_w": 5
-    },
-    "first_s": {
-      "ac_w": 31.9,
-      "i_a": 31.9,
-      "dc_w": 32.0
-    },
+    "differences": {},
+    "first_s": {},
     "sampled_sp": {
       "stock": {
         "low": 536937352,
@@ -392,7 +376,7 @@
     },
     "samples_sha256": {
       "stock": "bc814b89565933ed707e21fed27cf4dcfb9111387ed2de39f2c16fb3caac0d46",
-      "candidate": "fa36cf034330e7f472cf9f202e25540f7f0b86f4b4861d902bd6f8ec5ab9c226"
+      "candidate": "ee13e7a9e475f71509e6e10091bf344265a340252610369c3a952fc935c24846"
     },
     "checkpoints": [
       [
@@ -830,8 +814,8 @@
           0
         ],
         [
-          83.1,
-          9.14,
+          66.8,
+          9.52,
           3,
           [],
           0
@@ -847,8 +831,8 @@
           0
         ],
         [
-          66.8,
-          9.52,
+          79.8,
+          9.22,
           3,
           [],
           0
@@ -864,8 +848,8 @@
           0
         ],
         [
-          61.4,
-          9.65,
+          60.9,
+          9.66,
           3,
           [],
           0
@@ -881,8 +865,8 @@
           0
         ],
         [
-          73.2,
-          9.37,
+          61.8,
+          9.64,
           3,
           [],
           0
@@ -898,8 +882,8 @@
           0
         ],
         [
-          64.2,
-          9.58,
+          69.8,
+          9.45,
           3,
           [],
           0
@@ -932,8 +916,8 @@
           0
         ],
         [
-          271.7,
-          5.22,
+          222.5,
+          6.37,
           3,
           [],
           0
@@ -949,8 +933,8 @@
           0
         ],
         [
-          746.3,
-          -5.67,
+          744.2,
+          -5.63,
           3,
           [],
           0
@@ -1001,7 +985,7 @@
         ],
         [
           734.5,
-          -5.05,
+          -5.01,
           3,
           [],
           0
@@ -1018,7 +1002,7 @@
         ],
         [
           713.0,
-          -4.5,
+          -4.47,
           3,
           [],
           0
@@ -1281,7 +1265,7 @@
       ]
     ],
     "stock_peak_us": 0.0208,
-    "candidate_peak_us": 0.0139
+    "candidate_peak_us": 0.0
   },
   "meter": {
     "stock": {
@@ -1289,8 +1273,8 @@
       "max_gap_s": 3.3
     },
     "candidate": {
-      "count": 24,
-      "max_gap_s": 2.9
+      "count": 25,
+      "max_gap_s": 1.6
     }
   },
   "pins": {
@@ -1298,14 +1282,14 @@
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.00161,
+      "peak_s": 0.000894,
       "within": true
     },
     "PB7": {
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.00159,
+      "peak_s": 0.000889,
       "within": true
     },
     "PB12": {
@@ -1326,45 +1310,37 @@
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.054971,
+      "peak_s": 0.000489,
       "within": true
     },
     "PB15": {
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.054971,
+      "peak_s": 0.000489,
       "within": true
     }
   },
   "comparison": {
     "pairs": 520,
     "peaks": {
-      "ac_w": 125.5,
-      "i_a": 2.93,
-      "pack_v": 0.03,
+      "ac_w": 15.6,
+      "i_a": 0.36,
+      "pack_v": 0.01,
       "soc": 0.01,
-      "pv_w": 4.8,
-      "cells": 2.4,
-      "dc_w": 65.7,
-      "inputs": 2.4,
+      "pv_w": 8.8,
+      "cells": 0.3,
+      "dc_w": 8.1,
+      "inputs": 4.4,
       "ext_soc": 0.0,
       "ext_pack_v": 0.0,
       "ext_i_a": 0.0
     },
     "differences": {
-      "ac_w": 8,
-      "i_a": 6,
-      "dc_w": 5,
-      "stock missing or mistimed plant ticks": 167,
-      "candidate missing or mistimed plant ticks": 115
+      "stock missing or mistimed plant ticks": 167
     },
     "first_s": {
-      "ac_w": 31.9,
-      "i_a": 31.9,
-      "dc_w": 32.0,
-      "stock missing or mistimed plant ticks": 35.4,
-      "candidate missing or mistimed plant ticks": 40.6
+      "stock missing or mistimed plant ticks": 35.4
     },
     "sampled_sp": {
       "stock": {
@@ -1394,7 +1370,7 @@
     },
     "samples_sha256": {
       "stock": "cb2261bd788f5d706537cc8efa1e2b3042e62c6f5e51aed2609c2cde21dc8115",
-      "candidate": "aea8bd9420b9abb1ba77f5955968b1df85e5514bb8a521abf749ac9852a63f51"
+      "candidate": "ee13e7a9e475f71509e6e10091bf344265a340252610369c3a952fc935c24846"
     },
     "checkpoints": [
       [
@@ -1832,8 +1808,8 @@
           0
         ],
         [
-          83.1,
-          9.14,
+          66.8,
+          9.52,
           3,
           [],
           0
@@ -1849,8 +1825,8 @@
           0
         ],
         [
-          66.8,
-          9.52,
+          79.8,
+          9.22,
           3,
           [],
           0
@@ -1866,8 +1842,8 @@
           0
         ],
         [
-          61.4,
-          9.65,
+          60.9,
+          9.66,
           3,
           [],
           0
@@ -1883,8 +1859,8 @@
           0
         ],
         [
-          73.2,
-          9.37,
+          61.8,
+          9.64,
           3,
           [],
           0
@@ -1900,8 +1876,8 @@
           0
         ],
         [
-          64.2,
-          9.58,
+          69.8,
+          9.45,
           3,
           [],
           0
@@ -1934,8 +1910,8 @@
           0
         ],
         [
-          271.7,
-          5.22,
+          222.5,
+          6.37,
           3,
           [],
           0
@@ -1951,8 +1927,8 @@
           0
         ],
         [
-          746.3,
-          -5.67,
+          744.2,
+          -5.63,
           3,
           [],
           0
@@ -2003,7 +1979,7 @@
         ],
         [
           734.5,
-          -5.05,
+          -5.01,
           3,
           [],
           0
@@ -2020,7 +1996,7 @@
         ],
         [
           713.0,
-          -4.5,
+          -4.47,
           3,
           [],
           0
@@ -2156,7 +2132,7 @@
         ],
         [
           762.4,
-          -5.32,
+          -5.31,
           3,
           [],
           0
@@ -3114,7 +3090,7 @@
         0,
         0,
         1,
-        80
+        100
       ]
     ],
     "actions": [
@@ -3128,25 +3104,25 @@
           1,
           100
         ],
-        "elapsed": 0.5
+        "elapsed": 1.5
       },
       {
         "path": "/set/2/1",
         "status": 401,
         "settings": [],
-        "elapsed": 0.96
+        "elapsed": 1.0
       },
       {
         "path": "/set/4/101",
         "status": 400,
         "settings": [],
-        "elapsed": 0.86
+        "elapsed": 0.82
       },
       {
         "path": "/set/5/1",
         "status": 400,
         "settings": [],
-        "elapsed": 0.92
+        "elapsed": 0.9
       },
       {
         "path": "/live",
@@ -3158,7 +3134,7 @@
           1,
           100
         ],
-        "elapsed": 0.84
+        "elapsed": 0.9
       },
       {
         "path": "/set/4/80",
@@ -3182,7 +3158,7 @@
           1,
           80
         ],
-        "elapsed": 0.96
+        "elapsed": 1.0
       },
       {
         "path": "/set/1/1",
@@ -3194,7 +3170,7 @@
           1,
           80
         ],
-        "elapsed": 1.02
+        "elapsed": 0.98
       },
       {
         "path": "/set/2/1",
@@ -3230,7 +3206,7 @@
           0,
           80
         ],
-        "elapsed": 1.4
+        "elapsed": 0.44
       },
       {
         "path": "/live",
@@ -3242,19 +3218,7 @@
           0,
           80
         ],
-        "elapsed": 1.18
-      },
-      {
-        "path": "/live",
-        "status": 200,
-        "settings": [
-          0,
-          0,
-          1,
-          0,
-          80
-        ],
-        "elapsed": 1.34
+        "elapsed": 1.16
       },
       {
         "path": "/live",
@@ -3266,7 +3230,7 @@
           0,
           80
         ],
-        "elapsed": 1.56
+        "elapsed": 1.36
       },
       {
         "path": "/live",
@@ -3278,19 +3242,7 @@
           1,
           80
         ],
-        "elapsed": 1.28
-      },
-      {
-        "path": "/live",
-        "status": 200,
-        "settings": [
-          0,
-          0,
-          0,
-          1,
-          80
-        ],
-        "elapsed": 1.44
+        "elapsed": 1.24
       },
       {
         "path": "/live",
@@ -3302,17 +3254,11 @@
           1,
           100
         ],
-        "elapsed": 1.38
+        "elapsed": 1.36
       }
     ],
-    "retries": [
-      2,
-      4
-    ],
-    "issues": [
-      "MQTT readback 2",
-      "MQTT readback 4"
-    ],
+    "retries": [],
+    "issues": [],
     "initial_configs": [
       0,
       1,
@@ -3353,13 +3299,10 @@
       36,
       37,
       38,
-      39,
-      40,
-      41,
-      42
+      39
     ],
     "health": {
-      "time": 131.361,
+      "time": 121.32,
       "resets": 0,
       "fault": false,
       "halted": null,

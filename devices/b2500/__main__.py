@@ -14,7 +14,10 @@ def main(argv=None, *, prog=None):
     web.add_argument('stock', type=Path)
     web.add_argument('image', type=Path)
     web.add_argument('--key', required=True, type=Path)
-    combined = commands.add_parser('integrated-emu', help='extended Marsemu image only, incompatible with stock OTA')
+    cycle = commands.add_parser('integrated-ota-emu', help='simulate extended install and clean restore')
+    cycle.add_argument('stock', type=Path)
+    cycle.add_argument('image', type=Path)
+    combined = commands.add_parser('integrated-emu', help='extended Marsemu image only')
     combined.add_argument('stock', type=Path)
     combined.add_argument('recipe', type=Path)
     combined.add_argument('radio_image', type=Path, help='pinned FC41D update target')
@@ -32,7 +35,10 @@ def main(argv=None, *, prog=None):
         commands.add_parser(name).add_argument('directory', type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == 'web-key':
+        if args.command == 'integrated-ota-emu':
+            from .integrated import simulate_ota
+            print(json.dumps(simulate_ota(args.stock.read_bytes(), args.image.read_bytes()), indent=2))
+        elif args.command == 'web-key':
             import os
             import secrets
             with os.fdopen(os.open(args.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'w') as f:

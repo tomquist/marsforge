@@ -18,6 +18,32 @@ LIMIT = 0x32800
 COMMAND = {BASIC.sha256: 0x18b24, LOCAL.sha256: 0x18d70}
 
 
+def transfer_image(image):
+    """Cover every extra page, including erased padding, on install AND restore."""
+    if not BASE <= len(image) <= LIMIT:
+        raise ValueError('unexpected integrated image size')
+    out = bytearray(image.ljust(LIMIT, b'\xff'))
+    out[0x7000:0x7004] = pack('<I', LIMIT-0x7800)
+    out[0x7004:0x7008] = firmware.checksum(out)
+    return bytes(out)
+
+
+def simulate_ota(stock, candidate):
+    """Run the actual BLE loader in strict Marsemu, preserving flash across legs."""
+    from . import ota, differential
+    if digest(stock) not in COMMAND or candidate[:ota.HEADER] != stock[:ota.HEADER]:
+        raise ValueError('unsupported stock or changed bootloader')
+    ota.package(stock)
+    installed, install = ota._simulate('install', stock, candidate, strict=True, extended=True)
+    # A stock-length transfer leaves embedded credentials in the extra pages.
+    restored, restore = ota._simulate('restore', installed, transfer_image(stock),
+                                     strict=True, extended=True)
+    if restored[:BASE] != stock or restored[BASE:LIMIT] != b'\xff' * (LIMIT-BASE):
+        raise ValueError('incomplete stock restore or residual extension')
+    return dict(marsemu=differential.revision(), install=install, restore=restore,
+                restored_sha256=digest(restored[:BASE]), erased_bytes=LIMIT-BASE)
+
+
 def page():
     html = (ROOT/'web.html').read_text()
     controls = (NATIVE/'settings.html').read_text()
@@ -53,14 +79,15 @@ def build(stock, image, *, radio, activation, token, options):
     data = gzip.compress(page(), compresslevel=9, mtime=0)
     if len(data) > 3700:
         raise ValueError('dashboard exceeds HTTP buffer')
-    # The combined V230.7 scheduler needs one 500 ms registration guard.
-    # A full second moves ADVSTART into the paired counter save on reconnect.
     common = f"""#define INTEGRATED
 #define ACCOUNT ((volatile uint8_t *){target.binding.telemetry.accounting}u)
-#define REGISTRATION_PAUSE_MS {500 if hooks.registration_pause_ms else 0}
+#define REGISTRATION_PAUSE_MS {800 if hooks.registration_pause_ms else 0}
 #define SAVE {FLASH+layout.save+1}u
 """
     web = common + f"""#include "{bindings.name}.h"
+{"#define QUERY_CHECK" if key == BASIC.sha256 else ""}
+#define TX_WINDOW {500 if key == BASIC.sha256 else 680}
+#define CHECK_COUNT {8 if key == BASIC.sha256 else 5}
 #define TOKEN "{token.hex()}"
 #define PACKET_SIZE 3900
 #define SIZE_HTML {len(data)}
@@ -76,6 +103,7 @@ def build(stock, image, *, radio, activation, token, options):
 #define TOTAL {len(image)}u
 #define ROOT {{{','.join(map(str, root))}}}
 #define TRIGGER "{trigger}"
+extern void stock_irq(void), stock_byte(unsigned);
 extern void web_startup(void), web_irq(void), web_dispatch(void), web_observe(unsigned);
 extern unsigned web_account(unsigned);
 """
@@ -100,6 +128,19 @@ extern unsigned web_account(unsigned);
         (rx, _call(rx,hooks.receive), _call(rx,addr['observe'])),
         (hooks.post_call, _call(hooks.post_call,hooks.post), bytes.fromhex('00bf00bf')),
     ]
+    # Keep the shared transaction gate but use the stock five-second
+    # startup delay so CT pairing gets its first two polls.
+    changes.append((telemetry.clock_call-4, b'\x03\x21', b'\x05\x21'))
+    if key == BASIC.sha256:
+        # Keep the original UART time budget on solicited replies only.
+        for site, dest, name in [(0x1b386, 0x1b604, 'runtime'), (0x1b432, 0x1ad2c, 'cells'),
+                                 (0x1b416, 0x1b19c, 'electrical')]:
+            changes.append((site, _call(site, dest), _call(site, addr['reply_'+name])))
+    else:
+        # Both dispatcher branches test the same TX timer. MOV.W r1,
+        # #500 becomes #680. schedule() compensates non-cell traffic.
+        for site in (0xecdc, 0xed66):
+            changes.append((site, bytes.fromhex("4ff4fa71"), bytes.fromhex("4ff42a71")))
     # The stock FC41D parses commas in JSON strings as AT separators.
     # A space terminates the stock numeric command and still lets the
     # handler find the named argument. Keep all other JSON bytes intact.
@@ -121,12 +162,12 @@ extern unsigned web_account(unsigned);
                 raise ValueError('unexpected accounting call')
         changes.append((site,base[site:site+6],_call(site,addr['account'])+b'\0\xbf'))
     app = firmware.apply(base, changes)
-    # Stock checksum covers exactly the distribution region. The caller
-    # must keep the extension with it and verify the full-file digest.
     result = app + data.ljust(start-BASE,b'\xff') + payload
+    used = len(result)-BASE
+    result = transfer_image(result)
     return result, dict(scope='Marsemu only', stock_sha256=key, sha256=digest(result),
                         adaptive_sha256=digest(base), starting_radio=radio, ota_sha256=digest(image),
-                        extension_bytes=len(result)-BASE, html_gzip=len(data), options=options)
+                        extension_bytes=used, transfer_bytes=len(result), html_gzip=len(data), options=options)
 
 
 

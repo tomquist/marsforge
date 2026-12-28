@@ -5,16 +5,19 @@ on-demand BLE update relay in one HMA-1 MCU image. It works with the stock
 FC41D AT interface. The browser connects to the module on port 80. The
 MCU supplies the page, validates settings and returns measurements.
 
-**Emulator only. Do not install on a battery.** The ordinary MCU image ends
-at file offset 0x30000. Discovery, the standalone HTTP server and the BLE
-relay all use some of the same retired application code. The combined
-builder links the web server and relay into a separate extension beginning
-at 0x08030000 and ending before 0x08032800. This fits Marsemu's emulated
-flash. The region has no verified hardware allocation, bootloader copy
-contract or rollback path. The original application checksum covers only
-the original application range. The SHA-256 printed by the builder covers
-the complete file. Truncating the file would leave interrupt and task
-vectors pointing into missing code.
+**Emulator only. Do not install on a battery.** The combined image uses
+five additional 2 KiB application pages at offsets 0x30000 through 0x327ff.
+The transfer header covers all 176,128 application bytes, including erased
+padding. The image is 206,848 bytes including the unchanged stock loader
+and the transfer header. This extends beyond the stock distribution. The
+physical allocation of these pages on real devices remains unverified.
+
+An ordinary stock-length restore leaves the additional pages intact,
+including the credentials. Use the paired strict simulation below. Its
+second transfer sends the stock application followed by five erased pages.
+The loader keeps its original header page. The simulation verifies the
+entire original file and every byte of the cleared extension after reboot.
+The normal bundle and package validators still reject oversize images.
 
 ## Build
 
@@ -86,6 +89,37 @@ configuration JSON containing commas inside command strings. The combined
 profile uses a space between the numeric command and named argument for
 these five discovery templates.
 
+A complete MQTT setter can arrive between the OK and the publish
+acknowledgement of another command. The stock handler can skip that line.
+The receiver tracks one pending value per discovered setting on the
+subscribed device topic. After normal dispatch it checks the runtime
+report and only applies a setting if the value still differs. The check
+expires after 1.5 seconds. An HTTP write supersedes a pending check for
+the same control. This cannot recover a message lost by the radio or a
+line received while the socket handler owns the UART.
+
+### Radio timing
+
+Both versions use the stock five-second clock delay with the shared AT
+transaction guard. During early radio setup the interrupt goes straight
+to the stock receiver. The integrated receiver runs only once BLE or Wi-Fi
+can use it. After serving the large gzip page, the socket handler allows
+at least 150 ms from the close command for trailing notifications to drain.
+Discovery waits for four seconds of stable output enables. Continued
+switching can delay announcements.
+
+* V230.7 reserves 800 ms during radio registration after the first idle
+  charge save. The three solicited numeric reports include trailing JSON
+  whitespace to approximate the original UART transmission times. The
+  discovery and HTTP payloads stay compact. During discovery the stock
+  reply guard uses 400 ms. The observer also tracks complete requests for
+  reports 1, 13 and 16 and reissues a request once if the stock formatter
+  has not handled it. Only one outstanding request per report is tracked.
+* V232.2 reserves one second before the socket status query when a
+  previous listener is reconnecting and the meter is in setup state 30.
+  Its compact cell reply has a 680 ms transmit guard. Other solicited
+  replies retain about 500 ms and discovery keeps about 100 ms.
+
 The web scratch structure begins at 0x20012000. The relay uses a separate
 2 KiB area at 0x20015000. Only one interrupt handler is installed. It
 dispatches to the active receiver and leaves the stock input path in
@@ -107,6 +141,7 @@ python -c 'import sys; sys.stdout.buffer.write(bytes(range(16,32)))' > "$lab/ble
 python -m marsforge b2500 integrated-emu "$STOCK" recipes/b2500/adaptive.json \
   202409090159.rbl "$lab/combined.bin" --starting-radio 202512040635 \
   --key "$lab/web.mfkey" --activation-file "$lab/ble.mfkey"
+python -m marsforge b2500 integrated-ota-emu "$STOCK" "$lab/combined.bin" > "$lab/ota.json"
 python -m tests.fc41d.test_integrated "$STOCK" "$lab/combined.bin" "$lab/faults.json"
 python -m tests.fc41d.test_integrated "$STOCK" "$lab/combined.bin" "$lab/radio.json" \
   --radio 202512040635.rbl
@@ -143,66 +178,60 @@ check recorded evidence and are separate from these live comparisons.
 
 ## Verification results
 
-**Review required.** The controllers ran the combined features. Neither
-passed all stock comparisons. The reports preserve the failures and
-retries. Do not treat successful HTTP responses as proof of electrical
-equivalence.
+All four MCU and radio combinations confirmed five web writes, published
+52 discovery entities and restored the five original settings through MQTT
+without a client retry. The combined controllers reported no UART loss in
+these windows. Both stock comparisons using the 2024 radio recorded UART
+overruns on the stock side. Repeat with `--radio 202409090159.rbl` to test
+a fresh boot with that radio already installed.
 
-| Measurement | V230.7 | V232.2 |
-| --- | ---: | ---: |
-| Extra flash bytes in the tested image | 8,864 | 8,572 |
-| Gzip page bytes | 2,477 | 2,477 |
-| Discovery entities on each stock FC41D | 52 | 52 |
-| Confirmed web settings on each radio | 5/5 | 5/5 |
-| Final grid import in the meter test | 29.7 W | 29.7 W |
-| Peak PB14 transition difference in the fault run | 282 ms | 423 ms |
-| HTTP test meter polls, 2025 radio, stock / combined | 28 / 27 | 28 / 27 |
-| Longest poll gap, 2025 radio, stock / combined | 1.7 / 1.9 s | 1.7 / 1.7 s |
-| Peak matched AC difference, 2025 radio | 17.8 W | 18.9 W |
-| Peak matched AC difference, 2024 radio | 125.5 W | 13.0 W |
+| MCU | Stock FC41D | Meter polls, stock / combined | Longest gap, stock / combined | Peak AC difference, host / matched |
+| --- | --- | ---: | ---: | ---: |
+| V230.7 | 2024 | 23 / 25 | 3.3 / 1.6 s | 15.6 / 15.6 W |
+| V230.7 | 2025 | 28 / 27 | 1.7 / 1.6 s | 20.9 / 17.8 W |
+| V232.2 | 2024 | 23 / 26 | 3.3 / 1.5 s | 23.3 / 13.0 W |
+| V232.2 | 2025 | 28 / 27 | 1.7 / 1.7 s | 17.8 / 18.9 W |
 
-The fault runs reproduced all 15 PB14 transitions in sequence, but the
-maximum time shifts exceeded the 100 ms limit. The recorded cold and
-overvoltage protection transitions matched stock. Both controllers
-responded to all six MQTT queries, including after the forced disconnect.
-The separate meter runs made 57 polls against 58 on stock and finished
-near the requested 30 W import. Stock finished at −0.7 W. On V230.7 the
-combined controller still measured 12.5 W at the 80-second sample before
-reaching 30.1 W at 85 seconds.
+**The raw radio reports still say `review`.** Host samples sometimes capture
+different numbers of 10 ms battery updates. Two host comparisons exceed
+the 20 W AC threshold. The independent measurement records every tenth
+battery update on each side. All 520 paired observations per radio run
+meet the original limits at these matching steps. The largest timing error
+at a battery update was under 1 microsecond in these runs. The archive
+preserves both measurements. Neither establishes electrical equivalence
+on a physical device.
 
-The HTTP comparison reports preserve sample-timing warnings, including
-a raw 44.3 W peak AC difference on V230.7 with the 2025 radio. Matching
-the exact battery integration step reduced this to 17.8 W. The V230.7
-poll gap still exceeded the cadence limit. V232.2 needed one test-client
-retry to restore discharge depth via MQTT.
+The test client waits for all announcements before issuing MQTT commands.
+Continuous output switching may defer discovery. The tests cover sequential
+writes with readback, not general delivery under concurrent browser and
+broker traffic.
 
-The `radio-2024` captures repeat the HTTP scenario in a fresh, provisioned
-boot with the target radio already installed. Use `--radio 202409090159.rbl`
-to repeat them. MQTT restoration needed a retry for adaptive power and
-depth on V230.7 and depth on V232.2. All final settings matched the initial
-values. V230.7 exceeded the 20 W AC limit at eight matched observations
-starting at 31.9 seconds. Peak current and per-output differences were
-2.93 A and 65.7 W. The original 2024 firmware pairings also recorded UART
-overruns on the stock side. The combined images reported no UART losses
-in these paired windows.
+In the 70-second fault tests both versions reproduced all 15 PB14
+transitions. The maximum shifts were 56.9 ms on V230.7 and 55.1 ms on
+V232.2, within the 100 ms limit. The cold and overvoltage trips and their
+clear times matched stock, and all six MQTT queries got responses.
+All 700 paired observations per version met the limits. V232.2 retained
+host sampling warnings.
 
-The test client waits for the full announcement set before issuing MQTT
-commands. On V230.7 only 43 of 52 entities had arrived at the initial
-check. Its scheduler defers discovery during repeated changes of the
-output enables. Continuous switching may prolong that deferral. Command
-retries are performed by the test client, not automatically by the MCU.
+Repeating V230.7 with the 2024 radio and `--idle` (no browser requests)
+gave the same 15.6 W peak as the web test. The previous build reached
+125.5 W in both scenarios. All 520 matched idle observations now meet
+the limits.
 
-Repeating the V230.7 / 2024 comparison with `--idle` and no browser
-requests reproduced the 125.5 W difference at the same time. HTTP client
-traffic is not required to reproduce it. The cause remains unresolved.
-The idle trace, like the loaded trace, includes a 54.971 ms difference in
-the first PB14 transition. This observation alone does not establish a
-cause. Resolve this and the fault-recovery timing differences before any
-hardware testing involving live outputs.
+Both MCU install and restore cycles completed in strict mode with no
+violations. Each leg acknowledged 1,376 blocks and read back 86 pages.
+V230.7 used 10,060 of the 10,240 extra bytes and V232.2 used 9,636.
+The restore started from the installed flash contents, recovered the exact
+stock file and cleared all 10,240 extra bytes. This result applies only to
+the extended transfer in Marsemu.
 
-Both final MCU images installed the 679,696-byte 2024 radio target in
-Marsemu. Each transfer used 443 acknowledged blocks and 1,771 BLE data
-writes. Both returned to the original normal advertisement and answered
-the device-information query before and after maintenance. Neither MCU
-reset, lost UART bytes or reported an AFE trip during these transfers.
-No physical flash or real battery was used.
+The separate 90-second CT002 runs made 57 polls on each combined image
+against 58 on stock. Final import was 31.9 W on V230.7 and 30.2 W on
+V232.2 with a 30 W target. Both stock runs finished at −0.7 W with a
+zero target.
+
+Both MCUs installed the 679,696-byte 2024 radio target over BLE from the
+2025 radio. Each transfer used 443 acknowledged blocks and 1,771 BLE data
+writes. Both returned to their original advertisements and responded to
+device-information queries before and after maintenance. Neither recorded
+an MCU reset, UART loss, CRC error or AFE trip during the transfer.

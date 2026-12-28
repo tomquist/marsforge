@@ -131,7 +131,9 @@ class Scenario:
 
 
 def exercise(stock, candidate, radio, baseline=None, idle=False):
-    if (len(stock) != integrated.BASE or not len(stock)<len(candidate)<=integrated.LIMIT
+    from devices.b2500.ota import package
+    package(candidate, extended=True)
+    if (len(stock) != integrated.BASE or len(candidate)!=integrated.LIMIT
             or candidate[:0x7000] != stock[:0x7000]):
         raise ValueError('invalid extended image or bootloader')
     if baseline:
@@ -174,7 +176,8 @@ if __name__ == '__main__':
     else:
         a,b = measure(stock), measure(candidate)
         ticks = compare_ticks(a,b,70)
-        r = d.analyze(a,b,70,100,50,0,{},d.revision())
+        recipe = Path(__file__).resolve().parents[2]/'recipes/b2500/adaptive.json'
+        r = d.analyze(a,b,70,100,50,0,json.loads(recipe.read_text()),d.revision())
         r['integrations']=ticks
         r['issues'].extend(ticks['differences'])
         if r['issues']:

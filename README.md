@@ -15,7 +15,9 @@ vendor HTTP reporting.
 
 The [combined Marsemu profile](docs/b2500/integrated.md) adds writable
 dashboard settings, Home Assistant discovery, adaptive power and the BLE
-relay to one image. Its flash extension is **incompatible with stock OTA**.
+relay to one image. The experimental MCU transfer includes five additional
+flash pages. Use the paired install and restore simulation to verify that
+rollback clears the embedded credentials. Hardware use remains unverified.
 
 ## FC41D Bluetooth updates
 

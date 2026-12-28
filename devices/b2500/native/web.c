@@ -23,16 +23,20 @@ struct web {
     const char *volatile cursor;
 #ifdef INTEGRATED
     uint16_t subscribed;
-#if REGISTRATION_PAUSE_MS
+    volatile uint32_t check[CHECK_COUNT];
     uint16_t changed;
     uint8_t outputs;
-#endif
 #endif
     uint16_t quiet, held;
 #if REGISTRATION_PAUSE_MS
     uint16_t online;
 #endif
-    char line[64], reply[1600], packet[PACKET_SIZE], cmd[3000], raw[1536];
+#ifdef INTEGRATED
+    char line[128];
+#else
+    char line[64];
+#endif
+    char reply[1600], packet[PACKET_SIZE], cmd[3000], raw[1536];
 };
 _Static_assert(sizeof(struct web) <= 0x2200 + PACKET_SIZE - 2200, "web SRAM overflow");
 
@@ -45,11 +49,8 @@ void startup(void) {
 #endif
     S.phase=S.used=S.listening=S.pending=S.ready=S.last=0;
 #ifdef INTEGRATED
-#if REGISTRATION_PAUSE_MS
     S.subscribed=S.changed=S.outputs=0;
-#else
-    S.subscribed=0;
-#endif
+    for (unsigned i=0;i<CHECK_COUNT;i++) S.check[i]=0;
 #endif
     system_init();
 }
@@ -57,6 +58,9 @@ static int starts(const char *p,const char *prefix) {
     while (*prefix) if (*p++!=*prefix++) return 0;
     return 1;
 }
+#ifdef INTEGRATED
+#include "mqtt_check.h"
+#endif
 // QIRD bodies are handled exclusively by irq(). Only accept children of listener 3.
 __attribute__((section(".tail"))) void observe(unsigned byte) {
     stock_byte(byte);
@@ -73,6 +77,9 @@ __attribute__((section(".tail"))) void observe(unsigned byte) {
     }
     S.used=0;
     S.line[n]=0;
+#ifdef INTEGRATED
+    if (n>80 && n<sizeof S.line-1) remember(S.line,n);
+#endif
     int incoming=starts(S.line,"+QIURC: \"incoming\",");
     if (incoming || ((REGISTRATION_PAUSE_MS || S.pending) && starts(S.line,"+QIURC: \"recv\","))) {
         char *p=S.line+(incoming?19:15);
@@ -163,27 +170,55 @@ extern void mqtt_task(void), discovery_task(void);
 // continues even when we defer publishing discovery.
 void schedule(void) {
     // Give initial MQTT queries, clock and CT pairing a quiet interval.
-    if (MQTT_STATE!=3) S.subscribed=0;
+    if (MQTT_STATE!=3) { S.subscribed=0; mqtt_task(); return; }
     else if (!S.subscribed) S.subscribed=TICK_MS;
-#if REGISTRATION_PAUSE_MS
-    // V230.7 can collide with flash saves during changes to PB14/15.
+    // Discovery can collide with flash saves during changes to PB14/15.
     // Wait for four stable seconds before adding discovery traffic.
     unsigned pins=(*(volatile uint32_t *)0x40010c0c)>>14;
     if (S.outputs!=pins) {
         S.outputs=pins;
         S.changed=TICK_MS;
     }
-#endif
     if (S.pending || S.phase ||
-#if REGISTRATION_PAUSE_MS
         (uint16_t)(TICK_MS-S.changed)<4000 ||
-#endif
         (!SLOT && (uint16_t)(TICK_MS-S.subscribed)<12000)) mqtt_task();
+#ifdef QUERY_CHECK
     else discovery_task();
+    // In a running discovery cycle avoid stacking a full 500 ms stock
+    // holdoff on top of a queued publish. Keep 400 ms for the reply.
+    if (TX_BUSY && !TX_START && SLOT) TX_START=(TICK_MS-100u)|1u;
 }
+// JSON whitespace preserves the stock UART slot for solicited frames.
+// The autonomous discovery sender and live HTTP reports remain compact.
+static int padded(char *buf,int n,int pad) {
+    if (n>0 && n+pad<1000) {
+        while (pad--) buf[n++]=' ';
+        buf[n]=0;
+    }
+    return n;
+}
+int reply_runtime(char *p) { S.check[5]=0; return padded(p,runtime(p),244); }
+int reply_cells(char *p) { S.check[6]=0; return padded(p,cells(p),136); }
+int reply_electrical(char *p) { S.check[7]=0; return padded(p,electrical(p),88); }
+#else
+    else {
+        unsigned slot=SLOT;
+        discovery_task();
+        if (TX_BUSY && slot!=SLOT && TX_START) TX_START=(TX_START-180u)|1u;
+    }
+    // A compact cell response can release the radio just as the CT
+    // starts its next poll. Leave a longer guard for this frame alone.
+    if (TX_BUSY && !TX_START && !starts(RAW,"[13,")) TX_START=(TICK_MS-180u)|1u;
+}
+#endif
 extern void command(char *, unsigned);
+static inline void local_command(void) {
+    format(S.cmd,"+QMTRECV: 0,0,\"marsforge/HMA-1/App/%s/ctrl\",%d,\"%s\"\r\n",
+           ID,length(S.raw),S.raw);
+    command(S.cmd,length(S.cmd));
+}
+static int apply_setting(unsigned k,unsigned value);
 static int change(char *p) {
-    static const char *const fields[]={"38,fktc","17,md","18,md","31,touchuan_disa","19,md"};
     unsigned k=*p++-'0';
     if (k>=5 || *p++!='/') return 400;
     unsigned value=0, digits=0;
@@ -192,6 +227,11 @@ static int change(char *p) {
         digits++;
     }
     if (!digits || !starts(p," HTTP/1.") || value>(k==4?100:1)) return 400;
+    S.check[k]=0;
+    return apply_setting(k,value);
+}
+static int apply_setting(unsigned k,unsigned value) {
+    static const char *const fields[]={"38,fktc","17,md","18,md","31,touchuan_disa","19,md"};
     if (MQTT_STATE!=3 || !SUBSCRIBED_ID[0]) return 503;
     runtime(S.raw);
     char before[16];
@@ -200,9 +240,7 @@ static int change(char *p) {
     format(expected,"%d,",value);
     if (!starts(before,expected)) {
         format(S.raw,"cd=%s=%d",fields[k],value);
-        format(S.cmd,"+QMTRECV: 0,0,\"marsforge/HMA-1/App/%s/ctrl\",%d,\"%s\"\r\n",
-               ID,length(S.raw),S.raw);
-        command(S.cmd,length(S.cmd));
+        local_command();
         runtime(S.raw);
         *field(before,((const uint8_t[]){84,8,21,82,13})[k])=0;
         if (!starts(before,expected)) return 409;
@@ -270,7 +308,7 @@ static void send_part(void) {
 unsigned account(unsigned pending) {
     uint16_t a=AT_TIMER,m=METER_TIMER;
 #ifdef INTEGRATED
-    if (TX_BUSY && (uint16_t)(TICK_MS-TX_START)<520) return pending;
+    if (TX_BUSY && (uint16_t)(TICK_MS-TX_START)>=399 && (uint16_t)(TICK_MS-TX_START)<TX_WINDOW) return pending;
 #endif
     if (S.phase || (m && (uint16_t)(TICK_MS-m)<100)) return pending;
 #if !REGISTRATION_PAUSE_MS
@@ -297,10 +335,14 @@ unsigned account(unsigned pending) {
 void dispatch(void) {
     unsigned phase=S.phase;
     if (phase==IDLE) {
-#if defined(INTEGRATED) && REGISTRATION_PAUSE_MS
-        if (!AT_TIMER && (ACCOUNT[0]==4 || ACCOUNT[10]==3 || ACCOUNT[20]==3)) return;
-#else
         if (!AT_TIMER && ACCOUNT[0]==4) return;
+#if defined(INTEGRATED) && !defined(QUERY_CHECK)
+        // After a previously active listener disconnects, leave one
+        // second for the flash saves before the socket status query.
+        if (S.last && RADIO_STATE==3 && METER_STATE==30) {
+            if (!S.quiet) S.quiet=TICK_MS|1;
+            if ((uint16_t)(TICK_MS-S.quiet+1)<1000) return;
+        } else if (RADIO_STATE==3) S.quiet=0;
 #endif
 #if REGISTRATION_PAUSE_MS
         if (RADIO_STATE!=2) S.held=0;
@@ -311,6 +353,27 @@ void dispatch(void) {
 #endif
         stock_task();
 #ifdef INTEGRATED
+        // Stock may discard a URC concurrent with another AT reply. Read
+        // back once after normal dispatch, writing only if still different.
+        for (unsigned i=0;S.listening && i<CHECK_COUNT;i++) {
+            unsigned pending=S.check[i];
+            if (!pending) continue;
+            uint16_t elapsed=TICK_MS-(pending>>16);
+            if (MQTT_STATE!=3 || elapsed>1500) { S.check[i]=0; continue; }
+            if (elapsed<100) continue;
+            if (TX_BUSY || AT_TIMER || METER_TIMER || RADIO_PENDING || AT_PENDING) return;
+            S.check[i]=0;
+            if (i<5) apply_setting(i,(uint16_t)pending-1);
+#ifdef QUERY_CHECK
+            else {
+                format(S.raw,"cd=%d",(uint16_t)pending);
+                local_command();
+                TX_BUSY=1;
+                TX_START=0;
+            }
+#endif
+            return;
+        }
         if (TX_BUSY || (TX_START && (uint16_t)(TICK_MS-TX_START)<450)) return;
 #endif
         if (RADIO_STATE!=4) {
@@ -377,6 +440,11 @@ void dispatch(void) {
         if (!ok && !expired) return;
     }
     // CLOSE can be followed by a URC. OPEN completes asynchronously.
+#ifdef INTEGRATED
+    // After the two-part hex transfer the close notification can share
+    // a receive buffer with the next meter packet. Drain it before polling.
+    if (phase==CLOSE && S.total>=512 && (uint16_t)(TICK_MS-S.since)<150) return;
+#endif
     if (phase==CLOSE) ok=find(S.reply,"OK\r\n")!=0;
     if (phase==OPEN) ok=find(S.reply,"+QIOPEN: 3,0")!=0;
     if (!expired && (S.tx || (!ok && !find(S.reply,"ERROR\r\n")))) return;

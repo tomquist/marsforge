@@ -25,9 +25,13 @@ LOADERS = {
 }
 
 
-def package(image):
+def package(image, *, extended=False):
     """Split a verified B2500 v3 layout file into its transfer header and application."""
-    if not APP < len(image) <= profile.SIZE or len(image) % PAGE:
+    if extended:
+        from .integrated import LIMIT
+        if len(image) != LIMIT:
+            raise ValueError("unexpected integrated image size")
+    elif not APP < len(image) <= profile.SIZE or len(image) % PAGE:
         raise ValueError("unexpected file size")
     header = image[HEADER:HEADER+8]
     app = image[APP:]
@@ -48,11 +52,11 @@ def _ack(command, payload):
     return frame + bytes([reduce(xor, frame)])
 
 
-def _simulate(direction, source, target, *, interrupt=False, pending=True, checkpoint=None, probe=False, instrument=None, strict=False):
+def _simulate(direction, source, target, *, interrupt=False, pending=True, checkpoint=None, probe=False, instrument=None, strict=False, extended=False):
     from marsemu import Emulator
     from marsemu.fc41d.net import Network
 
-    header, app = package(target)
+    header, app = package(target, extended=extended)
     device = Emulator(source, profile="b2500-v3", cpi=8, idle_skip=not (probe or strict),
                       **({"strict": True} if strict else {}), uid=bytes(range(12)),
                       network=Network(http="offline", mqtt="offline", sockets="offline"))

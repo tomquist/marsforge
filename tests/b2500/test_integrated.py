@@ -9,7 +9,7 @@ import shutil
 import tempfile
 import unittest
 
-from devices.b2500 import integrated as m
+from devices.b2500 import integrated as m, ota
 from devices.b2500.__main__ import main
 from devices.b2500.build import checksum, digest
 from devices.b2500.profile.targets import BASIC, LOCAL
@@ -27,6 +27,23 @@ class Combined(unittest.TestCase):
         self.assertNotIn(b'/* measurements */',html)
         self.assertNotIn(b'http://',html)
         self.assertLessEqual(len(gzip.compress(html)),3700)
+
+    def test_restore_covers_all_extension_pages(self):
+        stock = bytes(m.BASE)
+        restore = m.transfer_image(stock)
+        self.assertEqual(len(restore), m.LIMIT)
+        self.assertEqual(restore[m.BASE:], b'\xff' * (m.LIMIT-m.BASE))
+        self.assertEqual(restore[ota.APP:m.BASE], stock[ota.APP:])
+        header, app = ota.package(restore, extended=True)
+        self.assertEqual(int.from_bytes(header[:4], 'little'), len(app))
+        self.assertEqual(header[4:], checksum(restore))
+        with self.assertRaises(ValueError):
+            ota.package(restore)
+        for malformed in (restore[:m.BASE], restore[:-1], restore[:-1]+b'\0'):
+            with self.assertRaises(ValueError):
+                ota.package(malformed, extended=True)
+        with self.assertRaises(ValueError):
+            m.transfer_image(restore+b'\xff')
 
     def test_unknown(self):
         with self.assertRaisesRegex(ValueError, 'exact'):
@@ -58,9 +75,13 @@ class Combined(unittest.TestCase):
                 self.assertEqual(report['stock_sha256'],target.sha256)
                 self.assertEqual(report['sha256'],digest(image))
                 self.assertEqual(image[:0x7000],stock[:0x7000])
-                self.assertEqual(image[0x7004:0x7008],checksum(image[:m.BASE]))
-                self.assertEqual(len(image),m.BASE+report['extension_bytes'])
-                self.assertLessEqual(len(image),m.LIMIT)
+                self.assertEqual(image[0x7004:0x7008],checksum(image))
+                self.assertEqual(len(image),m.LIMIT)
+                self.assertEqual(len(image),report['transfer_bytes'])
+                self.assertEqual(ota.package(image, extended=True)[1], image[ota.APP:])
+                used = m.BASE + report['extension_bytes']
+                self.assertLessEqual(used, m.LIMIT)
+                self.assertEqual(image[used:], b'\xff' * (m.LIMIT-used))
                 self.assertEqual(gzip.decompress(image[m.BASE:m.BASE+report['html_gzip']]),m.page())
                 for secret in [token.hex(),activation.hex().upper()]:
                     self.assertIn(secret.encode(),image[m.BASE:])
@@ -82,7 +103,22 @@ class IntegratedEvidence(unittest.TestCase):
         self.assertEqual(build['stock_sha256'], target.sha256)
         self.assertEqual(build['options'], json.loads(RECIPE.read_text()))
         self.assertLessEqual(m.BASE + build['extension_bytes'], m.LIMIT)
+        self.assertEqual(build['transfer_bytes'], m.LIMIT)
+        cycle = read('ota')
+        self.assertEqual(cycle['erased_bytes'], m.LIMIT-m.BASE)
+        self.assertEqual(cycle['restored_sha256'], target.sha256)
+        self.assertEqual(cycle['install']['target_file'], build['sha256'])
+        self.assertEqual(cycle['install']['input_sha256'], target.sha256)
+        self.assertEqual(cycle['restore']['input_sha256'], cycle['install']['flash_sha256'])
+        for leg in ('install', 'restore'):
+            trace = cycle[leg]
+            self.assertTrue(trace['strict'] and trace['reset'] and trace['pending_cleared'])
+            self.assertTrue(trace['bootloader_and_header_preserved'])
+            self.assertFalse(trace['violations'])
+            self.assertEqual(trace['pages_read_back']*ota.PAGE, m.LIMIT-ota.APP)
+            self.assertEqual(trace['blocks_acknowledged']*ota.BLOCK, m.LIMIT-ota.APP)
         ble = read('ble')
+        self.assertEqual(cycle['marsemu'], ble['marsemu'])
         self.assertEqual(ble['mcu_sha256'], build['sha256'])
         self.assertEqual(ble['ota_sha256'], build['ota_sha256'])
         self.assertTrue(ble['installed'] and ble['strict'])
@@ -102,21 +138,26 @@ class IntegratedEvidence(unittest.TestCase):
             self.assertFalse(b['fault'] or b['resets'] or b['halted'])
             self.assertTrue(b['code_intact'])
             self.assertFalse(any(z['kind']=='uart' for z in b['diagnostics']))
-            if test=='radio-2024' and version=='230':
-                self.assertIn('ac_w', report['integrations']['differences'])
-                self.assertIn('ac_w', report['issues'])
-            else:
-                self.assertEqual(report['integrations']['differences'], {})
+            self.assertEqual(report['integrations']['differences'], {})
             self.assertEqual(report['integrations']['pairs'], 10*report['seconds'])
             self.assertEqual(report['status'], 'review' if report['issues'] else 'pass')
+            allowed = {'candidate missing or mistimed plant ticks',
+                       'stock missing or mistimed plant ticks'}
+            if test != 'faults':
+                allowed.add('ac_w')
+                self.assertLessEqual(report['comparison']['peaks']['ac_w'], 24)
+            if test == 'radio-2024':
+                allowed.add('stock UART diagnostics')
+            self.assertLessEqual(set(report['issues']), allowed)
             if test == 'faults':
                 self.assertEqual(report['marsemu'], ble['marsemu'])
                 self.assertEqual(len(b['replies']), 6)
                 self.assertTrue(report['pins']['PB14']['sequence_match'])
+                self.assertEqual(report['pins']['PB14']['candidate'], 15)
                 self.assertEqual(report['comparison']['trip_edges']['stock'],
                                  report['comparison']['trip_edges']['candidate'])
-                if not report['pins']['PB14']['within']:
-                    self.assertIn('GPIO transition discrepancy', report['issues'])
+                self.assertTrue(report['pins']['PB14']['within'])
+                self.assertLessEqual(report['pins']['PB14']['peak_s'], 0.1)
                 continue
             self.assertEqual(b['radio'], ble['radio_sha256' if test=='radio' else 'ota_sha256'])
             self.assertEqual(b['marsemu'], ble['marsemu'])
@@ -132,8 +173,17 @@ class IntegratedEvidence(unittest.TestCase):
             self.assertIn(actions[9]['settings'], control['states'])
             self.assertEqual({x['path'].split('/')[2] for x in actions[5:10]
                               if x['status']==200}, set('01234'))
-            for index in control['retries']:
-                self.assertIn(f'MQTT readback {index}', report['issues'])
+            self.assertEqual(control['retries'], [])
+            self.assertEqual(control['issues'], [])
+            self.assertNotIn('meter cadence regression', report['issues'])
+            self.assertFalse(any(z['kind']=='uart' for z in control['health']['diagnostics']))
+
+        if version == '230':
+            idle = read('idle-2024')
+            self.assertEqual(idle['stock']['image'], target.sha256)
+            self.assertEqual(idle['candidate']['image'], build['sha256'])
+            self.assertEqual(idle['integrations']['differences'], {})
+            self.assertEqual(idle['integrations']['pairs'], 520)
 
         before, after = read('stock-meter'), read('meter')
         self.assertEqual(before['image'], target.sha256)

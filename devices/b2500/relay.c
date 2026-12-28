@@ -60,7 +60,9 @@ void startup(void) {
 // The trigger is printable ASCII and contains no stock frame start byte.
 void observe(unsigned byte) {
 #ifdef INTEGRATED
+    if (RADIO_STATE<3) { stock_byte(byte); return; }
     web_observe(byte);
+    if (RADIO_STATE!=3) { G.matched=0; return; }
 #else
     ((void (*)(unsigned))STOCK_BYTE)(byte);
 #endif
@@ -83,6 +85,7 @@ void irq(void) {
 #ifdef ON_DEMAND
     if (G.mode<=REQUESTED) {
 #ifdef INTEGRATED
+        if (RADIO_STATE<3) { stock_irq(); return; }
         web_irq();
 #else
         CALL(STOCK_IRQ);

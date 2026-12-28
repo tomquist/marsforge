@@ -1,11 +1,8 @@
 {
   "status": "review",
   "issues": [
-    "meter cadence regression",
     "candidate missing or mistimed plant ticks",
-    "ac_w",
-    "i_a",
-    "dc_w"
+    "ac_w"
   ],
   "seconds": 52,
   "period_ms": 100,
@@ -148,27 +145,27 @@
     "resets": 0
   },
   "candidate": {
-    "image": "d4dc9c386a7e4c5a192cc48b5e95781f76c3d10111d202744f807643e7fda1e7",
+    "image": "468740eac863b53085f812ea18e4da95cf35e77865c17690886a6a43f28865c0",
     "radio": "f5a1155b4384a2f7c14f4d1326cf8200dffabdf63ac37bd17595e63a0fa642dd",
     "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
     "edges": [
       [
-        12.953356,
+        12.952796,
         15,
         1
       ],
       [
-        12.953356,
+        12.952796,
         14,
         1
       ],
       [
-        14.531605,
+        14.531045,
         6,
         1
       ],
       [
-        14.531605,
+        14.531045,
         7,
         1
       ]
@@ -177,11 +174,11 @@
       19.7,
       20.9,
       22.3,
-      23.4,
-      24.6,
-      25.7,
+      23.5,
+      24.7,
+      25.8,
       26.9,
-      28.0,
+      28.1,
       29.3,
       30.6,
       31.7,
@@ -199,7 +196,7 @@
       45.8,
       46.9,
       48.0,
-      49.9,
+      49.6,
       51.0
     ],
     "subscriptions": [
@@ -207,15 +204,15 @@
     ],
     "publications": [
       [
-        49.1,
-        229
+        49.14,
+        473
       ]
     ],
     "connected": true,
     "requests": [
       {
         "start": 28,
-        "elapsed": 1.2,
+        "elapsed": 1.3,
         "path": "/",
         "status": 200,
         "valid": true,
@@ -227,7 +224,7 @@
         "path": "/live",
         "status": 200,
         "valid": true,
-        "body_sha256": "fd82b449bd342cf4e3acb763746056aa66663c962eb67918da58a582c1f00835"
+        "body_sha256": "bbdd5d7b99320570d8e79f99bfc18ca09db1d1e4e8548b76f12b56ea8c101318"
       },
       {
         "start": 37,
@@ -337,7 +334,7 @@
     "pairs": 520,
     "peaks": {
       "ac_w": 17.8,
-      "i_a": 0.47,
+      "i_a": 0.49,
       "pack_v": 0.01,
       "soc": 0.01,
       "pv_w": 22.2,
@@ -378,7 +375,7 @@
     },
     "samples_sha256": {
       "stock": "0588730ec4b02f2ed58efe08520779fcafc432d5c29a5f87a8fdf0daf2f9098f",
-      "candidate": "a6bdd40b3cb93b98cbe41183feec7644b56d828a55d7dba729cb450ed4988f34"
+      "candidate": "0c6fa8f9914ab8973db754ce8038c64fef78d277a7b837e16d933db5d11f5fd4"
     },
     "checkpoints": [
       [
@@ -970,7 +967,7 @@
         ],
         [
           760.8,
-          -5.73,
+          -5.86,
           3,
           [],
           0
@@ -987,7 +984,7 @@
         ],
         [
           751.0,
-          -5.46,
+          -5.5,
           3,
           [],
           0
@@ -1140,7 +1137,7 @@
         ],
         [
           761.3,
-          -5.28,
+          -5.29,
           3,
           [],
           0
@@ -1267,7 +1264,7 @@
       ]
     ],
     "stock_peak_us": 0.0,
-    "candidate_peak_us": 0.6667
+    "candidate_peak_us": 0.0278
   },
   "meter": {
     "stock": {
@@ -1276,7 +1273,7 @@
     },
     "candidate": {
       "count": 27,
-      "max_gap_s": 1.9
+      "max_gap_s": 1.6
     }
   },
   "pins": {
@@ -1284,14 +1281,14 @@
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.001289,
+      "peak_s": 0.000729,
       "within": true
     },
     "PB7": {
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.001253,
+      "peak_s": 0.000693,
       "within": true
     },
     "PB12": {
@@ -1312,43 +1309,39 @@
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.001256,
+      "peak_s": 0.000696,
       "within": true
     },
     "PB15": {
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.001256,
+      "peak_s": 0.000696,
       "within": true
     }
   },
   "comparison": {
     "pairs": 520,
     "peaks": {
-      "ac_w": 44.3,
-      "i_a": 1.03,
+      "ac_w": 20.9,
+      "i_a": 0.48,
       "pack_v": 0.01,
       "soc": 0.01,
-      "pv_w": 13.8,
-      "cells": 0.9,
-      "dc_w": 23.2,
-      "inputs": 6.9,
+      "pv_w": 22.2,
+      "cells": 0.4,
+      "dc_w": 10.9,
+      "inputs": 11.1,
       "ext_soc": 0.0,
       "ext_pack_v": 0.0,
       "ext_i_a": 0.0
     },
     "differences": {
-      "candidate missing or mistimed plant ticks": 411,
-      "ac_w": 20,
-      "i_a": 7,
-      "dc_w": 3
+      "candidate missing or mistimed plant ticks": 263,
+      "ac_w": 1
     },
     "first_s": {
-      "candidate missing or mistimed plant ticks": 11.0,
-      "ac_w": 23.0,
-      "i_a": 23.0,
-      "dc_w": 23.0
+      "candidate missing or mistimed plant ticks": 25.8,
+      "ac_w": 25.9
     },
     "sampled_sp": {
       "stock": {
@@ -1378,7 +1371,7 @@
     },
     "samples_sha256": {
       "stock": "0588730ec4b02f2ed58efe08520779fcafc432d5c29a5f87a8fdf0daf2f9098f",
-      "candidate": "9b190d4b34f4917f3912ae8c01fcdff4da48101d83f98517c5ac132107a9e06a"
+      "candidate": "1007dc537a2df959542b27ae1fde3454fbe202105be3712769b48fa1a0397e61"
     },
     "checkpoints": [
       [
@@ -1765,8 +1758,8 @@
           0
         ],
         [
-          52.1,
-          9.86,
+          96.4,
+          8.83,
           3,
           [],
           0
@@ -1799,8 +1792,8 @@
           0
         ],
         [
-          89.8,
-          8.99,
+          66.7,
+          9.53,
           3,
           [],
           0
@@ -1970,7 +1963,7 @@
         ],
         [
           759.6,
-          -5.7,
+          -5.83,
           3,
           [],
           0
@@ -2140,7 +2133,7 @@
         ],
         [
           760.9,
-          -5.27,
+          -5.28,
           3,
           [],
           0
@@ -3088,10 +3081,17 @@
       ],
       [
         0,
-        0,
+        1,
         1,
         0,
         80
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        100
       ]
     ],
     "actions": [
@@ -3105,25 +3105,25 @@
           1,
           100
         ],
-        "elapsed": 1.38
+        "elapsed": 1.3
       },
       {
         "path": "/set/2/1",
         "status": 401,
         "settings": [],
-        "elapsed": 0.84
+        "elapsed": 0.9
       },
       {
         "path": "/set/4/101",
         "status": 400,
         "settings": [],
-        "elapsed": 0.88
+        "elapsed": 0.82
       },
       {
         "path": "/set/5/1",
         "status": 400,
         "settings": [],
-        "elapsed": 1.12
+        "elapsed": 0.86
       },
       {
         "path": "/live",
@@ -3135,7 +3135,7 @@
           1,
           100
         ],
-        "elapsed": 0.82
+        "elapsed": 0.94
       },
       {
         "path": "/set/4/80",
@@ -3147,7 +3147,7 @@
           1,
           80
         ],
-        "elapsed": 0.84
+        "elapsed": 1.04
       },
       {
         "path": "/set/0/1",
@@ -3159,7 +3159,7 @@
           1,
           80
         ],
-        "elapsed": 1.06
+        "elapsed": 1.08
       },
       {
         "path": "/set/1/1",
@@ -3171,7 +3171,7 @@
           1,
           80
         ],
-        "elapsed": 0.78
+        "elapsed": 0.76
       },
       {
         "path": "/set/2/1",
@@ -3183,7 +3183,7 @@
           1,
           80
         ],
-        "elapsed": 0.92
+        "elapsed": 0.88
       },
       {
         "path": "/set/3/0",
@@ -3195,7 +3195,7 @@
           0,
           80
         ],
-        "elapsed": 0.9
+        "elapsed": 0.88
       },
       {
         "path": "/live",
@@ -3207,7 +3207,7 @@
           0,
           80
         ],
-        "elapsed": 1.2
+        "elapsed": 1.26
       },
       {
         "path": "/live",
@@ -3219,7 +3219,7 @@
           0,
           80
         ],
-        "elapsed": 1.46
+        "elapsed": 1.44
       },
       {
         "path": "/live",
@@ -3229,6 +3229,18 @@
           0,
           0,
           0,
+          80
+        ],
+        "elapsed": 1.24
+      },
+      {
+        "path": "/live",
+        "status": 200,
+        "settings": [
+          0,
+          0,
+          0,
+          1,
           80
         ],
         "elapsed": 1.28
@@ -3241,21 +3253,9 @@
           0,
           0,
           1,
-          80
-        ],
-        "elapsed": 0.4
-      },
-      {
-        "path": "/live",
-        "status": 200,
-        "settings": [
-          0,
-          0,
-          0,
-          1,
           100
         ],
-        "elapsed": 1.14
+        "elapsed": 1.34
       }
     ],
     "retries": [],
@@ -3303,10 +3303,12 @@
       39,
       40,
       41,
-      42
+      42,
+      43,
+      44
     ],
     "health": {
-      "time": 121.401,
+      "time": 119.021,
       "resets": 0,
       "fault": false,
       "halted": null,

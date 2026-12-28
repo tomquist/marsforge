@@ -1,9 +1,8 @@
 {
   "status": "review",
   "issues": [
-    "candidate missing or mistimed plant ticks",
     "stock missing or mistimed plant ticks",
-    "MQTT readback 4"
+    "candidate missing or mistimed plant ticks"
   ],
   "seconds": 52,
   "period_ms": 100,
@@ -146,27 +145,27 @@
     "resets": 0
   },
   "candidate": {
-    "image": "72ba2fd2b58c9435ab22bf34915a8ad583d4d80d8b41c2c9aa4f22db2ab16e62",
+    "image": "1953271a4f1fbcc5e9287cc3c3dc173e2c97eac5b7aef9c81b95bafb14b120f5",
     "radio": "f5a1155b4384a2f7c14f4d1326cf8200dffabdf63ac37bd17595e63a0fa642dd",
     "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
     "edges": [
       [
-        12.953624,
+        12.952821,
         15,
         1
       ],
       [
-        12.953624,
+        12.952821,
         14,
         1
       ],
       [
-        14.531852,
+        14.531049,
         6,
         1
       ],
       [
-        14.531852,
+        14.531049,
         7,
         1
       ]
@@ -175,15 +174,15 @@
       19.7,
       20.9,
       22.3,
-      23.4,
+      23.5,
       24.6,
       25.7,
       26.9,
       28.0,
-      29.3,
-      30.6,
-      31.7,
-      32.9,
+      29.5,
+      30.7,
+      31.8,
+      33.0,
       34.1,
       35.2,
       36.4,
@@ -225,11 +224,11 @@
         "path": "/live",
         "status": 200,
         "valid": true,
-        "body_sha256": "fd82b449bd342cf4e3acb763746056aa66663c962eb67918da58a582c1f00835"
+        "body_sha256": "7b59739ff2a8b8e22852ff47dc050aaf937211d71a312941cd503d20da4b08d3"
       },
       {
         "start": 37,
-        "elapsed": 1.0,
+        "elapsed": 0.8,
         "path": "/live",
         "status": 401,
         "valid": true,
@@ -335,7 +334,7 @@
     "pairs": 520,
     "peaks": {
       "ac_w": 18.9,
-      "i_a": 0.47,
+      "i_a": 0.49,
       "pack_v": 0.01,
       "soc": 0.01,
       "pv_w": 22.2,
@@ -355,7 +354,7 @@
       },
       "candidate": {
         "low": 536937368,
-        "high": 536944384
+        "high": 536944392
       }
     },
     "observed_trips": {
@@ -376,7 +375,7 @@
     },
     "samples_sha256": {
       "stock": "df078b12e591c920144834eed00fdce3033023ae32070d1c7645e61009aa0bc0",
-      "candidate": "22b6dd2e1bb5ecc280ce747552c67bfb549db6c99e2622d288cb220d60bf779c"
+      "candidate": "15bada1db918b50c9acc32ab70ffd1e234bd529864c502bcc1e27bc1ce28b347"
     },
     "checkpoints": [
       [
@@ -968,7 +967,7 @@
         ],
         [
           760.8,
-          -5.73,
+          -5.86,
           3,
           [],
           0
@@ -985,7 +984,7 @@
         ],
         [
           751.0,
-          -5.46,
+          -5.5,
           3,
           [],
           0
@@ -1138,7 +1137,7 @@
         ],
         [
           761.3,
-          -5.28,
+          -5.29,
           3,
           [],
           0
@@ -1282,14 +1281,14 @@
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.001357,
+      "peak_s": 0.000554,
       "within": true
     },
     "PB7": {
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.001357,
+      "peak_s": 0.000554,
       "within": true
     },
     "PB12": {
@@ -1310,14 +1309,14 @@
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.001366,
+      "peak_s": 0.000563,
       "within": true
     },
     "PB15": {
       "stock": 1,
       "candidate": 1,
       "sequence_match": true,
-      "peak_s": 0.001366,
+      "peak_s": 0.000563,
       "within": true
     }
   },
@@ -1325,24 +1324,24 @@
     "pairs": 520,
     "peaks": {
       "ac_w": 17.8,
-      "i_a": 0.41,
+      "i_a": 0.47,
       "pack_v": 0.01,
       "soc": 0.01,
-      "pv_w": 13.8,
-      "cells": 0.3,
+      "pv_w": 22.2,
+      "cells": 0.4,
       "dc_w": 9.4,
-      "inputs": 6.9,
+      "inputs": 11.1,
       "ext_soc": 0.0,
       "ext_pack_v": 0.0,
       "ext_i_a": 0.0
     },
     "differences": {
-      "candidate missing or mistimed plant ticks": 417,
-      "stock missing or mistimed plant ticks": 398
+      "stock missing or mistimed plant ticks": 398,
+      "candidate missing or mistimed plant ticks": 298
     },
     "first_s": {
-      "candidate missing or mistimed plant ticks": 10.4,
-      "stock missing or mistimed plant ticks": 12.3
+      "stock missing or mistimed plant ticks": 12.3,
+      "candidate missing or mistimed plant ticks": 22.3
     },
     "sampled_sp": {
       "stock": {
@@ -1351,7 +1350,7 @@
       },
       "candidate": {
         "low": 536937368,
-        "high": 536944384
+        "high": 536944392
       }
     },
     "observed_trips": {
@@ -1372,7 +1371,7 @@
     },
     "samples_sha256": {
       "stock": "cab972559ae048a6896518c81e070468f196e2ec02b9179ad7260e1bbaed04d9",
-      "candidate": "3cc86a1d0eb6d01f17c29fab1ee53cfc53b0ad9255c13f26e5d49853e3629feb"
+      "candidate": "aadab1bac4545305d3ed2646eb1077cbdb0b671ac98fcf837ebb593a4b597e4f"
     },
     "checkpoints": [
       [
@@ -1964,7 +1963,7 @@
         ],
         [
           759.6,
-          -5.7,
+          -5.83,
           3,
           [],
           0
@@ -2134,7 +2133,7 @@
         ],
         [
           760.9,
-          -5.27,
+          -5.28,
           3,
           [],
           0
@@ -3077,19 +3076,12 @@
         1,
         1,
         1,
-        1,
-        80
-      ],
-      [
-        1,
-        1,
-        1,
         0,
         80
       ],
       [
-        0,
-        0,
+        1,
+        1,
         1,
         0,
         80
@@ -3098,7 +3090,7 @@
         0,
         0,
         0,
-        1,
+        0,
         80
       ]
     ],
@@ -3131,7 +3123,7 @@
         "path": "/set/5/1",
         "status": 400,
         "settings": [],
-        "elapsed": 0.82
+        "elapsed": 0.84
       },
       {
         "path": "/live",
@@ -3143,7 +3135,7 @@
           1,
           100
         ],
-        "elapsed": 0.9
+        "elapsed": 0.88
       },
       {
         "path": "/set/4/80",
@@ -3155,7 +3147,7 @@
           1,
           80
         ],
-        "elapsed": 0.88
+        "elapsed": 0.9
       },
       {
         "path": "/set/0/1",
@@ -3167,7 +3159,7 @@
           1,
           80
         ],
-        "elapsed": 0.98
+        "elapsed": 0.94
       },
       {
         "path": "/set/1/1",
@@ -3179,7 +3171,7 @@
           1,
           80
         ],
-        "elapsed": 0.96
+        "elapsed": 0.98
       },
       {
         "path": "/set/2/1",
@@ -3191,7 +3183,7 @@
           1,
           80
         ],
-        "elapsed": 0.84
+        "elapsed": 0.94
       },
       {
         "path": "/set/3/0",
@@ -3203,7 +3195,7 @@
           0,
           80
         ],
-        "elapsed": 0.82
+        "elapsed": 0.9
       },
       {
         "path": "/live",
@@ -3215,7 +3207,7 @@
           0,
           80
         ],
-        "elapsed": 1.3
+        "elapsed": 1.46
       },
       {
         "path": "/live",
@@ -3227,7 +3219,7 @@
           0,
           80
         ],
-        "elapsed": 1.16
+        "elapsed": 1.42
       },
       {
         "path": "/live",
@@ -3239,19 +3231,7 @@
           0,
           80
         ],
-        "elapsed": 0.4
-      },
-      {
-        "path": "/live",
-        "status": 200,
-        "settings": [
-          0,
-          0,
-          0,
-          1,
-          80
-        ],
-        "elapsed": 1.16
+        "elapsed": 1.14
       },
       {
         "path": "/live",
@@ -3263,7 +3243,7 @@
           1,
           80
         ],
-        "elapsed": 1.26
+        "elapsed": 1.38
       },
       {
         "path": "/live",
@@ -3275,15 +3255,11 @@
           1,
           100
         ],
-        "elapsed": 1.06
+        "elapsed": 1.26
       }
     ],
-    "retries": [
-      4
-    ],
-    "issues": [
-      "MQTT readback 4"
-    ],
+    "retries": [],
+    "issues": [],
     "initial_configs": [
       0,
       1,
@@ -3339,7 +3315,7 @@
       51
     ],
     "health": {
-      "time": 119.081,
+      "time": 115.181,
       "resets": 0,
       "fault": false,
       "halted": null,
