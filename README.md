@@ -8,7 +8,7 @@ Build and verify MCU firmware patches for Marstek and Hame energy storage system
 
 ## FC41D Bluetooth updates
 
-[Stream an OTA image over BLE](docs/fc41d/README.md) using the FC41D radio and a dedicated UART bench relay. The simulator runs the stock radio firmware offline. An unmodified B2500 MCU cannot relay this transfer.
+[Stream an OTA image over BLE](docs/fc41d/README.md) through a temporary B2500 V230.7 or V232.2 MCU build, or use an isolated UART bench relay. The native simulator runs both processors offline. Restoring normal MCU operation requires a separate reflash.
 
 ## Native MQTT and Home Assistant
 

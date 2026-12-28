@@ -1,13 +1,118 @@
 # FC41D updates over Bluetooth
 
-**Bench experiment.** Firmware bytes travel over Bluetooth, with no HTTP server
+**Experimental.** Firmware bytes travel over Bluetooth, with no HTTP server
 or firmware URL. The FC41D sends phone writes to its UART. A relay on the
 other end of that UART has to turn them into `AT+QFOTA` transactions. The
-stock B2500 controller has no such relay. This implementation supplies a
-Python relay for an isolated module and a Marsemu simulation. It does not
-enable wireless installation on an unopened stock battery.
+stock B2500 controller has no such relay. Choose the native MCU relay below or the
+[separate UART adapter](#isolated-radio-simulation) for an isolated module.
+Neither option installs the initial MCU patch over Bluetooth.
 
-## Try it without hardware
+## Native B2500 maintenance build
+
+**Have an independent recovery path for both processors.** The maintenance
+image takes over the radio at every boot. It stays in maintenance mode
+after success, timeout or failure. Restore your saved normal MCU image
+separately. Do not rely on cloud, normal BLE or MQTT to restore it.
+Installing this image on a live battery is unverified. Keep the pack
+off load and use an isolated test setup. No physical MCU installer is included.
+
+Use exact HMA-1 V230.7 or V232.2 full stock MCU binaries and an independently
+verified plain application OTA RBL. Put GNU Arm Embedded GCC, objcopy and
+nm on PATH (tested with GCC 10.3.1). The build creates a new full MCU file
+and prints its hashes and flash usage. Keep the original file for recovery.
+The tested starting radio is an unprovisioned FC41DAAR18A04M02_HM.bin_202409090159.
+Other version replies stop the relay before staging. Keep Wi-Fi unconfigured.
+
+```sh
+python -m marsforge fc41d build-mcu stock-mcu.bin target.ota.rbl maintenance.bin
+python -m marsforge fc41d simulate-mcu maintenance.bin stock-radio.rbl target.ota.rbl
+```
+
+The second command requires [Marsemu](https://github.com/tomquist/marsemu).
+It runs the patched Cortex-M4 in strict mode with a battery plant and the
+BK7231N radio executing its own firmware. The host writes FF01 and observes
+FF02. Only the MCU drives the AT UART. Success requires each acknowledgement,
+a byte-for-byte match of the bootloader's installed application, no unexpected
+MCU reset, CPU fault, battery protection trip, AFE CRC error or strict error.
+The report includes simulator notes. This checks installation through the
+modeled bootloader. It cannot establish physical bootloader acceptance,
+replacement application startup or compatibility with a specific pack.
+
+On a prepared isolated bench with the maintenance MCU already running,
+install Bleak and connect to the advertised `MF_B2500` within 45 seconds.
+Use the address for that device and the exact RBL supplied to the builder.
+
+```sh
+python -m pip install bleak
+python -m marsforge fc41d send-mcu ADDRESS target.ota.rbl --chunk 128
+```
+
+Use a chunk no larger than the negotiated ATT MTU minus three. The native
+simulator defaults to 396 bytes. The last notification confirms staging only.
+Verify the running radio independently. There is no resume or automatic
+rollback. After interruption check both processors before restarting.
+A fresh maintenance boot can erase staging again. The BLE service does
+not authenticate the sender or provide confidentiality. Anyone nearby can
+disrupt a transfer. Protect the bench and check the package source separately.
+
+### What changes during the update
+
+The stock MCU still powers up the module. At its version query the patch
+runs a foreground state machine and replaces the USART1 interrupt handler.
+This dedicates the radio to the update, suspending normal Bluetooth, Wi-Fi,
+meter communication via the radio and remote controls. Battery protection
+and the watchdog retain their stock code. Two periodic energy-accounting
+saves can remain pending while the MCU receives data. The scheduler can
+retry during long outbound writes or when the session ends. A power cut
+can lose pending accounting. No additional flash partition is required.
+The relay reuses the cloud task slot and less than 2 KiB of radio RAM.
+
+After checking the radio version the MCU configures FF00, initializes
+QFOTA staging and starts advertising. Each FF01 frame consists of
+`MFQ2`, little-endian 32-bit offset and total length, up to 1,536 RBL
+bytes and the next frame's 32-byte SHA-256 digest. The final digest is
+all zeroes. The build pins the first frame's digest and image length.
+The MCU verifies each complete frame before issuing a write, waits for
+the prompt, streams exactly the payload and waits for OK. It then notifies
+FF02 with `MFQ2` and the cumulative little-endian 32-bit byte count.
+Only the final acknowledged write permits `ota/done`. A bad digest or
+45-second phase timeout ends the session. Never retry a write with an
+uncertain result.
+
+### Strict simulation results
+
+[Four full installation reports](../../verification/fc41d/native.json)
+record the exact hashes and simulator diagnostics from Marsemu
+`3d018331450172459a3811da10e9a695edf0781b`. Each test started from
+the 202409090159 radio and used 396-byte BLE writes with a shorter
+last write in each frame. Times include MCU startup and OTA preparation.
+
+| Target | Bytes | BLE writes | V230.7 | V232.2 |
+| --- | ---: | ---: | ---: | ---: |
+| 202512040647 | 682,928 | 1,779 | 239.96 s | 240.00 s |
+| Local build | 563,152 | 1,467 | 201.60 s | 201.54 s |
+
+All four installed applications matched the target. Each build used 2,344
+bytes of the 4,540 or 4,560 available. The six DAC and ADC clock notes in
+each report matched the corresponding stock startup probe, including
+counts and timestamps. All builds reproduced byte for byte. The separate
+fault checks below passed on the vendor target.
+
+### Reproduce the fault checks
+
+The opt-in tests replay a block on V230.7 and corrupt a block on V232.2.
+Each case then sends the correct second block and checks that the MCU
+stays stopped. On both versions another test pauses partway through
+a block, sets NTC1 to 85 °C, checks both thermal cutoffs, cools the pack
+and tries to finish after the timeout.
+
+```sh
+export B2500_V230=stock-v230.bin B2500_STOCK=stock-v232.bin
+export FC41D_STOCK=stock-radio.rbl FC41D_TARGET=target.ota.rbl
+FC41D_REJECTION=1 python -m unittest -v tests.fc41d.test_native
+```
+
+## Isolated radio simulation
 
 Use the [Marsemu](https://github.com/tomquist/marsemu) Python environment.
 Supply your own stock radio package and a compatible application OTA package.
@@ -76,7 +181,7 @@ or integrity failure occurs, stop. Check the module state before starting
 a fresh session. There is no resume or automatic rollback. In particular,
 a timeout after submission leaves installation status unknown.
 
-## Wire protocol and observations
+## Bench adapter protocol and observations
 
 * The relay initializes OTA before connecting. In Marsemu the erase took
   about eight seconds and interrupted a pre-existing BLE connection.

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from subprocess import CalledProcessError
 
 from .stream import BLOCK, LIMIT, Plan
 from .transport import Bench, transfer
@@ -49,6 +50,19 @@ def main(argv=None, prog='marsforge fc41d'):
     send.add_argument('address')
     send.add_argument('image', type=Path)
     send.add_argument('--chunk', type=int, default=128)
+    build = commands.add_parser('build-mcu', help='build a temporary B2500 MCU maintenance image')
+    build.add_argument('stock_mcu', type=Path)
+    build.add_argument('image', type=Path)
+    build.add_argument('output', type=Path)
+    native = commands.add_parser('simulate-mcu', help='run both processors in strict Marsemu')
+    native.add_argument('mcu', type=Path, help='maintenance image from build-mcu')
+    native.add_argument('stock', type=Path, help='starting FC41D radio firmware')
+    native.add_argument('image', type=Path)
+    native.add_argument('--chunk', type=int, default=396)
+    central = commands.add_parser('send-mcu', help='stream to the MF_B2500 maintenance service')
+    central.add_argument('address')
+    central.add_argument('image', type=Path)
+    central.add_argument('--chunk', type=int, default=128)
     args = parser.parse_args(argv)
     try:
         if args.command == 'relay':
@@ -60,7 +74,17 @@ def main(argv=None, prog='marsforge fc41d'):
             return
         image = args.image.read_bytes()
         plan = Plan.from_image(image)
-        if args.command == 'prepare':
+        if args.command == 'build-mcu':
+            from devices.b2500.relay import build as build_relay
+            result, manifest = build_relay(args.stock_mcu.read_bytes(), image)
+            with args.output.open('xb') as f:
+                f.write(result)
+            print(json.dumps(manifest, indent=2))
+        elif args.command == 'simulate-mcu':
+            from .native import simulate
+            print(json.dumps(simulate(args.mcu.read_bytes(), args.stock.read_bytes(), image,
+                                      args.chunk, progress), indent=2))
+        elif args.command == 'prepare':
             raw = (json.dumps(asdict(plan), indent=2) + '\n').encode()
             with args.plan.open('xb') as f:
                 f.write(raw)
@@ -70,9 +94,9 @@ def main(argv=None, prog='marsforge fc41d'):
             from .simulation import simulate
             print(json.dumps(simulate(args.stock.read_bytes(), image, args.chunk, progress), indent=2))
         else:
-            asyncio.run(transfer(args.address, image, args.chunk, progress))
+            asyncio.run(transfer(args.address, image, args.chunk, progress, native=args.command == 'send-mcu'))
             print('Every block acknowledged. Check the relay and verify the installed version.')
-    except (ImportError, OSError, ValueError, RuntimeError) as error:
+    except (CalledProcessError, ImportError, OSError, ValueError, RuntimeError) as error:
         parser.error(str(error))
 
 

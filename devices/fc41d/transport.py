@@ -3,13 +3,14 @@ import asyncio
 import re
 import time
 
+from .native import chain, write_interval
 from .simulation import SERVICE
 from .stream import MAGIC, Relay, frames
 
 BASE = '0000{}-0000-1000-8000-00805f9b34fb'
 
 
-async def send(client, image, chunk, progress=None):
+async def send(client, image, chunk, progress=None, *, native=False):
     if not 20 <= chunk <= 509:
         raise ValueError('use a BLE write size between 20 and 509')
     service = client.services.get_service(BASE.format('ff00'))
@@ -22,11 +23,14 @@ async def send(client, image, chunk, progress=None):
     replies = asyncio.Queue()
     await client.start_notify(rx, lambda _, payload: replies.put_nowait(bytes(payload)))
     try:
-        for frame, expected in frames(image):
+        if native:
+            # Leave time for the module to settle and forward the CCCD.
+            await asyncio.sleep(1.25)
+        for frame, expected in (chain(image)[1] if native else frames(image)):
             for i in range(0, len(frame), chunk):
                 part = frame[i:i+chunk]
                 await asyncio.wait_for(client.write_gatt_char(tx, part, response=True), 5)
-                await asyncio.sleep(max(.03, len(part) / 11000))
+                await asyncio.sleep(write_interval(chunk) if native else max(.03, len(part) / 11000))
             if await asyncio.wait_for(replies.get(), 15) != expected:
                 raise ValueError('unexpected BLE acknowledgement')
             if progress:
@@ -39,13 +43,14 @@ async def send(client, image, chunk, progress=None):
             await client.stop_notify(rx)
 
 
-async def transfer(address, image, chunk, progress):
+async def transfer(address, image, chunk, progress, *, native=False):
     from bleak import BleakClient, BleakScanner
     device = await BleakScanner.find_device_by_address(address, timeout=10)
-    if device is None or device.name != "MF_FC41D":
-        raise ValueError("select the armed MF_FC41D relay")
+    name = "MF_B2500" if native else "MF_FC41D"
+    if device is None or device.name != name:
+        raise ValueError(f"select the armed {name} relay")
     async with BleakClient(device) as client:
-        await send(client, image, chunk, progress)
+        await send(client, image, chunk, progress, native=native)
 
 
 class Bench:

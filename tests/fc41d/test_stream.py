@@ -8,6 +8,7 @@ from unittest.mock import patch
 from zlib import crc32
 
 from devices.fc41d.__main__ import read_plan
+from devices.fc41d.native import chain
 from devices.fc41d.stream import BLOCK, DONE, HEADER, INIT, LIMIT, Plan, Relay, frames
 from devices.fc41d.transport import Bench, send
 
@@ -157,6 +158,10 @@ class Wire(unittest.TestCase):
             good = Client(False)
             asyncio.run(send(good, image, 20))
             self.assertFalse(good.expected)
+            native = Client(False)
+            native.expected = chain(image)[1]
+            asyncio.run(send(native, image, 20, native=True))
+            self.assertFalse(native.expected)
             bad = Client(True)
             with self.assertRaises(ValueError):
                 asyncio.run(send(bad, image, 20))

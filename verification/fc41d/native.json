@@ -1,0 +1,314 @@
+[
+  {
+    "version": "V230.7",
+    "target": "official",
+    "chunk": 396,
+    "build": {
+      "stock_sha256": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+      "sha256": "c689cf28d08e42c455ea87124d87f045b031c4715cbfa98858014ed925ea0bba",
+      "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
+      "root": "ccdf9d6e3e993d99d8ae3a7876f5647d49e088d0ed0a222605c4106ed14b938a",
+      "code_bytes": 2344,
+      "slot_bytes": 4540
+    },
+    "simulation": {
+      "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+      "strict": true,
+      "mcu_sha256": "c689cf28d08e42c455ea87124d87f045b031c4715cbfa98858014ed925ea0bba",
+      "radio_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+      "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
+      "installed": true,
+      "bytes": 682928,
+      "blocks": 445,
+      "ble_writes": 1779,
+      "seconds": 239.96,
+      "resets": 0,
+      "notes": [
+        {
+          "kind": "clock",
+          "text": "DAC: written with its clock off (first DR12CH1)",
+          "note": true,
+          "count": 2,
+          "pc": 134274722,
+          "t": 0.004397
+        },
+        {
+          "kind": "clock",
+          "text": "DAC: read with its clock off (first SOTTR)",
+          "note": true,
+          "count": 1,
+          "pc": 134274770,
+          "t": 0.004397
+        },
+        {
+          "kind": "clock",
+          "text": "ADC3: read with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250128,
+          "t": 2.287156
+        },
+        {
+          "kind": "clock",
+          "text": "ADC3: written with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250134,
+          "t": 2.287156
+        },
+        {
+          "kind": "clock",
+          "text": "ADC4: read with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250128,
+          "t": 2.287156
+        },
+        {
+          "kind": "clock",
+          "text": "ADC4: written with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250134,
+          "t": 2.287156
+        }
+      ],
+      "bad_crc": 0,
+      "trips": []
+    }
+  },
+  {
+    "version": "V230.7",
+    "target": "local",
+    "chunk": 396,
+    "build": {
+      "stock_sha256": "73d8f642a08dfed39b4f64090fb85d81498ca91f812fb22de657dcafd95a1a3f",
+      "sha256": "f332817a668ed083c2ae4d8874146ef5dc1bb242f739e2e5e9a1db41490b4c4e",
+      "ota_sha256": "a37b936ec1639ef519ac39bfe17151458f2360fdd6abadaf1d0f02f6973bfd1e",
+      "root": "0b5b05e40afe99c56ad722cde75174438aa2ac489b1e204e95693a15a0746243",
+      "code_bytes": 2344,
+      "slot_bytes": 4540
+    },
+    "simulation": {
+      "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+      "strict": true,
+      "mcu_sha256": "f332817a668ed083c2ae4d8874146ef5dc1bb242f739e2e5e9a1db41490b4c4e",
+      "radio_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+      "ota_sha256": "a37b936ec1639ef519ac39bfe17151458f2360fdd6abadaf1d0f02f6973bfd1e",
+      "installed": true,
+      "bytes": 563152,
+      "blocks": 367,
+      "ble_writes": 1467,
+      "seconds": 201.6,
+      "resets": 0,
+      "notes": [
+        {
+          "kind": "clock",
+          "text": "DAC: written with its clock off (first DR12CH1)",
+          "note": true,
+          "count": 2,
+          "pc": 134274722,
+          "t": 0.004397
+        },
+        {
+          "kind": "clock",
+          "text": "DAC: read with its clock off (first SOTTR)",
+          "note": true,
+          "count": 1,
+          "pc": 134274770,
+          "t": 0.004397
+        },
+        {
+          "kind": "clock",
+          "text": "ADC3: read with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250128,
+          "t": 2.287156
+        },
+        {
+          "kind": "clock",
+          "text": "ADC3: written with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250134,
+          "t": 2.287156
+        },
+        {
+          "kind": "clock",
+          "text": "ADC4: read with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250128,
+          "t": 2.287156
+        },
+        {
+          "kind": "clock",
+          "text": "ADC4: written with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250134,
+          "t": 2.287156
+        }
+      ],
+      "bad_crc": 0,
+      "trips": []
+    }
+  },
+  {
+    "version": "V232.2",
+    "target": "official",
+    "chunk": 396,
+    "build": {
+      "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "sha256": "887d162247421e3ca1c732b2320efbceb03f895927f17059962a3e42878b7560",
+      "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
+      "root": "ccdf9d6e3e993d99d8ae3a7876f5647d49e088d0ed0a222605c4106ed14b938a",
+      "code_bytes": 2344,
+      "slot_bytes": 4560
+    },
+    "simulation": {
+      "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+      "strict": true,
+      "mcu_sha256": "887d162247421e3ca1c732b2320efbceb03f895927f17059962a3e42878b7560",
+      "radio_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+      "ota_sha256": "63c2f353130634ce55297be7e371b2121ef81954ab2c0deb35326edeedfdbe92",
+      "installed": true,
+      "bytes": 682928,
+      "blocks": 445,
+      "ble_writes": 1779,
+      "seconds": 240.0,
+      "resets": 0,
+      "notes": [
+        {
+          "kind": "clock",
+          "text": "DAC: written with its clock off (first DR12CH1)",
+          "note": true,
+          "count": 2,
+          "pc": 134275218,
+          "t": 0.004398
+        },
+        {
+          "kind": "clock",
+          "text": "DAC: read with its clock off (first SOTTR)",
+          "note": true,
+          "count": 1,
+          "pc": 134275266,
+          "t": 0.004398
+        },
+        {
+          "kind": "clock",
+          "text": "ADC3: read with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250128,
+          "t": 2.287283
+        },
+        {
+          "kind": "clock",
+          "text": "ADC3: written with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250134,
+          "t": 2.287283
+        },
+        {
+          "kind": "clock",
+          "text": "ADC4: read with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250128,
+          "t": 2.287283
+        },
+        {
+          "kind": "clock",
+          "text": "ADC4: written with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250134,
+          "t": 2.287283
+        }
+      ],
+      "bad_crc": 0,
+      "trips": []
+    }
+  },
+  {
+    "version": "V232.2",
+    "target": "local",
+    "chunk": 396,
+    "build": {
+      "stock_sha256": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+      "sha256": "d216ad5c32fe696d9d57f07dc46c70493d33deb82b1db8d5f6def69a43f5c60a",
+      "ota_sha256": "a37b936ec1639ef519ac39bfe17151458f2360fdd6abadaf1d0f02f6973bfd1e",
+      "root": "0b5b05e40afe99c56ad722cde75174438aa2ac489b1e204e95693a15a0746243",
+      "code_bytes": 2344,
+      "slot_bytes": 4560
+    },
+    "simulation": {
+      "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+      "strict": true,
+      "mcu_sha256": "d216ad5c32fe696d9d57f07dc46c70493d33deb82b1db8d5f6def69a43f5c60a",
+      "radio_sha256": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+      "ota_sha256": "a37b936ec1639ef519ac39bfe17151458f2360fdd6abadaf1d0f02f6973bfd1e",
+      "installed": true,
+      "bytes": 563152,
+      "blocks": 367,
+      "ble_writes": 1467,
+      "seconds": 201.54,
+      "resets": 0,
+      "notes": [
+        {
+          "kind": "clock",
+          "text": "DAC: written with its clock off (first DR12CH1)",
+          "note": true,
+          "count": 2,
+          "pc": 134275218,
+          "t": 0.004398
+        },
+        {
+          "kind": "clock",
+          "text": "DAC: read with its clock off (first SOTTR)",
+          "note": true,
+          "count": 1,
+          "pc": 134275266,
+          "t": 0.004398
+        },
+        {
+          "kind": "clock",
+          "text": "ADC3: read with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250128,
+          "t": 2.287283
+        },
+        {
+          "kind": "clock",
+          "text": "ADC3: written with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250134,
+          "t": 2.287283
+        },
+        {
+          "kind": "clock",
+          "text": "ADC4: read with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250128,
+          "t": 2.287283
+        },
+        {
+          "kind": "clock",
+          "text": "ADC4: written with its clock off (first CTRL3)",
+          "note": true,
+          "count": 1,
+          "pc": 134250134,
+          "t": 2.287283
+        }
+      ],
+      "bad_crc": 0,
+      "trips": []
+    }
+  }
+]
