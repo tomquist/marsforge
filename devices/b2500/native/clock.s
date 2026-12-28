@@ -4,7 +4,7 @@
 .section .gate,"ax"
 .thumb_func
 clock_ready:
-    ldr r2, =0x20007dbc
+    ldr r2, =at_timer
     ldrh r3, [r2]
     cbnz r3, busy
     ldrh r3, [r2, #10]

@@ -1,11 +1,12 @@
-# Direct local MQTT on HMA-1 V232.2
+# Direct local MQTT on HMA-1 V230.7 and V232.2
 
 See [CT002 adaptive mode](adaptive.md) for the clock startup fix and paired tests.
 
 For automatic setup and periodic updates see [native MQTT discovery](discovery.md).
 
-This is an opt-in MCU experiment for the exact stock fingerprint in
-[the trial](../../verification/b2500/local-json/results.json). The MCU itself
+This is an opt-in MCU experiment for the exact fingerprints in the
+[V230.7 trial](../../verification/b2500/compact-mqtt/local.json) and
+[V232.2 trial](../../verification/b2500/local-json/results.json). The MCU itself
 formats numeric JSON arrays. Home Assistant can request and interpret
 the readings through its MQTT integration. No translating process or
 discovery publisher is involved. Keep the standard recipe for clients
@@ -39,7 +40,7 @@ The [captured reports](../../verification/b2500/local-json/capture.txt) show
 50% charge, 532 W input, 86 W output and 46.326 V pack voltage.
 A separate loopback broker test received all three native arrays using
 Marsemu's broker redirection. This bypasses actual radio TLS provisioning.
-The [size report](../../verification/b2500/local-json/space.json) shows 232 B
+The V232.2 [size report](../../verification/b2500/local-json/space.json) shows 232 B
 of trailing padding used, leaving 292 B across four gaps.
 
 ## Home Assistant example

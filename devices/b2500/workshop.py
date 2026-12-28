@@ -14,6 +14,8 @@ from .catalog import identify
 
 
 PRESETS = {
+    'local': 'Local JSON reports',
+    'discovery': 'Home Assistant sensor discovery',
     'live-control': 'Live grid controls',
     'cell-diagnostics': 'Cell diagnostics',
     'quiet-start': 'Quiet startup',
@@ -31,11 +33,9 @@ def bundle(stock, form):
     raw = unique(parse_qsl(form, strict_parsing=True, max_num_fields=12))
     options = {}
     if 'preset' in raw:
-        allowed = {'mqtt_host', 'mqtt_port', 'mqtt_publish_interval_s', 'balance_alert_mv',
-                   'grid_import_w', 'grid_deadband_w', 'grid_ramp_w'}
         options = preset_options(raw.pop('preset'))
-        if 'default_schedule_w' in options:
-            allowed.add('default_schedule_w')
+        allowed = options.keys() & {'mqtt_host', 'mqtt_port', 'mqtt_publish_interval_s', 'balance_alert_mv',
+                                    'grid_import_w', 'grid_deadband_w', 'grid_ramp_w', 'default_schedule_w'}
         if raw.keys() != allowed or any(not v for v in raw.values()):
             raise ValueError('invalid native settings')
     for key, value in raw.items():
@@ -61,6 +61,25 @@ def bundle(stock, form):
 
 def preset_form(preset, label):
     options = preset_options(preset)
+    if not options.get('mqtt_controls'):
+        period = ''
+        mode = 'Responds to requests for runtime, cell and electrical reports.'
+        if options.get('mqtt_discovery'):
+            mode = f'Announces {entity_count(options)} sensors and publishes reports automatically.'
+            period = """<label>Reporting interval (s)
+<input name=mqtt_publish_interval_s type=number min=10 max=30 value=10 required></label>"""
+        return f"""
+<details><summary>{label}</summary>
+<p>Emulator only. {mode} A local clock responder is required.
+Keep the archive private. It contains firmware and provisioning data.</p>
+<form action=/build method=post>
+<input name=preset type=hidden value={preset}>
+<section>
+<label>LAN broker<input name=mqtt_host value=mqtt.home.arpa required></label>
+<label>MQTT port<input name=mqtt_port type=number min=1 max=65535 value=8883 required></label>
+{period}
+</section>
+<button>Download {label} simulation bundle ↓</button></form></details>"""
     controls = 7 if options.get('live_grid') else 5
     count = entity_count(options) - controls
     schedule = '' if 'default_schedule_w' not in options else """
@@ -95,12 +114,15 @@ def page(stock):
     entry = identify(stock)
     target = TARGETS.get(digest(stock))
     name = target.name if target else entry['name']
-    extra = '' if not target or not target.native_mqtt else """
+    native = target and target.native_mqtt
+    full = native and not target.binding.telemetry_only
+    extra = '' if not full else """
 <label>Clock timeout (10–59 s)<input name=http_timeout_s type=number min=10 max=59 placeholder=60></label>
 <label><input name=private_clock type=checkbox> Remove clock query identifiers</label>
 <label><input name=heatsink_adc type=checkbox> Include both heatsink ADC readings</label>
 <label><input name=balance_status type=checkbox> Read balance mask (emulator only)</label>"""
-    presets = ''.join(preset_form(name, label) for name, label in PRESETS.items()) if target and target.native_mqtt else ''
+    presets = ''.join(preset_form(key, label) for key, label in PRESETS.items()
+                      if full or (native and key in ('local', 'discovery')))
     if presets:
         presets += '<h2>Individual patches</h2>'
     advanced = """<label>MQTT host<input name=mqtt_host maxlength=63 placeholder="Stock broker"></label>

@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 from .build import check, digest
 from .profile import SIZE
-from .profile.targets import PAGE_EXPORT
+from .profile.targets import PAGE_EXPORT, TARGETS
 
 BASE = 0x08000000
 FLASH = 0x40000
@@ -35,7 +35,9 @@ def prepare(directory, backup):
     stock, patched = check(directory)
     if digest(stock) not in PAGE_EXPORT:
         raise ValueError('external page export limited to HMA-1 V230 and V232')
-    if patched[0x1B0D2:0x1B0D6] != stock[0x1B0D2:0x1B0D6]:
+    binding = TARGETS[digest(stock)].binding
+    hook = binding.telemetry.cell_hook if binding else None
+    if hook is not None and patched[hook:hook+4] != stock[hook:hook+4]:
         raise ValueError('experimental balance_status is restricted to emulation')
     if len(backup) != FLASH or backup[:SIZE] != stock:
         raise ValueError('need a 256 KiB readback matching stock in the first 192 KiB')

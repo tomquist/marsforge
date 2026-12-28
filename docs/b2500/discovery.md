@@ -1,13 +1,14 @@
-# Native MQTT discovery · HMA-1 V232.2
+# Native MQTT discovery · HMA-1 V230.7 and V232.2
 
-For writable settings and cell voltage spread see the [controls recipe](controls.md).
+On V232.2, for writable settings and cell voltage spread see the [controls recipe](controls.md).
 
 The [discovery recipe](../../recipes/b2500/discovery.json) makes the MCU
 announce a B2500 device and 29 read-only sensors. It sends readings on its
 own. A Home Assistant installation with MQTT discovery enabled needs no
 per-sensor YAML, polling automation or translation service. The earlier
 [local JSON](local-mqtt.md) recipe remains available for request-driven use.
-Do not install its YAML alongside this experiment.
+On V230.7, prefer request-driven reports while the [radio loss](#v2307-verification)
+during automatic discovery remains unresolved.
 
 **Emulator only.** The controller still needs a radio that can connect to
 the LAN broker. Changing the broker hostname does not provision TLS,
@@ -52,6 +53,48 @@ Restrict broker permissions to the intended device and subscribers.
   that exact device on the test broker. A stock rollback does not clear
   retained messages. Keep the default discovery prefix for this profile.
 
+## V230.7 verification
+
+The [V230.7 runs](../../verification/b2500/compact-mqtt/) use strict Marsemu
+`3d018331450172459a3811da10e9a695edf0781b` and the same sensor definitions
+as V232.2. Use the complete `local.json` or `discovery.json` recipe.
+Standalone sensor patches, writable discovery and adaptive controls are
+unavailable on this profile. The image stays at 196,608 bytes. The sample
+discovery build leaves 799 bytes in three gaps in the original trailing
+padding, including 116 bytes at the end.
+
+**Known regression.** The [stock comparison](../../verification/b2500/compact-mqtt/discovery.json)
+recorded three unread USART1 bytes during a flash operation at 33.52 seconds
+on the discovery build and zero on stock. The separate sensor fixture
+recorded four. The scheduler defers extra traffic near energy counter saves,
+but cannot guarantee a clear receive window. The [unguarded build](../../verification/b2500/compact-mqtt/unguarded.json)
+lost four bytes in the boot comparison. Extending the initial delay from five
+to ten seconds caused [12 lost bytes in the fixture](../../verification/b2500/compact-mqtt/long-delay-fixture.json),
+so the five-second delay remains. The [request-based build](../../verification/b2500/compact-mqtt/local.json)
+had no additional strict notes in its 75-second comparison.
+
+The [broker](../../verification/b2500/compact-mqtt/broker.json) received four
+reports of each type in 65 seconds, with intervals of 9.80 to 11.30 seconds.
+The scheduler allows 450 ms of catch-up plus 100 ms of sampling tolerance.
+The verifier checks cumulative timing from every report. A separate disconnect
+at 33 seconds led to resubscription at 49.68 seconds and all announcements
+by 88.38 seconds. Home Assistant Core replay checks discovery of 29 sensors
+and expiry after 90 seconds without fresh data.
+
+The fixture supplies two different simulated heatsink temperatures and
+two synthetic balance register masks. The resulting raw counts were
+3,286 and 2,394. The MCU reported both masks without writing the balance
+registers. This checks register reporting, not physical bleed current.
+
+```sh
+python -m marsforge b2500 trial "$B2500_V230" recipes/b2500/local.json lab-reports
+python -m marsforge b2500 trial "$B2500_V230" recipes/b2500/discovery.json lab-sensors
+python -m tools.telemetry_trial lab-sensors
+python -m tools.discovery_reconnect lab-sensors --strict
+python -m tools.discovery_broker lab-sensors --strict
+python tools/verify_ha_discovery.py --capture verification/b2500/compact-mqtt/broker.json --expiry
+```
+
 ## Meter priority
 
 The scheduler checks the shared AT command timer and pending command
@@ -69,7 +112,7 @@ queued messages. These checks also apply to periodic state data. The
 [linked code tests](../../tests/b2500/test_scheduler.py) exercise the
 boundaries and 16-bit timer rollover.
 
-## Polling measurements
+## V232.2 polling measurements
 
 The [fixed-window test](../../verification/b2500/discovery/cadence.json)
 counts actual CT002 requests from second 30 up to, but excluding, second
@@ -97,7 +140,7 @@ V232 discovery image built from commit `c44bd9f`. The tool checks its hash.
 The [adaptive sweep](adaptive.md) separately measures settling time over
 24 paired MCU IDs.
 
-## Flash and RAM
+## V232.2 flash and RAM
 
 The [native C code](../../devices/b2500/native/discovery.c) calls the
 existing MCU formatters and UART sender from the foreground MQTT task.
@@ -131,7 +174,7 @@ HTTP requests can still occur and other requests may contain identifiers.
 The clock service is still required. Use a private test network with
 egress restricted. See [the clock dependency](local-mqtt.md#remaining-cloud-dependencies).
 
-## Reproduce
+## Reproduce on V232.2
 
 Use the [pinned Marsemu setup](qualification.md#reproduce) and your own V232.2 image.
 The bundled Thumb sections contain only the custom routines and constants.

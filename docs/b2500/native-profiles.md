@@ -1,4 +1,4 @@
-# Native profiles for HMA-1 V232.2
+# Native profiles for HMA-1
 
 Recipes are complete JSON objects. Pick the narrowest profile that covers your goal.
 All share the same patch builder. Keep the original file and the exact recipe for rollback.
@@ -11,7 +11,8 @@ All share the same patch builder. Keep the original file and the exact recipe fo
 
 ## Compatibility
 
-All profiles target stock SHA-256 `c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c`.
+V230.7 supports [request-driven reports](local-mqtt.md) and [sensor discovery](discovery.md).
+All profiles support V232.2 stock SHA-256 `c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c`.
 The [portable qualification matrix](qualification.md) covers a different set of patches.
 No radio changes are required in the emulator. A physical radio still needs
 compatible credentials, TLS and a reachable LAN broker. Do not rely on this

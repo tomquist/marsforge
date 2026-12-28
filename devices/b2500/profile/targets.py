@@ -20,9 +20,37 @@ class Communications:
 
 
 @dataclass(frozen=True)
+class Telemetry:
+    firmware: str
+    runtime_format: int
+    electrical_format: int
+    cells_format: int
+    upload_format: int
+    cell_hook: int
+    electrical_entry: int
+    buffer_limit: int
+    mqtt_call: int
+    mqtt_task: int
+    sprintf: int
+    afe_read: int
+    adc_buffer: int
+    clock_call: int
+    timer: int
+    at_timer: int
+    accounting: int
+    guard_slot: int | None = None
+
+    @property
+    def gate(self):
+        return self.cells_format + 0x100
+
+
+@dataclass(frozen=True)
 class NativeBinding:
     name: str
     hashes: Mapping[str, str]
+    telemetry: Telemetry
+    telemetry_only: bool = True
 
 
 @dataclass(frozen=True)
@@ -52,6 +80,13 @@ BASIC = Target(
         subscriptions=(0x18970, 0x189B0), echoes=(0x1AC44, 0x1AC88),
         publications=(0x1B57C, 0x1B5C0), parsers=(0x28CD8, 0x28D98, 0x28DBC),
         dual_subscription=0x2F390),
+    binding=NativeBinding('compact_mqtt', MappingProxyType({'discovery': '189cd832ac447fe7c1e81b315a5afcaee296534f925373dcfb4a849751faecab'}),
+        Telemetry(firmware='V230.7', runtime_format=0x2EED4, electrical_format=0x2F23C,
+                  cells_format=0x2F3E4, upload_format=0x2F68C, cell_hook=0x1AE86,
+                  electrical_entry=0x1B19C, buffer_limit=0x1B31E, mqtt_call=0xEBBA,
+                  mqtt_task=0x1AA58, sprintf=0x26760, afe_read=0x2A994, adc_buffer=0x20007E8C,
+                  clock_call=0x128D8, timer=0x23F90, at_timer=0x20007DB0,
+                  accounting=0x20007BC6, guard_slot=0x2FB48)),
     page_export=True)
 
 LOCAL = Target(
@@ -64,12 +99,17 @@ LOCAL = Target(
         publications=(0x1B7C8, 0x1B80C), parsers=(0x290CC, 0x2918C, 0x291B0),
         dual_subscription=0x2F63C),
     binding=NativeBinding('local_mqtt', MappingProxyType({
-        'discovery': '87409d34d9e4f7e1d2d4588e9b239021f07e8ff3f60a2c2bdadf90615ab7e4d0',
-        'controls': '20afc24739d84677628864b573bcf4634e27e4c04a9d81d77220edaa1132ca84',
-        'adaptive': '256bc6c126cd3b0b7864ff2bbbe9436a2c170df92f33a4deb193eab877d6408f',
-        'cell_diagnostics': 'ae8df2bff19a0f532fd7ff585f9aa6e3135da4f56d473d927fa52cef94f1955a',
-        'live_control': 'f9e29b053dcb1b6894a20725e4c57ad23c51955f1df530b8baf589ddb732c9c0',
-    })),
+        'discovery': '76626f24d5dfae15ae5e3c73b5c7556b91092da583b3915ed42ab938f5118ffd',
+        'controls': 'ed5d0ab07aa2803b35a4f9dc2b55f6170f8fab3859ac364a67a59b1f0c9d3743',
+        'adaptive': '6a24ec06a94476d00d8f662c3686d730dd0b2d72e7c933f90da025d00bc4899c',
+        'cell_diagnostics': '7dd29acfc13373c49bb887c25a9db121193f8e348b4731d4fd8423c0d9a89ef3',
+        'live_control': '8aac147e78aeea4b922f519b1f3aa0b58297109213f34c3b7c001bc16006e6ad',
+    }), Telemetry(firmware='V232.2', runtime_format=0x2F180, electrical_format=0x2F4E8,
+                  cells_format=0x2F690, upload_format=0x2F938, cell_hook=0x1B0D2,
+                  electrical_entry=0x1B3E8, buffer_limit=0x1B56A, mqtt_call=0xEDBA,
+                  mqtt_task=0x1ACA4, sprintf=0x26B54, afe_read=0x2ACB4, adc_buffer=0x20007E98,
+                  clock_call=0x12AE8, timer=0x24384, at_timer=0x20007DBC,
+                  accounting=0x20007BCE), telemetry_only=False),
     page_export=True)
 
 TARGETS = MappingProxyType({t.sha256: t for t in (BASIC, LOCAL)})

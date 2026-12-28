@@ -7,6 +7,7 @@ import struct
 import sys
 from pathlib import Path
 from .local_json import as_pairs
+from .profile.targets import LOCAL
 
 
 def _call(source, target):
@@ -17,12 +18,12 @@ def _call(source, target):
     return struct.pack("<HH", 0xF000 | (delta >> 12 & 0x7FF), 0xF800 | (delta >> 1 & 0x7FF))
 
 
-def edits(image, local=False, base=0x2FF80):
-    """V232 only. Read BALANCEH/L and copy cached BSTATUS3 on cell reports."""
-    hook = 0x1B0D2
-    strlen, read16, sprintf = 0x7B34, 0x2ACB4, 0x26B54
+def edits(image, local=False, base=0x2FF80, *, layout=LOCAL.binding.telemetry):
+    """Read BALANCEH/L and copy cached BSTATUS3 on cell reports."""
+    hook = layout.cell_hook
+    strlen, read16, sprintf = 0x7B34, layout.afe_read, layout.sprintf
     if (image[read16:read16 + 8] != bytes.fromhex("38b5 0546 0c46 0222") or
-            image[0x1B0E0:0x1B0E4] != bytes.fromhex("90f60208")):
+            image[hook+14:hook+18] != struct.pack('<I', 0x08000000 + layout.cells_format)):
         raise ValueError("unexpected AFE reader or cell report")
     # Call in place of strlen. R0 and R4 hold the destination on entry.
     # Preserve 8-byte stack alignment, use saved caller-scratch R3 as a
@@ -42,7 +43,7 @@ def edits(image, local=False, base=0x2FF80):
         + (b",%d,%d]\0" if local else b",bal=%d,bstat=%d\0")
     )
     yield hook, _call(hook, strlen), _call(hook, base)
-    yield base, image[base:base+len(code)] if base == 0x2F568 else b"\xff" * len(code), code
+    yield base, image[base:base+len(code)] if base == layout.electrical_format + 128 else b"\xff" * len(code), code
 
 
 def simulate(path, soc, high, seconds, lift=5, cpi=None, fixture=False):

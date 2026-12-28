@@ -1,4 +1,4 @@
-"""Explicit, isolated Home Assistant Core replay of the V232 Marsemu capture.
+"""Explicit, isolated Home Assistant Core replay of the B2500 Marsemu capture.
 
 In a fresh Python 3.12 virtual environment install:
   pip install homeassistant==2024.12.5 paho-mqtt==1.6.1 amqtt==0.11.3 ifaddr==0.2.0 securetar==2024.11.0
@@ -39,6 +39,7 @@ def read_capture(path):
     # Discovery payloads include Jinja templates. Reject all other inputs.
     counts = {
         SHA256: 29,
+        "52d94b3ba7aebe394103357f7e0d97ad5e1eaf6cd92489147d9b3add992e1bf0": 29,
         CONTROLS_SHA: 35,
         "76e04d0b2abceaa7d5b85b990f987702caf16d5e06b0eab63c389d62285b3558": 52,
         "2ca1f7ca5d234d02e27d7c661c512a6c5f3c09e920e643db1f716527bf114aed": 56,

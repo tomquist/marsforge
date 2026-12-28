@@ -2,9 +2,19 @@
 import unittest
 
 from devices.b2500.discovery import sections
+from devices.b2500.profile.targets import BASIC, LOCAL
 
 
 class SchedulerTests(unittest.TestCase):
+    target = LOCAL
+    functions = (0x0801ACA4, 0x08026B54, 0x08007B34, 0x08024C54,
+                 0x0801B850, 0x0801AF78, 0x0801B3E8)
+    radio_shift = 0
+
+    def address(self, offset):
+        # The millisecond counter precedes the relocated radio state.
+        return 0x20000000 + offset + (self.radio_shift if offset >= 0x7C00 else 0)
+
     def setUp(self):
         try:
             from unicorn import Uc, UC_ARCH_ARM, UC_MODE_MCLASS, UC_MODE_THUMB
@@ -16,23 +26,24 @@ class SchedulerTests(unittest.TestCase):
         cpu.mem_map(0x08000000, 0x30000)
         cpu.mem_map(0x20000000, 0x20000)
         cpu.reg_write(UC_ARM_REG_SP, 0x2001F000)
-        cpu.mem_write(0x0802F940, sections()['task'])
+        layout = self.target.binding.telemetry
+        self.entry = 0x08000000 + layout.upload_format + 8
+        cpu.mem_write(self.entry, sections(target=self.target)['task'])
         # Stock task, format, length and UART send all return immediately.
-        for address in (0x0801ACA4, 0x08026B54, 0x08007B34, 0x08024C54,
-                        0x0801B850, 0x0801AF78, 0x0801B3E8):
+        for address in self.functions:
             cpu.mem_write(address, b'\x70\x47')
         for address, value in [(0x7C8E, 1), (0x7C90, 4), (0x7D2D, 3), (0x7D34, 2),
                                (0x7D7E, 8), (0xE3A6, 3)]:
             self.put(address, value)
-        cpu.mem_write(0x2000D826, b'a'*32 + b'\0')
-        cpu.mem_write(0x2000DD35, b'a'*32 + b'/')
-        cpu.mem_write(0x0802F7A8, (625).to_bytes(2, 'little'))
+        cpu.mem_write(self.address(0xD826), b'a'*32 + b'\0')
+        cpu.mem_write(self.address(0xDD35), b'a'*32 + b'/')
+        cpu.mem_write(0x08000000 + layout.gate + 24, (625).to_bytes(2, 'little'))
 
     def put(self, offset, value, size=1):
-        self.cpu.mem_write(0x20000000 + offset, value.to_bytes(size, 'little'))
+        self.cpu.mem_write(self.address(offset), value.to_bytes(size, 'little'))
 
     def get(self, offset, size=1):
-        return int.from_bytes(self.cpu.mem_read(0x20000000 + offset, size), 'little')
+        return int.from_bytes(self.cpu.mem_read(self.address(offset), size), 'little')
 
     def attempt(self, elapsed, allowed, now=2000, age=625):
         self.put(0x7872, now, 2)
@@ -41,11 +52,11 @@ class SchedulerTests(unittest.TestCase):
         self.put(0x7C9C, 0)
         self.put(0x7C9E, 0, 2)
         slot = self.get(0xE3A6)
-        radio = self.cpu.mem_read(0x20007D00, 256)
+        radio = self.cpu.mem_read(self.address(0x7D00), 256)
         self.cpu.reg_write(self.lr, 0x08001001)
-        self.cpu.emu_start(0x0802F941, 0x08001000, count=2000)
+        self.cpu.emu_start(self.entry + 1, 0x08001000, count=2000)
         self.assertEqual(self.cpu.reg_read(self.pc), 0x08001000)
-        self.assertEqual(radio, self.cpu.mem_read(0x20007D00, 256))
+        self.assertEqual(radio, self.cpu.mem_read(self.address(0x7D00), 256))
         self.assertEqual(self.get(0x7C9C), int(allowed))
         self.assertEqual(self.get(0xE3A6), slot + int(allowed))
         if not allowed:
@@ -79,6 +90,13 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(self.get(0xE3A4, 2), 1675)
         self.attempt(300, True, age=1500)
         self.assertEqual(self.get(0xE3A4, 2), 2000)
+
+
+class CompactSchedulerTests(SchedulerTests):
+    target = BASIC
+    functions = (0x0801AA58, 0x08026760, 0x08007B34, 0x08024860,
+                 0x0801B604, 0x0801AD2C, 0x0801B19C)
+    radio_shift = -12
 
 
 class MeterImpactTests(unittest.TestCase):

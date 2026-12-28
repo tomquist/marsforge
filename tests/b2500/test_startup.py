@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 from devices.b2500 import build, discovery, composition
+from devices.b2500.profile.targets import BASIC, LOCAL
 
 ROOT = Path(__file__).parents[2]
 RECIPES = ROOT / 'recipes/b2500'
@@ -67,19 +68,24 @@ class Startup(unittest.TestCase):
         vm.mem_map(0x20007000, 0x1000)
         writes = []
         vm.hook_add(uc.UC_HOOK_MEM_WRITE, lambda *args: writes.append(args[2]))
-        for options in (OPTIONS, dict(OPTIONS, balance_detail=False)):
-            addr = 0x08000000 + discovery.entry(options)
-            vm.mem_write(addr, composition.QUIET)
+        compact = BASIC.binding.telemetry
+        original = LOCAL.binding.telemetry
+        self.assertEqual(composition.quiet_dispatch(original), composition.QUIET)
+        for layout, slot in [(original, discovery.entry(OPTIONS)),
+                             (original, discovery.entry(dict(OPTIONS, balance_detail=False))),
+                             (compact, compact.guard_slot)]:
+            addr = 0x08000000 + slot
+            vm.mem_write(addr, composition.quiet_dispatch(layout))
             for offset, pending in [(0, 4), (10, 3)]:
                 for now in (100, 30000, 65535):
                     for age in (0, 849, 850, 999, 1000, 1049, 1050, 65535, None):
                         for state in (1, pending):
                             stamp = (now - age) % 65536 if age is not None else 0
                             vm.mem_write(0x20007872, now.to_bytes(2, 'little'))
-                            vm.mem_write(0x20007bce, bytes(20))
-                            vm.mem_write(0x20007bce + offset, bytes([state]) + bytes(7 if offset else 1) + stamp.to_bytes(2, 'little'))
+                            vm.mem_write(layout.accounting, bytes(20))
+                            vm.mem_write(layout.accounting + offset, bytes([state]) + bytes(7 if offset else 1) + stamp.to_bytes(2, 'little'))
                             quiet = state == pending or (stamp and 850 <= age < 1050)
-                            target = 0x0801aca4 if quiet else 0x0802f940
+                            target = 0x08000000 + (layout.mqtt_task if quiet else layout.upload_format + 8)
                             vm.reg_write(a.UC_ARM_REG_LR, 0x0800edbf)
                             vm.emu_start(addr | 1, target, count=40)
                             self.assertEqual(vm.reg_read(a.UC_ARM_REG_PC), target, (now, age, state, offset))

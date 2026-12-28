@@ -14,6 +14,12 @@ RECIPES = ROOT / 'recipes/b2500'
 DATA = ROOT / 'verification/b2500/profiles'
 
 
+PORTS = {
+    'local': '26ba0d7adb23c8ec90312d83e94f895b6461eb4e07c27aef63a730cf7841ee25',
+    'discovery': '0bf2556c5b9af64a4128c1213f12ebcf2a77e5350e3d30dee9d2da977db5b124',
+}
+
+
 class Profiles(unittest.TestCase):
     def test_registry(self):
         self.assertEqual(PAGE_EXPORT, {profile.V230, profile.STOCK})
@@ -59,8 +65,10 @@ class Profiles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build.detailed(image, wrong, {'mqtt_host': 'lab.test'})
             info = build.inspect(image)
-            self.assertEqual(info['native_mqtt'], name == 'B2500_STOCK')
-            self.assertEqual('live-control.json' in info['recipes'], info['native_mqtt'])
+            self.assertTrue(info['native_mqtt'])
+            self.assertIn('discovery.json', info['recipes'])
+            self.assertIn('local.json', info['recipes'])
+            self.assertEqual('live-control.json' in info['recipes'], name == 'B2500_STOCK')
             self.assertIn('lab.json', info['recipes'])
             with self.assertRaises(ValueError):
                 build.inspect(image[:-1] + bytes([image[-1] ^ 1]))
@@ -85,6 +93,10 @@ class Profiles(unittest.TestCase):
                     continue
                 if name != 'all-shared':
                     self.assertIn(name+'.json', info['recipes'])
+                if sha == BASIC.sha256 and name in ('local', 'discovery'):
+                    # New ports are pinned separately from the original build matrix.
+                    self.assertEqual(build.digest(candidate), PORTS[name])
+                    continue
                 results[name][sha] = [build.digest(candidate), build.digest(json.dumps(manifest, sort_keys=True).encode())]
         for name, records in results.items():
             with self.subTest(recipe=name):

@@ -1,7 +1,8 @@
-"""V232 numeric MQTT frames for local consumers. Array element zero is the report ID."""
+"""B2500 numeric MQTT frames for local consumers. Array element zero is the report ID."""
 import json
 
 from . import balance_forecast
+from .profile.targets import LOCAL
 
 RUNTIME = ("p1 p2 w1 w2 pe vv sv cs cd am o1 o2 do lv cj kn g1 g2 b1 b2 md "
            "d1 e1h e1m f1h f1m h1 d2 e2h e2m f2h f2m h2 d3 e3h e3m f3h f3m h3 "
@@ -44,17 +45,26 @@ CLOCK_GATE = bytes.fromhex("044a 1388 1bb9 5389 0bb9 f4f7 f3bd 0020 7047 0000 bc
 GATE_OFFSET = 0x2F790
 
 
-def clock_start():
-    # V232 local MQTT only. Start the LAN clock request before the CT002
+def clock_gate(layout):
+    from .balance import _call
+    # The tail branch uses the BL immediate with link disabled (B.W).
+    branch = bytearray(_call(layout.gate + 10, layout.timer))
+    branch[3] &= 0xbf
+    return CLOCK_GATE[:10] + branch + CLOCK_GATE[14:20] + layout.at_timer.to_bytes(4, 'little')
+
+
+def clock_start(layout=LOCAL.binding.telemetry):
+    # Local MQTT only. Start the LAN clock request before the CT002
     # pairing commands contend for the shared AT command path. Keep the
     # existing state machine, timeout, retry and time validation intact.
     from .balance import _call
-    yield 0x12AE4, bytes.fromhex("05 21"), bytes.fromhex("03 21")
-    yield 0x12AE8, _call(0x12AE8, 0x24384), _call(0x12AE8, GATE_OFFSET)
+    site = layout.clock_call
+    yield site - 4, bytes.fromhex("05 21"), bytes.fromhex("03 21")
+    yield site, _call(site, layout.timer), _call(site, layout.gate)
 
 
-def edits(image):
-    for offset, number in [(0x2F180, 1), (0x2F690, 13)]:
+def edits(image, layout=LOCAL.binding.telemetry):
+    for offset, number in [(layout.runtime_format, 1), (layout.cells_format, 13)]:
         old = image[offset:].split(b"\0", 1)[0]
         fmt = frame(number, len(FIELDS[number]))
         if number == 1:
@@ -66,10 +76,10 @@ def edits(image):
             raise ValueError("unexpected report layout")
         result = bytearray(fmt.ljust(len(old), b"\0"))
         if number == 13:
-            start = GATE_OFFSET - offset
+            start = layout.gate - offset
             if len(fmt) >= start or start + len(CLOCK_GATE) > len(old):
                 raise ValueError("clock gate overlaps cell format")
-            result[start:start+len(CLOCK_GATE)] = CLOCK_GATE
+            result[start:start+len(CLOCK_GATE)] = clock_gate(layout)
         yield offset, old, bytes(result)
 
 

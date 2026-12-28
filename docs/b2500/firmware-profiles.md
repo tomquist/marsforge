@@ -6,7 +6,7 @@ in memory. It does not write an image or contact a device.
 
 | Stock image | Recipes | Native discovery |
 | --- | --- | --- |
-| HMA-1 V230.7 | `keepalive.json`, `portable.json`, `lab.json` | No |
+| HMA-1 V230.7 | `keepalive.json`, `portable.json`, `lab.json`, `local.json`, `discovery.json` | 29 sensors |
 | HMA-1 V232.2 | All 16 bundled recipes | Yes |
 | 94 other known applications | `keepalive.json` and `portable.json` | No |
 | Three migration utilities | None | No |
@@ -25,14 +25,14 @@ nothing about physical installation or electrical safety.
    the same implementation for the broker, HTTP URLs, MQTT topics,
    keepalive, BLE interval and duplicate report field. Each map supplies
    exact offsets. The broker patch loads the address of the mapped string.
-3. For local discovery, the [memory map](../../devices/b2500/native/bindings/local_mqtt.h)
-   defines the MCU data locations. The [linker script](../../devices/b2500/native/bindings/local_mqtt.ld.S)
-   binds stock functions and allocates sections. The shared discovery,
+3. The [memory maps and linker scripts](../../devices/b2500/native/bindings/)
+   bind stock functions and data locations for each target. The shared discovery,
    balance forecast and grid policy C files contain no absolute addresses.
-4. [Generated sections](../../devices/b2500/native/objects/local_mqtt/)
+4. [Generated sections](../../devices/b2500/native/objects/)
    carry the stock SHA-256 and source hashes. The builder checks the
    selected object's digest, target and inputs before applying it.
-   Assembly hooks and placement checks remain specific to V232.2.
+   Clock, balance and temperature hooks use the selected telemetry layout.
+   Control and adaptive hooks remain specific to V232.2.
 5. The builder checks original bytes, lengths, overlap and application
    boundaries. The [preflight](preflight.md) and page exporter use a
    separate explicit permission in the target registry. A new profile
@@ -68,7 +68,8 @@ The [build baseline](../../verification/b2500/profiles/builds.json) comes
 from commit `2abb39c`. Each recipe digest covers a sorted JSON map from
 stock SHA-256 to the image and manifest hashes. There are 207 successful
 bundled builds and two additional builds using the lab recipe with
-`fix_duplicate_h2`. Changes to accepted combinations also change this digest.
+`fix_duplicate_h2`. The two [V230.7 telemetry builds](../../verification/b2500/compact-mqtt/)
+are checked separately against their own hashes.
 
 The [strict communications runs](../../verification/b2500/profiles/communications.json)
 cover stock and the lab recipe on both detailed profiles. Each ran for

@@ -1,6 +1,6 @@
 # B2500 MCU firmware workshop
 
-See [native profiles](native-profiles.md) and [live grid controls](live-control.md) for HMA-1 V232.2.
+Use [native discovery](discovery.md) on HMA-1 V230.7 and V232.2. See [native profiles](native-profiles.md) and [live grid controls](live-control.md) for HMA-1 V232.2.
 
 Build a custom B2500 MCU image locally, compare it with stock in
 [Marsemu](https://github.com/tomquist/marsemu), then inspect the resulting
@@ -154,13 +154,13 @@ fields, a no-op build and overlapping edits fail closed.
 | mqtt_keepalive_s | 10–99 seconds. |
 | ble_advertising_units | 100–999 for both advertising parameters. |
 | fix_duplicate_h2 | Set true to rename the second h2 to h3 in a diagnostic format string. |
-| balance_status | V232 emulator only. Read the AFE balance mask in cd=13. |
-| heatsink_adc | V232 only. Set true to add two raw ADC readings to cd=16. |
-| mqtt_discovery | [V232 native discovery](discovery.md) with retained sensor configuration and periodic state. |
+| balance_status | V232 or V230 local recipes, emulator only. Read the AFE balance mask in cd=13. |
+| heatsink_adc | V232 or V230 local recipes. Set true to add two raw ADC readings to cd=16. |
+| mqtt_discovery | [Native discovery](discovery.md) with retained sensor configuration and periodic state. |
 | mqtt_controls | [V232 native HA controls](controls.md) with runtime readback and cell voltage spread. |
 | mqtt_publish_interval_s | Discovery cycle target from 10 to 30 seconds. |
-| local_json | [Local V232 recipe](local-mqtt.md) only. Emit numeric JSON for three MQTT reports. |
-| private_clock | V232 only. Set true to remove the clock query ID and version fields. |
+| local_json | [Local MQTT recipe](local-mqtt.md) only. Emit numeric JSON for three MQTT reports. |
+| private_clock | V232 or V230 local recipes. Set true to remove the clock query ID and version fields. |
 | http_timeout_s | V232 only. Integer 10–59 for clock HTTP GET and READ. |
 
 See the [clock setup and reconnect test](reliability.md) and

@@ -1,4 +1,4 @@
-/* HMA-1 V232.2 only. Called in foreground, after the stock MQTT task.
+/* HMA-1 V230.7 and V232.2. Called in foreground, after the stock MQTT task.
  * No interrupt, GPIO, power-management or battery-control writes. */
 #include <stdint.h>
 #define ATTR(name) __attribute__((section("." #name),used))

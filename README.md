@@ -8,12 +8,14 @@ Build and verify MCU firmware patches for Marstek and Hame energy storage system
 
 ## Native MQTT and Home Assistant
 
-On HMA-1 V232.2 the MCU can publish measurements, discover Home Assistant
-entities and accept controls over a local broker. Use the
+HMA-1 V230.7 and V232.2 can publish measurements and announce 29 Home Assistant
+sensors directly from the MCU. V230.7 discovery has [a known radio issue](docs/b2500/discovery.md#v2307-verification)
+in emulation. V232.2 also supports writable controls. Use the
 [profile guide](docs/b2500/native-profiles.md) to choose a recipe.
 
 | Goal | Recipe | Guide |
 | --- | --- | --- |
+| Request JSON reports | `local.json` | [Local MQTT](docs/b2500/local-mqtt.md) |
 | Publish measurements | `discovery.json` | [LAN setup and discovery](docs/b2500/discovery.md) |
 | Configure passthrough and charge priority | `controls.json` | [Control semantics](docs/b2500/controls.md) |
 | Set a grid import target at build time | `adaptive.json` | [Adaptive power](docs/b2500/regulation.md) |

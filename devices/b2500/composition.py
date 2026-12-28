@@ -1,5 +1,6 @@
-"""Compose only reviewed native objects within the exact V232 local profile."""
+"""Compose reviewed native objects and relocate the MQTT timing guard."""
 from struct import pack
+from .profile.targets import LOCAL
 from . import balance, discovery, reclaim, regulation, balance_forecast
 
 STARTUP = {'live_grid', 'quiet_discovery', 'default_schedule_w', 'balance_detail', 'accounting_retry'}
@@ -10,6 +11,12 @@ QUIET = bytes.fromhex('''
 c82907d3418a19b1511a89b2c82901d3034b1847034b1847ce7b002072780020
 41f90208a5ac0108
 ''')
+
+
+def quiet_dispatch(layout):
+    """Relocate the four literal words of native/quiet.s for this controller."""
+    return QUIET[:-16] + pack('<4I', layout.accounting, 0x20007872,
+                             0x08000009 + layout.upload_format, 0x08000001 + layout.mqtt_task)
 
 
 # Optional response guard at the two energy-counter save sites only.
@@ -43,7 +50,7 @@ def layout(options):
         if 'quiet_discovery' in options:
             if options['quiet_discovery'] is not True:
                 raise ValueError('quiet_discovery requires true')
-            parts['quiet'] = QUIET
+            parts['quiet'] = quiet_dispatch(LOCAL.binding.telemetry)
             fixed['quiet'] = discovery.entry(options)
         if 'accounting_retry' in options:
             if options['accounting_retry'] is not True or not options.get('quiet_discovery'):

@@ -1,4 +1,4 @@
-"""Reproduce the stock-independent Thumb code for V232 MQTT discovery."""
+"""Reproduce the stock-independent Thumb code for B2500 MQTT discovery."""
 import argparse
 import hashlib
 import json
@@ -6,20 +6,23 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from devices.b2500.profile.targets import LOCAL
+from devices.b2500.profile.targets import LOCAL, TARGETS
 
 ROOT = Path(__file__).resolve().parents[1] / 'devices/b2500/native'
-OUTPUT = ROOT / 'objects' / LOCAL.binding.name
+OUTPUT = ROOT / 'objects'
 
 
-def check_clock():
-    from devices.b2500.local_json import CLOCK_GATE, clock_start
+def check_clock(layout):
+    from devices.b2500.local_json import clock_gate, clock_start
     with tempfile.TemporaryDirectory() as work:
         obj = Path(work)/'clock.o'
         elf = Path(work)/'clock.elf'
         subprocess.run(['arm-none-eabi-as', 'clock.s', '-o', obj], cwd=ROOT, check=True)
-        subprocess.run(['arm-none-eabi-ld', '-T', 'clock.ld', obj, '-o', elf], cwd=ROOT, check=True)
-        for section, expected in [('gate', CLOCK_GATE), ('call', list(clock_start())[-1][2])]:
+        symbols = dict(at_timer=layout.at_timer, timer=0x08000001 + layout.timer,
+                       clock_call=0x08000000 + layout.clock_call, clock_gate=0x08000000 + layout.gate)
+        subprocess.run(['arm-none-eabi-ld', *(f'--defsym={k}={v}' for k, v in symbols.items()),
+                        '-T', 'clock.ld', obj, '-o', elf], cwd=ROOT, check=True)
+        for section, expected in [('gate', clock_gate(layout)), ('call', list(clock_start(layout))[-1][2])]:
             path = elf.with_suffix('.' + section)
             subprocess.run(['arm-none-eabi-objcopy', '-O', 'binary', '-j', '.' + section,
                             elf, path], check=True)
@@ -27,9 +30,26 @@ def check_clock():
                 raise ValueError(f'embedded clock {section} differs from assembly')
 
 
+def check_placement(elf, layout, controls):
+    """Compare the ELF addresses with the slots used by the patch builder."""
+    listing = subprocess.check_output(['arm-none-eabi-objdump', '-h', elf], text=True)
+    sections = {}
+    for line in listing.splitlines():
+        fields = line.split()
+        if len(fields) >= 4 and fields[0].isdigit():
+            sections[fields[1]] = int(fields[3], 16)
+    expected = {'.config': layout.runtime_format + 0x104, '.commands': layout.cells_format + 0x98,
+                '.task': layout.upload_format + 8, '.table': 0x2FE30 if controls else 0x2FE60}
+    for section, offset in expected.items():
+        if sections.get(section) != 0x08000000 + offset:
+            raise ValueError(f'{layout.firmware} {section} linked outside mapped slot')
+
+
 def generate(controls=False, extended=False, detail=False, live=False, *, target=LOCAL):
     if not target.native_mqtt:
         raise ValueError('no reviewed native MQTT binding')
+    if (controls or extended or detail or live) and 'controls' not in target.binding.hashes:
+        raise ValueError('unsupported discovery variant')
     with tempfile.TemporaryDirectory() as work:
         elf = Path(work) / 'discovery.elf'
         header = f'bindings/{target.binding.name}.h'
@@ -63,6 +83,7 @@ def generate(controls=False, extended=False, detail=False, live=False, *, target
         subprocess.run(['arm-none-eabi-gcc', '-mcpu=cortex-m4', '-mthumb', '-Os',
                         '-ffreestanding', '-fno-builtin', '-nostdlib', '-T', linker,
                         *defines, *extra, 'discovery.c', '-o', elf], cwd=ROOT, check=True)
+        check_placement(elf, target.binding.telemetry, controls)
         sections = {}
         for name in names:
             path = elf.with_suffix('.' + name)
@@ -81,11 +102,16 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='update the bundled sections for review')
     args = parser.parse_args()
-    check_clock()
-    for name in LOCAL.binding.hashes:
-        output = OUTPUT / (name + '.json')
-        generated = generate(name != 'discovery', name == 'adaptive', name == 'cell_diagnostics', name == 'live_control')
-        if args.write:
-            output.write_text(json.dumps(generated, indent=2) + '\n')
-        elif json.loads(output.read_text()) != generated:
-            parser.error('generated discovery differs from bundled code')
+    for target in TARGETS.values():
+        if not target.native_mqtt:
+            continue
+        check_clock(target.binding.telemetry)
+        for name in target.binding.hashes:
+            output = OUTPUT / target.binding.name / (name + '.json')
+            generated = generate(name != 'discovery', name == 'adaptive', name == 'cell_diagnostics',
+                                 name == 'live_control', target=target)
+            if args.write:
+                output.parent.mkdir(exist_ok=True)
+                output.write_text(json.dumps(generated, indent=2) + '\n')
+            elif json.loads(output.read_text()) != generated:
+                parser.error(f'generated discovery differs from {output}')

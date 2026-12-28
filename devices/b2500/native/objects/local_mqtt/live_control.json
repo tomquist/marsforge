@@ -1,7 +1,7 @@
 {
   "target": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
   "sources": {
-    "discovery.c": "9ba3384090f8bd5964d486c6bbe93ca4df8898d9f85a7dc7e810178d5e76a6fc",
+    "discovery.c": "87eace3368a15353553054276fbd642b5904780f5b9aad20652d9ae26b91e69b",
     "bindings/local_mqtt.h": "2e3950df98dba46715267e903d58814fcfc71c1600e34395da09f067b327b665",
     "bindings/local_mqtt.ld.S": "e7e8de4fe907318a433c19f38c5e38859401e5a50ac197aab3c049945bbd08d1",
     "policy.c": "96e1c2463ba8677c1dbf2ba4ed18df61d101021aaa332ff5d7d07ebd29500d07",

@@ -1,4 +1,4 @@
-"""Compose bounded V232 discovery sections into the local JSON recipe."""
+"""Compose bounded native discovery sections into the local JSON recipe."""
 from pathlib import Path
 import ipaddress
 import json
@@ -65,6 +65,8 @@ def sections(controls=False, extended=False, detail=False, live=False, *, target
     if not target.native_mqtt:
         raise ValueError('no reviewed native MQTT binding')
     binding = target.binding
+    if name not in binding.hashes:
+        raise ValueError(f'unsupported discovery variant for {target.name}')
     raw = (NATIVE / 'objects' / binding.name / f'{name}.json').read_bytes()
     if digest(raw) != binding.hashes.get(name):
         raise ValueError('unrecognized discovery build')
@@ -77,20 +79,21 @@ def sections(controls=False, extended=False, detail=False, live=False, *, target
     return {name: bytes.fromhex(value) for name, value in data['sections'].items()}
 
 
-def edits(image, options):
-    if digest(image) != LOCAL.sha256:
+def edits(image, options, *, target=LOCAL):
+    if not target.native_mqtt or digest(image) != target.sha256:
         raise ValueError('discovery hooks do not match stock image')
+    layout = target.binding.telemetry
     if (options.get('mqtt_discovery') is not True or options.get('local_json') is not True
             or options.get('mqtt_topic_root') != 'marsforge' or options.get('http_domain') != 'home.arpa'
             or not local_broker(options.get('mqtt_host'))):
-        raise ValueError('use V232 discovery recipe with a LAN broker and home.arpa clock')
+        raise ValueError('use discovery recipe with a LAN broker and home.arpa clock')
     period = options.get('mqtt_publish_interval_s', 10)
     if type(period) is not int or not 10 <= period <= 30:
         raise ValueError('mqtt_publish_interval_s requires 10..30 seconds')
     controls = options.get('mqtt_controls', False)
     if 'mqtt_controls' in options and controls is not True:
         raise ValueError('mqtt_controls requires true')
-    code = sections(controls, 'balance_alert_mv' in options, options.get('balance_detail'), options.get('live_grid'))
+    code = sections(controls, 'balance_alert_mv' in options, options.get('balance_detail'), options.get('live_grid'), target=target)
     if controls:
         # Skip only the now-unused varargs preparation for local=1. The
         # destination, literal pool, sprintf and continuation stay in place.
@@ -102,41 +105,48 @@ def edits(image, options):
         yield 0x149DC, image[0x149DC:0x14C3E], code['settings'].ljust(610, b'\0')
     # Reserve the last nine bytes of the 1 KiB formatter buffer. The stock
     # MQTT setup clears the full buffer, restarting the schedule on reconnect.
-    yield 0x1B56A, bytes.fromhex('4ff48061'), bytes.fromhex('40f2f731')
-    yield 0xEDBA, bytes.fromhex('0bf073ff'), balance._call(0xEDBA, entry(options))
+    yield layout.buffer_limit, bytes.fromhex('4ff48061'), bytes.fromhex('40f2f731')
+    site = layout.mqtt_call
+    destination = entry(options) if options.get('quiet_discovery') else layout.upload_format + 8
+    if layout.guard_slot is not None:
+        from .composition import quiet_dispatch
+        guard = quiet_dispatch(layout)
+        destination = layout.guard_slot
+        yield destination, b'\xff' * len(guard), guard
+    yield site, balance._call(site, layout.mqtt_task), balance._call(site, destination)
 
     # Replace the two shortened JSON format tails without overlapping edits.
-    for offset, old, fmt in local_json.edits(image):
-        start, data = ((0x2F284, code['config']) if offset == 0x2F180
-                       else (0x2F728, code['commands']))
+    for offset, old, fmt in local_json.edits(image, layout):
+        start, data = ((layout.runtime_format + 0x104, code['config']) if offset == layout.runtime_format
+                       else (layout.cells_format + 0x98, code['commands']))
         slot = start - offset
         if slot <= fmt.index(0) or slot + len(data) > len(old):
             raise ValueError('discovery format collision')
         result = bytearray(fmt)
         result[slot:slot + len(data)] = data
-        if start == 0x2F728:
-            pos = 0x2F7A8 - offset
-            if (start + len(data) > local_json.GATE_OFFSET or pos + 2 > len(old)
-                    or local_json.GATE_OFFSET + len(local_json.CLOCK_GATE) > offset + pos):
+        if start == layout.cells_format + 0x98:
+            pos = layout.gate + 24 - offset
+            if (start + len(data) > layout.gate or pos + 2 > len(old)
+                    or layout.gate + len(local_json.CLOCK_GATE) > offset + pos):
                 raise ValueError('discovery interval collision')
             result[pos:pos+2] = ((period * 1000 + 8) // 16).to_bytes(2, 'little')
         yield offset, old, bytes(result)
 
     # The electrical hook now supplies its own format. Its old format and
     # alignment bytes fit both PC-relative routines after relinking.
-    old = image[0x2F4E8:0x2F5AC]
+    old = image[layout.electrical_format:layout.electrical_format+196]
     if digest(old) != '7db498d3c1ee5f4e4926f7309d16be23da5da99a49924bdbaa08801e9df88432':
         raise ValueError('unexpected electrical slot')
-    yield from sensors.edits(image, True, 0x2F4E8)
-    yield from balance.edits(image, True, 0x2F568)
+    yield from sensors.edits(image, True, layout.electrical_format, layout=layout)
+    yield from balance.edits(image, True, layout.electrical_format + 128, layout=layout)
 
     # Both stock callers measure the formatted body with strlen. Keep the
     # clock and client code intact but replace the vendor data form.
-    old = image[0x2F938:0x2FBAC]
+    old = image[layout.upload_format:target.communications.urls[-1]]
     if (digest(old) != 'a9bfe127b127895f6d6a583dfb852ca756a4c5017074fafe996bf3aa0803a8e4'
             or len(code['task']) > 620):
         raise ValueError('unexpected cloud form slot')
-    yield 0x2F938, old, b'local=1\0' + code['task'].ljust(620, b'\0')
+    yield layout.upload_format, old, b'local=1\0' + code['task'].ljust(620, b'\0')
     table = code['table']
     base = 0x2FE30 if controls else 0x2FE60
     if base + len(table) > len(image):
@@ -246,9 +256,15 @@ def audit(events, ident, interval, controls=False, extended=False, detail=False,
         # A deferred slot can reclaim up to 450 ms on the next cycle.
         # Keep the 100 ms acquisition allowance, and reject sustained early
         # drift even when individual gaps are within the catch-up budget.
-        early = 0.55 if extended else 0.1
-        if (len(times) < 3 or any(not interval-early <= b-a <= interval+5 for a, b in zip(times, times[1:]))
-                or (extended and any(t-times[0] < i*interval-early for i, t in enumerate(times)))):
+        # All variants use the same LAST update in native/discovery.c.
+        # Bound cumulative catch-up from every report, including late ones.
+        if len(times) < 3:
             raise ValueError('missing or mistimed autonomous state')
+        deadline = times[0]
+        for previous, current in zip(times, times[1:]):
+            deadline += interval
+            if current < deadline - 0.55 or current - previous > interval + 5:
+                raise ValueError('missing or mistimed autonomous state')
+            deadline = max(deadline, current)
     return first, dict(retained_configs=len(configs), expiry_seconds=90,
                        states_s={str(k): v for k, v in frames.items()}, polling=False)

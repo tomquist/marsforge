@@ -49,7 +49,12 @@ def supported_options(entry, target):
         return frozenset()
     if target is None:
         return catalog.PORTABLE
-    return SHARED | LOCAL_OPTIONS if target.native_mqtt else SHARED
+    if not target.native_mqtt:
+        return SHARED
+    if target.binding.telemetry_only:
+        return SHARED | {'local_json', 'heatsink_adc', 'balance_status', 'private_clock',
+                         'mqtt_discovery', 'mqtt_publish_interval_s'}
+    return SHARED | LOCAL_OPTIONS
 
 
 def inspect(image):
@@ -78,6 +83,8 @@ def detailed(image, target, options):
         raise ValueError(f'unsupported options for {target.name}: {sorted(unknown)}')
     mapping = target.communications
     local = options.get('local_json', False)
+    if not local and options.keys() - SHARED and target.binding.telemetry_only:
+        raise ValueError('this profile requires the complete local telemetry recipe')
     if 'local_json' in options:
         if local is not True or not all(options.get(k) for k in (
                 'mqtt_host', 'mqtt_topic_root', 'http_domain', 'private_clock', 'balance_status', 'heatsink_adc')):
@@ -85,7 +92,7 @@ def detailed(image, target, options):
     changes = list(profile.network(image, options, mapping))
     changes.extend(features.edits({k: options[k] for k in features.KEYS if k in options}, mapping))
     if reliability.KEYS & options.keys():
-        changes.extend(reliability.edits(options))
+        changes.extend(reliability.edits(options, target=target))
     if 'fix_duplicate_h2' in options:
         if options['fix_duplicate_h2'] is not True:
             raise ValueError('fix_duplicate_h2 must be true')
@@ -93,26 +100,26 @@ def detailed(image, target, options):
                         b'h1=%d,h2=%d,h2=%d', b'h1=%d,h2=%d,h3=%d'))
     if local:
         from .local_json import clock_start
-        changes.extend(clock_start())
+        changes.extend(clock_start(target.binding.telemetry))
     if composition.KEYS & options.keys():
         changes.extend(composition.edits(image, options))
     if discovery.KEYS & options.keys():
         if any(options.get(k) is not True for k in ('balance_status', 'heatsink_adc')):
-            raise ValueError('discovery requires V232 with balance and heatsink telemetry')
-        changes.extend(discovery.edits(image, options))
+            raise ValueError('discovery requires balance and heatsink telemetry')
+        changes.extend(discovery.edits(image, options, target=target))
         return changes
     if 'heatsink_adc' in options:
         if options['heatsink_adc'] is not True:
-            raise ValueError('heatsink_adc requires true and V232')
-        changes.extend(sensors.edits(image, local))
+            raise ValueError('heatsink_adc requires true')
+        changes.extend(sensors.edits(image, local, layout=target.binding.telemetry))
     if 'balance_status' in options:
         from .balance import edits
         if options['balance_status'] is not True:
-            raise ValueError('balance_status requires true and V232')
-        changes.extend(edits(image, local))
+            raise ValueError('balance_status requires true')
+        changes.extend(edits(image, local, layout=target.binding.telemetry))
     if local:
         from .local_json import edits
-        changes.extend(edits(image))
+        changes.extend(edits(image, target.binding.telemetry))
     return changes
 
 

@@ -10,7 +10,7 @@ from .monitor import decode
 from .discovery import observation_seconds
 
 
-def boot(image, options, strict=False, seconds=None):
+def boot(image, options, strict=False, seconds=None, firmware='V232.2'):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
 
@@ -150,7 +150,7 @@ def boot(image, options, strict=False, seconds=None):
         if any(raw.get(key) != heatsink_adc(25) for key in ('ntc1', 'ntc2')):
             raise ValueError("unexpected heatsink ADC counts")
     if local:
-        if runtime.get("firmware") != "V232.2" or runtime.get("fktc") not in ("ON", "OFF"):
+        if runtime.get("firmware") != firmware or runtime.get("fktc") not in ("ON", "OFF"):
             raise ValueError("runtime layout mismatch")
     return dict(sha256=digest(image), at=sorted(seen), topic_root=root, soc=runtime["pe"],
                 pv_w=runtime["pv"], pack_v=voltage, replies=list(reports), **extra), [
@@ -175,12 +175,15 @@ def compare(stock, candidate, options):
     if digest(stock) not in TARGETS:
         return portable.compare(stock, candidate, catalog.identify(stock), options)
     with ProcessPoolExecutor(max_workers=2) as pool:
-        strict = 'reclaim_flash' in options
+        target = TARGETS[digest(stock)]
+        firmware = target.binding.telemetry.firmware if target.native_mqtt else None
+        strict = 'reclaim_flash' in options or (options.get('local_json', False) and
+                                                 target.binding.telemetry_only)
         seconds = None
         if strict and options.get('mqtt_discovery'):
             seconds = observation_seconds(options)
         (before, _), (after, replies) = pool.map(boot, (stock, candidate), ({}, options),
-                                                 (strict, strict), (seconds, seconds))
+                                                 (strict, strict), (seconds, seconds), (firmware, firmware))
     if abs(before["soc"] - after["soc"]) > 1 or abs(before["pv_w"] - after["pv_w"]) > 25:
         raise ValueError("unexpected charge or PV deviation from stock")
     result = {"stock": before, "candidate": after}
