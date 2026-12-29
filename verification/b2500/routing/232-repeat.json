@@ -1,0 +1,454 @@
+{
+  "failures": [],
+  "firmware": "V232.2",
+  "revision": "3d018331450172459a3811da10e9a695edf0781b",
+  "strict": true,
+  "seed": 42,
+  "soc": 35,
+  "commands": {
+    "35": "cd=91,p=0100000",
+    "36": "cd=91,p=0100000",
+    "42": "cd=91,p=0010000",
+    "50": "cd=91,p=0110000",
+    "55": "cd=91,p=0000000"
+  },
+  "run_seconds": 65,
+  "startup_peak_switch_delta_us": 100,
+  "startup_peak_ac_delta_w": 2.0,
+  "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+  "candidate": "fb5c031250fa06940fdfd24cc17681336be9d8f4ff4291ebd5471c59d02ed5a7",
+  "bytes": 196608,
+  "stock_notes": [
+    [
+      "clock",
+      "ADC3: read with its clock off (first CTRL3)",
+      134250128,
+      1
+    ],
+    [
+      "clock",
+      "ADC3: written with its clock off (first CTRL3)",
+      134250134,
+      1
+    ],
+    [
+      "clock",
+      "ADC4: read with its clock off (first CTRL3)",
+      134250128,
+      1
+    ],
+    [
+      "clock",
+      "ADC4: written with its clock off (first CTRL3)",
+      134250134,
+      1
+    ],
+    [
+      "clock",
+      "DAC: read with its clock off (first SOTTR)",
+      134275266,
+      1
+    ],
+    [
+      "clock",
+      "DAC: written with its clock off (first DR12CH1)",
+      134275218,
+      2
+    ]
+  ],
+  "candidate_notes": [
+    [
+      "clock",
+      "ADC3: read with its clock off (first CTRL3)",
+      134250128,
+      1
+    ],
+    [
+      "clock",
+      "ADC3: written with its clock off (first CTRL3)",
+      134250134,
+      1
+    ],
+    [
+      "clock",
+      "ADC4: read with its clock off (first CTRL3)",
+      134250128,
+      1
+    ],
+    [
+      "clock",
+      "ADC4: written with its clock off (first CTRL3)",
+      134250134,
+      1
+    ],
+    [
+      "clock",
+      "DAC: read with its clock off (first SOTTR)",
+      134275266,
+      1
+    ],
+    [
+      "clock",
+      "DAC: written with its clock off (first DR12CH1)",
+      134275218,
+      2
+    ]
+  ],
+  "stock_edges": [
+    [
+      12.502833,
+      15,
+      1
+    ],
+    [
+      12.502833,
+      14,
+      1
+    ],
+    [
+      14.542932,
+      6,
+      1
+    ],
+    [
+      14.542969,
+      7,
+      1
+    ]
+  ],
+  "candidate_edges": [
+    [
+      12.502867,
+      15,
+      1
+    ],
+    [
+      12.502867,
+      14,
+      1
+    ],
+    [
+      14.543032,
+      6,
+      1
+    ],
+    [
+      14.543032,
+      7,
+      1
+    ],
+    [
+      36.04305,
+      6,
+      0
+    ],
+    [
+      36.04305,
+      7,
+      0
+    ],
+    [
+      42.017752,
+      15,
+      0
+    ],
+    [
+      42.017752,
+      14,
+      0
+    ],
+    [
+      45.123567,
+      6,
+      1
+    ],
+    [
+      45.123567,
+      7,
+      1
+    ],
+    [
+      50.052912,
+      6,
+      0
+    ],
+    [
+      50.052912,
+      7,
+      0
+    ],
+    [
+      56.016716,
+      15,
+      1
+    ],
+    [
+      56.016752,
+      14,
+      1
+    ],
+    [
+      58.06573,
+      6,
+      1
+    ],
+    [
+      58.06573,
+      7,
+      1
+    ]
+  ],
+  "stock_samples": [
+    {
+      "t": 35,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "pv": 578.0,
+      "output": 799.9,
+      "ac": 763.9,
+      "amps": -5.83,
+      "trips": []
+    },
+    {
+      "t": 36,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "pv": 583.2,
+      "output": 788.6,
+      "ac": 753.1,
+      "amps": -5.47,
+      "trips": []
+    },
+    {
+      "t": 41,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "pv": 596.2,
+      "output": 655.1,
+      "ac": 625.6,
+      "amps": -2.2,
+      "trips": []
+    },
+    {
+      "t": 49,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "pv": 599.0,
+      "output": 799.4,
+      "ac": 763.4,
+      "amps": -5.38,
+      "trips": []
+    },
+    {
+      "t": 54,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "pv": 599.6,
+      "output": 799.4,
+      "ac": 763.4,
+      "amps": -5.36,
+      "trips": []
+    },
+    {
+      "t": 65,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "pv": 599.6,
+      "output": 799.4,
+      "ac": 763.4,
+      "amps": -5.37,
+      "trips": []
+    }
+  ],
+  "candidate_samples": [
+    {
+      "t": 35,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "pv": 578.0,
+      "output": 799.4,
+      "ac": 763.4,
+      "amps": -5.82,
+      "trips": [],
+      "policy": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 36,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "pv": 583.2,
+      "output": 787.6,
+      "ac": 752.1,
+      "amps": -5.44,
+      "trips": [],
+      "policy": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 41,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        14,
+        15
+      ],
+      "pv": 0.0,
+      "output": 654.4,
+      "ac": 624.9,
+      "amps": -14.8,
+      "trips": [],
+      "policy": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 49,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7
+      ],
+      "pv": 380.2,
+      "output": 0.0,
+      "ac": 0.0,
+      "amps": 7.91,
+      "trips": [],
+      "policy": [
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 54,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [],
+      "pv": 0.0,
+      "output": 0.0,
+      "ac": 0.0,
+      "amps": -0.09,
+      "trips": [],
+      "policy": [
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 65,
+      "state": 4,
+      "surplus": false,
+      "soc": 35,
+      "pins": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "pv": 533.2,
+      "output": 0.0,
+      "ac": 0.0,
+      "amps": 11.12,
+      "trips": [],
+      "policy": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

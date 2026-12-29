@@ -126,6 +126,24 @@ class Power(unittest.TestCase):
             call('dispatch')
             self.assertEqual(call('retain',soc-83),0)
             m.write(cfg+guard,b'\0')
+        # Exercise vetoes at the actual driver entry, independent of the
+        # normal scheduler. The other route must be off before enabling.
+        m.bus.get('RCC').write32(0x18, 8)
+        gb = m.bus.get('GPIOB')
+        gb.write32(0, 0x33333333)
+        gb.write32(4, 0x33333333)
+        for mask, blocked in ((0, set()), (1, {'pv'}), (2, {'output'}), (4, {'direct'})):
+            m.write(state, bytes([mask]))
+            for driver, pins in (('pv', (6, 7)), ('output', (15, 14)), ('direct', (13, 12))):
+                for leg, pin in enumerate(pins):
+                    for overlap in (False, True):
+                        other = (0xc0c0 if driver == 'direct' else 0x3000) if overlap else 0
+                        gb.write32(12, other)
+                        call(driver, leg, 1)
+                        expected = 0 if overlap or driver in blocked else 1 << pin
+                        self.assertEqual(gb.regs[12], other | expected)
+                        call(driver, leg, 0)
+                        self.assertEqual(gb.regs[12], other)
         call('initialize',buf,112)
         self.assertEqual(bytes(m.read(state,7)),routing.settings(options)[:7])
         self.assertFalse(m.violations())
@@ -146,20 +164,24 @@ class Power(unittest.TestCase):
                 net = Network(mqtt='offline', http='offline', sockets='offline')
                 device = B2500(image, control_kwargs=dict(strict=True, strict_seed=42, network=net))
                 try:
+                    end = 0x0801ef6e if basic else 0x0801f244
+                    m = device.control.machine
+                    m.add_code_hook(end, lambda cpu: cpu.stop('dispatch'))
                     for full in (False, True):
                         with self.subTest(basic=basic, mode=mode, full=full):
-                            self.sequence(device.control.machine, basic, mode, full)
+                            self.sequence(m, basic, mode, full)
+                    if mode in ('stock', 'direct'):
+                        for voltage in (9000, 61000):
+                            self.sequence(m, basic, mode, mode == 'stock', voltage=voltage)
                 finally:
                     device.close()
 
-    def sequence(self, m, basic, mode, full):
+    def sequence(self, m, basic, mode, full, voltage=35000):
         # Feed the control block its inputs directly. No assumptions about
         # physical wiring or AC power follow from these GPIO observations.
         delta = 12 if basic else 0
         cfg, pack, pv = 0x20008aa3-delta, 0x2000abef-delta, 0x2000d43b-delta
         entry = 0x0801e264 if basic else 0x0801e530
-        end = 0x0801ef6e if basic else 0x0801f244
-        m.add_code_hook(end, lambda cpu: cpu.stop('dispatch'))
         m.bus.get('RCC').write32(0x18, 8)
         gb = m.bus.get('GPIOB')
         gb.write32(4, 0x33333333)
@@ -171,13 +193,18 @@ class Power(unittest.TestCase):
         m.write(pack+1, bytes([8 if full else 0]))
         m.write(pack+83, bytes([100 if full else 35]))
         for offset in (50,122):
-            m.write(pv+offset,(35000).to_bytes(4,'little'))
+            m.write(pv+offset,voltage.to_bytes(4,'little'))
         trace = []
-        for tick in (1, 10000, 10001, 10002, 40001, 40002):
+        ticks = (1, 10000, 10001, 10002, 40001, 40002) if voltage == 35000 else (1, 10001, 10002, 13003)
+        for tick in ticks:
             m.write(0x20007872, tick.to_bytes(2, 'little'))
             m.set_reg('pc', entry | 1)
             self.assertEqual(m.run(cycles=30000), 'dispatch')
             trace.append((m.read(cfg+12,1)[0], gb.regs[12]))
+        if voltage != 35000:
+            self.assertEqual(trace[-1], (3, 0))
+            self.assertFalse(m.violations())
+            return
         eligible = mode == 'direct' or (full and mode != 'off')
         self.assertEqual(trace, [(4,0xc0c0)]*2 + [(1,0)]*3 + [(2,0x3000)]
                          if eligible else [(4,0xc0c0)]*6)

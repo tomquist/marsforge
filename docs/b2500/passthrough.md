@@ -4,6 +4,8 @@
 
 ## Independent routing tests
 
+[Strict comparisons and reproduction instructions](../../verification/b2500/routing/README.md)
+
 The experimental power controls change the controller's decision to
 start the direct route. They do not change the stored charge estimate,
 cell thresholds or the two persistent preferences described below.
