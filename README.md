@@ -1,49 +1,42 @@
 # Marsforge
 
-Build and verify MCU firmware patches for Marstek and Hame energy storage systems. Marsforge matches a stock image by SHA-256, applies a device-specific recipe and checks the result against a reproducible build.
+Marsforge lets you change how a B2500 home battery behaves and try the
+result on a simulated battery. It builds a modified copy of your original
+controller firmware. You can see individual cell voltages in Home Assistant,
+try different power settings or open a dashboard in a browser.
 
-**B2500 is the first supported family.** The toolkit targets the controller MCU. [Marsmod](https://github.com/tomquist/marsmod) covers the Wi-Fi module and [Marsemu](https://github.com/tomquist/marsemu) provides hardware simulation.
+**Can I install this on my battery?** Hardware installation and recovery
+are unverified. Use the simulator only. A simulated power failure during
+a V119 update left the controller stuck in its startup program for the
+entire 30-second test. A working rollback on your computer cannot guarantee
+recovery on a real battery.
 
-**Experimental.** Installation and rollback commands operate on local files or the emulator. Hardware deployment remains unverified. In particular, simulated interruptions during V119 update metadata writes left the controller in the loader for the full 30-second observation window.
+## Where should I start?
 
-## Native web dashboard
+| What you want | Start here |
+| --- | --- |
+| Standard readings without modifying firmware | [hm2mqtt](https://github.com/tomquist/hm2mqtt) |
+| Understand what each patch changes and how to undo a trial | **[Choose a patch and try it locally](docs/b2500/start.md)** |
+| See 29 sensors in Home Assistant | [Discovery](docs/b2500/discovery.md) |
+| Change charging, passthrough or discharge settings | [Five controls explained](docs/b2500/start.md#what-the-five-switches-and-settings-actually-do) |
+| Follow household demand while buying a little power from the grid | [Adaptive power](docs/b2500/regulation.md) |
+| View readings in a browser | [Read-only dashboard](docs/b2500/web.md) |
+| Combine the dashboard, controls, Home Assistant and Bluetooth radio updates | [Combined simulator build](docs/b2500/integrated.md) |
+| Modify the Wi-Fi module itself | [Marsmod](https://github.com/tomquist/marsmod) |
 
-[Build a read-only dashboard](docs/b2500/web.md) for B2500 V230.7 or V232.2.
-The MCU serves the page and live measurements through an unmodified FC41D.
-This experimental standalone build needs a trusted LAN and replaces periodic
-vendor HTTP reporting.
+The advanced features need **HMA-1 V230.7 or V232.2**. Other supported
+versions offer basic timing changes. Use Python 3.11 or newer from the
+project directory with your own original controller file.
 
-The [combined Marsemu profile](docs/b2500/integrated.md) adds writable
-dashboard settings, Home Assistant discovery, adaptive power and the BLE
-relay to one image. Both versions fit the stock 192 KiB distribution. The
-application keeps its own routines and data. A compatible stock loader
-still handles startup and updates. Hardware use remains unverified.
+```sh
+python -m marsforge b2500 guide "/path/to/original.bin"
+```
 
-## FC41D Bluetooth updates
-
-[Stream an OTA image over BLE](docs/fc41d/README.md) through B2500 V230.7 or V232.2. The on-demand profile restores normal BLE automatically after a transfer or timeout. It disables periodic vendor HTTP reporting. Dedicated maintenance builds and an isolated UART bench relay are also available.
-
-## Native MQTT and Home Assistant
-
-HMA-1 V230.7 and V232.2 can publish measurements and announce 29 Home Assistant
-sensors directly from the MCU. Both support five writable settings and
-adaptive power with a build-time grid import target. See the [V230.7 radio
-tests](docs/b2500/discovery.md#v2307-verification) and use the
-[profile guide](docs/b2500/native-profiles.md) to choose a recipe.
-
-| Goal | Recipe | Guide |
-| --- | --- | --- |
-| Request JSON reports | `local.json` | [Local MQTT](docs/b2500/local-mqtt.md) |
-| Publish measurements | `discovery.json` | [LAN setup and discovery](docs/b2500/discovery.md) |
-| Configure passthrough and charge priority | `controls.json` | [Control semantics](docs/b2500/controls.md) |
-| Set a grid import target at build time | `adaptive.json` | [Adaptive power](docs/b2500/regulation.md) |
-| Reduce initial scheduled output | `quiet-start.json` | [Startup behavior](docs/b2500/cell-diagnostics.md) |
-| Monitor individual cells and thermal flags | `cell-diagnostics.json` | [Balancing history](docs/b2500/balance-history.md) |
-| Adjust import target and deadband over MQTT | `live-control.json` | [Live grid controls](docs/b2500/live-control.md) |
-
-These profiles require a local clock responder and a compatible MQTT connection.
-The grid target cannot prevent export. Review [CT002 startup behavior](docs/b2500/adaptive.md)
-and [protection timing](docs/b2500/protection.md) before simulating a device.
+This checks your file and lists compatible recipes in plain language.
+It writes nothing and contacts no device. To explore settings in a browser,
+run `python -m b2500.workshop "/path/to/original.bin"` and open the
+local address it prints. The workshop builds a private ZIP on your computer.
+The dashboard runs inside the simulated battery.
 
 ## Try it without firmware
 
@@ -83,7 +76,6 @@ The [portable qualification campaign](docs/b2500/qualification.md) compared earl
 - [Balancing telemetry](docs/b2500/balance.md), [passthrough](docs/b2500/passthrough.md) and [local diagnostics](docs/b2500/monitor.md)
 - [Differential tests](docs/b2500/differential.md) and [fault injection](docs/b2500/trace.md)
 
-For standard reports, use [hm2mqtt](https://github.com/tomquist/hm2mqtt). The optional [V232 local MQTT experiment](docs/b2500/local-mqtt.md) lets the MCU emit JSON directly for Home Assistant.
 
 ## Development
 

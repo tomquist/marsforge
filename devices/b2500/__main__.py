@@ -8,7 +8,8 @@ from .build import activate, build, check, digest, inspect, read_json, save
 def main(argv=None, *, prog=None):
     parser = argparse.ArgumentParser(prog=prog, description='B2500 firmware workshop')
     commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('inspect').add_argument('stock', type=Path)
+    commands.add_parser('guide', help='show compatible patches in plain language').add_argument('stock', type=Path)
+    commands.add_parser('inspect', help='show exact file details and supported options as JSON').add_argument('stock', type=Path)
     commands.add_parser('web-key', help='create a private dashboard token').add_argument('path', type=Path)
     web = commands.add_parser('web', help='build a standalone read-only HTTP dashboard')
     web.add_argument('stock', type=Path)
@@ -31,14 +32,22 @@ def main(argv=None, *, prog=None):
     combined.add_argument('--starting-radio', required=True)
     combined.add_argument('--activation-file', required=True, type=Path)
     combined.add_argument('--key', required=True, type=Path)
+    descriptions = {
+        'plan': 'preview changes without writing files',
+        'build': 'save the original and modified files in a new directory',
+        'trial': 'build, compare in Marsemu and select the modified file locally',
+        'check': 'rebuild and verify a saved bundle',
+        'install-emu': 'copy the patched image to active.bin locally',
+        'rollback-emu': 'restore the original active.bin locally',
+    }
     for name in ('plan', 'build', 'trial'):
-        cmd = commands.add_parser(name)
+        cmd = commands.add_parser(name, help=descriptions[name])
         cmd.add_argument('stock', type=Path)
         cmd.add_argument('recipe', type=Path)
         if name != 'plan':
             cmd.add_argument('directory', type=Path)
     for name in ('check', 'install-emu', 'rollback-emu'):
-        commands.add_parser(name).add_argument('directory', type=Path)
+        commands.add_parser(name, help=descriptions[name]).add_argument('directory', type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == 'loader-check':
@@ -72,6 +81,9 @@ def main(argv=None, *, prog=None):
             with os.fdopen(os.open(args.image, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as f:
                 f.write(image)
             print(json.dumps(manifest, indent=2))
+        elif args.command == 'guide':
+            from .guide import guide
+            print(guide(args.stock))
         elif args.command == 'inspect':
             print(json.dumps(inspect(args.stock.read_bytes()), indent=2))
         elif args.command in ('plan', 'build', 'trial'):

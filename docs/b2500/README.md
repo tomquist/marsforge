@@ -1,6 +1,6 @@
 # B2500 MCU firmware workshop
 
-Use [native discovery](discovery.md) on HMA-1 V230.7 and V232.2. See [native profiles](native-profiles.md) and [live grid controls](live-control.md) for HMA-1 V232.2.
+**New here? [Choose a patch and try it locally](start.md)** explains the trade-offs, installation commands and rollback. This page is the technical reference.
 
 Build a custom B2500 MCU image locally, compare it with stock in
 [Marsemu](https://github.com/tomquist/marsemu), then inspect the resulting
