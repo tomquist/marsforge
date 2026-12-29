@@ -93,6 +93,6 @@ def edits(image, options, target=LOCAL):
         for site in (0x1DE96, 0x1E02E):
             yield site, balance._call(site, 0x25EA8) + b'\0\x20', balance._call(site, RETRY_BASE) + b'\0\xbf'
     if options.get('live_grid'):
-        yield from reclaim.retire_post(image, discovery.sections(live=True))
+        yield from reclaim.retire_post(image, discovery.sections(live=True), chain=options.get('power_controls'))
     yield from regulation.edits(image, options)
     yield from reclaim.edits(image, options, payload, cloud)

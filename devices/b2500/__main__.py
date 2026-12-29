@@ -9,6 +9,12 @@ def main(argv=None, *, prog=None):
     parser = argparse.ArgumentParser(prog=prog, description='B2500 firmware workshop')
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('guide', help='show compatible patches in plain language').add_argument('stock', type=Path)
+    power = commands.add_parser('power-command', help='print one complete MQTT power setting without sending it')
+    power.add_argument('--passthrough', choices=('auto','off','direct'), default='auto')
+    power.add_argument('--pause-charge', action='store_true')
+    power.add_argument('--pause-discharge', action='store_true')
+    power.add_argument('--reserve', type=int, default=0)
+    power.add_argument('--ceiling', type=int, default=100)
     compose = commands.add_parser('compose', help='combine features and show required changes')
     compose.add_argument('stock', type=Path)
     compose.add_argument('features', nargs='+', help='feature names from guide')
@@ -55,6 +61,10 @@ def main(argv=None, *, prog=None):
         commands.add_parser(name, help=descriptions[name]).add_argument('directory', type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == 'power-command':
+            from .routing import command
+            print(command(args.passthrough, args.pause_charge, args.pause_discharge, args.reserve, args.ceiling))
+            return 0
         if args.command == 'loader-check':
             from .loader_check import check as check_loader
             result = check_loader(args.stock.read_bytes(), address=args.ble,

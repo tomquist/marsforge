@@ -5,7 +5,7 @@ from core import bundles
 from core.bundles import digest, read_json, save, unique
 from patches import apply_edits
 from .profile.targets import TARGETS
-from . import discovery, features, profile, sensors, reliability, catalog, composition
+from . import discovery, features, profile, sensors, reliability, catalog, composition, routing
 
 
 def checksum(image, app=profile.APP):
@@ -39,7 +39,7 @@ def build(image, options):
     return result, manifest
 
 
-SHARED = features.KEYS | {'fix_duplicate_h2', 'mqtt_host', 'mqtt_port', 'http_domain'}
+SHARED = routing.KEYS | features.KEYS | {'fix_duplicate_h2', 'mqtt_host', 'mqtt_port', 'http_domain'}
 LOCAL_OPTIONS = (composition.KEYS | discovery.KEYS | reliability.KEYS |
                  {'local_json', 'heatsink_adc', 'balance_status'})
 
@@ -92,6 +92,8 @@ def detailed(image, target, options):
                 'mqtt_host', 'mqtt_topic_root', 'http_domain', 'private_clock', 'balance_status', 'heatsink_adc')):
             raise ValueError('local_json requires local MQTT, clock, balance and heatsink telemetry')
     changes = list(profile.network(image, options, mapping))
+    if routing.KEYS & options.keys():
+        changes.extend(routing.edits(image, options, target))
     changes.extend(features.edits({k: options[k] for k in features.KEYS if k in options}, mapping))
     if reliability.KEYS & options.keys():
         changes.extend(reliability.edits(options, target=target))

@@ -63,7 +63,7 @@ def layout(target):
 POST = {'policy': (0x1454C, 0x146B4), 'policy_ui': (0x14C48, 0x14EB0)}
 
 
-def retire_post(image, code):
+def retire_post(image, code, *, chain=False):
     # Leave the clock state at 2 when connected. State 1 would restart time sync.
     # Retain the disconnected branch and timer clear at 13df8.
     yield 0x13DEA, bytes.fromhex('10b100f0aefb'), bytes.fromhex('10b100bf00bf')
@@ -71,7 +71,8 @@ def retire_post(image, code):
         if len(code[name]) > end - start:
             raise ValueError('oversized live control section')
         yield start, image[start:end], code[name].ljust(end - start, b'\xff')
-    yield 0x18ECE, _call(0x18ECE, 0x7B8E), _call(0x18ECE, 0x14590)
+    if not chain:
+        yield 0x18ECE, _call(0x18ECE, 0x7B8E), _call(0x18ECE, 0x14590)
 
 
 def pack(image, target=LOCAL):

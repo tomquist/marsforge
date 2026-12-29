@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 from .build import check, digest
 from .profile import SIZE
+from .routing import dispatch_site
 from .profile.targets import PAGE_EXPORT, TARGETS
 
 BASE = 0x08000000
@@ -36,6 +37,9 @@ def prepare(directory, backup):
     if digest(stock) not in PAGE_EXPORT:
         raise ValueError('external page export limited to HMA-1 V230 and V232')
     binding = TARGETS[digest(stock)].binding
+    route = dispatch_site(TARGETS[digest(stock)])
+    if patched[route:route+4] != stock[route:route+4]:
+        raise ValueError('power routing is restricted to emulation')
     hook = binding.telemetry.cell_hook if binding else None
     if hook is not None and patched[hook:hook+4] != stock[hook:hook+4]:
         raise ValueError('experimental balance_status is restricted to emulation')

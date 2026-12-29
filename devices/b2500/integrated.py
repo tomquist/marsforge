@@ -82,6 +82,8 @@ def build(stock, image, *, radio, activation, token, options):
     if (not isinstance(options, dict) or not all(options.get(k) is True for k in required)
             or not options.get('grid_import_w')):
         raise ValueError('requires adaptive discovery and writable controls')
+    if options.keys() & firmware.routing.KEYS:
+        raise ValueError('the combined web and relay build uses the same model table as power routing')
     base, manifest = firmware.build(stock, options)
     parser = COMMAND[key]
     if base[parser:parser+8] != bytes.fromhex('70b590b005460c46'):

@@ -100,6 +100,85 @@ The B2500 has two ways to decide how much power to supply. A timed
 schedule requests a set output. Adaptive mode uses a meter to follow
 household demand. The following settings affect different modes.
 
+### Solar passthrough
+
+**Control direct solar passthrough** (`passthrough`) lets you ask the
+controller to send sunlight straight to the inverter before the battery
+is full. Use a timed schedule for this feature. The meter-controlled mode
+has its own power decisions.
+
+| Choice | Behavior |
+| --- | --- |
+| `direct` | Request the same switch sequence normally used after charging ends, even at partial charge. |
+| `off` | Block the direct path. The inverter can still receive power from the normal outputs. |
+| `auto` | Leave the decision to the original firmware. |
+
+In the simulator, leave **Full battery passthrough** off (`fktc=0`) to
+select the direct path and enable **Surplus feed-in** (`tc_dis=0`) to
+permit export. The new setting leaves both of these saved preferences
+alone. A direct request stays pending while either preference blocks it.
+
+Allow about 40 seconds. The controller checks the request for 10 seconds,
+switches off both sets of converters and waits 30 seconds before closing
+the direct switches. **Power output can stop during the change.** The
+direct path could export power beyond the scheduled output. Zero watts
+on the converter display cannot establish zero export.
+[What the simulator measures](passthrough.md#independent-routing-tests)
+
+### Charging and battery output
+
+Each option works on its own. The percentages refer to the main battery.
+For a 20–80% range, choose **Keep a battery reserve** and **Limit solar
+charging**. There must be at least two percentage points between them.
+
+| Builder option | Effect |
+| --- | --- |
+| **Keep a battery reserve** (`reserve`) | At 20% or less, stop supplying the inverter from the battery. Allow it again at 22%. |
+| **Limit solar charging** (`ceiling`) | At 80% or higher, stop both solar converters. Allow charging again at 78%. |
+| **Pause solar charging** (`pause-charge`) | Keep both solar converters off regardless of charge level. The battery can still power the inverter. |
+| **Pause battery output** (`pause-discharge`) | Keep both battery outputs off. The battery can still charge from solar. |
+
+The two-point gap prevents repeated switching near a limit. Setting the
+reserve to 0% or the ceiling to 100% removes that extra limit. Pauses take
+priority over the percentages. With both pauses, standby still draws
+power. Neither pause blocks direct solar passthrough. To stop that path
+too, select `off`. These settings leave the battery protections in place.
+They cannot isolate the battery electrically.
+
+### Changing the settings over MQTT
+
+The builder choices above are the startup settings. Add **Change power
+settings over MQTT** (`power-controls`) to change them until restart.
+This requires a private broker. The new settings use one command on the
+existing battery topic and have no Home Assistant discovery entities.
+The separate combined web dashboard and Bluetooth relay image uses the
+same flash space and cannot include these changes.
+
+For example, build a simulated battery that normally uses a 20–80% range.
+
+```sh
+python -m marsforge b2500 compose "$stock" reserve ceiling power-controls --set mqtt_host=mqtt.home.arpa --output limited
+```
+
+Generate a complete replacement for the current settings. This example
+keeps the limits, requests direct solar and pauses battery output.
+
+```sh
+python -m marsforge b2500 power-command --reserve 20 --ceiling 80 --passthrough direct --pause-discharge
+```
+
+The command prints `cd=91,p=2012080`. It sends nothing. For a simulation,
+pass the printed string to `device.control.mqtt_inject(topic, payload)`
+using the battery's actual `/App/…/ctrl` subscription. Use a trusted,
+access-controlled broker and never retain power commands. Anyone with
+publish access can replace the whole setting. Omitted switches default
+to automatic routing, no pauses and no extra limits. A bare
+`power-command` therefore prints `cd=91,p=0000000`. Restarting restores
+the build settings. There is no separate acknowledgement or timeout.
+A command can be lost. In simulation check the switch states and repeat
+the same complete setting if needed. Never rely on an MQTT pause for
+electrical safety.
+
 ### Timed operation
 
 **Lower the factory output setting** (`schedule`, V232.2) changes the

@@ -17,6 +17,9 @@ class Feature:
 
 # A numeric or string default is an editable field. True denotes a fixed edit.
 FIELDS = {
+    'soc_min': 'Stop battery output at or below (%)',
+    'soc_max': 'Stop solar charging at or above (%)',
+    'passthrough': 'Solar routing (auto, off or direct)',
     'mqtt_host': 'MQTT server address',
     'mqtt_port': 'Server port (1–65535)',
     'mqtt_topic_root': 'Message prefix (up to 11 characters)',
@@ -65,6 +68,24 @@ def catalogue(stock):
                 'Report the highest and lowest cell voltages, temperature warnings and how many cells may be balancing.',
                 dict(balance_detail=True), ('forecast',))
         groups['Power output'] = power = {
+            'passthrough': Feature('Control direct solar passthrough',
+                'Choose direct to send solar power straight to the inverter before the battery fills. Requires surplus feed-in and can export power. Choose off to block this path or auto for normal routing.',
+                dict(passthrough='off')),
+            'pause-charge': Feature('Pause solar charging',
+                'Turn off both solar converters. Battery output and direct solar passthrough remain available.',
+                dict(inhibit_charge=True)),
+            'pause-discharge': Feature('Pause battery output',
+                'Turn off both battery outputs. Solar charging and direct passthrough remain available. Standby still uses power.',
+                dict(inhibit_discharge=True)),
+            'reserve': Feature('Keep a battery reserve',
+                'Stop battery output at the selected charge level. Resume two percentage points above it.',
+                dict(soc_min=20)),
+            'ceiling': Feature('Limit solar charging',
+                'Stop both solar converters at the selected charge level. Resume two percentage points below it.',
+                dict(soc_max=80)),
+            'power-controls': Feature('Change power settings over MQTT',
+                'Set routing, pauses and charge limits together until restart. Anyone allowed to publish commands can change them. This can export power.',
+                dict(power_controls=True), ('broker',)),
             'grid': Feature('Leave some household demand to the grid',
                 'With a meter and adaptive mode on, a 30 W target means aiming for 420 W of output when the house uses 450 W. This cannot prevent export.',
                 dict(reclaim_flash=True, grid_import_w=30, grid_deadband_w=0, grid_ramp_w=0),

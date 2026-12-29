@@ -1,4 +1,39 @@
-# Full-battery routing and surplus feed-in
+# Solar routing and surplus feed-in
+
+[Choose routing, pauses and charge limits](features.md#solar-passthrough)
+
+## Independent routing tests
+
+The experimental power controls change the controller's decision to
+start the direct route. They do not change the stored charge estimate,
+cell thresholds or the two persistent preferences described below.
+
+For both HMA-1 builds, the strict Marsemu tests replay the original timer
+routine with two simulated 35 V panel readings. With the full-charge bit
+set and 100% charge, the original code drops PB6, PB7, PB14 and PB15 after
+10 seconds. PB13 and PB12 rise after another 30 seconds. At 35% with the
+full-charge bit clear, stock leaves the converters on. Marsforge in
+`direct` repeats the original full-charge sequence at 35%. In `off` it
+blocks the direct route even with the full-charge bit set. This test
+supplies the controller's input fields and timer ticks directly.
+
+The separate whole-device comparison boots each image normally and sends
+the same MQTT commands to stock and modified controllers. It records
+every switch change, checks the main battery's charge estimate, and
+injects a cell overvoltage at the end. Unmodified Marsemu has no HMA
+direct path model. **These tests verify switch commands only.** A wiring
+diagram or measurements at the panel, inverter and battery terminals are
+needed to validate the electrical path.
+
+The runtime message is `cd=91,p=RCDLLHH`. R selects automatic (0), blocked
+(1) or direct (2). C and D each pause charging or battery output when 1.
+LL and HH are two decimal digits each. 00 disables the corresponding
+extra limit. Malformed commands and invalid ranges leave the last accepted
+settings in place. The MCU applies the limits before dispatching its power
+state and filters each driver call. Releasing a pause returns control to
+the original converter startup logic.
+
+## Original routing preferences
 
 The HMA-1 exposes two persistent settings. The input flags describe
 what the controller reports at the time of a reading.

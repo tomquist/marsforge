@@ -94,7 +94,7 @@ h2{{margin:32px 0 12px;font-size:1.2rem}}article{{margin:9px 0;background:white;
 article:has(:checked){{border-color:#168372;background:#f1fffa}}p{{margin:6px 0 12px}}
 input[type=checkbox]{{width:19px;height:19px;vertical-align:middle;accent-color:#096557;margin:0 10px 0 0}}
 label,summary,button{{cursor:pointer}}label{{display:block;font-weight:600}}article p{{color:#435754}}
-input:not([type=checkbox]){{display:block;max-width:100%;margin:4px 0 10px;padding:8px;font:inherit;border:1px solid #869c96;border-radius:6px}}
+select,input:not([type=checkbox]){{display:block;max-width:100%;margin:4px 0 10px;padding:8px;font:inherit;border:1px solid #869c96;border-radius:6px}}
 footer{{position:sticky;bottom:0;background:#f4f6f2;padding:14px 0;border-top:1px solid #c6d6d1}}
 button{{padding:12px 20px;border:0;border-radius:8px;background:#075e53;color:white;font:bold 16px system-ui}}
 aside{{background:#fff1d2;padding:14px 18px;border-radius:10px;margin:12px 0}}code,pre{{overflow-wrap:anywhere;white-space:pre-wrap}}
@@ -141,9 +141,17 @@ def page(stock, form='', error=''):
                 if field in FIELDS:
                     kind = 'number' if type(value) is int else 'text'
                     current = escape(fields.get(field, str(value)))
-                    settings.append(f'<label>{FIELDS[field]}<input name={field} type={kind} value="{current}"></label>')
+                    if field == 'passthrough':
+                        labels = {'off': 'Block direct solar', 'auto': 'Use normal routing',
+                                  'direct': 'Request direct solar even before full charge'}
+                        choices = ''.join(f'<option value="{k}"{" selected" if current == k else ""}>{text}</option>'
+                                          for k, text in labels.items())
+                        widget = f'<select name={field}>{choices}</select>'
+                    else:
+                        widget = f'<input name={field} type={kind} value="{current}">'
+                    settings.append(f'<label>{FIELDS[field]}{widget}</label>')
             if settings:
-                opened = ' open' if any(k in fields and fields[k] != str(v) for k,v in feature.options.items()) else ''
+                opened = ' open' if key == 'passthrough' or any(k in fields and fields[k] != str(v) for k,v in feature.options.items()) else ''
                 parts.append(f'<details{opened}><summary>Settings</summary>{"".join(settings)}</details>')
             parts.append('</article>')
     parts.append('<footer><button>Review changes →</button></footer></form>')
@@ -154,6 +162,8 @@ def review(stock, form):
     name, chosen, resolved, options = selection(stock, form)
     build(stock, options)
     parts = ['<h1>Review your firmware</h1><p>These changes fit your file. This check does not test the battery in use.</p>']
+    if options.get('passthrough') == 'direct' or 'power-controls' in resolved:
+        parts.append('<aside>Direct solar can export power. Use the timer, allow surplus feed-in and select the direct path in the full-battery setting. Switching can interrupt output for 30 seconds. Only the switching sequence has been verified in simulation.</aside>')
     if 'local' in resolved:
         parts.append('<aside>You need a private MQTT server and a local time service. The vendor app may stop working. Restrict who can send commands even if you only add sensors.</aside>')
     if 'controls' in resolved:

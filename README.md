@@ -28,6 +28,14 @@ batteries have not been verified.
 
 ### Power management
 
+- **[Solar passthrough](docs/b2500/features.md#solar-passthrough).** Request
+  the direct solar path before the battery fills, block that path or let
+  the battery decide. The simulator verifies when the switches operate.
+  Actual inverter power on this path is unknown.
+- **Charge limits.** Set a reserve for the evening and a maximum charge
+  level. Pause solar charging or battery output independently. You can
+  change all of these settings over local MQTT.
+
 - **Grid import target.** Set how much household demand the grid should
   cover while the battery supplies the rest. Adjust how the controller
   responds to small fluctuations and sudden increases in demand.
@@ -35,9 +43,6 @@ batteries have not been verified.
   without rebuilding the firmware.
 - **Default output.** Reduce the initial 800 W timed schedule without
   changing existing saved schedules.
-- **Solar routing.** Choose how the battery routes solar power when full
-  and whether to allow surplus power onto the grid. These settings cannot
-  guarantee zero export.
 
 ### Cell monitoring and diagnostics
 
@@ -77,6 +82,7 @@ Marsforge offers connection settings only.
 | --- | :---: | :---: | :---: |
 | Bluetooth interval, MQTT connection checks and web server address | Yes | Yes | Yes |
 | Local data, Home Assistant sensors and controls | Yes | Yes | — |
+| Solar passthrough, pauses and charge limits | Yes | Yes | — |
 | Grid import target set in firmware | Yes | Yes | — |
 | Live grid adjustments and lower default output | — | Yes | — |
 | Cell voltages, balancing estimates and voltage alerts | Yes | Yes | — |

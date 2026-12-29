@@ -16,7 +16,7 @@ RISK = {
     'literal': {'fix_duplicate_h2', 'mqtt_keepalive_s', 'ble_advertising_units'},
     'communications': {'http_domain', 'http_timeout_s', 'private_clock', 'mqtt_topic_root'},
     'native_code': {'heatsink_adc', 'mqtt_host', 'mqtt_port'},
-    'emulator_only': composition.KEYS | {'balance_status', 'local_json', 'mqtt_controls', 'mqtt_discovery', 'mqtt_publish_interval_s'},
+    'emulator_only': build.routing.KEYS | composition.KEYS | {'balance_status', 'local_json', 'mqtt_controls', 'mqtt_discovery', 'mqtt_publish_interval_s'},
 }
 
 
