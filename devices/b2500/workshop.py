@@ -1,5 +1,6 @@
-"""Loopback-only recipe editor. Read one fixed stock image and return a ZIP."""
+"""Choose features for one original B2500 file and review a private build locally."""
 import argparse
+from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from io import BytesIO
 import json
@@ -7,11 +8,9 @@ from pathlib import Path
 from urllib.parse import parse_qsl
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from .build import build, digest, inspect, read_json, unique
-from .discovery import entity_count
-from .profile.targets import TARGETS
+from .build import build, read_json, unique
 from .catalog import identify
-from .guide import EXPLANATIONS, GROUPS
+from .guide import catalogue, resolve, FIELDS
 
 
 PRESETS = {
@@ -26,12 +25,14 @@ PRESETS = {
 
 
 def preset_options(name):
-    if name not in EXPLANATIONS:
+    folder = Path(__file__).parents[2] / 'recipes/b2500'
+    if name not in {p.stem for p in folder.glob('*.json')}:
         raise ValueError('unknown preset')
-    return read_json(Path(__file__).parents[2] / 'recipes' / 'b2500' / f'{name}.json')
+    return read_json(folder / f'{name}.json')
 
 
 def bundle(stock, form):
+    # Retain the old /build endpoint for saved forms and scripted clients.
     raw = unique(parse_qsl(form, strict_parsing=True, max_num_fields=12))
     options = {}
     if 'example' in raw:
@@ -57,6 +58,10 @@ def bundle(stock, form):
                 raise ValueError('invalid toggle')
             value = True
         options[key] = value
+    return archive(stock, options)
+
+
+def archive(stock, options):
     patched, manifest = build(stock, options)
     out = BytesIO()
     with ZipFile(out, 'w', compression=ZIP_DEFLATED) as z:
@@ -67,140 +72,114 @@ def bundle(stock, form):
     return out.getvalue()
 
 
-def preset_form(preset, label):
-    options = preset_options(preset)
-    if not options.get('mqtt_controls'):
-        period = ''
-        mode = 'Responds to requests for runtime, cell and electrical reports.'
-        if options.get('mqtt_discovery'):
-            mode = f'Announces {entity_count(options)} sensors and publishes reports automatically.'
-            period = """<label>Reporting interval (s)
-<input name=mqtt_publish_interval_s type=number min=10 max=30 value=10 required></label>"""
-        return f"""
-<details><summary>{label}</summary>
-<p>{EXPLANATIONS[preset]} <code>{preset}.json</code></p>
-<p>Emulator only. {mode} A local clock responder is required.
-Keep the archive private. It contains firmware and provisioning data.</p>
-<form action=/build method=post>
-<input name=preset type=hidden value={preset}>
-<section>
-<label>Local MQTT server<input name=mqtt_host value=mqtt.home.arpa required></label>
-<label>MQTT port<input name=mqtt_port type=number min=1 max=65535 value=8883 required></label>
-{period}
-</section>
-<button>Download {preset} ZIP ↓</button></form></details>"""
-    policy = note = ''
-    if 'balance_alert_mv' in options:
-        policy = """<label>Cell spread alert (mV)<input name=balance_alert_mv type=number min=1 max=500 value=50 required></label>
-<label>Grid import target (W)<input name=grid_import_w type=number min=0 max=100 value=30 required></label>
-<label>Import deadband (W)<input name=grid_deadband_w type=number min=0 max=15 value=0 required></label>
-<label>Positive error cap (0 or 50–800 W)<input name=grid_ramp_w type=number min=0 max=800 value=0 required></label>"""
-        note = """<p>Set all three grid values to zero to keep the original power settings. The spread alert
-does not change balancing or protection thresholds. A 30 W target asks the grid
-to supply about 30 W of the load. The deadband ignores small amounts above target.
-The cap limits each upward correction request, not the output power.</p>"""
-    controls = 7 if options.get('live_grid') else 5
-    count = entity_count(options) - controls
-    schedule = '' if 'default_schedule_w' not in options else """
-<label>Factory schedule (W)
-<input name=default_schedule_w type=number min=50 max=255 value=100 required>
-Applies when defaults load. Existing schedules can still export power.</label>"""
-    return f"""
-<details><summary>{label}</summary>
-<p>{EXPLANATIONS[preset]} <code>{preset}.json</code></p>
-<p>Emulator only. This profile includes local MQTT, {count} sensors and {controls} controls.
-A local clock responder is required. The import target cannot prevent export.
-Keep the archive private. It contains firmware and provisioning data.</p>
-<form action=/build method=post>
-<input name=preset type=hidden value={preset}>
-<section>
-{schedule}
-<label>Local MQTT server<input name=mqtt_host value=mqtt.home.arpa required></label>
-<label>MQTT port<input name=mqtt_port type=number min=1 max=65535 value=8883 required></label>
-<label>Reporting interval (s)<input name=mqtt_publish_interval_s type=number min=10 max=30 value=10 required></label>
-{policy}
-</section>
-{note}
-<button>Download {preset} ZIP ↓</button></form></details>"""
+def selection(stock, form):
+    fields = unique(parse_qsl(form, strict_parsing=True, keep_blank_values=True, max_num_fields=64))
+    selected = [k[4:] for k in fields if k.startswith('use_')]
+    for key in selected:
+        if fields.pop('use_' + key) != 'on':
+            raise ValueError('Invalid feature selection.')
+    name, groups = catalogue(stock)
+    resolved, options = resolve(groups, selected, fields)
+    return name, selected, resolved, options
 
 
-def examples(names):
-    sections = []
-    for group, recipes in GROUPS.items():
-        forms = []
-        for key, text in recipes.items():
-            if key + '.json' in names:
-                forms.append(f"""<form action=/build method=post>
-<p><strong>{key}.json</strong> · {text}</p>
-<button name=example value="{key}">Download {key} ZIP ↓</button></form>""")
-        if forms:
-            sections.append(f"<details><summary>{group}</summary>{''.join(forms)}</details>")
-    return ''.join(sections)
-
-
-def page(stock):
-    entry = inspect(stock)
-    target = TARGETS.get(digest(stock))
-    name = 'HMA-1 ' + target.binding.telemetry.firmware if target else entry['name']
-    native = target and target.native_mqtt
-    full = native and not target.binding.compact
-    extra = '' if not full else """
-<label>Clock timeout (10–59 s)<input name=http_timeout_s type=number min=10 max=59 placeholder=60></label>
-<label><input name=private_clock type=checkbox> Omit the device ID and versions from clock requests only</label>
-<label><input name=heatsink_adc type=checkbox> Show both raw heatsink readings (not °C)</label>
-<label><input name=balance_status type=checkbox> Report which cells the controller asks to balance. This cannot start balancing.</label>"""
-    presets = ''.join(preset_form(key, label) for key, label in PRESETS.items()
-                      if key + '.json' in entry['recipes'])
-    if presets:
-        presets = '''<h2>Customize a local preset</h2>
-<p>For readings alone, choose discovery. Each preset redirects traffic to a private
-MQTT server and needs a local clock service. The vendor app may stop working.
-Limit who can send commands. Even a sensor preset leaves the original command channel open.</p>
-<p>The five controls change full-battery routing, surplus feed-in, charge priority,
-adaptive mode and discharge depth. Balancing information is an estimate.
-No preset guarantees zero export.</p>''' + presets
-    advanced = """<label>MQTT host<input name=mqtt_host maxlength=63 placeholder="Stock broker"></label>
-<label>MQTT port<input name=mqtt_port type=number min=1 max=65535 placeholder=8883></label>
-<label>Shared prefix for MQTT messages<input name=mqtt_topic_root maxlength=11 placeholder="Stock topics"></label>
-<label><input name=fix_duplicate_h2 type=checkbox> Rename the second h2 to h3 so parsers can keep both values</label>""" if target else ""
-    hint = ("A custom MQTT host defaults to port 8883." if target else
-            "Portable profile. Use exactly 12 characters for a replacement HTTP domain. Emulator builds only.")
+def frame(name, content):
     return f"""<!doctype html><html lang=en><meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>B2500 workshop</title><style>
-body{{margin:6vh auto;padding:0 6%;max-width:760px;background:#102225;color:#eff8f5;font:16px/1.5 system-ui}}
-h1{{font-size:clamp(2rem,6vw,4rem);line-height:1;letter-spacing:-.05em;margin:12px 0}}
-code{{overflow-wrap:anywhere}}small,code{{color:#92ddc2}}
-section{{background:#1b3438;border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px}}
-input:not([type=checkbox]){{display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:10px;background:#102225;border:1px solid #638686;color:white;border-radius:6px;font:inherit}}
-summary{{cursor:pointer;color:#92ddc2;font-weight:bold}}details{{margin-top:12px;padding:12px 0;border-top:1px solid #335254}}button{{max-width:100%}}input{{accent-color:#92ddc2}}button{{padding:14px 22px;background:#92ddc2;border:none;color:#102225;border-radius:40px;font:bold 16px system-ui;cursor:pointer}}
-</style><main><small>{name} &nbsp; / &nbsp; VERIFIED STOCK HASH</small>
-<h1>B2500 workshop</h1>
-<p><strong>Simulation only.</strong> This page builds a private ZIP on your computer.
-It cannot install firmware on a battery.</p>
-<details><summary>Check the original file</summary><code>{digest(stock)}</code></details>
-<details><summary>What do I do with the download?</summary>
-<p>Unzip into a new private folder. Keep stock.bin as your original.
-From the project directory run <code>python -m marsforge b2500 check FOLDER</code>
-with the extracted folder path. To try the modified file locally use
-<code>install-emu</code> in place of <code>check</code>. Use <code>rollback-emu</code>
-to switch back. These commands only change active.bin in that folder.</p></details>
-<h2>Try a ready-made recipe</h2>
-<p>Choose one ZIP. For a first trial, open Connection timing and choose portable.
-These examples use fixed settings. Local reporting needs a private MQTT server and time service.
-Changing servers can interrupt cloud access. Power settings can send electricity to the grid.</p>
-{examples(entry['recipes'])}
-{presets}
-<h2>Or choose individual patches</h2>
-<p>This form starts from stock. It ignores settings in other forms. Blank fields keep the original settings. {hint}</p>
-<form action=/build method=post><section>
-{advanced}
-<label>MQTT idle check (10–99 s). Shorter means more traffic.<input name=mqtt_keepalive_s type=number min=10 max=99 placeholder=60></label>
-<label>HTTP domain<input name=http_domain maxlength=12 placeholder=hamedata.com></label>
-<label>Bluetooth advertising (100–999 units). Larger can slow discovery.<input name=ble_advertising_units type=number min=100 max=999 placeholder=150></label>
-{extra}
-</section><p>Only use trusted endpoints. HTTP stays unencrypted. Changing servers can interrupt cloud service. The archive includes private firmware. Use only in Marsemu.</p>
-<button>Download build ↓</button></form></main></html>""".encode()
+<title>Marsforge · B2500</title><style>
+*{{box-sizing:border-box}}body{{margin:0;background:#f4f6f2;color:#163532;font:16px/1.5 system-ui}}
+main{{margin:auto;max-width:780px;padding:36px 5% 90px}}small,strong,summary{{color:#10665a}}
+h1{{line-height:1.12;letter-spacing:-.04em;font-size:clamp(2rem,6vw,3rem);margin:.5em 0}}
+h2{{margin:32px 0 12px;font-size:1.2rem}}article{{margin:9px 0;background:white;border:1px solid #d5dfd9;padding:16px 20px;border-radius:12px}}
+article:has(:checked){{border-color:#168372;background:#f1fffa}}p{{margin:6px 0 12px}}
+input[type=checkbox]{{width:19px;height:19px;vertical-align:middle;accent-color:#096557;margin:0 10px 0 0}}
+label,summary,button{{cursor:pointer}}label{{display:block;font-weight:600}}article p{{color:#435754}}
+input:not([type=checkbox]){{display:block;max-width:100%;margin:4px 0 10px;padding:8px;font:inherit;border:1px solid #869c96;border-radius:6px}}
+footer{{position:sticky;bottom:0;background:#f4f6f2;padding:14px 0;border-top:1px solid #c6d6d1}}
+button{{padding:12px 20px;border:0;border-radius:8px;background:#075e53;color:white;font:bold 16px system-ui}}
+aside{{background:#fff1d2;padding:14px 18px;border-radius:10px;margin:12px 0}}code,pre{{overflow-wrap:anywhere;white-space:pre-wrap}}
+</style><main><small>MARSFORGE &nbsp; / &nbsp; B2500 &nbsp; / &nbsp; {escape(name)}</small>
+{content}</main></html>""".encode()
+
+
+def page(stock, form='', error=''):
+    name, groups = catalogue(stock)
+    fields = dict(parse_qsl(form, keep_blank_values=True))
+    all_features = {k: f for group in groups.values() for k, f in group.items()}
+    parts = ['''<h1>What would you like to change?</h1>
+<p>Choose one or more features. We'll check them together and show everything they require before you download a copy. Nothing is sent to a battery.</p>''']
+    if error:
+        parts.append(f'<aside role=alert>{escape(error)}</aside>')
+    # Derive the live dependency highlights from the same resolver used for
+    # downloads. The review works even in browsers without CSS :has support.
+    parents = {key: [] for key in all_features}
+    for key in all_features:
+        resolved, _ = resolve(groups, [key], {})
+        for dep in resolved.keys() - {key}:
+            parents[dep].append(f'[name=use_{key}]:checked')
+    parts.append('<style>.automatic,.notice{display:none}')
+    for key, selectors in parents.items():
+        if selectors:
+            active = f'form:has({",".join(selectors)})'
+            parts.append(f'{active} #{key}:not(:has(:checked)) .automatic {{display:block;color:#80520d}}')
+            if key == 'controls':
+                parts.append(f'{active} .notice {{display:block}}')
+    parts.append('</style><form action=/review method=post>')
+    if 'controls' in all_features:
+        parts.append('<aside class=notice>These choices also enable the five Home Assistant controls.</aside>')
+    for title, group in groups.items():
+        parts.append(f'<h2>{title}</h2>')
+        for key, feature in group.items():
+            checked = ' checked' if 'use_'+key in fields else ''
+            parts.append(f'<article id={key}><label><input type=checkbox name=use_{key}{checked}>{feature.title}</label>'
+                         f'<strong class=automatic>Included automatically</strong><p>{feature.effect}</p>')
+            if feature.needs:
+                deps = ' · '.join(all_features[k].title for k in feature.needs)
+                parts.append(f'<small>Also adds &nbsp; {deps}</small>')
+            settings = []
+            for field, value in feature.options.items():
+                if field in FIELDS:
+                    kind = 'number' if type(value) is int else 'text'
+                    current = escape(fields.get(field, str(value)))
+                    settings.append(f'<label>{FIELDS[field]}<input name={field} type={kind} value="{current}"></label>')
+            if settings:
+                opened = ' open' if any(k in fields and fields[k] != str(v) for k,v in feature.options.items()) else ''
+                parts.append(f'<details{opened}><summary>Settings</summary>{"".join(settings)}</details>')
+            parts.append('</article>')
+    parts.append('<footer><button>Review changes →</button></footer></form>')
+    return frame(name, ''.join(parts))
+
+
+def review(stock, form):
+    name, chosen, resolved, options = selection(stock, form)
+    build(stock, options)
+    parts = ['<h1>Review your firmware</h1><p>These changes fit your file. This check does not test the battery in use.</p>']
+    if 'local' in resolved:
+        parts.append('<aside>You need a private MQTT server and a local time service. The vendor app may stop working. Restrict who can send commands even if you only add sensors.</aside>')
+    if 'controls' in resolved:
+        parts.append('<aside>This build allows settings to be changed through Home Assistant. The battery may export electricity.</aside>')
+    for manual, title in [(True, 'Your choices'), (False, 'Required by your choices')]:
+        rows = []
+        for key, feature in resolved.items():
+            if (key in chosen) != manual:
+                continue
+            reason = '' if manual else '<small>Needed by ' + ', '.join(f.title for f in resolved.values() if key in f.needs) + '</small>'
+            rows.append(f'<article><strong>{feature.title}</strong><p>{feature.effect}</p>{reason}</article>')
+        if rows:
+            parts.extend([f'<h2>{title}</h2>', *rows])
+    if options.keys() & FIELDS.keys():
+        parts.append('<h2>Settings</h2>')
+    for key, value in options.items():
+        if key in FIELDS:
+            parts.append(f'<p>{FIELDS[key]} &nbsp; <strong>{escape(str(value))}</strong></p>')
+    parts.append('''<h2>Save a private copy</h2>
+<p>The ZIP contains your original file, the modified copy, the settings and a record of the changes. Extract it into a new folder. To check the files, run
+<code>python -m marsforge b2500 check FOLDER</code> with the folder path. Use only in simulation.</p>
+<form action=/download method=post>''')
+    for key, value in parse_qsl(form, keep_blank_values=True):
+        parts.append(f'<input type=hidden name="{escape(key)}" value="{escape(value)}">')
+    parts.append('<button>Download ZIP</button> <button formaction=/edit>Edit choices</button></form>')
+    return frame(name, ''.join(parts))
 
 
 def server(stock, port):
@@ -239,14 +218,23 @@ def server(stock, port):
         def do_POST(self):
             if not self.allowed() or self.headers.get('Origin') != 'http://' + self.headers['Host']:
                 return self.send_error(403)
-            if self.path != '/build' or self.headers.get_content_type() != 'application/x-www-form-urlencoded':
+            if self.path not in ('/build','/review','/edit','/download') or self.headers.get_content_type() != 'application/x-www-form-urlencoded':
                 return self.send_error(400)
+            form = ''
             try:
                 length = int(self.headers.get('Content-Length', '0'))
                 if not 0 < length <= 2048:
                     return self.send_error(413)
-                body = bundle(stock, self.rfile.read(length).decode('ascii'))
+                form = self.rfile.read(length).decode('ascii')
+                if self.path == '/review':
+                    return self.reply(review(stock, form), 'text/html; charset=utf-8')
+                if self.path == '/edit':
+                    return self.reply(page(stock, form), 'text/html; charset=utf-8')
+                body = (archive(stock, selection(stock, form)[3]) if self.path == '/download'
+                        else bundle(stock, form))
             except ValueError as exc:
+                if self.path != '/build':
+                    return self.reply(page(stock, form, str(exc)), 'text/html; charset=utf-8', 400)
                 return self.reply(str(exc).encode(), 'text/plain; charset=utf-8', 400)
             self.reply(body, 'application/zip')
 

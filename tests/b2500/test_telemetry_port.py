@@ -29,11 +29,11 @@ class TelemetryPort(unittest.TestCase):
     def test_workshop_and_export(self):
         image = Path(os.environ['B2500_V230']).read_bytes()
         html = workshop.page(image)
-        self.assertNotIn(b'value=live-control', html)
+        self.assertNotIn(b'name=use_live', html)
         self.assertIn(b'name=grid_import_w', html)
         for name, sha in PORTS.items():
             preset = 'adaptive' if name == 'adaptive-tuned' else name
-            self.assertIn(f'value={preset}>'.encode(), html)
+            self.assertIn(f'name=use_{"grid" if preset == "adaptive" else preset}'.encode(), html)
             options = build.read_json(RECIPES/f'{name}.json')
             fields = {k: options[k] for k in ('mqtt_host', 'mqtt_port', 'mqtt_publish_interval_s',
                       'balance_alert_mv', 'grid_import_w', 'grid_deadband_w', 'grid_ramp_w') if k in options}

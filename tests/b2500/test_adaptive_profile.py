@@ -34,7 +34,7 @@ class AdaptiveProfile(unittest.TestCase):
         self.assertEqual(stock[:0x7004], patched[:0x7004])
         self.assertEqual(stock[0x7008:profile.APP], patched[0x7008:profile.APP])
         self.assertEqual(len(patched), len(stock))
-        self.assertIn(b'name=preset type=hidden value=adaptive', workshop.page(stock))
+        self.assertIn(b'name=use_grid', workshop.page(stock))
         fields = {k: RECIPE[k] for k in ('mqtt_host', 'mqtt_port', 'balance_alert_mv',
                   'mqtt_publish_interval_s', *regulation.KEYS)}
         with ZipFile(BytesIO(workshop.bundle(stock, urlencode(dict(fields, preset='adaptive'))))) as z:

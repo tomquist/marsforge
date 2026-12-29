@@ -6,7 +6,11 @@ require the same local MQTT broker, radio credentials and LAN clock.
 Keep independent export protection in place. Never use a simulated
 recovery result as evidence of a physical recovery path.
 
-## Choosing a recipe
+## Example builds
+
+The [builder](start.md) also lets you lower the factory schedule by itself
+on V232.2. Select **Lower the factory output setting**. The two examples
+below pair that change with other features for testing.
 
 | Recipe | First schedule when defaults load | MQTT entities | Reclaimed space remaining |
 | --- | ---: | ---: | ---: |

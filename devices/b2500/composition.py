@@ -45,7 +45,7 @@ def layout(options, target=LOCAL):
                      settings=pack('<HHH', *regulation.parameters(options)))
         fixed.update(balance=slots.base, extension=slots.base + 0x200, telemetry=slots.cloud_base,
                      settings=slots.base + 0x420)
-    if STARTUP & options.keys():
+    if (STARTUP - {'default_schedule_w'}) & options.keys():
         if 'balance_alert_mv' not in options:
             raise ValueError('startup options require adaptive discovery')
         if 'quiet_discovery' in options:
@@ -58,9 +58,8 @@ def layout(options, target=LOCAL):
                 raise ValueError('accounting_retry requires true and quiet_discovery')
             parts['retry'] = RETRY
             fixed['retry'] = RETRY_BASE
-        watts = options.get('default_schedule_w', 100)
-        if type(watts) is not int or not 50 <= watts <= 255:
-            raise ValueError('default_schedule_w must be an integer in 50..255')
+    if 'default_schedule_w' in options:
+        schedule(options['default_schedule_w'], target)
     policy = regulation.payload(options, target)
     if policy:
         parts['regulation'] = policy
@@ -75,13 +74,21 @@ def layout(options, target=LOCAL):
     return layout, payload, cloud
 
 
+def schedule(watts, target):
+    # MOV.W r1, #800 in the first factory schedule initializer.
+    if target is not LOCAL or type(watts) is not int or not 50 <= watts <= 255:
+        raise ValueError('default_schedule_w requires V232.2 and an integer in 50..255')
+    return 0x1645E, bytes.fromhex('4ff44871'), bytes((0x4F, 0xF0, watts, 1))
+
+
 def edits(image, options, target=LOCAL):
+    if 'default_schedule_w' in options:
+        yield schedule(options['default_schedule_w'], target)
+        if not (KEYS - {'default_schedule_w'}) & options.keys():
+            return
     if options.get('reclaim_flash') is not True:
         raise ValueError('native settings require reclaim_flash')
     _, payload, cloud = layout(options, target)
-    if 'default_schedule_w' in options:
-        # MOV.W r1, #800 in the first factory schedule initializer.
-        yield 0x1645E, bytes.fromhex('4ff44871'), bytes((0x4F, 0xF0, options['default_schedule_w'], 1))
     if options.get('accounting_retry'):
         for site in (0x1DE96, 0x1E02E):
             yield site, balance._call(site, 0x25EA8) + b'\0\x20', balance._call(site, RETRY_BASE) + b'\0\xbf'

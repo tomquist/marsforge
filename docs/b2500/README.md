@@ -141,8 +141,7 @@ covers hardware preparation and readback. The [OTA tests](ota.md) are simulation
 
 ## What changes in the MCU
 
-For the two advanced profiles, choose a subset of [the lab recipe](../../recipes/b2500/lab.json) or start with
-[keepalive only](../../recipes/b2500/keepalive.json). Unknown keys, duplicates, oversized
+Use `guide` and `compose` to [combine features](start.md) for your version. The table below describes the saved JSON keys. Unknown keys, duplicates, oversized
 fields, a no-op build and overlapping edits fail closed.
 
 | Option | Behavior |

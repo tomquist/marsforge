@@ -9,6 +9,11 @@ def main(argv=None, *, prog=None):
     parser = argparse.ArgumentParser(prog=prog, description='B2500 firmware workshop')
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('guide', help='show compatible patches in plain language').add_argument('stock', type=Path)
+    compose = commands.add_parser('compose', help='combine features and show required changes')
+    compose.add_argument('stock', type=Path)
+    compose.add_argument('features', nargs='+', help='feature names from guide')
+    compose.add_argument('--set', action='append', default=[], metavar='NAME=VALUE')
+    compose.add_argument('--output', type=Path, help='save a bundle in a new directory after review')
     commands.add_parser('inspect', help='show exact file details and supported options as JSON').add_argument('stock', type=Path)
     commands.add_parser('web-key', help='create a private dashboard token').add_argument('path', type=Path)
     web = commands.add_parser('web', help='build a standalone read-only HTTP dashboard')
@@ -81,6 +86,30 @@ def main(argv=None, *, prog=None):
             with os.fdopen(os.open(args.image, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as f:
                 f.write(image)
             print(json.dumps(manifest, indent=2))
+        elif args.command == 'compose':
+            from .guide import catalogue, resolve, FIELDS
+            from .build import unique
+            stock = args.stock.read_bytes()
+            name, groups = catalogue(stock)
+            if any('=' not in item for item in args.set):
+                raise ValueError('Use --set NAME=VALUE. Run guide to see the available settings.')
+            values = unique(item.split('=', 1) for item in args.set)
+            resolved, options = resolve(groups, args.features, values)
+            patched, manifest = build(stock, options)
+            print(name, '· Simulation only')
+            for key, feature in resolved.items():
+                parents = [f.title for f in resolved.values() if key in f.needs]
+                label = 'Selected' if key in args.features else 'Required by ' + ', '.join(parents)
+                print(f'{feature.title} ({label})\n  {feature.effect}')
+            for field, value in options.items():
+                if field in FIELDS:
+                    print(f'{FIELDS[field]}  {value}')
+            if args.output:
+                save(args.output, stock, patched, manifest)
+                (args.output / 'recipe.json').write_text(json.dumps(options, sort_keys=True, indent=2) + '\n')
+                print('Saved a private bundle in', args.output)
+            else:
+                print('Preview only. Add --output FOLDER to save a private bundle.')
         elif args.command == 'guide':
             from .guide import guide
             print(guide(args.stock))

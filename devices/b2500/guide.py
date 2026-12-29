@@ -1,61 +1,179 @@
-"""Shared user-facing explanations for the terminal and local workshop."""
+"""One catalogue for file-specific feature selection, review and compilation."""
+from dataclasses import dataclass
 from pathlib import Path
 import shlex
 
-from .build import inspect
-from .profile.targets import TARGETS
+from . import build, catalog, discovery
+from .profile.targets import BASIC, LOCAL, TARGETS
 
 
-GROUPS = {
-    'Connection timing': {
-        'keepalive': 'Check an idle MQTT connection every 45 seconds. More idle traffic.',
-        'portable': 'Check idle MQTT connections every 45 seconds and set Bluetooth advertising to 200 units. Finding the device may take longer.',
-    },
-    'Home Assistant and local data': {
-        'local': 'Answer requests for JSON readings. Your own software must ask for them.',
-        'discovery': 'Show 29 sensors in Home Assistant automatically. No new switches.',
-        'controls': 'Show the voltage gap between cells and add five settings for power routing, charging, adaptive mode and discharge depth.',
-    },
-    'Power and cell monitoring': {
-        'adaptive': 'Add balancing estimates to controls. Use a meter to aim for 30 W of grid import.',
-        'adaptive-tuned': 'Adaptive with a 5 W buffer and 150 W correction cap. Output may respond more slowly.',
-        'quiet-start': 'Adaptive with a 100 W factory schedule and delayed reports during saves. Saved schedules still apply.',
-        'cell-diagnostics': 'Include Quiet startup and add temperature warnings, voltage extremes and estimated balancing count.',
-        'live-control': 'Include Cell diagnostics and adjust target and buffer without rebuilding. Changes reset on restart. Vendor uploads stop.',
-        'balance': 'See which cells the controller asks to balance. You cannot start balancing.',
-    },
-    'Developer experiments': {
-        'radio-retry': 'Adaptive with delayed reports and retried energy saves. A power cut can lose recent totals.',
-        'lab': 'Redirect servers and topics to test addresses and change connection timing. The vendor app may stop working.',
-        'sensors': 'Include Lab and report two raw heatsink readings. They are not temperatures in degrees.',
-        'extended': 'Add to sensors. Hide device details in time requests, shorten the timeout and rename a duplicate field.',
-        'observatory': 'Add balancing requests and battery monitor status to extended.',
-    },
+@dataclass(frozen=True)
+class Feature:
+    title: str
+    effect: str
+    options: dict
+    needs: tuple = ()
+
+
+# A numeric or string default is an editable field. True denotes a fixed edit.
+FIELDS = {
+    'mqtt_host': 'MQTT server address',
+    'mqtt_port': 'Server port (1–65535)',
+    'mqtt_topic_root': 'Message prefix (up to 11 characters)',
+    'http_domain': 'Domain without region (up to 12 characters)',
+    'mqtt_keepalive_s': 'Seconds (10–99)',
+    'ble_advertising_units': 'Radio interval (100–999 units)',
+    'mqtt_publish_interval_s': 'Seconds between reports (10–30)',
+    'balance_alert_mv': 'Voltage difference for a warning (1–500 mV)',
+    'grid_import_w': 'Power to draw from the grid (0–100 W)',
+    'grid_deadband_w': 'Ignore extra imports up to this amount (0–15 W)',
+    'grid_ramp_w': 'Limit each upward correction request (50–800 W, 0 for no limit)',
+    'default_schedule_w': 'Factory output setting (50–255 W)',
+    'http_timeout_s': 'Seconds to wait (10–59)',
 }
-EXPLANATIONS = {key: text for group in GROUPS.values() for key, text in group.items()}
+
+
+def catalogue(stock):
+    entry = catalog.identify(stock)
+    if entry['layout'] == 'migration':
+        raise ValueError('This is a migration tool. Choose an original battery firmware file.')
+    target = TARGETS.get(build.digest(stock))
+    name = 'HMA-1 ' + target.binding.telemetry.firmware if target else entry['name']
+    groups = {}
+    if target:
+        groups['Home Assistant'] = {
+            'discovery': Feature('Show battery readings',
+                'Send charge level, solar power, individual cell voltages and temperatures automatically. Adds no switches.',
+                dict(mqtt_discovery=True, mqtt_publish_interval_s=10), ('local',)),
+            'controls': Feature('Change battery settings',
+                'Adds five controls together. Choose how to route power at full charge, allow surplus export, prioritize charging, follow a meter or change discharge depth. Power can still flow to the grid.',
+                dict(mqtt_controls=True), ('discovery',)),
+        }
+        groups['Battery cells'] = cells = {}
+        if target is LOCAL:
+            cells['balance'] = Feature('Read balancing requests',
+                'Show which cells the controller asks to discharge. This cannot tell whether current actually flows.',
+                dict(balance_status=True))
+            cells['heatsink'] = Feature('Read both heatsink sensors',
+                'Add both raw readings to the electrical report. They need calibration to show degrees.',
+                dict(heatsink_adc=True))
+        cells['forecast'] = Feature('Estimate cell balancing',
+            'Predict which cells may discharge and warn when voltages differ. This firmware includes the writable controls with these estimates. The warning never triggers balancing.',
+            dict(reclaim_flash=True, balance_alert_mv=50), ('controls',))
+        if target is LOCAL:
+            cells['details'] = Feature('Show more cell readings',
+                'Report the highest and lowest cell voltages, temperature warnings and how many cells may be balancing.',
+                dict(balance_detail=True), ('forecast',))
+        groups['Power output'] = power = {
+            'grid': Feature('Leave some household demand to the grid',
+                'With a meter and adaptive mode on, a 30 W target means aiming for 420 W of output when the house uses 450 W. This cannot prevent export.',
+                dict(reclaim_flash=True, grid_import_w=30, grid_deadband_w=0, grid_ramp_w=0),
+                ('forecast',) if target is BASIC else ('local',)),
+        }
+        if target is LOCAL:
+            power['live'] = Feature('Adjust the grid target in Home Assistant',
+                'Change the target and tolerance until restart. This replaces periodic uploads to the manufacturer.',
+                dict(live_grid=True), ('grid', 'details'))
+            power['schedule'] = Feature('Lower the factory output setting',
+                'Replace the initial 800 W timed schedule. Saved schedules and meter control stay unchanged.',
+                dict(default_schedule_w=100))
+        groups['Local data'] = network = {}
+        if target is LOCAL:
+            network['privacy'] = Feature('Omit identifying details from time requests',
+                'Remove the device ID and versions when asking for the time. Other requests can still identify the battery.',
+                dict(private_clock=True))
+        network['local'] = Feature('Send readings to a local MQTT server',
+            'Answer requests for battery, cell and electrical data. Requires a private message server and a local time service. The vendor app may stop working.' +
+            (' Includes balancing requests, raw heatsink readings and shorter time requests.' if target is BASIC else ''),
+            dict(local_json=True, **(dict(heatsink_adc=True, balance_status=True, private_clock=True)
+                                     if target is BASIC else {})),
+            ('broker','topics','http') + (() if target is BASIC else ('privacy','balance','heatsink')))
+        network['broker'] = Feature('Change the MQTT server',
+            'Redirect the connection. Credentials and encryption settings stay unchanged.',
+            dict(mqtt_host='mqtt.home.arpa', mqtt_port=8883))
+        network['topics'] = Feature('Rename MQTT topics',
+            'Change the prefix used for commands and replies. Other apps must use the same prefix.',
+            dict(mqtt_topic_root='marsforge'))
+    groups['Connections'] = connections = {
+        'bluetooth': Feature('Change how often Bluetooth announces the battery',
+            'Larger numbers can make the battery take longer to appear nearby.', dict(ble_advertising_units=200)),
+        'keepalive': Feature('Change how often MQTT checks an idle connection',
+            'Shorter intervals can reveal a lost connection sooner but send more messages.', dict(mqtt_keepalive_s=45)),
+        'http': Feature('Redirect web requests',
+            'Change the destination for time requests and reporting. Requests remain unencrypted.' +
+            ('' if target else ' This file requires exactly 12 characters.'),
+            dict(http_domain='home.arpa' if target else 'battery.test')),
+    }
+    if target:
+        connections['report'] = Feature('Fix a duplicate field name',
+            'Rename the second h2 to h3 in a diagnostic report so software can read both values.',
+            dict(fix_duplicate_h2=True))
+    if target is LOCAL:
+        connections['timeout'] = Feature('Shorten the wait for the time server',
+            'A slow server may no longer reply in time.', dict(http_timeout_s=15))
+        connections['quiet'] = Feature('Pause extra reports during energy saves',
+            'Reduce competition for the radio. Home Assistant updates may arrive later.',
+            dict(quiet_discovery=True), ('forecast',))
+        connections['retry'] = Feature('Retry energy saves when the radio is busy',
+            'Experimental. A power cut during a delay could lose recent totals.',
+            dict(accounting_retry=True), ('quiet',))
+    return name, groups
+
+
+def resolve(groups, selected, values):
+    features = {key: f for group in groups.values() for key, f in group.items()}
+    chosen = set(selected)
+    if not chosen:
+        raise ValueError('Select at least one change.')
+    resolved = {}
+
+    def add(key):
+        if key not in features:
+            raise ValueError(f'Feature unavailable for this file: {key}')
+        if key not in resolved:
+            resolved[key] = features[key]
+            for dep in features[key].needs:
+                add(dep)
+
+    for key in sorted(chosen):
+        add(key)
+    options = {k: v for feature in resolved.values() for k, v in feature.options.items()}
+    defaults = {k: v for feature in features.values() for k, v in feature.options.items()}
+    for key, value in values.items():
+        if key not in FIELDS or key not in defaults:
+            raise ValueError(f'Unknown setting: {key}')
+        if isinstance(defaults[key], int):
+            try:
+                value = int(value)
+            except ValueError:
+                raise ValueError(f'Enter a whole number for {FIELDS[key]}.') from None
+        if key not in options:
+            if value != defaults[key]:
+                owner = next(f.title for f in features.values() if key in f.options)
+                raise ValueError(f'Select “{owner}” to change this value.')
+            continue
+        options[key] = value
+    if 'discovery' in resolved and (options['http_domain'] != 'home.arpa' or options['mqtt_topic_root'] != 'marsforge'):
+        raise ValueError('Home Assistant requires the domain home.arpa and the message prefix marsforge.')
+    if 'local' in resolved and not discovery.local_broker(options['mqtt_host']):
+        raise ValueError('Use a private IPv4 address or a server name ending in .home.arpa or .test.')
+    if 'grid' in resolved and 'live' not in resolved and not any(options[k] for k in ('grid_import_w','grid_deadband_w','grid_ramp_w')):
+        raise ValueError('All three values are zero. Clear the grid option to keep the original meter response.')
+    return resolved, options
 
 
 def guide(path):
-    info = inspect(Path(path).read_bytes())
-    target = TARGETS.get(info['sha256'])
-    name = target.binding.telemetry.firmware if target else info['name']
-    lines = [f'B2500  /  {name}', 'Simulation only. No file was written and no battery was contacted.']
-    if not info['recipes']:
-        return '\n'.join(lines + ['No compatible recipes. Use an original application image.'])
-    names = {Path(recipe).stem for recipe in info['recipes']}
-    if info['native_mqtt']:
-        lines += ['', 'For Home Assistant readings, start with discovery. For a first build, try portable.',
-                  'Local data needs a private MQTT server and local time service. The vendor app may stop working.',
-                  'Power can still flow into the grid. Balancing estimates cannot prove a cell is discharging.']
-    for title, group in GROUPS.items():
-        rows = [f'  {key}.json  —  {text}' for key, text in group.items() if key in names]
-        if rows:
-            lines += ['', title, *rows]
-    if info['native_mqtt']:
-        lines += ['', 'Browser dashboard and Bluetooth radio updates require separate builds.',
-                  'See docs/b2500/integrated.md for the combined version.']
-    example = 'portable' if 'portable' in names else sorted(names)[0]
-    lines += ['', 'Preview a recipe without saving it',
-              f'  python -m marsforge b2500 plan {shlex.quote(str(path))} recipes/b2500/{example}.json',
-              'Build and undo a local trial with docs/b2500/start.md.']
+    name, groups = catalogue(Path(path).read_bytes())
+    lines = [name, 'Choose any combination. Required features are added automatically. Simulation only.']
+    for title, group in groups.items():
+        lines += ['', title]
+        for key, feature in group.items():
+            deps = ' (requires ' + ', '.join(feature.needs) + ')' if feature.needs else ''
+            lines += [f'  {key} — {feature.title}{deps}', '    ' + feature.effect]
+            for field, value in feature.options.items():
+                if field in FIELDS:
+                    lines.append(f'    --set {field}={value}   {FIELDS[field]}')
+    source = shlex.quote(str(path))
+    lines += ['', 'Open the local builder', f'  python -m b2500.workshop {source}',
+              'Preview a combination', f'  python -m marsforge b2500 compose {source} bluetooth keepalive']
     return '\n'.join(lines)

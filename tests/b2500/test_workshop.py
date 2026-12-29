@@ -21,7 +21,7 @@ class V230Tests(unittest.TestCase):
         patched, manifest = build.build(image, build.read_json(RECIPES / 'lab.json'))
         self.assertEqual(manifest['profile'], 'HMA-1 V230')
         self.assertEqual(build.digest(patched), '6849194270550afc128caf496a8e881e671bd1a62eeaeaaae1e96fefcc731b58')
-        self.assertNotIn(b'heatsink_adc', workshop.page(image))
+        self.assertNotIn(b'name=use_heatsink', workshop.page(image))
         self.assertIn(b'h1=%d,h2=%d,h3=%d', build.build(image, {'fix_duplicate_h2': True})[0])
         for option in ({'heatsink_adc': True}, {'private_clock': True}, {'http_timeout_s': 15}):
             with self.assertRaises(ValueError):
@@ -48,7 +48,7 @@ class ExtendedTests(unittest.TestCase):
                 build.build(self.stock, {key: 1})
 
     def test_balance_option(self):
-        self.assertIn(b'name=balance_status', workshop.page(self.stock))
+        self.assertIn(b'name=use_balance', workshop.page(self.stock))
         with ZipFile(BytesIO(workshop.bundle(self.stock, 'balance_status=on'))) as z:
             expected, _ = build.build(self.stock, {'balance_status': True})
             self.assertEqual(z.read('patched.bin'), expected)
@@ -73,7 +73,7 @@ class ExtendedTests(unittest.TestCase):
             try:
                 client = http.client.HTTPConnection(*server.server_address, timeout=5)
                 client.request('GET', '/')
-                self.assertIn(b'heatsink_adc', client.getresponse().read())
+                self.assertIn(b'name=use_heatsink', client.getresponse().read())
                 for origin, expected in [('https://example.com', 403),
                                          (f'http://127.0.0.1:{server.server_port}', 200)]:
                     client.request('POST','/build',self.form, headers={

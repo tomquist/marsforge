@@ -1,7 +1,8 @@
 # Native profiles for HMA-1
 
-Recipes are complete JSON objects. Pick the narrowest profile that covers your goal.
-All share the same patch builder. Keep the original file and the exact recipe for rollback.
+These are examples used for repeatable tests. The [builder](start.md)
+lets you combine features and saves the result as a JSON recipe. Keep the
+original firmware for rollback.
 
 * [Discovery](discovery.md) publishes local sensor data.
 * [Controls](controls.md) adds two routing preferences, charge priority, adaptive mode and discharge depth.
@@ -12,8 +13,7 @@ All share the same patch builder. Keep the original file and the exact recipe fo
 ## Compatibility
 
 V230.7 supports [request-driven reports](local-mqtt.md), [sensor discovery](discovery.md),
-[controls](controls.md) and both adaptive recipes. Use the adaptive form in
-the workshop to customize the grid parameters. The tuned example sets a
+[controls](controls.md) and both adaptive recipes. Open **Settings** under **Leave some household demand to the grid** to adjust the values. The tuned example sets a
 5 W deadband and a 150 W positive error cap. Live changes to those grid
 settings, quiet startup and detailed cell diagnostics require V232.2.
 All profiles support V232.2 stock SHA-256 `c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c`.
@@ -61,7 +61,7 @@ python -m b2500.console lab-adaptive/patched.bin --strict
 In the console, try `step 60 400 300 300`, then `status`, `history` and `quit`.
 The console communicates only with the emulator. To edit the recipe in a
 browser, run `python -m b2500.workshop "$B2500_STOCK"` and open the loopback
-URL it prints. Expand **Adaptive power**. This creates
+URL it prints. Choose **Leave some household demand to the grid** and **Estimate cell balancing** to reproduce this example. This creates
 a bundle without running verification. Use `python -m b2500.verify` with the
 unpacked stock, patched image and recipe to test it.
 
