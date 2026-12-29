@@ -1,59 +1,125 @@
 # Marsforge
 
-Marsforge lets you change the software that runs inside a Marstek or Hame
-B2500 home battery. You give it a copy of the manufacturer's firmware,
-choose what you want to change in a browser, and get a modified copy
-back. Your original file stays untouched.
+Marsforge is **custom firmware for Marstek and Hame B2500 home batteries**.
+It gives you local access to battery measurements and settings through
+Home Assistant or a built-in web dashboard. It also extends the battery's
+power management and shows how individual cells behave during charging
+and discharging.
 
-For example, you could make the battery report the voltage of each cell
-to Home Assistant. You could also change how it responds to a power meter,
-or do both in the same file.
+**Experimental · Simulator only.** Installation and recovery on physical
+batteries have not been verified.
 
-**Can I install it on my battery?** We test with a simulated battery.
-Installation and recovery on real hardware are still unverified. Use
-Marsforge for experiments on your computer.
+[Feature reference](docs/b2500/features.md) · [Build and test guide](docs/b2500/start.md) · [Supported firmware](docs/b2500/compatibility.md)
 
-## Can I mix and match?
+## Features
 
-Yes. Select as many compatible features as you want. Before you download
-the file, Marsforge shows which changes you chose and which ones it had to
-add to make them work.
+### Home Assistant and local monitoring
 
-For example, you can get Home Assistant readings without adding switches.
-If you also want to change battery settings from Home Assistant, Marsforge
-includes the readings automatically. The five controls currently come
-together. You can't add just the passthrough switch.
+- **Automatic discovery.** Home Assistant can find the battery and its
+  sensors through MQTT. The battery publishes its own data, so you don't
+  need a translation service or a separate configuration for each sensor.
+- **Live measurements.** Track charge level, capacity, voltage, current,
+  temperature, Wi-Fi signal, both solar inputs and both outputs.
+- **Battery controls.** Change charging priority, discharge depth,
+  meter-based power control, full-battery passthrough and surplus feed-in.
+  You can also enable monitoring alone.
+- **Local data access.** Other software on your network can request
+  battery, cell and electrical readings in JSON.
 
-The available choices depend on your original file. **HMA-1 V230.7 and
-V232.2** support Home Assistant and power settings. Other recognized
-versions mostly offer connection settings, such as how often the battery
-announces itself over Bluetooth.
+### Power management
 
-## Try it locally
+- **Grid import target.** Set how much household demand the grid should
+  cover while the battery supplies the rest. Adjust how the controller
+  responds to small fluctuations and sudden increases in demand.
+- **Live adjustments.** Change the target and tolerance in Home Assistant
+  without rebuilding the firmware.
+- **Default output.** Reduce the initial 800 W timed schedule without
+  changing existing saved schedules.
+- **Solar routing.** Choose how the battery routes solar power when full
+  and whether to allow surplus power onto the grid. These settings cannot
+  guarantee zero export.
 
-Download or clone this repository. Open a terminal in the project folder.
-Use Python 3.11 or newer and replace the example path with the original
-B2500 controller firmware. Marsforge doesn't include the manufacturer's files.
+### Cell monitoring and diagnostics
+
+- See all 14 main battery cell voltages, the highest and lowest readings,
+  and the difference between them.
+- Set an alert for an unusually large voltage difference.
+- Inspect balancing requests and estimate which cells may be balancing.
+  The battery's own electronics still decide when to balance.
+- Read temperature warnings and both raw heatsink sensor values.
+
+### Web dashboard and Bluetooth updates
+
+- **Built-in dashboard.** View live readings in a browser using the
+  battery's Wi-Fi module. A combined build adds the five battery controls,
+  Home Assistant integration and meter-based power adjustments.
+- **Bluetooth updates for the Wi-Fi module.** Transfer firmware to the
+  FC41D, the chip that handles Wi-Fi and Bluetooth. The controller returns
+  to normal operation after maintenance.
+
+### Connectivity, privacy and fixes
+
+- Choose an MQTT server, rename message topics and redirect web requests
+  to local services.
+- Omit device identifiers and firmware versions from requests for the time.
+- Adjust Bluetooth advertising, MQTT connection checks and the time
+  allowed for a reply from the time server.
+- Correct a duplicated diagnostic field name and reduce conflicts between
+  radio traffic and saving energy totals.
+
+## Firmware support
+
+**HMA-1 V232.2** supports the widest range of features. **HMA-1 V230.7**
+supports most of the same changes. For other recognized B2500 versions,
+Marsforge offers connection settings only.
+
+| Feature | V230.7 | V232.2 | Other supported versions |
+| --- | :---: | :---: | :---: |
+| Bluetooth interval, MQTT connection checks and web server address | Yes | Yes | Yes |
+| Local data, Home Assistant sensors and controls | Yes | Yes | — |
+| Grid import target set in firmware | Yes | Yes | — |
+| Live grid adjustments and lower default output | — | Yes | — |
+| Cell voltages, balancing estimates and voltage alerts | Yes | Yes | — |
+| Temperature warnings and estimated balancing cell count | — | Yes | — |
+| Web dashboard and Bluetooth Wi-Fi module updates | Yes | Yes | — |
+
+Support means the feature can be built for a recognized firmware file.
+Some features share code and must be enabled together. The
+[feature reference](docs/b2500/features.md) explains these dependencies.
+
+## Getting started
+
+You need Python 3.11 or newer and the original firmware file for your
+B2500 controller. Download or clone this repository, open a terminal in
+the project folder and replace the example path with your file's location.
 
 ```sh
 python -m b2500.workshop "/path/to/original.bin"
 ```
 
-Open the address printed in the terminal. The builder runs on your
-computer. You don't need a battery connected to explore the choices or
-build a file.
+Open the address printed in the terminal. Select the features you want,
+review any required additions and download your build. The
+[step-by-step guide](docs/b2500/start.md) shows how to verify it and run
+the modified firmware on a simulated battery.
 
-**[How to choose features, review the changes and test your build](docs/b2500/start.md)**
+Home Assistant integration needs a local MQTT server and time service.
+Redirecting traffic can interrupt access through the manufacturer's app.
 
-If you only want standard battery readings in Home Assistant,
-[hm2mqtt](https://github.com/tomquist/hm2mqtt) can provide them without
-changing the battery firmware.
+The dashboard and Wi-Fi updater need separate build steps. Use the
+[read-only dashboard](docs/b2500/web.md), [Bluetooth updater](docs/fc41d/README.md)
+or [combined firmware](docs/b2500/integrated.md) instructions for those builds.
 
-## For developers
+## Companion tools
 
-[Technical reference](docs/b2500/README.md) · [Supported firmware](docs/b2500/compatibility.md) ·
-[Simulator tests](docs/b2500/qualification.md) · [Adding a device family](docs/device-families.md)
+These run on your computer. The [battery monitor](docs/b2500/monitor.md)
+displays saved reports and the [meter adapter](docs/b2500/meter.md)
+translates readings from Shelly EM, Shelly 3EM and Home Assistant into
+the CT002 format the battery understands.
 
-The builder changes the battery controller. [Marsmod](https://github.com/tomquist/marsmod)
-covers the Wi-Fi module. [Marsemu](https://github.com/tomquist/marsemu)
-simulates both. Run `python -m unittest discover` for the available tests.
+## Project resources
+
+- [Technical documentation](docs/b2500/README.md) includes firmware internals, test results and recovery experiments.
+- [Marsemu](https://github.com/tomquist/marsemu) simulates the battery and its controllers.
+- [hm2mqtt](https://github.com/tomquist/hm2mqtt) provides standard readings in Home Assistant with the manufacturer's firmware.
+- [Marsmod](https://github.com/tomquist/marsmod) customizes the Wi-Fi module itself.
+- [Adding a device family](docs/device-families.md) covers extending Marsforge beyond the B2500.

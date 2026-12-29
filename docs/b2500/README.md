@@ -1,12 +1,24 @@
-# B2500 MCU firmware workshop
+# B2500 technical reference
 
-**New here? [Choose a patch and try it locally](start.md)** explains the trade-offs, installation commands and rollback. This page is the technical reference.
+[Project overview](../../README.md) · [Firmware features](features.md) · [Build and test guide](start.md)
 
-Build a custom B2500 MCU image locally, compare it with stock in
-[Marsemu](https://github.com/tomquist/marsemu), then inspect the resulting
-telemetry. Inspired by the [Venus D project](https://github.com/sphings79/marstek-venus-d-custom-firmware).
-This project uses the B2500's own firmware, AT commands and MQTT protocol.
-It ships no vendor binary. **Experimental, verified in emulation only.**
+This reference covers the B2500 controller, its communication with the
+FC41D radio and the tests used to evaluate modified firmware. Hardware
+installation and recovery remain unverified.
+
+## Documentation by subject
+
+| Subject | Implementation and test notes |
+| --- | --- |
+| Firmware files | [Supported versions](compatibility.md), [feature availability by file](firmware-profiles.md), [flash space](space.md) and [space reclamation](reclaim.md) |
+| Home Assistant | [Local messages](local-mqtt.md), [sensor discovery](discovery.md), [writable settings](controls.md) and [time service](reliability.md) |
+| Power management | [Full-battery routing](passthrough.md), [meter startup](adaptive.md), [grid target](regulation.md), [live settings](live-control.md) and [comparison results](grid-report.md) |
+| Cell monitoring | [Balancing requests](balance.md), [estimates](balance-forecast.md), [additional readings](cell-diagnostics.md) and [simulation history](balance-history.md) |
+| Built-in services | [Read-only dashboard](web.md), [Wi-Fi module updater](../fc41d/README.md) and [combined build](integrated.md) |
+| Update and recovery | [Bootloader identification](loader-check.md), [simulated Bluetooth updates](ota.md), [recovery rehearsal](preflight.md) and [external programmer preparation](installation.md) |
+| Test methods | [Version coverage](qualification.md), [comparison with original firmware](differential.md), [fault injection](trace.md) and [battery protection timing](protection.md) |
+
+## Recorded examples
 
 View offline dashboards built from the [extended firmware capture](../../verification/b2500/dashboard.html)
 or the [cold three-pack simulation](../../verification/b2500/cold.html). The dashboards
@@ -16,32 +28,39 @@ include the actual simulated readings and do not require a web server.
 the MCU acknowledged disabling surplus feed-in but simulated AC power
 remained high at the next reading. Verify power flow independently.
 
-## Qualification
+## Test coverage
 
-Open the [offline version explorer](../../verification/b2500/v4/index.html), search by
-filename or stock hash, and inspect the method and coverage for that image.
-Read the [qualification results and reproduction guide](qualification.md) before relying on any test.
+Open the [offline version explorer](../../verification/b2500/v4/index.html)
+locally to look up a file by name or SHA-256. The broad
+[qualification campaign](qualification.md) tested connection timing changes.
+Its results do not cover every custom feature combination. Each feature's
+test notes identify the builds and simulator versions used.
 
-* [Capacity](space.md) reports image growth and padding per recipe.
-* [Preflight](preflight.md) checks image identity and file recovery readiness.
-* [Paired fault runs](differential.md) compare MCU and plant behavior.
-* [Trace replay and sensor scenarios](trace.md) cover passive comparisons.
+The [earlier simulator compatibility check](latest.md) covers revision
+`c6917e9`. The [combined firmware tests](integrated.md#verification-results)
+and [getting-started example](start.md) use revision `3d01833`.
 
-**No physical deployment is qualified.** A power cut during a metadata
-rewrite is a separate failure case from an interruption between pages.
-The dashboard includes a dedicated check for this risk.
+## Original firmware and update methods
 
-## Marsemu version
+Run these examples from the project root using Python 3.11 or newer.
+Replace the example path with the original controller file.
 
-See the [upstream compatibility check](latest.md) for the tests repeated
-on revision `c6917e9`. The original reports remain available for comparison.
+```sh
+export B2500_STOCK="/path/to/original.bin"
+python -m marsforge b2500 guide "$B2500_STOCK"
+python -m marsforge b2500 inspect "$B2500_STOCK"
+```
 
-## Start with your version
+The guide lists individual features. The JSON from `inspect` identifies
+the file, lists supported settings and reports which example recipes
+compile. A recipe is a saved configuration. You can also use
+[`compose` to combine individual features](start.md#command-line-builds).
+The examples below use the original recipe interface to reproduce earlier
+experiments.
 
-Run `python -m b2500 inspect "$B2500_STOCK"` from this directory.
 The [version list](compatibility.md) covers 139 filenames, 96 distinct
 applications and three migration tools. Unknown fingerprints are rejected.
-For any supported application, use an empty output path and run
+For any supported application, choose a folder name that does not exist yet.
 
 ```sh
 python -m b2500 build "$B2500_STOCK" recipes/b2500/portable.json bundle
@@ -57,20 +76,15 @@ python -m b2500 build "$B2500_STOCK" recipes/b2500/portable.json bundle
   The radio firmware is independent. See [Marsmod](https://github.com/tomquist/marsmod)
   for FC41D work. The BLE recovery tests use Marsemu's stock radio model.
 
-## Try it
+## Reproducing earlier builds
 
-Run from the repository root with Python 3.11+ and your own stock image.
-The builder, monitor and programmer export use the standard library.
-The emulator commands need a Python environment with Marsemu installed.
-For the V232 examples, set the path to your own firmware. See [Marsemu setup](qualification.md#reproduce).
+These experiments use the example files in [recipes/b2500](../../recipes/b2500/).
+Use a new folder for each output. Building and checking files uses the
+Python standard library. The simulations require [Marsemu](https://github.com/tomquist/marsemu).
 
-```sh
-export B2500_STOCK=/path/to/20250811142555618dc1427.bin
-```
+### V232.2 diagnostic reports
 
-### Combined V232 experiment
-
-[observatory.json](../../recipes/b2500/observatory.json) combines all eleven options.
+[observatory.json](../../recipes/b2500/observatory.json) combines eleven connection and diagnostic settings.
 It uses offline test endpoints and is restricted to emulation. The
 [paired run](../../verification/b2500/combined.json) returned [three MQTT replies](../../verification/b2500/combined.txt)
 with 532 W solar, 46.326 V pack voltage, balance mask 0, AFE status 131
@@ -139,7 +153,7 @@ Persisted emulator settings, if used, have their own lifecycle. Keep a separate
 copy before upgrading. The [external programmer workflow](installation.md)
 covers hardware preparation and readback. The [OTA tests](ota.md) are simulations.
 
-## What changes in the MCU
+## Recipe settings
 
 Use `guide` and `compose` to [combine features](start.md) for your version. The table below describes the saved JSON keys. Unknown keys, duplicates, oversized
 fields, a no-op build and overlapping edits fail closed.
@@ -210,5 +224,15 @@ offset, expected bytes and same-length replacement. Add a profile with
 independently verified offsets, layout and tests for another build.
 Never substitute a new hash into this profile.
 
-The workshop leaves power limits, safety protections, balancing, battery
-algorithms and firmware update logic unchanged. There is no on-device shell. The workshop dashboard, builder and meter adapters run on the host. Short boot tests cannot establish long-term reliability.
+The exact changes depend on the selected features. The grid target
+changes how the controller responds to meter readings. The default
+schedule changes the initial timed output. Balancing reports and alerts
+leave cell selection and protection thresholds under the original
+battery monitor's control.
+
+The [built-in dashboard](web.md) runs on the battery controller.
+The firmware builder, [report viewer](monitor.md), [meter adapters](meter.md)
+and [simulation console](balance-history.md) run on the computer. The
+console does not provide a shell on the battery.
+
+Marsforge draws inspiration from the [Venus D custom firmware project](https://github.com/sphings79/marstek-venus-d-custom-firmware).

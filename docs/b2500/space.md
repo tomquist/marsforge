@@ -1,4 +1,4 @@
-# How much firmware space is left?
+# Firmware size and available space
 
 The MCU workshop preserves the original distribution length. A stock V232
 file contains 196,608 bytes, including 165,888 bytes of application code,
