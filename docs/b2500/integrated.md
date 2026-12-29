@@ -243,7 +243,7 @@ a fresh boot with that radio already installed.
 | V232.2 | 2024 | 23 / 26 | 3.3 / 1.5 s | 23.3 / 13.0 W |
 | V232.2 | 2025 | 28 / 27 | 1.7 / 1.7 s | 17.8 / 18.9 W |
 
-**The raw radio reports still say `review`.** Host samples sometimes capture
+**The raw radio reports still say `review`.** See [the full 10 ms follow-up](#why-the-two-ac-warnings-appeared). Host samples sometimes capture
 different numbers of 10 ms battery updates. Two host comparisons exceed
 the 20 W AC threshold. The independent measurement records every tenth
 battery update on each side. All 520 paired observations per radio run
@@ -294,3 +294,47 @@ Both MCUs installed the 679,696-byte 2024 radio target over BLE from the
 writes. Both returned to their original advertisements and responded to
 device-information queries before and after maintenance. Neither recorded
 an MCU reset, UART loss, CRC error or AFE trip during the transfer.
+
+## Why the two AC warnings appeared
+
+Both 20 W threshold crossings came from comparing different battery updates.
+The simulator updates the battery every 10 ms. The test asks for a reading
+every 100 ms. When the tenth update lands a fraction of a microsecond
+after the test asks, the reading still describes the ninth update. Rapid
+changes in inverter output make even one missed update visible.
+
+The follow-up runs recorded every update in the same 52-second strict
+browser scenario. Each host reading was checked against the last update
+actually completed on its side. All 5,200 updates per side were present
+and within the existing timing tolerance. Matching uses the update number,
+without searching for similar readings or shifting one trace to minimize error.
+
+| MCU and radio | Stock and modified readings at the host deadline | Both at the previous update | Both at the intended update | Actual difference at that update |
+| --- | --- | --- | --- | --- |
+| [V230.7, 2025](../../verification/b2500/integrated/230-ac.json) | 67.2 and 88.1 W | 88.1 and 88.1 W at 25.89 s | 67.2 and 67.2 W at 25.90 s | 0 W |
+| [V232.2, 2024](../../verification/b2500/integrated/232-ac.json) | 533.1 and 556.4 W | 533.1 and 533.1 W at 32.39 s | 556.0 and 556.4 W at 32.40 s | 0.4 W |
+
+At 25.90 s the modified update ran 0.0069 microseconds late. At 32.40 s
+the stock update ran 0.6806 microseconds late. Three V230.7 runs reproduced
+the original host and aligned sample hashes on both sides. A separate
+repeat had the same aligned hashes without the host warning. V232.2
+reproduced the warning at the same time and magnitude, though the full
+modified sample hashes differed from the original run.
+
+The largest same-update difference anywhere in either follow-up was
+18.9 W. Mean absolute differences were 0.599 W and 0.079 W respectively.
+There are real differences below the threshold. Neither warning establishes
+a power regression. The original reports remain unchanged and no threshold
+was raised. This finding applies only to these simulated workloads.
+
+To repeat, use the same test keys and input images as above. Pick the
+command matching the build. The tool writes JSON to stdout and returns
+nonzero for host warnings or a same-update exceedance. Look at
+`warnings` for observed host mismatches, `exceedances` for all same-update
+failures and `boundary_cases` for the adjacent readings. The `mixed` pairs
+are hypothetical. The `host` pair is what the test actually read.
+
+```sh
+python -m tools.ac_timing "$STOCK" "$lab/combined.bin" 202512040635.rbl --focus 25.9
+python -m tools.ac_timing "$STOCK" "$lab/combined.bin" 202409090159.rbl --focus 32.4
+```

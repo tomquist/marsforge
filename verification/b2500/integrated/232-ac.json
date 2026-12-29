@@ -1,0 +1,134 @@
+{
+  "marsemu": "3d018331450172459a3811da10e9a695edf0781b",
+  "radio": "0d10d2a4d467a7edf791e35caa3ca6d4de69581f344fdaefa57e4e9ef7adb3a9",
+  "stock": "c7e818e2b0008533c19ae286f5d023e207e840ae7e2f6e171fe9cda22531eb2c",
+  "candidate": "226e826954a5b9d9a6718eb352b37fdd60a5e2d458c6c615c3d4c1d47fd5a36f",
+  "strict": true,
+  "limit_w": 20,
+  "warnings": [
+    {
+      "time_s": 32.4,
+      "host": {
+        "ticks": [
+          3239,
+          3240
+        ],
+        "watts": [
+          533.1,
+          556.4
+        ],
+        "delta_w": 23.3
+      },
+      "aligned": {
+        "ticks": [
+          3240,
+          3240
+        ],
+        "watts": [
+          556.0,
+          556.4
+        ],
+        "delta_w": 0.4
+      },
+      "previous": {
+        "ticks": [
+          3239,
+          3239
+        ],
+        "watts": [
+          533.1,
+          533.1
+        ],
+        "delta_w": 0.0
+      }
+    }
+  ],
+  "boundary_cases": [
+    {
+      "time_s": 32.4,
+      "host": {
+        "ticks": [
+          3239,
+          3240
+        ],
+        "watts": [
+          533.1,
+          556.4
+        ],
+        "delta_w": 23.3
+      },
+      "aligned": {
+        "ticks": [
+          3240,
+          3240
+        ],
+        "watts": [
+          556.0,
+          556.4
+        ],
+        "delta_w": 0.4
+      },
+      "previous": {
+        "ticks": [
+          3239,
+          3239
+        ],
+        "watts": [
+          533.1,
+          533.1
+        ],
+        "delta_w": 0.0
+      },
+      "mixed": [
+        {
+          "ticks": [
+            3239,
+            3240
+          ],
+          "watts": [
+            533.1,
+            556.4
+          ],
+          "delta_w": 23.3
+        },
+        {
+          "ticks": [
+            3240,
+            3239
+          ],
+          "watts": [
+            556.0,
+            533.1
+          ],
+          "delta_w": 22.9
+        }
+      ],
+      "delay_us": [
+        0.6806,
+        0.0
+      ]
+    }
+  ],
+  "host_sha256": [
+    "f8c0211d9766e8f1feda8a3d99a2012a2464c9ae6f3ea17a8b0010a4f0701298",
+    "560ee54063f7de008427185d0d8bc7d8c856d0ed4a266a05856526d9cafc2515"
+  ],
+  "aligned_sha256": [
+    "3cda032d29dce00bced1d5d865eb7c279e227e7220db74a8ec84dad037221bc5",
+    "2cbbf561d690ffe55b472a3fbbcf7c13e50b74f42ac778f7e63958bcfffa0e26"
+  ],
+  "ticks": 5200,
+  "peak": {
+    "ticks": [
+      2708,
+      2708
+    ],
+    "watts": [
+      60.9,
+      79.8
+    ],
+    "delta_w": 18.9
+  },
+  "exceedances": [],
+  "mean_absolute_w": 0.079
+}

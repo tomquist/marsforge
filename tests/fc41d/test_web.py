@@ -17,7 +17,7 @@ REQUESTS = {28: ('/', None), 34: ('/live', KEY), 37: ('/live', '0'*32),
             40: ('/live', KEY), 43: ('/live', KEY), 46: ('/live', KEY)}
 
 
-def run(image, radio_image, web=False, scenario=None):
+def run(image, radio_image, web=False, scenario=None, *, ac_trace=None):
     from marsemu import B2500, House, connect_house
     from marsemu.fc41d.net import Network
     device = B2500(image, pv=[300, 300], control_kwargs=dict(
@@ -49,7 +49,14 @@ def run(image, radio_image, web=False, scenario=None):
         control.on('mqtt_publish', published)
         device.plant.gpiob.watchers.append(edge)
         aligned = Integrations()
-        with d.observe_ticks(device.plant, aligned.bind(device)) as rows:
+        aligned.bind(device)
+
+        def observe(row):
+            if ac_trace is not None:
+                ac_trace.append([cpu.clock.seconds, round(device.ac_power, 1)])
+            aligned.observe(row)
+
+        with d.observe_ticks(device.plant, observe) as rows:
             for tick in range(1, SECONDS * 10 + 1):
                 device.run(.1)
                 s = device.status()
@@ -57,6 +64,8 @@ def run(image, radio_image, web=False, scenario=None):
                               i_a=s['i_a'], pv_w=round(sum(s['pv_w']), 2), trips=s['afe_trips'],
                               fets=s['fets'], balance=s['afe']['balance'], sp=cpu.reg('sp'),
                               ext=s.get('ext', []), cells=s['cells_mv'], dc_w=s['out_w'], inputs=s['pv_w'])
+                if ac_trace is not None:
+                    sample["index"] = len(ac_trace)
                 d.annotate(sample, rows, 100)
                 samples.append(sample)
                 rows.clear()
